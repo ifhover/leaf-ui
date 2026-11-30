@@ -160,8 +160,46 @@
       transition: var(--leaf-action-transition);
       &[data-pinned] {
         position: sticky;
-        z-index: 1;
+        z-index: 2;
       }
+      &[data-pin-edge]::before {
+        position: absolute;
+        inset-block: 0 calc(0px - var(--leaf-table-border-width));
+        width: 30px;
+        opacity: 0;
+        pointer-events: none;
+        content: '';
+        // 保持 box-shadow 几何稳定并通过 opacity 渐变，避免阴影过渡期间产生横向滑移或重绘错位。
+        transition: opacity var(--leaf-motion-color) var(--leaf-motion-easing);
+      }
+      &[data-pinned='start'][data-pin-edge]::before {
+        inset-inline-end: -30px;
+        box-shadow: inset 10px 0 8px -8px var(--leaf-table-pin-shadow);
+      }
+      &[data-pinned='end'][data-pin-edge]::before {
+        inset-inline-start: -30px;
+        box-shadow: inset -10px 0 8px -8px var(--leaf-table-pin-shadow);
+      }
+    }
+
+    &:dir(rtl) &__cell[data-pinned='start'][data-pin-edge]::before {
+      box-shadow: inset -10px 0 8px -8px var(--leaf-table-pin-shadow);
+    }
+
+    &:dir(rtl) &__cell[data-pinned='end'][data-pin-edge]::before {
+      box-shadow: inset 10px 0 8px -8px var(--leaf-table-pin-shadow);
+    }
+
+    // 固定列仅在横向滚动悬空（未贴合对应边缘且未回退为普通列）时显示阴影。
+    &[data-pinning-overflow] &__cell[data-pin-edge]::before {
+      display: none;
+    }
+
+    &:not([data-pinning-overflow]):not([data-scroll-start])
+      &__cell[data-pinned='start'][data-pin-edge]::before,
+    &:not([data-pinning-overflow]):not([data-scroll-end])
+      &__cell[data-pinned='end'][data-pin-edge]::before {
+      opacity: 1;
     }
 
     &--bordered {
@@ -170,6 +208,10 @@
 
       .leaf-table__cell {
         border-inline-end: var(--leaf-table-border-width) solid var(--leaf-table-border-color);
+      }
+
+      .leaf-table__cell[data-pinned='start'][data-pin-edge]::before {
+        inset-inline-end: calc(-30px - var(--leaf-table-border-width));
       }
 
       &.leaf-table--striped .leaf-table__body > .leaf-table__row > .leaf-table__cell,
@@ -201,6 +243,11 @@
       background: var(--leaf-table-header-background);
       border-block-end: var(--leaf-table-border-width) solid var(--leaf-table-divider);
       white-space: nowrap;
+
+      // 高于非固定列头及内部列宽拖拽热区，防止被滚动内容遮挡。
+      &[data-pinned] {
+        z-index: 3;
+      }
 
       // 在非末列且非工具列列头右侧绘制短竖分隔线。
       &:not(:last-child):not(.leaf-table__utility):not([colspan])::after {
@@ -414,6 +461,11 @@
       display: block;
     }
 
+    // 边界固定列开启省略时由内部文本盒截断，避免 cell 自身的 overflow 裁切外侧阴影。
+    &__cell[data-ellipsis][data-pin-edge] {
+      overflow: visible;
+    }
+
     &__resize {
       display: block;
       position: absolute;
@@ -474,6 +526,11 @@
     &--striped &__body > &__row > &__cell,
     &--striped &__footer > &__row > &__cell {
       border-block-end: 0;
+    }
+
+    &--striped:not(.leaf-table--bordered) &__body > &__row > &__cell[data-pin-edge]::before,
+    &--striped:not(.leaf-table--bordered) &__footer > &__row > &__cell[data-pin-edge]::before {
+      inset-block-end: 0;
     }
 
     &__body > &__row:not(.leaf-table__state-row):not([data-selected]):hover {
@@ -574,6 +631,14 @@
     .leaf-table__resize:focus-visible::after,
     .leaf-table__resize[data-resizing]::after {
       background: Highlight;
+    }
+    .leaf-table:not(.leaf-table--bordered):not([data-pinning-overflow]):not([data-scroll-start])
+      .leaf-table__cell[data-pinned='start'][data-pin-edge]::before {
+      border-inline-start: 1px solid CanvasText;
+    }
+    .leaf-table:not([data-pinning-overflow]):not([data-scroll-end])
+      .leaf-table__cell[data-pinned='end'][data-pin-edge]::before {
+      border-inline-end: 1px solid CanvasText;
     }
   }
 }

@@ -52,6 +52,61 @@ test('tables use subtle neutral headers with trailing short column dividers', as
     'var(--leaf-color-primary)',
   );
   assert.throws(() => table('.leaf-table__cell[data-pin-edge]::after'), /missing compiled rule/);
+  assert.equal(surface['--leaf-table-pin-shadow'], 'rgb(0 0 0/0.06)');
+  assert.equal(
+    table(
+      '[data-leaf-theme=dark] .leaf-table:not([data-leaf-theme=dark] [data-leaf-theme=light] .leaf-table)',
+    )['--leaf-table-pin-shadow'],
+    'rgb(0 0 0/0.55)',
+  );
+  const pinEdge = table('.leaf-table__cell[data-pin-edge]::before');
+  assert.equal(pinEdge.width, '30px');
+  assert.equal(pinEdge.opacity, '0');
+  assert.equal(pinEdge['pointer-events'], 'none');
+  assert.equal(pinEdge['inset-block'], '0 calc(0px - var(--leaf-table-border-width))');
+  assert.equal(pinEdge.transition, 'opacity var(--leaf-motion-color)var(--leaf-motion-easing)');
+  const startPinEdge = table('.leaf-table__cell[data-pinned=start][data-pin-edge]::before');
+  assert.equal(startPinEdge['inset-inline-end'], '-30px');
+  assert.equal(startPinEdge['box-shadow'], 'inset 10px 0 8px -8px var(--leaf-table-pin-shadow)');
+  assert.equal(
+    table('.leaf-table--bordered .leaf-table__cell[data-pinned=start][data-pin-edge]::before')[
+      'inset-inline-end'
+    ],
+    'calc(-30px - var(--leaf-table-border-width))',
+  );
+  const endPinEdge = table('.leaf-table__cell[data-pinned=end][data-pin-edge]::before');
+  assert.equal(endPinEdge['inset-inline-start'], '-30px');
+  assert.equal(endPinEdge['box-shadow'], 'inset -10px 0 8px -8px var(--leaf-table-pin-shadow)');
+  assert.equal(table('.leaf-table__column-header[data-pinned]')['z-index'], '3');
+  assert.equal(table('.leaf-table__cell[data-ellipsis][data-pin-edge]').overflow, 'visible');
+  assert.equal(
+    table('.leaf-table:dir(rtl) .leaf-table__cell[data-pinned=start][data-pin-edge]::before')[
+      'box-shadow'
+    ],
+    'inset -10px 0 8px -8px var(--leaf-table-pin-shadow)',
+  );
+  assert.equal(
+    table('.leaf-table:dir(rtl) .leaf-table__cell[data-pinned=end][data-pin-edge]::before')[
+      'box-shadow'
+    ],
+    'inset 10px 0 8px -8px var(--leaf-table-pin-shadow)',
+  );
+  assert.equal(
+    table('.leaf-table[data-pinning-overflow] .leaf-table__cell[data-pin-edge]::before').display,
+    'none',
+  );
+  assert.equal(
+    table(
+      '.leaf-table:not([data-pinning-overflow]):not([data-scroll-start]) .leaf-table__cell[data-pinned=start][data-pin-edge]::before',
+    ).opacity,
+    '1',
+  );
+  assert.equal(
+    table(
+      '.leaf-table:not([data-pinning-overflow]):not([data-scroll-end]) .leaf-table__cell[data-pinned=end][data-pin-edge]::before',
+    ).opacity,
+    '1',
+  );
 });
 
 test('headers use semibold typography and sm/md size-dependent padding', async () => {

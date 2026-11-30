@@ -131,6 +131,47 @@ describe('Table', () => {
     expect(header).toHaveStyle({ position: 'sticky' });
   });
 
+  it('tracks horizontal scroll edges for pinned-column shadow states', async () => {
+    const scrollRef = createRef<HTMLDivElement>();
+    render(
+      <Table scrollRef={scrollRef}>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell pinned="start" pinEdge>
+              Start
+            </Table.Cell>
+            <Table.Cell>Middle</Table.Cell>
+            <Table.Cell pinned="end" pinEdge>
+              End
+            </Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>,
+    );
+    const viewport = scrollRef.current as HTMLDivElement;
+    const root = viewport.closest('.leaf-table');
+    let scrollLeft = 0;
+    Object.defineProperties(viewport, {
+      clientWidth: { value: 300 },
+      scrollWidth: { value: 600 },
+      scrollLeft: { get: () => scrollLeft },
+    });
+
+    fireEvent(window, new Event('resize'));
+    await waitFor(() => expect(root).not.toHaveAttribute('data-scroll-end'));
+    expect(root).toHaveAttribute('data-scroll-start', 'true');
+
+    scrollLeft = 120;
+    fireEvent.scroll(viewport);
+    await waitFor(() => expect(root).not.toHaveAttribute('data-scroll-start'));
+    expect(root).not.toHaveAttribute('data-scroll-end');
+
+    scrollLeft = 300;
+    fireEvent.scroll(viewport);
+    await waitFor(() => expect(root).toHaveAttribute('data-scroll-end', 'true'));
+    expect(root).not.toHaveAttribute('data-scroll-start');
+  });
+
   it('contains overflowing boundary wheels in older browsers without hijacking other scrolling', () => {
     vi.stubGlobal('CSS', { ...CSS, supports: () => false });
     const scrollRef = createRef<HTMLDivElement>();

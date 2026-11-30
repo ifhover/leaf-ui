@@ -561,6 +561,7 @@ const DataRow = memo(function DataRow<TData>({
           const { column, key } = colItem;
           const customCell = column.onCell?.(node.record, node.index);
           if (customCell?.colSpan === 0 || customCell?.rowSpan === 0) return null;
+          const pin = columnPins.get(key);
           const rawValue = getCellValue(node.record, column.dataIndex);
           const rendered: ReactNode = column.render
             ? column.render(rawValue, node.record, node.index)
@@ -578,6 +579,8 @@ const DataRow = memo(function DataRow<TData>({
                 )}
                 <span className="leaf-table__tree-content">{rendered}</span>
               </div>
+            ) : column.ellipsis && pin?.pinEdge && !animate ? (
+              <div className="leaf-table__row-content">{rendered}</div>
             ) : (
               rendered
             );
@@ -586,7 +589,7 @@ const DataRow = memo(function DataRow<TData>({
               key={key}
               align={column.align}
               {...customCell}
-              {...columnPins.get(key)}
+              {...pin}
               data-sorted={sortedColumnKeys.has(key) || undefined}
               data-ellipsis={column.ellipsis || undefined}
               className={classes(column.className, customCell?.className)}

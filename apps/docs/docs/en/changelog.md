@@ -7,6 +7,16 @@ footer: false
 
 Features, improvements and fixes included in each npm release.
 
+## 0.23.1 - 2026-12-01
+
+### Improvements and fixes
+
+- **`Table` pinned-column scroll shadows**: Added subtle inner-edge inset shadows to left and right `fixed` columns when horizontally scrolled away from their matching edge (hidden at matching scroll edges or when sticky pinning falls back on overflow), fading smoothly via `opacity` without layout shift and wrapping `ellipsis` cell content so cell overflow clipping does not crop the shadow.
+
+### Migration
+
+- **`Table` pinned-column default shadow**: Pinned columns now render a soft inner-edge shadow while horizontally offset from their edge (`6%` black in light mode and `55%` in dark mode, mirrored in RTL); review custom styles that rely on custom edge shadows or cell overflow clipping adjacent to pinned boundaries.
+
 ## 0.23.0 - 2026-11-26
 
 ### Features

@@ -4,7 +4,7 @@
 
 ## 视觉与样式
 
-默认样式沿用简洁中性表头（`subtle-action-background`、`600` 字重 `--leaf-table-text`、`1px × 1.6em` 表头短竖分隔线）、`70% divider` 柔化边框与分隔线、顶部基础圆角（默认 `10px`）、无外层画布与固定列阴影。普通行悬停与斑马条纹均使用 `2% --leaf-table-text`；选中行复用悬停同款浅灰底，且已选中行悬停不变色。排序/悬停表头切换至 `surface-muted`，排序表体列复用表头浅灰底，激活排序双三角与列宽拖拽线高亮为 `--leaf-color-primary`。
+默认样式沿用简洁中性表头（`subtle-action-background`、`600` 字重 `--leaf-table-text`、`1px × 1.6em` 表头短竖分隔线）、`70% divider` 柔化边框与分隔线、顶部基础圆角（默认 `10px`）、无外层画布；固定列在横向滚动悬空时在内侧边界展示参考 Ant Design 的柔和内阴影（左侧固定列展示于右侧、右侧固定列展示于左侧，贴合边缘或溢出回退时隐藏）。普通行悬停与斑马条纹均使用 `2% --leaf-table-text`；选中行复用悬停同款浅灰底，且已选中行悬停不变色。排序/悬停表头切换至 `surface-muted`，排序表体列复用表头浅灰底，激活排序双三角与列宽拖拽线高亮为 `--leaf-color-primary`。
 
 支持 `sm | md`（默认 `md`，运行时未知尺寸回退 `md`），全表使用基础字号、`22/14` 行高与 `tabular-nums`，`sm / md` 对应 `8×12px` / `16×16px` 内边距（单行高 `39 / 55px`）。设置 `bordered` 开启外框和全单元格网格线并隐藏表头短竖线；设置 `striped` 从第二行开启斑马条纹并隐藏行间横向分割线。`theme.components.Table` 控制视觉 token，`components.Table` 控制区域展示默认参数（类型为 `TablePresentationProps`）。
 

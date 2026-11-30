@@ -312,6 +312,11 @@
     --leaf-color-surface-alpha-80,
     color-mix(in srgb, var(--leaf-table-surface) 80%, transparent)
   );
+  // 固定列悬空边缘采用与 Ant Design 一致的柔和黑灰内阴影，深色模式提高不透明度保证层次可读。
+  --leaf-table-pin-shadow: rgb(0 0 0 / 0.06);
+  [data-leaf-theme='dark'] &:not([data-leaf-theme='dark'] [data-leaf-theme='light'] &) {
+    --leaf-table-pin-shadow: rgb(0 0 0 / 0.55);
+  }
 }
 
 // State paint never changes geometry or the focus outline. Call after the component's

@@ -591,6 +591,16 @@
         "reason": "Shared Card/Table primary resting shadow."
       },
       {
+        "expression": "rgb(0 0 0/0.06)",
+        "count": 1,
+        "reason": "Table light-mode floating pinned-column inset shadow."
+      },
+      {
+        "expression": "rgb(0 0 0/0.55)",
+        "count": 1,
+        "reason": "Table dark-mode floating pinned-column inset shadow."
+      },
+      {
         "expression": "rgb(0 0 0/28%)",
         "count": 1,
         "reason": "Shared light-mode blurred-dialog backdrop scrim."

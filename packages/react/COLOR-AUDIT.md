@@ -82,7 +82,7 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 
 | Token | Component files | Shared/infrastructure files | Occurrences |
 | --- | ---: | ---: | ---: |
-| `--leaf-color-border` | 29 | 4 | 63 |
+| `--leaf-color-border` | 28 | 4 | 62 |
 | `--leaf-color-border-hover` | 7 | 2 | 11 |
 | `--leaf-color-danger` | 7 | 1 | 10 |
 | `--leaf-color-danger-active` | 0 | 0 | 0 |

@@ -360,6 +360,8 @@ describe('Table component', () => {
       'data-pinned',
       'end',
     );
+    expect(screen.getByText('Alice').closest('td')).toHaveAttribute('data-pin-edge', 'true');
+    expect(screen.getAllByText('Edit')[0]?.closest('td')).toHaveAttribute('data-pin-edge', 'true');
     expect(
       screen.queryByRole('separator', { name: 'Resize column: Action' }),
     ).not.toBeInTheDocument();
@@ -382,6 +384,37 @@ describe('Table component', () => {
 
     fireEvent.doubleClick(handle);
     expect(handle).toHaveAttribute('aria-valuenow', '120');
+  });
+
+  it('wraps ellipsis content inside pinned-edge cells so outer shadows stay unclipped', () => {
+    render(
+      <Table
+        data={members.slice(0, 1)}
+        columns={[
+          { title: 'Name', dataIndex: 'name', fixed: 'left', width: 100, ellipsis: true },
+          { title: 'Role', dataIndex: 'role', ellipsis: true },
+          {
+            title: 'Action',
+            key: 'action',
+            fixed: 'right',
+            width: 90,
+            ellipsis: true,
+            render: () => 'Edit',
+          },
+        ]}
+        rowKey="id"
+        pagination={false}
+      />,
+    );
+
+    const pinnedCell = screen.getByText('Alice').closest('td');
+    expect(pinnedCell).toHaveAttribute('data-ellipsis', 'true');
+    expect(pinnedCell).toHaveAttribute('data-pin-edge', 'true');
+    expect(pinnedCell?.querySelector('.leaf-table__row-content')).toHaveTextContent('Alice');
+
+    const unpinnedCell = screen.getByText('Engineer').closest('td');
+    expect(unpinnedCell).toHaveAttribute('data-ellipsis', 'true');
+    expect(unpinnedCell?.querySelector('.leaf-table__row-content')).toBeNull();
   });
 
   it('supports local pagination, server pagination, and unknown-total icon pagination', async () => {
