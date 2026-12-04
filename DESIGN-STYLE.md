@@ -11,7 +11,7 @@ Leaf UI 是面向桌面工具、管理后台和数据密集界面的组件库。
 ## 五条原则
 
 1. **中性优先，克制留白。** 结构由干净的纯白内容面（`--leaf-color-surface` `#ffffff`，深色模式 `#0d0d0d`）与 crisp 中性色阶边界构成，不在默认界面中大面积堆叠沉闷的灰色底板或泛滥主题色。主题色默认 `#007aff`（支持 `'neutral'` 自适应黑白灰单色主色），收敛于按钮交互强调（`solid` 实底与 `outline` 悬停/按下边框与文字）、勾选/开关/滑块控件、`Select` / `Cascader` / `TreeSelect` / `TimePicker` 浅主色选中、`Calendar` 日期选中、`Pagination` 当前页、默认线形 `Tabs` 选中/交互态、输入/选择字段悬停边框与聚焦外环、`Table` 激活排序/拖拽指示等必要状态提示；卡片/分段标签页、菜单与普通列表保持极简黑白灰层级。
-2. **层次来自精准边界与克制阴影，不来自模糊或装饰。** 默认不开启背景毛玻璃（`backdrop-filter`），而是用清脆的实体中性外框（`--leaf-color-border`，浅色 `#e5e5e5`、深色 `#262626`）、更轻的内部分割线（`--leaf-color-divider`，浅色 `#eaeaea`、深色 `#212121`）、朝下的轻投影（`--leaf-shadow-control` / `shadow-xs` / `shadow-sm`）、同心圆角与字重层级区分结构；仅分段控件轨道、显式分层卡片（`Card variant="layered"`）与显式 card 型日期浮层（`DatePicker panelVariant="card"`）使用 `surface-muted` 画布。
+2. **层次来自精准边界与克制阴影，不来自模糊或装饰。** 默认不开启背景毛玻璃（`backdrop-filter`），而是用清脆的实体中性外框（`--leaf-color-border`，浅色 `#e5e5e5`、深色 `#262626`）、更轻的内部分割线（`--leaf-color-divider`，浅色 `#eaeaea`、深色 `#212121`）、朝下的轻投影（`--leaf-shadow-control` / `shadow-xs` / `shadow-sm`）、同心圆角与字重层级区分结构；仅分段控件轨道与显式 card 型日期浮层（`DatePicker panelVariant="card"`）使用 `surface-muted` 画布。
 3. **反馈轻盈、克制而有触感。** 悬停与聚焦主要改变颜色和边框，不做悬停上浮、悬停放大或阴影跃升；已选中项的样式不受悬停或高亮覆盖。`Button`、其余可点击控件、标签、穿梭框选项、日历格与浮动菜单项按下均只通过色阶、透明度或轻阴影收敛提供触感，不做按压位移或缩放回缩，保持外层容器几何与周围布局静止；Checkbox / Tree 等对号勾选使用 SVG 描边绘制动画，Radio 圆点使用中心裁剪展开过渡。所有微动效均遵守 `prefers-reduced-motion` 与 `theme.motion={false}`。
 4. **动效只为说明变化。** 浮层、弹窗、下拉与控件反馈使用克制的标准缓动（`--leaf-motion-easing`）；只有分段或卡片选中滑块、分页选中指示块（`Tabs`、`Pagination`）保留轻微弹性曲线（`--leaf-motion-spring`）实现流畅滑移，不做突兀弹出、阴影跃升或无意义的默认循环动画。
 5. **一套规则，共享实现。** 同类控件复用同一套绘制和反馈（字段外框、选项行、浅底选中、文字操作、分段表面、操作过渡），不为单个组件保留私有的“个性”色板或重复变量。
@@ -27,7 +27,7 @@ Leaf UI 是面向桌面工具、管理后台和数据密集界面的组件库。
 
 **表面与阴影**
 
-- 默认内容面使用 `--leaf-color-surface`（浅色模式纯白 `#ffffff`，深色模式 `#0d0d0d`）：`Transfer` 面板、`Drawer` 分区页脚、`Upload` 头像与图标底座、`Table` 表体、`Modal` 与默认 `DatePicker` 均直接使用干净表面；`Table` 表头使用混合 `surface-muted` 的浅灰底，`Card variant="layered"`、`Segmented Tabs` 外轨与显式 `panelVariant="card"` 的日期浮层保留 `surface-muted` 底板配内层 `surface` 内容面。
+- 默认内容面使用 `--leaf-color-surface`（浅色模式纯白 `#ffffff`，深色模式 `#0d0d0d`）：`Transfer` 面板、`Modal` / `Confirm` / `Drawer` 分区页脚、`Upload` 头像与图标底座、`Table` 表体与默认 `DatePicker` 均直接使用干净表面；`Table` 表头使用混合 `surface-muted` 的浅灰底，`Segmented Tabs` 外轨与显式 `panelVariant="card"` 的日期浮层保留 `surface-muted` 底板配内层 `surface` 内容面。
 - 外框使用与纯白背景对比清晰而不生硬的 `--leaf-color-border`（浅色 `#e5e5e5`，悬停 `#cecece`；深色 `#262626`，悬停 `#404040`），内部划分使用更轻的 `--leaf-color-divider`（浅色 `#eaeaea`，深色 `#212121`），确保白色卡片在纯白画布上轮廓分明。
 - 阴影克制且朝下：`Button`（`outline` 与 `solid`）采用极轻的 `--leaf-shadow-control`（`0 2px 0 rgb(0 0 0 / 0.02)`）；选择类控件（Checkbox / Radio / Switch）、`Card`、`Transfer` 面板、`Collapse` 边框与 `Upload` 徽标使用 `shadow-xs`；`Segmented Tabs` 选中滑块使用 `shadow-sm`；浮层与对话框用 `shadow-md`。悬停不提升阴影等级；`Pagination` 当前页使用无阴影实底按钮。
 
@@ -39,7 +39,7 @@ Leaf UI 是面向桌面工具、管理后台和数据密集界面的组件库。
 
 **文字**
 
-- 正文使用 400，控件、普通标签、`Card`（`sm / md`）、`Modal`、`Drawer` 使用 500，`Table` 表头使用 600，强标题（含 `Card` `lg` 标题）使用 700。
+- 正文使用 400，控件、普通标签、`Card`（`sm / md`）、`Modal`、`Drawer` 使用 500，`Table` `md` 表头使用 600（`sm` 使用 400），强标题（含 `Card` `lg` 标题）使用 700。
 - 层级主要靠字号和颜色（正文、次要文字、大号文字），分组标题使用统一的小号弱化标签。
 
 **交互**

@@ -66,8 +66,16 @@
     }
     &__cells--coarse {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      justify-items: center;
+      row-gap: 8px;
+      > .leaf-calendar__cell {
+        display: flex;
+        width: min(100%, 68px);
+        border-radius: var(--leaf-floating-option-radius, var(--leaf-radius-sm));
+      }
       .leaf-date-picker__day {
-        min-height: 42px;
+        aspect-ratio: auto;
+        min-height: 38px;
         width: 100%;
       }
     }

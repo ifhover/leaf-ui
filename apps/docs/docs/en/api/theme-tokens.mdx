@@ -22,7 +22,7 @@ Default light base colors come from `colors.ts`: primary uses `#007aff`, success
 | `mutedTextColor` | `string` | Appearance | Main / secondary text |
 | `subtleTextColor` | `string` | — | Auxiliary text; shares the muted default and can be overridden separately. |
 | `surfaceColor` | `string` | Appearance | Main / subtle surfaces |
-| `mutedSurfaceColor` | `string` | Appearance | Supporting surface and shared canvas, exposed as `--leaf-color-surface-muted`. Layered Card canvases, Segmented Tabs tracks and card-variant date panels share this role; inner content and active pills keep `surfaceColor`. Explicit component overrides take precedence. |
+| `mutedSurfaceColor` | `string` | Appearance | Supporting surface and shared canvas, exposed as `--leaf-color-surface-muted`. Segmented Tabs tracks and card-variant date panels share this role; inner content and active pills keep `surfaceColor`. Explicit component overrides take precedence. |
 | `raisedSurfaceColor` | `string` | — | Raised and floating surface color. |
 | `borderColor` | `string` | Appearance | Global neutral border color (`--leaf-color-border`); applies only to controls and containers that already use a neutral border, leaving solid buttons and switches unaffected. |
 | `frameBorderColor` | `string` | — | Global unified frame border color (`--leaf-frame-border-color`); when set, also outlines solid/danger buttons, switches, and muted tracks. Component and semantic state overrides take precedence. |
@@ -87,10 +87,14 @@ Pass this object to `<ConfigProvider theme={{ tokens }}>`.
 | `gap` | `string \| number` | — | Space between children. |
 | `fontSize` | `string \| number` | — | Font size; numbers are pixels. |
 | `color` | `string` | — | Color or semantic color. |
+| `mutedColor` | `string` | — | Color for secondary, unselected, or muted labels. |
 | `background` | `string` | — | Component surface background. |
 | `borderColor` | `string` | — | Outer borders and section dividers. |
 | `headerBackground` | `string` | — | Header background. |
 | `footerBackground` | `string` | — | Footer background. |
+| `indicatorColor` | `string` | — | Color for active indicators, ticks, or slider text. |
+| `indicatorBackground` | `string` | — | Background fill for active indicators, bars, or segmented thumbs. |
+| `indicatorShadow` | `string` | — | CSS box-shadow for active indicator thumbs. |
 | `shadow` | `string` | — | CSS box-shadow value. |
 | `hover` | [`LeafComponentStateTokens`](#leafcomponentstatetokens) | — | Hover overrides, merged field by field in nested scopes. |
 | `active` | [`LeafComponentStateTokens`](#leafcomponentstatetokens) | — | Pressed overrides, merged field by field in nested scopes. |

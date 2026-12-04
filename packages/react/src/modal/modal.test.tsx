@@ -15,27 +15,31 @@ describe('Modal and Confirm', () => {
     );
     const dialog = screen.getByRole('dialog', { name: 'Content surface' });
     expect(dialog).not.toHaveClass('leaf-modal--card');
-    expect(dialog).toHaveClass('leaf-modal--divided');
+    expect(dialog).not.toHaveClass('leaf-modal--divided');
     expect(dialog.querySelector('.leaf-modal__footer .leaf-button')).toHaveClass(
       'leaf-button--outline',
     );
   });
-  it('allows disabling modal dividers while keeping confirmations on divided mini layout', () => {
+  it('omits section dividers on modals and confirmations while preserving footerBackground surface flags', () => {
     const { rerender } = render(
-      <Modal open title="Undivided" divided={false}>
+      <Modal open title="Plain modal">
         Content
       </Modal>,
     );
-    expect(screen.getByRole('dialog')).not.toHaveClass('leaf-modal--divided');
+    const modal = screen.getByRole('dialog');
+    expect(modal).not.toHaveClass('leaf-modal--divided');
+    expect(modal).not.toHaveAttribute('data-footer-surface');
     rerender(
-      <ConfigProvider components={{ Modal: { divided: false } }}>
+      <ConfigProvider theme={{ components: { Confirm: { footerBackground: '#f5f5f5' } } }}>
         <ConfirmDialog open title="Confirm" onClose={() => {}}>
           Notice
         </ConfirmDialog>
       </ConfigProvider>,
     );
     const confirm = screen.getByRole('alertdialog');
-    expect(confirm).toHaveClass('leaf-modal--mini', 'leaf-modal--divided');
+    expect(confirm).toHaveClass('leaf-modal--mini');
+    expect(confirm).not.toHaveClass('leaf-modal--divided');
+    expect(confirm).toHaveAttribute('data-footer-surface', '');
   });
   it('places built-in footer actions directly inside the footer without an extra wrapper', () => {
     const { rerender } = render(
@@ -138,7 +142,8 @@ describe('Modal and Confirm', () => {
     );
     const dialog = screen.getByRole('alertdialog', { name: 'Delete project' });
     expect(dialog).toHaveAccessibleDescription('This cannot be undone.');
-    expect(dialog).toHaveClass('leaf-modal--mini', 'leaf-modal--danger', 'leaf-modal--divided');
+    expect(dialog).toHaveClass('leaf-modal--mini', 'leaf-modal--danger');
+    expect(dialog).not.toHaveClass('leaf-modal--divided');
     expect(screen.getByText('Lock').closest('.leaf-modal__icon')).toHaveAttribute(
       'aria-hidden',
       'true',
@@ -281,7 +286,8 @@ describe('Modal and Confirm', () => {
         </ConfigProvider>,
       );
       const dialog = screen.getByRole('alertdialog');
-      expect(dialog).toHaveClass('leaf-modal--mini', 'leaf-modal--divided');
+      expect(dialog).toHaveClass('leaf-modal--mini');
+      expect(dialog).not.toHaveClass('leaf-modal--divided');
       expect(dialog.classList.contains('leaf-modal--danger')).toBe(type === 'danger');
       expect(dialog.querySelector('.leaf-modal__header > .leaf-modal__icon svg')).not.toBeNull();
       const iconSelector = {
@@ -461,7 +467,7 @@ describe('Modal and Confirm', () => {
       </Modal>,
     );
     const dialog = screen.getByRole('dialog', { name: 'Default spacing' });
-    expect(dialog).toHaveClass('leaf-modal--divided');
+    expect(dialog).not.toHaveClass('leaf-modal--divided');
     expect(dialog).not.toHaveAttribute('data-header-padding');
     expect(dialog).toHaveAttribute('data-body-padding', '');
     expect(dialog).toHaveAttribute('data-footer-padding', '');
@@ -505,7 +511,8 @@ describe('Modal and Confirm', () => {
       </ConfigProvider>,
     );
     const mini = screen.getByRole('dialog', { name: 'Delete chat?' });
-    expect(mini).toHaveClass('leaf-modal--mini', 'leaf-modal--danger', 'leaf-modal--divided');
+    expect(mini).toHaveClass('leaf-modal--mini', 'leaf-modal--danger');
+    expect(mini).not.toHaveClass('leaf-modal--divided');
     expect(mini).toHaveStyle({ width: '340px' });
     expect(mini).toHaveAccessibleDescription(
       'This will permanently delete this chat conversation.',

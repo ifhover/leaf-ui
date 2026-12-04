@@ -30,8 +30,6 @@ export interface ModalProps
   tabs?: ModalTabsProps;
   /** Decorative header icon. */
   icon?: ReactNode;
-  /** Separate the header and footer with subtle borders. */
-  divided?: boolean;
   /** Customize inner padding for the modal or individual header/body/footer regions. */
   padding?: ContainerPadding;
   footer?: ReactNode | ((actions: ModalFooterActions) => ReactNode);
@@ -116,7 +114,6 @@ type ModalControlProps = ModalProps;
 function ModalControl({
   size = 'md',
   danger = false,
-  divided = true,
   confirmLoading = false,
   width = 480,
   closable = true,
@@ -131,7 +128,6 @@ function ModalControl({
       {...props}
       size={size}
       danger={danger}
-      divided={divided}
       confirmLoading={confirmLoading}
       width={width}
       closable={closable}

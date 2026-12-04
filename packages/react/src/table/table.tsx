@@ -47,6 +47,8 @@ import type {
   TableKey,
   TablePaginationProps,
   TablePresentationProps,
+  TableRowGroup,
+  TableRowGroupInfo,
   TableRowKey,
   TableRowProps,
   TableRowSelection,
@@ -61,6 +63,8 @@ export type {
   TableKey,
   TablePaginationProps,
   TablePresentationProps,
+  TableRowGroup,
+  TableRowGroupInfo,
   TableRowKey,
   TableRowProps,
   TableRowSelection,
@@ -98,6 +102,8 @@ export interface TableProps<TData = Record<string, unknown>> extends TablePresen
   getRowLabel?: (record: TData, index: number) => string;
   /** 自定义数据行原生属性、事件或选中样式。 */
   onRow?: (record: TData, index: number) => TableRowProps;
+  /** 按相邻行分组并在组首插入横跨整表的分组标题行。 */
+  rowGroup?: TableRowGroup<TData>;
 }
 
 declare const process: { env: { NODE_ENV?: string } };
@@ -128,6 +134,99 @@ interface FlatRowItem<TData> {
   node: TreeRowNode<TData>;
   collapsed: boolean;
   animate: boolean;
+}
+
+type DisplayRowItem<TData> =
+  | {
+      kind: 'group';
+      node: { id: string };
+      info: TableRowGroupInfo<TData>;
+    }
+  | {
+      kind: 'data';
+      node: TreeRowNode<TData>;
+      row: FlatRowItem<TData>;
+      dataIndex: number;
+      stripeIndex: number;
+    };
+
+function buildDisplayRows<TData>(
+  rows: readonly FlatRowItem<TData>[],
+  rowGroup?: TableRowGroup<TData>,
+): DisplayRowItem<TData>[] {
+  if (!rowGroup) {
+    let cursor = 0;
+    return rows.map((row, dataIndex) => ({
+      kind: 'data',
+      node: row.node,
+      row,
+      dataIndex,
+      stripeIndex: row.collapsed ? cursor : cursor++,
+    }));
+  }
+
+  const segments: {
+    key?: string;
+    items: { row: FlatRowItem<TData>; dataIndex: number }[];
+    topRecords: TData[];
+  }[] = [];
+  let topLevelIndex = 0;
+
+  rows.forEach((row, dataIndex) => {
+    if (row.node.depth === 0) {
+      const rawKey = rowGroup.getGroupKey(row.node.record, topLevelIndex++);
+      const key = rawKey === null || rawKey === undefined ? undefined : String(rawKey);
+      const last = segments[segments.length - 1];
+      if (last && last.key === key) {
+        last.items.push({ row, dataIndex });
+        last.topRecords.push(row.node.record);
+      } else {
+        segments.push({
+          key,
+          items: [{ row, dataIndex }],
+          topRecords: [row.node.record],
+        });
+      }
+      return;
+    }
+    const last = segments[segments.length - 1];
+    if (last) {
+      last.items.push({ row, dataIndex });
+    } else {
+      segments.push({ key: undefined, items: [{ row, dataIndex }], topRecords: [] });
+    }
+  });
+
+  const display: DisplayRowItem<TData>[] = [];
+  let groupIndex = 0;
+  let cursor = 0;
+  for (const segment of segments) {
+    if (segment.key !== undefined) {
+      cursor = 0;
+      const info: TableRowGroupInfo<TData> = {
+        key: segment.key,
+        rows: segment.topRecords,
+        firstRow: segment.topRecords[0] as TData,
+        groupIndex,
+      };
+      display.push({
+        kind: 'group',
+        node: { id: `__leaf-group-${groupIndex}-${segment.key}` },
+        info,
+      });
+      groupIndex++;
+    }
+    for (const item of segment.items) {
+      display.push({
+        kind: 'data',
+        node: item.row.node,
+        row: item.row,
+        dataIndex: item.dataIndex,
+        stripeIndex: item.row.collapsed ? cursor : cursor++,
+      });
+    }
+  }
+  return display;
 }
 
 function resolveRowKeyValue<TData>(
@@ -728,8 +827,11 @@ function TableRoot<TData = Record<string, unknown>>({
   onColumnResize,
   getRowLabel,
   onRow,
+  rowGroup,
   size = 'md',
   bordered = false,
+  headerSplit = true,
+  headerFontWeight,
   striped = false,
   maxHeight,
   minWidth,
@@ -890,6 +992,10 @@ function TableRoot<TData = Record<string, unknown>>({
     [virtual, pagedRoots, expandedIds, hasTree],
   );
   const visibleRows = useMemo(() => renderedRows.filter((item) => !item.collapsed), [renderedRows]);
+  const displayRows = useMemo(
+    () => buildDisplayRows(renderedRows, rowGroup),
+    [renderedRows, rowGroup],
+  );
 
   // 行选择状态
   const [internalSelectedKeys, setInternalSelectedKeys] = useState<TableKey[]>(() =>
@@ -1122,6 +1228,11 @@ function TableRoot<TData = Record<string, unknown>>({
     direction: effectiveDirection,
   });
 
+  const measuredAvailableWidth =
+    typeof minWidth === 'number' && Number.isFinite(minWidth)
+      ? Math.max(availableWidth, minWidth)
+      : availableWidth;
+
   const layout = useMemo(
     () =>
       getColumnLayout(columns, resizedWidths, {
@@ -1132,7 +1243,7 @@ function TableRoot<TData = Record<string, unknown>>({
             expansionPinned ||
             columns.some((item) => item.pin !== undefined),
         ),
-        availableWidth,
+        availableWidth: measuredAvailableWidth,
         utilityWidth: selectionWidth + expansionWidth,
       }),
     [
@@ -1142,7 +1253,7 @@ function TableRoot<TData = Record<string, unknown>>({
       virtual,
       selectionPinned,
       expansionPinned,
-      availableWidth,
+      measuredAvailableWidth,
       selectionWidth,
       expansionWidth,
     ],
@@ -1175,17 +1286,18 @@ function TableRoot<TData = Record<string, unknown>>({
   const virtualMeta = useMemo(() => {
     if (!virtual) return { indexes: [] as number[], count: 0 };
     let count = 1;
-    const indexes = renderedRows.map((item) => {
+    const indexes = displayRows.map((entry) => {
       const index = ++count;
       const hasDetail =
+        entry.kind === 'data' &&
         hasDetailRenderer &&
-        item.node.children.length === 0 &&
-        (rowExpandable ? rowExpandable(item.node.record) : true);
-      if (hasDetail && expandedIds.has(item.node.id)) count++;
+        entry.node.children.length === 0 &&
+        (rowExpandable ? rowExpandable(entry.node.record) : true);
+      if (hasDetail && expandedIds.has(entry.node.id)) count++;
       return index;
     });
     return { indexes, count };
-  }, [virtual, renderedRows, expandedIds, hasDetailRenderer, rowExpandable]);
+  }, [virtual, displayRows, expandedIds, hasDetailRenderer, rowExpandable]);
 
   const renderDataRow = (
     item: FlatRowItem<TData>,
@@ -1225,7 +1337,33 @@ function TableRoot<TData = Record<string, unknown>>({
     />
   );
 
-  let visibleStripeCursor = 0;
+  const renderDisplayRow = (
+    entry: DisplayRowItem<TData>,
+    ariaRowIndex?: number,
+    measureRef?: (node: HTMLTableRowElement | null) => void,
+  ) => {
+    if (entry.kind === 'group') {
+      return (
+        <TableFrame.Row
+          key={entry.node.id}
+          ref={measureRef}
+          className="leaf-table__group-row"
+          data-group-key={entry.info.key}
+          aria-rowindex={ariaRowIndex}
+        >
+          <TableFrame.Cell
+            colSpan={colSpan}
+            className="leaf-table__state-cell leaf-table__group-cell"
+          >
+            <div className="leaf-table__group-content">
+              {rowGroup?.renderGroupHeader(entry.info)}
+            </div>
+          </TableFrame.Cell>
+        </TableFrame.Row>
+      );
+    }
+    return renderDataRow(entry.row, entry.dataIndex, entry.stripeIndex, ariaRowIndex, measureRef);
+  };
 
   return (
     <FieldScope>
@@ -1243,6 +1381,8 @@ function TableRoot<TData = Record<string, unknown>>({
             aria-rowcount={virtual && !status ? virtualMeta.count : undefined}
             size={tableSize}
             bordered={bordered}
+            headerSplit={headerSplit}
+            headerFontWeight={headerFontWeight}
             striped={striped}
             maxHeight={effectiveMaxHeight}
             minWidth={minWidth}
@@ -1426,7 +1566,7 @@ function TableRoot<TData = Record<string, unknown>>({
               ) : virtual ? (
                 virtualModule ? (
                   <virtualModule.VirtualRows
-                    rows={renderedRows}
+                    rows={displayRows}
                     colSpan={colSpan}
                     viewport={viewportRef}
                     tableElement={elementRef}
@@ -1435,28 +1575,19 @@ function TableRoot<TData = Record<string, unknown>>({
                     virtual={virtual}
                     maxHeight={effectiveMaxHeight}
                     expandedVersion={expandedVersion}
-                    renderRow={(item, rowIndex, ariaRowIndex, measureRef) =>
-                      renderDataRow(item, rowIndex, rowIndex, ariaRowIndex, measureRef)
+                    renderRow={(entry, _rowIndex, ariaRowIndex, measureRef) =>
+                      renderDisplayRow(entry, ariaRowIndex, measureRef)
                     }
                   />
                 ) : (
-                  renderedRows.slice(0, 20).map((item, rowIndex) => {
-                    const stripeIndex = item.collapsed
-                      ? visibleStripeCursor
-                      : visibleStripeCursor++;
-                    return renderDataRow(
-                      item,
-                      rowIndex,
-                      stripeIndex,
-                      virtualMeta.indexes[rowIndex],
-                    );
-                  })
+                  displayRows
+                    .slice(0, 20)
+                    .map((entry, rowIndex) =>
+                      renderDisplayRow(entry, virtualMeta.indexes[rowIndex]),
+                    )
                 )
               ) : (
-                renderedRows.map((item, rowIndex) => {
-                  const stripeIndex = item.collapsed ? visibleStripeCursor : visibleStripeCursor++;
-                  return renderDataRow(item, rowIndex, stripeIndex);
-                })
+                displayRows.map((entry) => renderDisplayRow(entry))
               )}
             </TableFrame.Body>
           </TableFrame>

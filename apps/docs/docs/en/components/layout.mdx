@@ -28,7 +28,7 @@ Nest a horizontal `Layout` to place the sidebar next to the content.
 
 ### Collapsible sidebar
 
-Use `collapsed` with `onCollapse` to control the sidebar, and pass the same state to the menu.
+Use `collapsed` with `onCollapse` to control the sidebar, and pass the same state to the menu. You can also render fixed regions above and below the scrollable body using `header` and `footer` on `Layout.Sider`.
 
 <ComponentExample exampleId="manual" preview={<LayoutManual />} fileName="manual.tsx" width="100%">
 
@@ -75,4 +75,6 @@ When the viewport becomes wider again, the sidebar returns to the manual or cont
 | `collapsedWidth` | `number \| string` | `64` | Collapsed width |
 | `collapsible` | `boolean` | `false` | Show collapse controls |
 | `trigger` | `ReactNode` | — | Custom trigger content |
+| `header` | `ReactNode` | — | Header slot content placed above the scrollable sider body. |
+| `footer` | `ReactNode` | — | Footer slot content placed below the scrollable sider body. |
 | `breakpoint` | `number` | — | Collapse and hide the built-in trigger when viewport width is at or below this pixel value, without changing manual state. |

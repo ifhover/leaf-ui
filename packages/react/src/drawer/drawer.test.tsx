@@ -12,7 +12,6 @@ describe('Drawer', () => {
         title="Workspace"
         description="Manage the connected services"
         icon={<span>Services icon</span>}
-        divided={false}
       >
         Details
       </Drawer>,
@@ -150,7 +149,7 @@ describe('Drawer', () => {
     expect(drawerMask.style.zIndex).toBe('calc(var(--leaf-z-index-modal, 1100) + 2)');
   });
 
-  it('supports section-level padding overrides without changing default divided behavior', () => {
+  it('supports section-level padding overrides and uniform zero padding', () => {
     const { rerender } = render(
       <Drawer open title="Drawer spacing" padding={{ body: 'none', header: 16 }}>
         Body
@@ -169,17 +168,17 @@ describe('Drawer', () => {
     expect(dialog.style.getPropertyValue('--leaf-drawer-close-inset-left')).toBe('16px');
 
     rerender(
-      <Drawer open title="Divided drawer" divided padding="none">
+      <Drawer open title="Plain drawer" padding="none">
         Body
       </Drawer>,
     );
-    const divided = screen.getByRole('dialog', { name: 'Divided drawer' });
-    expect(divided).toHaveClass('leaf-drawer--divided');
-    expect(divided).not.toHaveAttribute('data-header-padding');
-    expect(divided.style.getPropertyValue('--leaf-drawer-shell-padding-top')).toBe('0px');
-    expect(divided.style.getPropertyValue('--leaf-drawer-header-padding')).toBe('0px');
-    expect(divided.style.getPropertyValue('--leaf-drawer-body-padding')).toBe('0px');
-    expect(divided.style.getPropertyValue('--leaf-drawer-footer-padding')).toBe('0px');
+    const plainDrawer = screen.getByRole('dialog', { name: 'Plain drawer' });
+    expect(plainDrawer).not.toHaveClass('leaf-drawer--divided');
+    expect(plainDrawer).not.toHaveAttribute('data-header-padding');
+    expect(plainDrawer.style.getPropertyValue('--leaf-drawer-shell-padding-top')).toBe('0px');
+    expect(plainDrawer.style.getPropertyValue('--leaf-drawer-header-padding')).toBe('0px');
+    expect(plainDrawer.style.getPropertyValue('--leaf-drawer-body-padding')).toBe('0px');
+    expect(plainDrawer.style.getPropertyValue('--leaf-drawer-footer-padding')).toBe('0px');
   });
 
   it('defaults showSwipeHandle on bottom placement, honors overrides, and closes when swiped past threshold', () => {

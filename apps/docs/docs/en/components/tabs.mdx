@@ -18,7 +18,7 @@ Switch content within one region.
 
 ## Basic usage
 
-Define labels and content with `items`; select a tab to switch panels. Line tabs display an open baseline divider with primary interactive text feedback and a smooth sliding indicator.
+Define labels and content with `items`; select a tab to switch panels. Line tabs display an open baseline divider with primary interactive text feedback and a smooth sliding indicator; pass `divided={false}` to hide the divider or `prefix` to place leading content in the header bar.
 
 <ComponentExample exampleId="basic" preview={<TabsBasic />} fileName="basic.tsx">
 
@@ -136,8 +136,10 @@ Configure tab data, the active tab and panel retention.
 | `placement` | `'top' \| 'bottom'` | `'top'` | Tab bar placement |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Tab size. |
 | `block` | `boolean` | `false` | Fill the available width with equal-width tabs |
+| `divided` | `boolean` | `true` | Show the bottom hairline divider on line tabs; set false to hide it. |
 | `activationMode` | `'automatic' \| 'manual'` | `'automatic'` | Activate on arrow navigation / Enter or Space |
 | `destroyInactive` | `boolean` | `false` | Unmount content when inactive |
+| `prefix` | `ReactNode` | — | Custom prefix content rendered at the start of the tab bar. |
 | `extra` | `ReactNode` | — | Extra tab bar content |
 | `onClose` | `(key: string, event: MouseEvent<HTMLButtonElement>) => void` | — | Close request: remove the item in the application; preventDefault cancels selection changes |
 | `onAdd` | `() => void` | — | Add tab; enables add button |

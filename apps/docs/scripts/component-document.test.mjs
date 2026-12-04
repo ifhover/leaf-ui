@@ -652,6 +652,8 @@ test('build export produces detail and separate complete example files with work
           'TableColumn',
           'TableRowSelection',
           'TableExpandable',
+          'TableRowGroup',
+          'TableRowGroupInfo',
           'TableVirtualOptions',
           'TablePagination',
         ]);

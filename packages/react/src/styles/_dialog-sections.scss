@@ -42,15 +42,6 @@
     --leaf-component-#{$component}-border-color,
     var(--leaf-color-divider)
   );
-  --leaf-dialog-footer-padding-top: var(
-    --leaf-#{$component}-shell-padding-top,
-    var(--leaf-component-#{$component}-padding-top, var(--leaf-spacing-md))
-  );
-  --leaf-dialog-footer-padding-bottom: var(
-    --leaf-#{$component}-shell-padding-bottom,
-    var(--leaf-component-#{$component}-padding-bottom, var(--leaf-spacing-md))
-  );
-  --leaf-dialog-header-padding-top: var(--leaf-dialog-footer-padding-top);
   padding: var(--leaf-dialog-padding-block) var(--leaf-dialog-padding-right)
     var(--leaf-dialog-padding-bottom) var(--leaf-dialog-padding-left);
   gap: var(--leaf-dialog-gap);
@@ -72,16 +63,12 @@
     background: var(--leaf-component-#{$component}-header-background, transparent);
   }
   &[data-header-surface] > &__header,
-  &[data-header-padding] > &__header,
-  &--divided:not(&--mini) > &__header:not(.leaf-#{$component}__header--compact) {
+  &[data-header-padding] > &__header {
     margin-block-start: calc(-1 * var(--leaf-dialog-padding-block));
     margin-inline: calc(-1 * var(--leaf-dialog-padding-start))
       calc(-1 * var(--leaf-dialog-padding-end));
     border-start-start-radius: inherit;
     border-start-end-radius: inherit;
-  }
-  &[data-header-surface] > &__header,
-  &[data-header-padding] > &__header {
     padding: var(
       --leaf-#{$component}-header-padding,
       var(--leaf-dialog-padding-block) var(--leaf-dialog-padding-end) 0
@@ -185,37 +172,21 @@
     padding: 0;
     background: var(--leaf-component-#{$component}-footer-background, transparent);
   }
-  // divided 同时控制标题底边框与操作底栏顶边框；紧凑确认框（--mini）保留无头部分隔线布局。
-  &--divided:not(&--mini) {
-    --leaf-dialog-close-block: var(
-      --leaf-#{$component}-close-inset-top,
-      var(--leaf-dialog-header-padding-top)
-    );
+  // 去掉默认分隔线与浅灰底后，为操作底栏补充微间距，与表单行距区分并消除上紧下松。
+  &:not([data-footer-surface]):not([data-footer-padding]) {
+    > .leaf-#{$component}__header ~ .leaf-#{$component}__footer,
+    > .leaf-#{$component}__body ~ .leaf-#{$component}__footer,
+    > .leaf-dialog-tabs ~ .leaf-#{$component}__footer {
+      margin-block-start: var(--leaf-spacing-xs);
+    }
   }
-  &--divided:not(&--mini) > &__header:not(.leaf-#{$component}__header--compact) {
-    padding: var(
-      --leaf-#{$component}-header-padding,
-      var(--leaf-dialog-header-padding-top) var(--leaf-dialog-padding-end)
-        var(--leaf-dialog-footer-padding-bottom) var(--leaf-dialog-padding-start)
-    );
-    border-block-end: 1px solid var(--leaf-dialog-divider);
-  }
-  &--divided > &__footer,
-  &[data-footer-surface]:not(&--divided) > &__footer,
+  &[data-footer-surface] > &__footer,
   &[data-footer-padding] > &__footer {
     margin-inline: calc(-1 * var(--leaf-dialog-padding-start))
       calc(-1 * var(--leaf-dialog-padding-end));
     margin-block-end: calc(-1 * var(--leaf-dialog-padding-bottom));
     border-end-start-radius: inherit;
     border-end-end-radius: inherit;
-  }
-  &--divided > &__footer {
-    padding: var(--leaf-dialog-footer-padding-top) var(--leaf-dialog-padding-end)
-      var(--leaf-dialog-footer-padding-bottom) var(--leaf-dialog-padding-start);
-    border-block-start: 1px solid var(--leaf-dialog-divider);
-  }
-  &[data-footer-surface]:not(&--divided) > &__footer,
-  &[data-footer-padding] > &__footer {
     padding: var(
       --leaf-#{$component}-footer-padding,
       var(--leaf-spacing-md) var(--leaf-dialog-padding-end) var(--leaf-dialog-padding-bottom)
@@ -254,6 +225,22 @@
   &--closable > &__header > &__heading:last-child {
     padding-inline-end: var(--leaf-dialog-close-clearance);
   }
+  // 无标题、无顶部标签且未覆写正文中边距时，为首块正文预留右上角关闭按钮避让。
+  &--closable:not(.leaf-#{$component}--mini):not([data-body-padding])
+    > &__body:not(.leaf-#{$component}__header ~ .leaf-#{$component}__body):not(
+      .leaf-dialog-tabs ~ .leaf-#{$component}__body
+    )
+    > &__viewport
+    > &__content {
+    &:not(:has(> *)),
+    &:has(> :first-child:is(a, span, strong, em, small, code, b, i)) {
+      padding-inline-end: calc(var(--leaf-dialog-padding-end) + var(--leaf-dialog-close-clearance));
+    }
+    > :first-child:not(img, video, picture, a, span, strong, em, small, code, b, i) {
+      margin-inline-end: var(--leaf-dialog-close-clearance);
+      max-inline-size: calc(100% - var(--leaf-dialog-close-clearance));
+    }
+  }
   @media (max-width: 480px) {
     --leaf-dialog-heading-gap: var(--leaf-component-#{$component}-gap, 12px);
     --leaf-dialog-icon-size: var(--leaf-control-height);
@@ -280,7 +267,7 @@
       border-start-start-radius: inherit;
       border-start-end-radius: inherit;
     }
-    // 内嵌线形标签栏始终保留贯穿全宽的底部分割线，即使 divided={false} 也与 Card 内嵌标签一致。
+    // 内嵌线形标签栏始终保留贯穿全宽的底部分割线，与 Card 内嵌标签一致。
     &.leaf-tabs--line > .leaf-tabs__header {
       @include mixins.line-header-divider(var(--leaf-dialog-divider));
     }
@@ -301,18 +288,8 @@
 }
 
 @mixin tabs($component) {
-  // 标题区下方衔接内嵌标签栏时，移除标题底线并收紧下边距，使标题与标签栏作为连续头部衔接。
-  &--tabbed > &__header:not(.leaf-#{$component}__header--compact) {
-    border-block-end: 0;
-  }
-  &--tabbed:not([data-header-padding]) > &__header:not(.leaf-#{$component}__header--compact) {
-    padding-block-end: var(--leaf-spacing-xs);
-  }
-  &--tabbed#{&}--divided:not(&--mini) > &__header:not(.leaf-#{$component}__header--compact) {
-    border-block-end: 0;
-  }
-  &--tabbed#{&}--divided:not(&--mini):not([data-header-padding])
-    > &__header:not(.leaf-#{$component}__header--compact),
+  // 标题区下方衔接内嵌标签栏时收紧下边距，使标题与标签栏作为连续头部衔接。
+  &--tabbed:not([data-header-padding]) > &__header:not(.leaf-#{$component}__header--compact),
   &--tabbed[data-header-surface]:not([data-header-padding]) > &__header {
     padding-block-end: var(--leaf-spacing-xs);
   }

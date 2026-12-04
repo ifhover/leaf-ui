@@ -664,6 +664,10 @@ const specificDefaults = {
     'true for bottom, false otherwise',
   ],
   'TabsProps.activeKey': '—',
+  'TabsProps.divided': '`true`',
+  'MenuProps.embedded': '`false`',
+  'TableProps.headerSplit': '`true`',
+  'TableProps.headerFontWeight': ['md 为 600，sm 为 400', '600 for md, 400 for sm'],
   'DatePickerProps.value': '—',
   'DatePickerProps.needConfirm': '`picker === "datetime"`',
   'DatePickerProps.panelVariant': "`'plain'`",
@@ -788,6 +792,8 @@ const apiSectionOrder = {
     'TableColumn',
     'TableRowSelection',
     'TableExpandable',
+    'TableRowGroup',
+    'TableRowGroupInfo',
     'TableVirtualOptions',
     'TablePaginationProps',
   ],
@@ -870,7 +876,12 @@ const apiSectionOrder = {
   ],
   'components/tabs': ['TabsProps', 'TabItem'],
   'components/dropdown': ['DropdownProps', 'DropdownItem'],
-  'components/select': ['SelectProps', 'SelectOption', 'SelectOptionGroup'],
+  'components/select': [
+    'SelectProps',
+    'SelectOption',
+    'SelectOptionGroup',
+    'SelectOptionRenderContext',
+  ],
   'components/mentions': ['MentionsProps', 'MentionOption'],
   'components/tree-select': ['TreeSelectProps', 'TreeSelectOption'],
   'components/auto-complete': [
@@ -898,9 +909,12 @@ const apiPropertyOrder = {
     'rowKey',
     'size',
     'bordered',
+    'headerSplit',
+    'headerFontWeight',
     'striped',
     'rowSelection',
     'expandable',
+    'rowGroup',
     'sort',
     'defaultSort',
     'onSortChange',
@@ -1006,6 +1020,8 @@ const apiPropertyOrder = {
     'collapsedWidth',
     'collapsible',
     'trigger',
+    'header',
+    'footer',
     'breakpoint',
   ],
   BackTopProps: ['target', 'visibilityHeight', 'behavior'],
@@ -1343,7 +1359,6 @@ const apiPropertyOrder = {
     'icon',
     'size',
     'danger',
-    'divided',
     'padding',
     'width',
     'closable',
@@ -1370,7 +1385,6 @@ const apiPropertyOrder = {
     'footer',
     'extra',
     'icon',
-    'divided',
     'padding',
     'closable',
     'maskClosable',
@@ -1770,6 +1784,93 @@ const specific = {
   'MenuProps.variant': [
     '选中项外观：中性（默认）、浮起或主题色。',
     'Selection appearance: neutral (default), raised or primary.',
+  ],
+  'MenuProps.embedded': [
+    '嵌入 Layout.Sider 等外层容器时使用，隐藏外框背景与内边距并自动居中折叠图标。',
+    'Blend into an outer container such as Layout.Sider with transparent background, zero padding, and centered collapsed icons.',
+  ],
+  'BadgeProps.children': [
+    '角标附着的目标内容；省略时在当前文档流中独立渲染角标，传入 false 可隐藏整个徽标。',
+    'Content the badge attaches to; renders standalone inline when omitted, or pass false to hide.',
+  ],
+  'LayoutSiderProps.header': [
+    '固定在侧栏滚动区顶部的头部插槽内容。',
+    'Header slot content placed above the scrollable sider body.',
+  ],
+  'LayoutSiderProps.footer': [
+    '固定在侧栏滚动区底部的页脚插槽内容。',
+    'Footer slot content placed below the scrollable sider body.',
+  ],
+  'SelectProps.optionRender': [
+    '自定义选项内容；第二个参数提供当前搜索词与高亮辅助函数。',
+    'Customize option content; receives the current query and highlight helper as the second argument.',
+  ],
+  'SelectOptionRenderContext.query': [
+    '当前搜索输入词（未开启或未输入搜索时为空字符串）。',
+    'Current search query (empty string when search is off or blank).',
+  ],
+  'SelectOptionRenderContext.highlight': [
+    '高亮字符串或简单 JSX 节点中命中当前搜索词的文本片段。',
+    'Highlight matching query substrings inside strings or simple intrinsic JSX nodes.',
+  ],
+  'TabsProps.divided': [
+    '在线形标签栏底部显示基准分隔线；设为 false 可隐藏。',
+    'Show the bottom hairline divider on line tabs; set false to hide it.',
+  ],
+  'TabsProps.prefix': [
+    '标签栏起始位置的前置自定义内容。',
+    'Custom prefix content rendered at the start of the tab bar.',
+  ],
+  'RadioGroupProps.columns': [
+    '卡片网格（variant="card"）的列数或响应式断点配置。',
+    'Column count or responsive breakpoint map when variant="card".',
+  ],
+  'CheckboxGroupProps.columns': [
+    '卡片网格（variant="card"）的列数或响应式断点配置。',
+    'Column count or responsive breakpoint map when variant="card".',
+  ],
+  'TableProps.headerSplit': [
+    '是否在非全边框模式下显示表头列间短竖分隔线。',
+    'Show short vertical split dividers between non-bordered column headers.',
+  ],
+  'TableProps.headerFontWeight': ['覆盖表头单元格字重。', 'Override column header font weight.'],
+  'TableProps.rowGroup': [
+    '按相邻行分组并渲染横跨整表宽度的吸顶分组标题行。',
+    'Group adjacent rows and render sticky full-width group header rows.',
+  ],
+  'TableRowGroup.getGroupKey': [
+    '返回每行所属分组键（相邻相同键归为一组）；返回 null/undefined 表示不分组。',
+    'Return a group key per row (adjacent equal keys share a group), or null/undefined to leave ungrouped.',
+  ],
+  'TableRowGroup.renderGroupHeader': [
+    '渲染分组标题行内容，参数为当前分组信息。',
+    'Render group header content given the group info.',
+  ],
+  'TableRowGroupInfo.key': ['当前分组键值字符串。', 'Resolved group key string.'],
+  'TableRowGroupInfo.rows': [
+    '当前连续分组内的顶层行数据。',
+    'Top-level records in this contiguous group.',
+  ],
+  'TableRowGroupInfo.firstRow': ['当前分组的第一条记录。', 'First record in this group.'],
+  'TableRowGroupInfo.groupIndex': [
+    '当前页或数据集内从 0 开始的分组序号。',
+    'Zero-based index of this group in the rendered slice.',
+  ],
+  'LeafComponentTokens.mutedColor': [
+    '次要文字、未选中项或辅助标签颜色。',
+    'Color for secondary, unselected, or muted labels.',
+  ],
+  'LeafComponentTokens.indicatorColor': [
+    '激活指示器或滑块文字颜色。',
+    'Color for active indicators, ticks, or slider text.',
+  ],
+  'LeafComponentTokens.indicatorBackground': [
+    '激活指示器、进度轨道或分段滑块背景。',
+    'Background fill for active indicators, bars, or segmented thumbs.',
+  ],
+  'LeafComponentTokens.indicatorShadow': [
+    '激活指示滑块的 CSS box-shadow。',
+    'CSS box-shadow for active indicator thumbs.',
   ],
   'MenuGroupProps.children': ['分组中的菜单项。', 'Menu items in this group.'],
   'DividerProps.children': ['显示在分割线中的内容。', 'Content displayed within the divider.'],
@@ -3189,29 +3290,16 @@ const specific = {
     '标题区域外层容器的原生属性；heading 自身的属性、事件与 ref 仍直接应用于实际标题元素。',
     'Native attributes for the title-region wrapper; heading attributes, events and ref still target the actual heading element.',
   ],
-  'CardProps.description': [
-    '标题下方的补充说明，仅默认外观支持；layered 不展示。',
-    'Supporting text below the title; only supported by the default appearance, not layered.',
-  ],
-  'CardProps.footer': [
-    '底部内容或操作；layered 展示在内容卡下方的外层区域。',
-    'Footer content or actions; layered places them on the canvas below the content card.',
-  ],
+  'CardProps.description': ['标题下方的补充说明。', 'Supporting text displayed below the title.'],
+  'CardProps.footer': ['底部内容或操作。', 'Footer content or actions.'],
   'CardProps.loading': [
     '将正文和标签页内容替换为骨架屏；不会禁用标题、标签页或操作。',
     'Replace body and tab-page content with skeletons; headings, tabs and actions remain enabled.',
   ],
-  'CardProps.shadow': [
-    '显示卡片的静止阴影；分层卡片将其应用于内层内容面。',
-    "Show the card's resting shadow; layered cards apply it to the inner content surface.",
-  ],
+  'CardProps.shadow': ['显示卡片的静止阴影。', "Show the card's resting shadow."],
   'CardProps.selected': [
     '标记选中外观，不提供选择交互；使用按钮或选择控件管理选中状态。',
     'Mark the card as selected; use a button or selection control to manage selection.',
-  ],
-  'CardProps.variant': [
-    '卡片外观；layered 将内容卡与外层标题、底部操作分层展示。',
-    'Card appearance; layered separates the content surface from the heading and footer on a muted canvas.',
   ],
   'CardProps.size': [
     '卡片尺寸；内嵌标签页默认跟随此尺寸，其他子组件独立配置。',
@@ -3492,8 +3580,8 @@ const specific = {
     'Auxiliary text; shares the muted default and can be overridden separately.',
   ],
   'LeafThemeTokens.mutedSurfaceColor': [
-    '次级表面与共享底板，对应 `--leaf-color-surface-muted`。Card layered、Segmented Tabs 轨道与 card 形态日期面板等共用该角色；内层内容或滑块仍使用 `surfaceColor`，组件显式覆盖优先。',
-    'Supporting surface and shared canvas, exposed as `--leaf-color-surface-muted`. Layered Card canvases, Segmented Tabs tracks and card-variant date panels share this role; inner content and active pills keep `surfaceColor`. Explicit component overrides take precedence.',
+    '次级表面与共享底板，对应 `--leaf-color-surface-muted`。Segmented Tabs 轨道与 card 形态日期面板等共用该角色；内层内容或滑块仍使用 `surfaceColor`，组件显式覆盖优先。',
+    'Supporting surface and shared canvas, exposed as `--leaf-color-surface-muted`. Segmented Tabs tracks and card-variant date panels share this role; inner content and active pills keep `surfaceColor`. Explicit component overrides take precedence.',
   ],
   'LeafThemeTokens.raisedSurfaceColor': [
     '浮层与抬升表面色。',
@@ -3783,7 +3871,11 @@ for (const [page, names] of byPage) {
         (page === 'components/card' && name === 'CardTabsProps') ||
         (page === 'components/modal' && name === 'ModalTabsProps') ||
         (page === 'components/drawer' && name === 'DrawerTabsProps') ||
-        (page === 'guide/theming' && (name === 'SectionPadding' || name === 'ContainerPadding'))
+        (page === 'guide/theming' &&
+          (name === 'SectionPadding' ||
+            name === 'ContainerPadding' ||
+            name === 'ChoiceBreakpoint' ||
+            name === 'ChoiceColumns'))
       )
         continue;
       const props = schema.get(name);

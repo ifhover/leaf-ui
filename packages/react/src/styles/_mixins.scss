@@ -4,7 +4,7 @@
 }
 
 @function neutral-option-color($strength: 80%) {
-  @return color-mix(in srgb, currentColor #{$strength}, var(--leaf-color-surface));
+  @return color-mix(in srgb, currentColor #{$strength}, transparent);
 }
 
 @function choice-option-background() {
@@ -287,8 +287,11 @@
   --leaf-table-surface: var(--leaf-component-#{$component}-background, var(--leaf-color-surface));
   --leaf-table-text: var(--leaf-component-#{$component}-color, var(--leaf-color-text));
   --leaf-table-header-background: var(
-    --leaf-component-#{$component}-background,
-    #{subtle-action-background(var(--leaf-table-surface))}
+    --leaf-component-#{$component}-header-background,
+    var(
+      --leaf-component-#{$component}-background,
+      #{subtle-action-background(var(--leaf-table-surface))}
+    )
   );
   --leaf-table-header-color: var(--leaf-table-text);
   --leaf-table-hover-background: color-mix(

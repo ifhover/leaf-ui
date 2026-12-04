@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { useComponentProps } from '../config-provider/component-defaults';
 import { useFormField } from '../form/form';
+import { type ChoiceColumns, useChoiceColumns } from '../shared/choice-columns';
 import { classes } from '../shared/classes';
 import type { ControlSize } from '../shared/types';
 export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'> {
@@ -123,6 +124,8 @@ export interface RadioGroupProps
   size?: ControlSize;
   variant?: 'plain' | 'card' | 'list';
   direction?: 'horizontal' | 'vertical';
+  /** Number of columns in card layout, or responsive breakpoint map. */
+  columns?: ChoiceColumns;
   required?: boolean;
   onChange?: ChangeEventHandler<HTMLInputElement>;
 }
@@ -139,20 +142,25 @@ export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(funct
     size = 'md',
     variant = 'plain',
     direction = 'horizontal',
+    columns,
     required,
     onChange,
     disabled: disabledProp,
     className,
+    style,
     ...props
   } = useComponentProps('RadioGroup', rawProps);
   const id = useId();
   const field = useFormField();
   const disabled = disabledProp || field?.disabled;
+  const { resolvedColumns, styleVars } = useChoiceColumns(columns);
   return (
     <fieldset
       {...props}
       ref={ref}
       id={props.id ?? field?.id}
+      style={styleVars ? { ...styleVars, ...style } : style}
+      data-columns={resolvedColumns}
       aria-labelledby={props['aria-labelledby'] ?? (!label ? field?.labelId : undefined)}
       aria-describedby={
         [props['aria-describedby'], field?.descriptionId].filter(Boolean).join(' ') || undefined

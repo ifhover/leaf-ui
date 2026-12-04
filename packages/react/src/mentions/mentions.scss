@@ -33,5 +33,10 @@
       --leaf-component-mentions-font-size,
       var(--leaf-component-textarea-font-size, var(--leaf-current-font-size, var(--leaf-font-size)))
     );
+    > .leaf-floating__viewport > .leaf-scrollbar__content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
   }
 }

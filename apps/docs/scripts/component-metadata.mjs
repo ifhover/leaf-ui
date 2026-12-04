@@ -190,7 +190,12 @@ export function documentationPage(entry, availablePages) {
   }[entry.name];
   // Historical snapshots keep their original pages when separate references do not exist.
   if (reference && (!availablePages || availablePages.has(reference))) return reference;
-  if (entry.module === './theme' || entry.module === './shared/types') return 'guide/theming';
+  if (
+    entry.module === './theme' ||
+    entry.module === './shared/types' ||
+    entry.module === './shared/choice-columns'
+  )
+    return 'guide/theming';
   if (entry.module === './shared/floating') return 'guide/control-contracts';
   if (entry.module === './shared/dialog') return 'components/modal';
   if (entry.module === './shared/date-format') return 'components/date-picker';

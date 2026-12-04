@@ -18,7 +18,8 @@
       min-width: 0;
       height: 100%;
       padding-block: 0;
-      padding-inline: var(--leaf-density-field-padding) 34px;
+      padding-inline: calc(var(--leaf-density-field-padding) + 24px)
+        var(--leaf-density-field-padding);
       border: 0;
       border-radius: inherit;
       outline: none;
@@ -43,39 +44,26 @@
       }
     }
     &[data-direction='rtl'][data-segmented] &__input {
-      padding-left: 34px;
-      padding-right: var(--leaf-density-field-padding);
+      padding-left: var(--leaf-density-field-padding);
+      padding-right: calc(var(--leaf-density-field-padding) + 24px);
       text-align: right;
     }
     &__icon {
       position: absolute;
-      inset-inline-end: 5px;
+      inset-inline-start: var(--leaf-density-field-padding);
       top: 50%;
       transform: translateY(-50%);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
-      padding: 0;
-      border: 0;
-      border-radius: var(--leaf-radius-sm);
-      background: transparent;
+      width: 16px;
+      height: 16px;
       color: var(--leaf-color-text-muted);
-      cursor: pointer;
-      transition: var(--leaf-action-transition);
-      &:hover:not(:disabled) {
-        color: var(--leaf-color-text);
+      pointer-events: none;
+      svg {
+        width: 16px;
+        height: 16px;
       }
-      &:active:not(:disabled) {
-        background: var(--leaf-color-option-hover);
-      }
-      &:disabled {
-        cursor: not-allowed;
-      }
-    }
-    &[data-open] &__icon {
-      color: var(--leaf-color-primary);
     }
     &__panel {
       width: 292px;
@@ -108,10 +96,11 @@
       @include mixins.text-action;
     }
     &__day {
-      display: inline-flex;
+      display: flex;
       min-width: 0;
-      height: 32px;
       width: 100%;
+      height: auto;
+      aspect-ratio: 1;
       align-items: center;
       justify-content: center;
       padding: 0;

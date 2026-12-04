@@ -228,6 +228,7 @@ export function Tour(rawProps: TourProps) {
             )}
             {rect ? (
               <FloatingPanel
+                resetSurfaceGeometry
                 open={open}
                 triggerRef={target}
                 panelRef={panel}

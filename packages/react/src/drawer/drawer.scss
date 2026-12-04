@@ -103,7 +103,6 @@
           var(--leaf-component-drawer-padding-top, var(--leaf-density-dialog-block))
         )
       );
-      --leaf-dialog-header-padding-top: var(--leaf-dialog-padding-block);
     }
     &--swipeable#{&}--placement-bottom#{&}--tabbed:not(&--headed) {
       --leaf-dialog-close-block: calc(

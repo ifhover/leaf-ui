@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Radio, RadioGroup } from './radio';
 
 const options = [
@@ -126,5 +126,49 @@ describe('RadioGroup', () => {
     expect(digest.closest('label')).toHaveClass('leaf-radio--described', 'leaf-radio--plain');
     await userEvent.click(screen.getByText('Batch once per day'));
     expect(digest).toBeChecked();
+  });
+
+  it('applies --leaf-choice-columns for fixed and responsive card grid columns', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches:
+        query.includes('(min-width: 0px)') ||
+        query.includes('(min-width: 576px)') ||
+        query.includes('(min-width: 768px)'),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    try {
+      const { container, rerender } = render(
+        <RadioGroup
+          label="Plans"
+          variant="card"
+          columns={3}
+          options={[
+            { label: 'Basic', value: 'basic' },
+            { label: 'Pro', value: 'pro' },
+            { label: 'Team', value: 'team' },
+          ]}
+        />,
+      );
+      const group = container.querySelector<HTMLElement>('.leaf-radio-group');
+      expect(group).toHaveAttribute('data-columns', '3');
+      expect(group?.style.getPropertyValue('--leaf-choice-columns')).toBe('3');
+
+      rerender(
+        <RadioGroup
+          label="Plans"
+          variant="card"
+          columns={{ xs: 1, md: 2, xl: 4 }}
+          options={[
+            { label: 'Basic', value: 'basic' },
+            { label: 'Pro', value: 'pro' },
+          ]}
+        />,
+      );
+      expect(group).toHaveAttribute('data-columns', '2');
+      expect(group?.style.getPropertyValue('--leaf-choice-columns')).toBe('2');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

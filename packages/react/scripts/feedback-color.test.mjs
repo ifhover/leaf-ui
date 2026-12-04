@@ -208,13 +208,13 @@ test('dialogs use one content surface and retain regional paint and spacing over
     ).padding,
     'var(--leaf-modal-body-padding)',
   );
-  assert.equal(
-    modal('.leaf-modal--divided > .leaf-modal__footer')['border-block-start'],
-    '1px solid var(--leaf-dialog-divider)',
+  assert.throws(
+    () => modal('.leaf-modal--divided > .leaf-modal__footer'),
+    /missing compiled rule/u,
   );
-  assert.equal(
-    modal('.leaf-modal--divided > .leaf-modal__footer').padding,
-    'var(--leaf-dialog-footer-padding-top)var(--leaf-dialog-padding-end)var(--leaf-dialog-footer-padding-bottom)var(--leaf-dialog-padding-start)',
+  assert.throws(
+    () => modal('.leaf-modal--divided:not(.leaf-modal--mini) > .leaf-modal__header'),
+    /missing compiled rule/u,
   );
   const drawer = await compiledStyles('drawer/drawer.scss');
   assert.equal(
@@ -263,42 +263,44 @@ test('modal and confirm share unified header weight, spacing, footer background,
     () => modal('.leaf-modal__tab-extra > .leaf-modal__close'),
     /missing compiled rule/u,
   );
-  const footer = modal('.leaf-modal > .leaf-modal__footer');
-  assert.equal(
-    footer.background,
-    'var(--leaf-component-modal-footer-background,color-mix(in srgb,var(--leaf-component-modal-background,var(--leaf-color-surface)),var(--leaf-color-surface-muted)))',
-  );
-  assert.equal(modal('.leaf-modal__footer').gap, '8px');
+  const footer = modal('.leaf-modal__footer');
+  assert.equal(footer.background, 'var(--leaf-component-modal-footer-background,transparent)');
+  assert.equal(footer.gap, '8px');
+  assert.equal(footer.padding, '0px');
   assert.throws(() => modal('.leaf-modal__actions'), /missing compiled rule/u);
-  const undividedFooter = modal('.leaf-modal:not(.leaf-modal--divided) > .leaf-modal__footer');
-  assert.equal(
-    undividedFooter['margin-inline'],
-    'calc(-1 * var(--leaf-dialog-padding-start))calc(-1 * var(--leaf-dialog-padding-end))',
+  assert.throws(
+    () => modal('.leaf-modal:not(.leaf-modal--divided) > .leaf-modal__footer'),
+    /missing compiled rule/u,
   );
-  assert.equal(undividedFooter['margin-block-end'], 'calc(-1 * var(--leaf-dialog-padding-bottom))');
-  assert.equal(
-    modal('.leaf-modal--divided:not(.leaf-modal--mini)')['--leaf-dialog-close-block'],
-    'var(--leaf-modal-close-inset-top,var(--leaf-dialog-header-padding-top))',
+  assert.throws(
+    () =>
+      modal(
+        '.leaf-modal--divided:not(.leaf-modal--mini) > .leaf-modal__header:not(.leaf-modal__header--compact)',
+      ),
+    /missing compiled rule/u,
+  );
+  assert.throws(
+    () => modal('.leaf-modal--divided > .leaf-modal__footer'),
+    /missing compiled rule/u,
   );
   assert.equal(
     modal(
-      '.leaf-modal--divided:not(.leaf-modal--mini) > .leaf-modal__header:not(.leaf-modal__header--compact)',
-    )['border-block-end'],
-    '1px solid var(--leaf-dialog-divider)',
-  );
-  assert.equal(
-    modal('.leaf-modal--divided > .leaf-modal__footer')['border-block-start'],
-    '1px solid var(--leaf-dialog-divider)',
+      '.leaf-modal:not([data-footer-surface]):not([data-footer-padding]) > .leaf-modal__body ~ .leaf-modal__footer',
+    )['margin-block-start'],
+    'var(--leaf-spacing-xs)',
   );
   assert.equal(modal('.leaf-modal__header').padding, '0px');
   assert.equal(
     modal('.leaf-modal[data-header-padding] > .leaf-modal__header').padding,
     'var(--leaf-modal-header-padding,var(--leaf-dialog-padding-block)var(--leaf-dialog-padding-end)0 var(--leaf-dialog-padding-start))',
   );
-  assert.equal(modal('.leaf-modal__footer').padding, '0px');
   assert.equal(
     modal('.leaf-modal[data-footer-padding] > .leaf-modal__footer').padding,
     'var(--leaf-modal-footer-padding,var(--leaf-spacing-md)var(--leaf-dialog-padding-end)var(--leaf-dialog-padding-bottom)var(--leaf-dialog-padding-start))',
+  );
+  assert.equal(
+    modal('.leaf-modal[data-footer-surface] > .leaf-modal__footer')['border-end-start-radius'],
+    'var(--leaf-modal-footer-radius)',
   );
 
   assert.equal(modal('.leaf-modal__icon').background, 'var(--leaf-color-surface-muted)');
@@ -334,6 +336,18 @@ test('modal and confirm share unified header weight, spacing, footer background,
   assert.equal(miniFooter['grid-auto-flow'], 'column');
   assert.equal(miniFooter['grid-auto-columns'], 'minmax(0,1fr)');
   assert.equal(modal('.leaf-modal--mini > .leaf-modal__footer > .leaf-button').width, '100%');
+  assert.equal(
+    modal(
+      '.leaf-modal--mini:not([data-footer-surface]):not([data-footer-padding]) > .leaf-modal__body ~ .leaf-modal__footer',
+    )['margin-block-start'],
+    'var(--leaf-spacing-sm)',
+  );
+  assert.equal(
+    modal(
+      '.leaf-modal--closable:not(.leaf-modal--mini):not([data-body-padding]) > .leaf-modal__body:not(.leaf-modal__header ~ .leaf-modal__body):not(.leaf-dialog-tabs ~ .leaf-modal__body) > .leaf-modal__viewport > .leaf-modal__content:not(:has(> *))',
+    )['padding-inline-end'],
+    'calc(var(--leaf-dialog-padding-end)+ var(--leaf-dialog-close-clearance))',
+  );
 
   const drawer = await compiledStyles('drawer/drawer.scss');
   assert.equal(drawer('.leaf-drawer__footer').gap, '8px');
@@ -351,6 +365,14 @@ test('modal and confirm share unified header weight, spacing, footer background,
   assert.equal(
     confirm('.leaf-confirm > .leaf-modal__header .leaf-modal__heading h2')['font-size'],
     'var(--leaf-component-confirm-font-size,var(--leaf-font-size-lg))',
+  );
+  assert.equal(
+    confirm('.leaf-confirm > .leaf-modal__footer').background,
+    'var(--leaf-component-confirm-footer-background,var(--leaf-component-modal-footer-background,transparent))',
+  );
+  assert.equal(
+    confirm('.leaf-confirm > .leaf-modal__footer')['border-block-start-color'],
+    undefined,
   );
   for (const tone of ['success', 'warning', 'danger']) {
     const rule = confirm(`.leaf-confirm--${tone} > .leaf-modal__header > .leaf-modal__icon`);

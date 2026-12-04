@@ -10,6 +10,7 @@ import { TableStates } from '../../src/examples/table/states';
 import { TableSizing } from '../../src/examples/table/sizing';
 import { TableColumns } from '../../src/examples/table/columns';
 import { TableTree } from '../../src/examples/table/tree';
+import { TableRowGroupDemo } from '../../src/examples/table/row-group';
 import { TableEditable } from '../../src/examples/table/editable';
 import { TableVirtual } from '../../src/examples/table/advanced';
 import { TableServer } from '../../src/examples/table/server';
@@ -116,7 +117,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 空数据、加载和错误
 
-通过 `loading`、`emptyContent`、`error` 和 `onRetry` 处理加载、空数据和错误状态；默认空数据与错误态使用 [`Result`](./result) 渲染，也可直接传入自定义文案或 `Result` 元素。
+通过 `loading`、`emptyContent`、`error` 和 `onRetry` 处理加载、空数据和错误状态；默认空数据与错误态使用 [`Result`](./result) 渲染，也可直接传入自定义文案或任意 React 元素。
 
 <ComponentExample exampleId="states" preview={<TableStates />} fileName="states.tsx" width="100%">
 
@@ -159,6 +160,18 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 <ComponentExample exampleId="tree" preview={<TableTree />} fileName="tree.tsx" width="100%">
 
 ```tsx lineNumbers file="../../src/examples/table/tree.tsx"
+
+```
+
+</ComponentExample>
+
+### 行分组
+
+使用 `rowGroup` 按相邻行的分组键自动插入横跨全表的吸顶分组标题行。
+
+<ComponentExample exampleId="row-group" preview={<TableRowGroupDemo />} fileName="row-group.tsx" width="100%">
+
+```tsx lineNumbers file="../../src/examples/table/row-group.tsx"
 
 ```
 
@@ -215,9 +228,12 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 | `rowKey` | [`TableRowKey`](#tablerowkey)`<TData>` | 必填 | 非可选的字符串或数字标识字段，或返回字符串 / 数字标识的函数。 |
 | `size` | `'sm' \| 'md'` | `'md'` | 展示尺寸。 |
 | `bordered` | `boolean` | `false` | 显示外边框和单元格网格线。 |
+| `headerSplit` | `boolean` | `true` | 是否在非全边框模式下显示表头列间短竖分隔线。 |
+| `headerFontWeight` | `400 \| 500 \| 600 \| 700` | md 为 600，sm 为 400 | 覆盖表头单元格字重。 |
 | `striped` | `boolean` | `false` | 开启斑马条纹交替背景。 |
 | `rowSelection` | [`TableRowSelection`](#tablerowselection)`<TData>` | — | 行选择配置（多选或单选）。 |
 | `expandable` | [`TableExpandable`](#tableexpandable)`<TData>` | — | 展开详情行与树形子行配置。 |
+| `rowGroup` | [`TableRowGroup`](#tablerowgroup)`<TData>` | — | 按相邻行分组并渲染横跨整表宽度的吸顶分组标题行。 |
 | `sort` | [`TableSorterState`](#tablesorterstate)` \| readonly `[`TableSorterState`](#tablesorterstate)`[] \| null` | — | 受控排序状态。 |
 | `defaultSort` | [`TableSorterState`](#tablesorterstate)` \| readonly `[`TableSorterState`](#tablesorterstate)`[] \| null` | — | 非受控初始排序状态。 |
 | `onSortChange` | `(sorter: `[`TableSorterState`](#tablesorterstate)` \| null, sorters: `[`TableSorterState`](#tablesorterstate)`[]) => void` | — | 排序变化回调，返回主排序与完整排序列表。 |
@@ -300,6 +316,26 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 | `onExpand` | `(expanded: boolean, record: TData) => void` | — | 单行展开或收起回调。 |
 | `indentSize` | `number` | `16` | 树形子行每层缩进像素。 |
 | `childrenColumnName` | `keyof TData \| (string & {})` | `'children'` | 树形数据子节点字段名。 |
+
+### TableRowGroup
+
+配置相邻数据行的分组依据及组首标题渲染。
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `getGroupKey` | `(row: TData, index: number) => string \| number \| null \| undefined` | 必填 | 返回每行所属分组键（相邻相同键归为一组）；返回 null/undefined 表示不分组。 |
+| `renderGroupHeader` | `(group: `[`TableRowGroupInfo`](#tablerowgroupinfo)`<TData>) => ReactNode` | 必填 | 渲染分组标题行内容，参数为当前分组信息。 |
+
+### TableRowGroupInfo
+
+传入 `renderGroupHeader` 的当前连续分组信息。
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `key` | `string` | 必填 | 当前分组键值字符串。 |
+| `rows` | `readonly TData[]` | 必填 | 当前连续分组内的顶层行数据。 |
+| `firstRow` | `TData` | 必填 | 当前分组的第一条记录。 |
+| `groupIndex` | `number` | 必填 | 当前页或数据集内从 0 开始的分组序号。 |
 
 ### TableVirtualOptions
 

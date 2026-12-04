@@ -67,4 +67,25 @@ describe('Layout', () => {
     );
     expect(screen.queryByRole('button')).toBeNull();
   });
+
+  it('renders header and footer slots outside the scrollable sider content', () => {
+    const { container } = render(
+      <Layout>
+        <Layout.Sider header={<span>Brand</span>} footer={<span>User</span>}>
+          <nav>Nav</nav>
+        </Layout.Sider>
+        <Layout.Content>Main</Layout.Content>
+      </Layout>,
+    );
+    const sider = container.querySelector('.leaf-layout__sider');
+    const header = container.querySelector('.leaf-layout__sider-header');
+    const content = container.querySelector('.leaf-layout__sider-content');
+    const footer = container.querySelector('.leaf-layout__sider-footer');
+    expect(header).toHaveTextContent('Brand');
+    expect(footer).toHaveTextContent('User');
+    expect(content).toHaveTextContent('Nav');
+    expect(content?.contains(header)).toBe(false);
+    expect(content?.contains(footer)).toBe(false);
+    expect(sider?.firstElementChild).toBe(header);
+  });
 });

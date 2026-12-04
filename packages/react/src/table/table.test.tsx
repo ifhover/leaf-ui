@@ -319,4 +319,45 @@ describe('Table', () => {
     expect(markup).toContain('scope="col"');
     expect(markup).not.toContain('role="grid"');
   });
+
+  it('uses horizontal scroll orientation without maxHeight, exposes header split/weight controls, and renders custom ReactElements directly', () => {
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const { container, rerender } = render(
+        <Table headerSplit={false} headerFontWeight={500} pinnedWidth={320} aria-label="Config">
+          <Table.Body>
+            <Table.Empty>
+              <div data-testid="custom-empty">No items</div>
+            </Table.Empty>
+          </Table.Body>
+        </Table>,
+      );
+      const tableRoot = container.querySelector<HTMLElement>('.leaf-table');
+      expect(tableRoot).toHaveClass('leaf-table--no-header-split');
+      expect(tableRoot?.style.getPropertyValue('--leaf-table-header-font-weight')).toBe('500');
+      expect(container.querySelector('.leaf-scrollbar')).toHaveAttribute(
+        'data-orientation',
+        'horizontal',
+      );
+      const customEmpty = screen.getByTestId('custom-empty');
+      expect(customEmpty.closest('.leaf-result')).toBeNull();
+
+      rerender(
+        <Table maxHeight={240} pinnedWidth={400} aria-label="Scrollable">
+          <Table.Body>
+            <Table.Error>
+              <span data-testid="custom-error">Failed view</span>
+            </Table.Error>
+          </Table.Body>
+        </Table>,
+      );
+      expect(container.querySelector('.leaf-scrollbar')).toHaveAttribute(
+        'data-orientation',
+        'both',
+      );
+      expect(screen.getByTestId('custom-error').closest('.leaf-result')).toBeNull();
+    } finally {
+      warnSpy.mockRestore();
+    }
+  });
 });

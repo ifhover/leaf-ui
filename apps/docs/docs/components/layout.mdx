@@ -28,7 +28,7 @@ export const leafDoc = { component: 'Layout', primaryApi: 'LayoutProps' };
 
 ### 折叠侧栏
 
-使用 `collapsed` 与 `onCollapse` 控制侧栏，并将相同状态传给菜单。
+使用 `collapsed` 与 `onCollapse` 控制侧栏，并将相同状态传给菜单；`Layout.Sider` 也可通过 `header` 与 `footer` 在滚动区上下放置固定内容。
 
 <ComponentExample exampleId="manual" preview={<LayoutManual />} fileName="manual.tsx" width="100%">
 
@@ -75,4 +75,6 @@ export const leafDoc = { component: 'Layout', primaryApi: 'LayoutProps' };
 | `collapsedWidth` | `number \| string` | `64` | 收起后的宽度 |
 | `collapsible` | `boolean` | `false` | 显示收起操作 |
 | `trigger` | `ReactNode` | — | 自定义触发内容 |
+| `header` | `ReactNode` | — | 固定在侧栏滚动区顶部的头部插槽内容。 |
+| `footer` | `ReactNode` | — | 固定在侧栏滚动区底部的页脚插槽内容。 |
 | `breakpoint` | `number` | — | 视口宽度不大于此像素值时折叠并隐藏内置触发器，不修改手动状态。 |

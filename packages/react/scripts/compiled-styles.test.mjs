@@ -643,3 +643,42 @@ test('foundation tokens, primitives and floating keep sub-layer order below comp
     assert.doesNotMatch(css, /@layer\s+leaf-ui\./u, `${file} does not drop into a sub-layer`);
   }
 });
+
+test('date picker uses a static leading icon, square day cells, and shrunk coarse month items', async () => {
+  const datePicker = await compiledStyles('datepicker/datepicker.scss');
+  const icon = datePicker('.leaf-date-picker__icon');
+  assert.equal(icon['inset-inline-start'], 'var(--leaf-density-field-padding)');
+  assert.equal(icon['pointer-events'], 'none');
+  assert.equal(icon.cursor, undefined);
+  assert.throws(
+    () => datePicker('.leaf-date-picker[data-open] .leaf-date-picker__icon'),
+    /missing compiled rule/u,
+  );
+  assert.equal(
+    datePicker('.leaf-date-picker__input')['padding-inline'],
+    'calc(var(--leaf-density-field-padding)+ 24px)var(--leaf-density-field-padding)',
+  );
+  const rtl = datePicker(
+    '.leaf-date-picker[data-direction=rtl][data-segmented] .leaf-date-picker__input',
+  );
+  assert.equal(rtl['padding-left'], 'var(--leaf-density-field-padding)');
+  assert.equal(rtl['padding-right'], 'calc(var(--leaf-density-field-padding)+ 24px)');
+
+  const day = datePicker('.leaf-date-picker__day');
+  assert.equal(day.display, 'flex');
+  assert.equal(day.width, '100%');
+  assert.equal(day.height, 'auto');
+  assert.equal(day['aspect-ratio'], '1 / 1');
+  assert.equal(datePicker(':where(.leaf-floating).leaf-date-picker__panel').width, '292px');
+
+  const calendar = await compiledStyles('shared/calendar.scss');
+  const coarse = calendar('.leaf-calendar__cells--coarse');
+  assert.equal(coarse['justify-items'], 'center');
+  assert.equal(
+    calendar('.leaf-calendar__cells--coarse > .leaf-calendar__cell').width,
+    'min(100%,68px)',
+  );
+  const coarseDay = calendar('.leaf-calendar__cells--coarse .leaf-date-picker__day');
+  assert.equal(coarseDay['aspect-ratio'], 'auto');
+  assert.equal(coarseDay['min-height'], '38px');
+});

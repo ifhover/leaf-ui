@@ -75,7 +75,7 @@ export function ConfirmDialog({
       size="mini"
       danger={type === 'danger'}
       width={width}
-      divided
+      themeKey="Confirm"
       closeOnConfirm
       onConfirmError={onConfirmError ?? (() => onClose())}
       role="alertdialog"

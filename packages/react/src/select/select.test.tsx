@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { Select, type SelectOption } from './select';
+import { Select, type SelectOption, type SelectOptionGroup } from './select';
 
 const options = [
   { label: '设计', value: 'design' },
@@ -380,5 +380,108 @@ describe('Select custom popup', () => {
     await waitFor(() => {
       expect(panel().style.minWidth).toBe('96px');
     });
+  });
+
+  it('prioritizes prefix matches, keeps groups intact, and highlights matched text cleanly', async () => {
+    const grouped: (SelectOption | SelectOptionGroup)[] = [
+      {
+        label: 'Fruits',
+        options: [
+          { value: 'pineapple', label: 'Pineapple' },
+          { value: 'apricot', label: 'Apricot' },
+          { value: 'apple', label: 'Apple' },
+        ],
+      },
+      {
+        label: 'Vegetables',
+        options: [
+          { value: 'caper', label: 'Caper' },
+          { value: 'asparagus', label: 'Asparagus' },
+          { value: 'ap-greens', label: 'AP Greens' },
+        ],
+      },
+    ];
+    render(<Select aria-label="水果检索" options={grouped} showSearch allowCreate />);
+    const input = screen.getByRole('combobox');
+    await userEvent.click(input);
+    await userEvent.type(input, 'ap');
+
+    const renderedOptions = screen.getAllByRole('option');
+    expect(renderedOptions.map((item) => item.textContent?.trim())).toEqual([
+      'Apricot',
+      'Apple',
+      'Pineapple',
+      'AP Greens',
+      'Caper',
+      '创建 “ap”',
+    ]);
+    // Accessible name stays contiguous through <mark> tags, and createOption has no highlight mark.
+    expect(screen.getByRole('option', { name: 'Apple' })).toBeInTheDocument();
+    expect(renderedOptions[1]?.querySelector('mark.leaf-select__match')?.textContent).toBe('Ap');
+    expect(renderedOptions[2]?.querySelector('mark.leaf-select__match')?.textContent).toBe('ap');
+    expect(renderedOptions[5]?.querySelector('mark.leaf-select__match')).toBeNull();
+
+    const groups = [...document.querySelectorAll('.leaf-select__group')].map(
+      (el) => el.textContent,
+    );
+    expect(groups).toEqual(['Fruits', 'Vegetables']);
+  });
+
+  it('preserves caller order for filterOption=false and custom filters, and supports JSX labels + optionRender context', async () => {
+    const CustomTag = ({ text }: { text: string }) => <em data-testid="custom">{text}</em>;
+    const { rerender } = render(
+      <Select
+        aria-label="自定义渲染"
+        showSearch
+        filterOption={false}
+        options={[
+          { value: 'grape', label: 'Grape' },
+          { value: 'apple', label: 'Apple' },
+          {
+            value: 'pie',
+            label: (
+              <span>
+                Sweet <strong>Apple</strong> Pie
+              </span>
+            ),
+          },
+          { value: 'badge', label: <CustomTag text="Apple" />, searchLabel: 'Apple' },
+        ]}
+      />,
+    );
+    const input = screen.getByRole('combobox');
+    await userEvent.click(input);
+    await userEvent.type(input, 'ap');
+
+    const items = screen.getAllByRole('option');
+    // filterOption={false} preserves backend/caller order instead of resorting.
+    expect(items.map((el) => el.textContent)).toEqual([
+      'Grape',
+      'Apple',
+      'Sweet Apple Pie',
+      'Apple',
+    ]);
+    // Intrinsic JSX children get highlighted, while CustomTag stays untouched.
+    expect(items[2]?.querySelector('strong mark.leaf-select__match')?.textContent).toBe('Ap');
+    expect(items[3]?.querySelector('mark.leaf-select__match')).toBeNull();
+
+    rerender(
+      <Select
+        aria-label="自定义渲染"
+        showSearch
+        options={[
+          { value: 'grape', label: 'Grape' },
+          { value: 'apple', label: 'Apple' },
+        ]}
+        optionRender={(opt, ctx) => (
+          <span data-query={ctx.query}>
+            {ctx.highlight(opt.label)} ({opt.value})
+          </span>
+        )}
+      />,
+    );
+    const customItems = screen.getAllByRole('option');
+    expect(customItems[0]?.querySelector('[data-query="ap"]')).not.toBeNull();
+    expect(customItems[0]?.querySelector('mark.leaf-select__match')?.textContent).toBe('Ap');
   });
 });

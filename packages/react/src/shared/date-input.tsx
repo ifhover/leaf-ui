@@ -253,6 +253,9 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(function D
         allowClear && (formValue || text) && !disabled && !props.readOnly ? '' : undefined
       }
     >
+      <span className="leaf-date-picker__icon" aria-hidden="true">
+        {icon ?? <CalendarDays size={16} aria-hidden="true" />}
+      </span>
       <input
         {...props}
         ref={ref}
@@ -351,7 +354,6 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(function D
       />
       {allowClear && (formValue || text) && !disabled && !props.readOnly && (
         <ClearButton
-          beforeArrow
           tabIndex={segments ? -1 : undefined}
           label={clearLabel ?? messages.datePicker.clear}
           onClear={() => {
@@ -363,23 +365,6 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(function D
           }}
         />
       )}
-      <button
-        type="button"
-        className="leaf-date-picker__icon"
-        tabIndex={-1}
-        disabled={disabled}
-        aria-label={panelLabel ?? messages.datePicker.label}
-        onMouseDown={(event) => event.preventDefault()}
-        onClick={() => {
-          if (open) close();
-          else {
-            opening();
-            setFocusPanel(true);
-          }
-        }}
-      >
-        {icon ?? <CalendarDays size={16} aria-hidden="true" />}
-      </button>
       <FormValue
         name={name}
         form={form}

@@ -59,7 +59,7 @@ test('link buttons brighten on hover and darken on press while danger is a singl
     outline['--leaf-button-hover-border'],
     'var(--leaf-component-button-border-color,var(--leaf-frame-border-color,var(--leaf-color-primary-hover)))',
   );
-  assert.equal(outline['--leaf-button-hover-background'], undefined);
+  assert.equal(outline['--leaf-button-hover-background'], 'var(--leaf-button-base-background)');
   assert.equal(
     outline['--leaf-button-active-color'],
     'var(--leaf-component-button-color,var(--leaf-color-primary-link-active))',
@@ -324,7 +324,7 @@ test('neutral Menu separates hover choice paint from muted surface selection wit
     const palette = menu(selector);
     assert.equal(
       palette['--leaf-menu-unselected-color'],
-      'color-mix(in srgb,currentColor 80%,var(--leaf-color-surface))',
+      'color-mix(in srgb,currentColor 80%,transparent)',
     );
     assert.equal(palette['--leaf-menu-neutral-background'], 'var(--leaf-color-surface-muted)');
     assert.equal(
@@ -342,11 +342,11 @@ test('neutral Menu separates hover choice paint from muted surface selection wit
   assert.equal(menu('.leaf-menu__submenu .leaf-menu__item').height, undefined);
   assert.equal(
     menu('.leaf-menu__submenu .leaf-menu__item')['min-height'],
-    'max(24px,var(--leaf-control-height)- 2px)',
+    'var(--leaf-control-height)',
   );
   assert.equal(
     menu('.leaf-menu__popup.leaf-dropdown .leaf-floating__option')['min-height'],
-    'max(24px,var(--leaf-control-height)- 2px)',
+    'var(--leaf-control-height)',
   );
   for (const selector of ['.leaf-menu--raised', '.leaf-menu__popup--raised']) {
     const palette = menu(selector);

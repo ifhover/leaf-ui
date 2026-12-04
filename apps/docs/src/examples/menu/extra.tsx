@@ -11,21 +11,13 @@ export function MenuExtra() {
           key: 'projects',
           label: '项目',
           icon: <Folder />,
-          extra: (
-            <Badge count="新">
-              <span aria-hidden="true" />
-            </Badge>
-          ),
+          extra: <Badge count="新" />,
         },
         {
           key: 'team',
           label: '团队成员',
           icon: <Users />,
-          extra: (
-            <Badge count={12}>
-              <span aria-hidden="true" />
-            </Badge>
-          ),
+          extra: <Badge count={12} />,
         },
       ]}
     />

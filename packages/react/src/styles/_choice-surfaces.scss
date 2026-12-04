@@ -165,6 +165,9 @@
   &--card.leaf-#{$component}-group--vertical &__options {
     grid-template-columns: minmax(0, 1fr);
   }
+  &--card[data-columns] &__options {
+    grid-template-columns: repeat(var(--leaf-choice-columns), minmax(0, 1fr));
+  }
   &--list &__options {
     display: flex;
     flex-direction: column;

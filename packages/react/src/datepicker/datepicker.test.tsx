@@ -37,20 +37,24 @@ describe('DatePicker', () => {
       'leaf-picker-panel--card',
     );
   });
-  it('toggles with the calendar icon and clears pending input without committing it first', async () => {
+  it('renders a leading decorative icon without button behavior and clears pending input without committing it first', async () => {
     const change = vi.fn();
-    render(<DatePicker defaultValue={new Date(2026, 9, 3)} onChange={change} />);
-    await userEvent.click(screen.getByRole('combobox'));
-    await userEvent.click(screen.getByRole('button', { name: '选择日期' }));
-    expect(screen.queryByRole('dialog')).toBeNull();
-    await userEvent.click(screen.getByRole('button', { name: '选择日期' }));
+    const { container } = render(
+      <DatePicker defaultValue={new Date(2026, 9, 3)} onChange={change} />,
+    );
+    const input = screen.getByRole('combobox');
+    const icon = container.querySelector('.leaf-date-picker__icon');
+    expect(icon?.tagName).toBe('SPAN');
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+    expect(icon?.nextElementSibling).toBe(input);
+    expect(screen.queryByRole('button', { name: '选择日期' })).toBeNull();
+    await userEvent.click(input);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('combobox'));
-    await userEvent.clear(screen.getByRole('combobox'));
-    await userEvent.type(screen.getByRole('combobox'), '2026-10-15');
+    await userEvent.clear(input);
+    await userEvent.type(input, '2026-10-15');
     await userEvent.click(screen.getByRole('button', { name: '清除日期' }));
     expect(change).toHaveBeenCalledExactlyOnceWith(null, '');
-    expect(screen.getByRole('combobox')).toHaveValue('');
+    expect(input).toHaveValue('');
   });
   it('commits typed dates on blur and rejects impossible or out-of-bounds dates', async () => {
     const change = vi.fn();

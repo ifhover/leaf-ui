@@ -85,7 +85,7 @@ export const leafDoc = { component: 'Checkbox', primaryApi: 'CheckboxProps' };
 
 <a id="进阶用法"></a>
 
-设置 `variant="card"` 将选项展示为可点击卡片，可搭配图标与描述。
+设置 `variant="card"` 将选项展示为可点击卡片，可搭配图标与描述；通过 `columns` 指定固定列数或响应式断点映射。
 
 <ComponentExample exampleId="surfaces" preview={<CheckboxCards />} fileName="surfaces.tsx">
 
@@ -151,6 +151,7 @@ export const leafDoc = { component: 'Checkbox', primaryApi: 'CheckboxProps' };
 | `variant` | `'plain' \| 'card' \| 'list'` | `'plain'` | 普通排列、卡片网格或带分隔线的成组列表。 |
 | `required` | `boolean` | — | 要求整体值非空，复合控件只校验一次。 |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | 选项的排列方向。 |
+| `columns` | `number \| Partial<Record<ChoiceBreakpoint, number>>` | — | 卡片网格（variant="card"）的列数或响应式断点配置。 |
 
 ### CheckboxOption API
 

@@ -54,7 +54,7 @@ export const leafDoc = { component: 'Menu', primaryApi: 'MenuProps' };
 
 ### 折叠菜单
 
-通过 `collapsed` 控制折叠。折叠后保留图标，子菜单在浮层中打开。
+通过 `collapsed` 控制折叠。折叠后保留图标，子菜单在浮层中打开。嵌入 `Layout.Sider` 等容器时，传入 `embedded` 可去掉菜单自身外边距与背景并自动居中折叠图标。
 
 <ComponentExample exampleId="collapsed" preview={<MenuCollapsed />} fileName="collapsed.tsx" width={240}>
 
@@ -119,6 +119,7 @@ Menu 的组件参数。
 | `defaultOpenKeys` | `readonly string[]` | `[]` | 初始展开项目 |
 | `onOpenChange` | `(keys: string[]) => void` | — | 展开状态变化 |
 | `collapsed` | `boolean` | `false` | 受控收起状态 |
+| `embedded` | `boolean` | `false` | 嵌入 Layout.Sider 等外层容器时使用，隐藏外框背景与内边距并自动居中折叠图标。 |
 | `itemRender` | `(item: `[`MenuItem`](#menuitem-api)`, content: ReactNode) => ReactNode` | — | 自定义条目内容。 |
 | `linkRender` | `(item: `[`MenuItem`](#menuitem-api)`, link: ReactNode) => ReactNode` | — | 接入路由链接时保留传入的可访问性和事件属性。 |
 | `itemClassName` | `string \| ((item: `[`MenuItem`](#menuitem-api)`) => string)` | — | 条目类名或按条目计算的类名。 |

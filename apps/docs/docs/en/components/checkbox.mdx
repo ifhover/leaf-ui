@@ -85,7 +85,7 @@ With `disabled`, the checked state remains visible but cannot be changed by the 
 
 <a id="advanced-usage"></a>
 
-Set `variant="card"` to render choices as clickable cards, optionally with icons and descriptions.
+Set `variant="card"` to render choices as clickable cards, optionally with icons and descriptions; pass `columns` for a fixed column count or responsive breakpoint map.
 
 <ComponentExample exampleId="surfaces" preview={<CheckboxCards />} fileName="surfaces.tsx">
 
@@ -151,6 +151,7 @@ Props for managing the options and values of a checkbox group.
 | `variant` | `'plain' \| 'card' \| 'list'` | `'plain'` | Plain choices, a card grid or a list with shared borders and dividers. |
 | `required` | `boolean` | — | Require a non-empty value; compound controls validate once. |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction of the options. |
+| `columns` | `number \| Partial<Record<ChoiceBreakpoint, number>>` | — | Column count or responsive breakpoint map when variant="card". |
 
 ### CheckboxOption API
 

@@ -143,20 +143,14 @@ it('forwards carousel pointer and focus events and does not steal editor arrow k
   expect(change).not.toHaveBeenCalled();
 });
 
-it('uses one Drawer surface and keeps section dividers opt-in', () => {
-  const { rerender } = render(
+it('uses one Drawer surface without section dividers', () => {
+  render(
     <Drawer open title="Details">
       Content
     </Drawer>,
   );
   expect(screen.getByRole('dialog')).not.toHaveClass('leaf-drawer--card');
   expect(screen.getByRole('dialog')).not.toHaveClass('leaf-drawer--divided');
-  rerender(
-    <Drawer open divided title="Details">
-      Content
-    </Drawer>,
-  );
-  expect(screen.getByRole('dialog')).toHaveClass('leaf-drawer--divided');
 });
 
 it('highlights bottom anchor section at container bottom, mirrors RTL breadcrumb separator, avoids empty Descriptions headings, and assigns stable keys to unkeyed Carousel slides', () => {

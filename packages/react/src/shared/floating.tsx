@@ -35,7 +35,11 @@ import { assignRef } from './field';
 import { inertProps } from './inert';
 import { OverlayOwner } from './overlay-owner';
 import { usePresence } from './presence';
-import { readThemeVariables, shallowEqualThemeStyle } from './theme-variables';
+import {
+  isContainerPrivateVariable,
+  readThemeVariables,
+  shallowEqualThemeStyle,
+} from './theme-variables';
 
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 const PopupParent = createContext<string | undefined>(undefined);
@@ -344,16 +348,19 @@ export function FloatingPanel({
       setInheritedMotion(inheritedAttribute(trigger, 'data-leaf-motion'));
       setInheritedTheme(inheritedAttribute(trigger, 'data-leaf-theme'));
       const variables = readThemeVariables(trigger);
-      if (resetSurfaceGeometry) {
-        // Popups solve their own corners, not the enclosing card/field's inset
-        // geometry. Keep scoped component theme inputs and paint/shadows.
-        for (const key of Object.keys(variables)) {
-          if (
-            /^--leaf-surface-(?:radius$|border$|padding(?:-|$)|inner-)/.test(key) ||
-            key === '--leaf-floating-option-radius'
-          ) {
-            delete variables[key as `--leaf-${string}`];
-          }
+      for (const key of Object.keys(variables)) {
+        if (isContainerPrivateVariable(key)) {
+          delete variables[key as `--leaf-${string}`];
+          continue;
+        }
+        if (
+          resetSurfaceGeometry &&
+          (/^--leaf-surface-(?:radius$|border$|padding(?:-|$)|inner-)/.test(key) ||
+            key === '--leaf-floating-option-radius')
+        ) {
+          // Popups solve their own corners, not the enclosing card/field's inset
+          // geometry. Keep scoped component theme inputs and paint/shadows.
+          delete variables[key as `--leaf-${string}`];
         }
       }
       setTheme((previous) => (shallowEqualThemeStyle(previous, variables) ? previous : variables));

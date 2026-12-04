@@ -66,7 +66,7 @@ Use `size` to select the control size.
 
 ### Search
 
-Enable local filtering with `showSearch`. Supply `searchLabel` when `label` is a React node. For remote filtering, set `filterOption={false}` and update the options from `onSearch`.
+Enable local filtering with `showSearch`. Default substring matching reads string, numeric, and simple intrinsic JSX labels (override with `searchLabel`), sorts prefix matches first, and highlights matched text. Custom `filterOption` callbacks and `filterOption={false}` remote filtering preserve the caller-supplied order.
 
 <ComponentExample exampleId="search" preview={<SelectSearch />} fileName="search.tsx">
 
@@ -156,7 +156,7 @@ Virtual scrolling is enabled automatically above 100 options; no explicit `virtu
 
 ### Custom option content
 
-Use `optionRender` to add option details. The selected value still displays its `label`.
+Use `optionRender` to add option details; the second parameter supplies `{ query, highlight }` to reuse query highlighting inside custom layouts. The selected value still displays its `label`.
 
 <ComponentExample exampleId="rich-options" preview={<SelectRichOptions />} fileName="rich-options.tsx">
 
@@ -230,7 +230,7 @@ Use `name`, `required`, `form` and uncontrolled reset behavior for [forms](form)
 | `allowCreate` | `boolean` | `false` | Allow selecting a new option unless the query exactly matches an existing value or search text; also enables search. |
 | `onCreate` | `(option: `[`SelectOption`](#selectoption)`) => void` | — | Called with a newly selected option; it is kept internally, while the application updates options for persistence. |
 | `labelRender` | `(option: `[`SelectOption`](#selectoption)`) => ReactNode` | — | Customize the selected value. |
-| `optionRender` | `(option: `[`SelectOption`](#selectoption)`) => ReactNode` | — | Custom option content |
+| `optionRender` | `(option: `[`SelectOption`](#selectoption)`, context: `[`SelectOptionRenderContext`](#selectoptionrendercontext)`) => ReactNode` | — | Customize option content; receives the current query and highlight helper as the second argument. |
 | `tagRender` | `(option: `[`SelectOption`](#selectoption)`, remove: () => void) => ReactNode` | — | Customize selected tags; use remove to request removal. |
 | `open` | `boolean` | — | Control whether the panel is open. |
 | `defaultOpen` | `boolean` | `false` | Initial open state. |
@@ -271,3 +271,12 @@ A labeled group containing Select options.
 | --- | --- | --- | --- |
 | `label` | `ReactNode` | Required | Visible label or content. |
 | `options` | `readonly `[`SelectOption`](#selectoption)`[]` | Required | Available options. |
+
+### SelectOptionRenderContext
+
+Second argument passed to `optionRender` with the active query and highlight helper.
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `query` | `string` | Required | Current search query (empty string when search is off or blank). |
+| `highlight` | `(node: ReactNode) => ReactNode` | Required | Highlight matching query substrings inside strings or simple intrinsic JSX nodes. |

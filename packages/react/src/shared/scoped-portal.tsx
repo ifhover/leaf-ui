@@ -23,7 +23,7 @@ export function ScopedPortal({
       // Read the owning element; hidden markers can omit inherited custom
       // properties from computed-style enumeration in Firefox.
       const source = composedParent(node) ?? node;
-      const nextStyle = readThemeVariables(source);
+      const nextStyle = readThemeVariables(source, { scopeOnly: true });
       const nextTheme = inheritedAttribute(source, 'data-leaf-theme');
       setPortalState((previous) =>
         previous &&

@@ -358,7 +358,7 @@
         },
         {
           "expression": "border:0",
-          "count": 3,
+          "count": 2,
           "reason": "Native inner control/action border reset or moving-highlight transparency; the outer field is painted by the shared field recipe."
         },
         {
@@ -648,9 +648,9 @@
         "reason": "Menu appearance fallbacks share an adaptive option-hover overlay for light and dark surfaces."
       },
       {
-        "expression": "color-mix(in srgb,currentColor #{$strength},var(--leaf-color-surface))",
+        "expression": "color-mix(in srgb,currentColor #{$strength},transparent)",
         "count": 1,
-        "reason": "Menu retains its independent 80% inherited ink recipe; choice rows use full inherited ink in both unselected and selected states."
+        "reason": "Menu retains its independent 80% inherited ink recipe adapting across custom backgrounds without mixing toward a fixed white surface."
       },
       {
         "expression": "color-mix(in srgb,#{$surface},var(--leaf-color-surface-muted))",

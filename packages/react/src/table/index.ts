@@ -7,6 +7,8 @@ export type {
   TablePaginationProps,
   TablePresentationProps,
   TableProps,
+  TableRowGroup,
+  TableRowGroupInfo,
   TableRowKey,
   TableRowProps,
   TableRowSelection,

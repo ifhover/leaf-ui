@@ -1,10 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ArrowRight, ChevronDown, Plus, Trash2 } from 'lucide-react';
-import { createRef, Fragment } from 'react';
+import { type CSSProperties, createRef, Fragment } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { ConfigProvider } from '../config-provider/config-provider';
 import { Dropdown } from '../dropdown/dropdown';
+import { Popconfirm } from '../popconfirm/popconfirm';
 import { Button } from './button';
 import { ButtonGroup } from './group';
 
@@ -378,5 +379,31 @@ describe('ButtonGroup', () => {
 
     expect(screen.getByRole('button', { name: '保存' })).toHaveClass('leaf-button--sm');
     expect(screen.getByRole('button', { name: '更多' })).toHaveClass('leaf-button--icon-sm');
+  });
+
+  it('does not leak danger button state variables onto Popconfirm floating panels', () => {
+    render(
+      <Popconfirm title="移除此项目？" defaultOpen>
+        <Button
+          variant="danger"
+          style={
+            {
+              '--leaf-color-primary': '#1677ff',
+              '--leaf-button-hover-background': 'rgb(255, 224, 224)',
+              '--leaf-danger-soft-background': 'rgb(255, 224, 224)',
+            } as CSSProperties
+          }
+        >
+          移除项目
+        </Button>
+      </Popconfirm>,
+    );
+
+    const floating = screen.getByRole('dialog').closest('.leaf-floating') as HTMLElement | null;
+    expect(floating).not.toBeNull();
+    expect(floating?.style.getPropertyValue('--leaf-color-primary')).toBe('#1677ff');
+    expect(floating?.style.getPropertyValue('--leaf-button-hover-background')).toBe('');
+    expect(floating?.style.getPropertyValue('--leaf-danger-soft-background')).toBe('');
+    expect(screen.getByRole('button', { name: '取消' })).toHaveClass('leaf-button--outline');
   });
 });

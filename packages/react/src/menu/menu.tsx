@@ -84,6 +84,8 @@ export interface MenuProps extends Omit<HTMLAttributes<HTMLElement>, 'onSelect'>
   defaultOpenKeys?: readonly string[];
   onOpenChange?: (keys: string[]) => void;
   collapsed?: boolean;
+  /** 嵌入侧栏等外层容器时移除独立背景、外内边距并撑满容器宽度。 */
+  embedded?: boolean;
   itemRender?: (item: MenuItem, content: ReactNode) => ReactNode;
   linkRender?: (item: MenuItem, link: ReactNode) => ReactNode;
   itemClassName?: string | ((item: MenuItem) => string);
@@ -136,6 +138,7 @@ export function Menu(rawProps: MenuProps) {
     defaultOpenKeys = [],
     onOpenChange,
     collapsed = false,
+    embedded = false,
     variant = 'neutral',
     itemRender,
     linkRender,
@@ -143,8 +146,20 @@ export function Menu(rawProps: MenuProps) {
     className,
     ...props
   } = useComponentProps('Menu', rawProps);
+  const { direction, theme } = useLeafConfig();
   const t = useText();
-  const { direction } = useLeafConfig();
+  const customMenuBackground =
+    (props.style as Record<string, unknown> | undefined)?.['--leaf-component-menu-background'] ??
+    props.style?.background ??
+    props.style?.backgroundColor ??
+    theme?.components?.Menu?.background;
+  const hasCustomBackground =
+    typeof customMenuBackground === 'string' && customMenuBackground.trim().length > 0;
+  const explicitTransparentBg =
+    typeof customMenuBackground === 'string' && customMenuBackground.trim() === 'transparent';
+  const collapsedPopupStyle = explicitTransparentBg
+    ? ({ '--leaf-component-menu-background': 'var(--leaf-color-surface-raised)' } as CSSProperties)
+    : undefined;
   const id = useId();
   const root = useRef<HTMLElement>(null);
   const [selected, setSelected] = useControllable(selectedKey, defaultSelectedKey);
@@ -292,6 +307,7 @@ export function Menu(rawProps: MenuProps) {
                   : undefined,
               }}
               popupWidth={208}
+              popupStyle={collapsedPopupStyle}
               popupPlacement={direction === 'rtl' ? 'left-start' : 'right-start'}
               open={expanded}
               disabled={item.disabled}
@@ -371,8 +387,10 @@ export function Menu(rawProps: MenuProps) {
         'leaf-menu',
         `leaf-menu--${variant}`,
         collapsed && 'leaf-menu--collapsed',
+        embedded && 'leaf-menu--embedded',
         className,
       )}
+      data-custom-background={hasCustomBackground || undefined}
       aria-label={props['aria-label'] ?? t('menu.navigationMenu')}
     >
       <div

@@ -32,9 +32,28 @@ describe('Badge placement', () => {
 });
 
 describe('Badge content', () => {
-  it('does not render an indicator without an attached child', () => {
+  it('does not render an indicator without an attached child when an explicit falsy child is passed', () => {
     const { container } = render(<Badge count={120}>{false}</Badge>);
     expect(container.firstChild).toBeNull();
+  });
+
+  it('renders standalone count and dot indicators inline when children are omitted', () => {
+    const { container, rerender, getByRole, queryByRole } = render(<Badge count={12} />);
+    const root = badgeRoot(container);
+    expect(root).toHaveClass('leaf-badge--standalone');
+    expect(root).not.toHaveClass('leaf-badge--attached');
+    expect(root).not.toHaveAttribute('data-placement');
+    expect(getByRole('status')).toHaveTextContent('12');
+
+    rerender(<Badge count={0} />);
+    expect(queryByRole('status')).not.toBeInTheDocument();
+    expect(container.firstChild).toBeNull();
+
+    rerender(<Badge count={0} showZero />);
+    expect(getByRole('status')).toHaveTextContent('0');
+
+    rerender(<Badge dot aria-label="New items" />);
+    expect(getByRole('status', { name: 'New items' })).toHaveClass('leaf-badge__indicator--dot');
   });
 
   it('hides empty counts and only shows zero when requested', () => {

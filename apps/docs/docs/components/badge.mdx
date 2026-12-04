@@ -14,7 +14,7 @@ export const leafDoc = { component: 'Badge', primaryApi: 'BadgeProps' };
 
 ## 基础用法
 
-使用 `count` 设置数量，传入 `children` 将角标附着到内容上。
+使用 `count` 设置数量，传入 `children` 将角标附着到内容上；省略 `children` 时将在文档流中独立渲染，传入 `false` 可隐藏。
 
 <ComponentExample exampleId="basic" preview={<BadgeBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -70,7 +70,7 @@ export const leafDoc = { component: 'Badge', primaryApi: 'BadgeProps' };
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `children` | `ReactNode` | 必填 | 角标附着的内容；不传入内容时不渲染角标 |
+| `children` | `ReactNode` | 必填 | 角标附着的目标内容；省略时在当前文档流中独立渲染角标，传入 false 可隐藏整个徽标。 |
 | `count` | `number \| string` | — | 角标内容 |
 | `max` | `number` | `99` | 超过该值时展示 max+ |
 | `showZero` | `boolean` | `false` | 允许展示 0 |

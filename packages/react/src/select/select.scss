@@ -117,14 +117,20 @@
         overflow-wrap: anywhere;
       }
     }
-    &__panel .leaf-floating__option + .leaf-floating__option,
-    &__panel .leaf-floating__options {
+    &__panel .leaf-floating__option + .leaf-floating__option {
       margin-top: 0;
-      gap: 0;
     }
+    &__panel .leaf-floating__options,
     &__panel > .leaf-floating__viewport > .leaf-scrollbar__content {
       display: flex;
       flex-direction: column;
+      gap: 2px;
+    }
+    &__match {
+      padding: 0;
+      background: transparent;
+      color: var(--leaf-color-primary);
+      font-weight: 600;
     }
     &__spinner {
       animation: var(

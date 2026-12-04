@@ -1,8 +1,11 @@
 import { ChevronDown, LoaderCircle, Plus } from 'lucide-react';
 import {
   type CSSProperties,
+  cloneElement,
+  Fragment,
   forwardRef,
   type InputHTMLAttributes,
+  isValidElement,
   type ReactNode,
   useEffect,
   useId,
@@ -42,6 +45,10 @@ export interface SelectOptionGroup {
   label: ReactNode;
   options: readonly SelectOption[];
 }
+export interface SelectOptionRenderContext {
+  query: string;
+  highlight: (node: ReactNode) => ReactNode;
+}
 interface SelectBaseProps
   extends Omit<
       InputHTMLAttributes<HTMLInputElement>,
@@ -69,7 +76,7 @@ interface SelectBaseProps
   popupStyle?: CSSProperties;
   loading?: boolean;
   notFoundContent?: ReactNode;
-  optionRender?: (option: SelectOption) => ReactNode;
+  optionRender?: (option: SelectOption, context: SelectOptionRenderContext) => ReactNode;
   maxCount?: number;
   maxTagCount?: number | 'responsive';
   tagWrap?: boolean;
@@ -97,11 +104,140 @@ export type SelectProps = SelectBaseProps &
 const empty: readonly string[] = [];
 // 为触发器对齐和自适应内容模式提供内部最小宽度下限，避免窄控件或短选项挤压浮层内容。
 const popupMinWidthFallback = 'min(120px, calc(100vw - 24px))';
-const searchText = (option: SelectOption) =>
-  option.searchLabel ??
-  (typeof option.label === 'string' || typeof option.label === 'number'
-    ? String(option.label)
-    : option.value);
+const SKIP_HIGHLIGHT_TAGS = new Set([
+  'svg',
+  'input',
+  'textarea',
+  'select',
+  'button',
+  'img',
+  'script',
+  'style',
+]);
+
+const extractPlainText = (node: ReactNode): string => {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(extractPlainText).join('');
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    if (
+      (typeof node.type === 'string' && !SKIP_HIGHLIGHT_TAGS.has(node.type)) ||
+      node.type === Fragment
+    ) {
+      return extractPlainText(node.props.children);
+    }
+  }
+  return '';
+};
+
+const highlightPlainText = (text: string, query: string): ReactNode => {
+  if (!query) return text;
+  const needle = query.toLocaleLowerCase();
+  const lower = text.toLocaleLowerCase();
+  if (lower.length === text.length) {
+    let idx = lower.indexOf(needle);
+    if (idx === -1) return text;
+    const parts: ReactNode[] = [];
+    let cursor = 0;
+    let key = 0;
+    while (idx !== -1) {
+      if (idx > cursor) parts.push(text.slice(cursor, idx));
+      parts.push(
+        <mark key={key++} className="leaf-select__match">
+          {text.slice(idx, idx + needle.length)}
+        </mark>,
+      );
+      cursor = idx + needle.length;
+      idx = lower.indexOf(needle, cursor);
+    }
+    if (cursor < text.length) parts.push(text.slice(cursor));
+    return parts;
+  }
+  const regex = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  let key = 0;
+  for (const match of text.matchAll(regex)) {
+    const idx = match.index ?? 0;
+    if (idx > cursor) parts.push(text.slice(cursor, idx));
+    parts.push(
+      <mark key={key++} className="leaf-select__match">
+        {match[0]}
+      </mark>,
+    );
+    cursor = idx + match[0].length;
+  }
+  if (!parts.length) return text;
+  if (cursor < text.length) parts.push(text.slice(cursor));
+  return parts;
+};
+
+const highlightNode = (node: ReactNode, query: string): ReactNode => {
+  if (!query || node === null || node === undefined || typeof node === 'boolean') return node;
+  if (typeof node === 'string') return highlightPlainText(node, query);
+  if (typeof node === 'number') return highlightPlainText(String(node), query);
+  if (Array.isArray(node)) {
+    let changed = false;
+    const mapped: ReactNode[] = [];
+    for (const child of node) {
+      const next = highlightNode(child, query);
+      if (next !== child) changed = true;
+      if (Array.isArray(next)) {
+        mapped.push(...next);
+      } else {
+        mapped.push(next);
+      }
+    }
+    return changed ? mapped : node;
+  }
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    if (
+      (typeof node.type === 'string' && !SKIP_HIGHLIGHT_TAGS.has(node.type)) ||
+      node.type === Fragment
+    ) {
+      if (node.props.children === undefined) return node;
+      const nextChildren = highlightNode(node.props.children, query);
+      if (nextChildren === node.props.children) return node;
+      return cloneElement(
+        node,
+        undefined,
+        ...(Array.isArray(nextChildren) ? nextChildren : [nextChildren]),
+      );
+    }
+    return node;
+  }
+  return node;
+};
+
+const searchText = (option: SelectOption) => {
+  if (option.searchLabel !== undefined) return option.searchLabel;
+  if (typeof option.label === 'string' || typeof option.label === 'number') {
+    return String(option.label);
+  }
+  return extractPlainText(option.label) || option.value;
+};
+
+const sortMatchesPrefixFirst = (
+  items: readonly SelectOption[],
+  normalizedQuery: string,
+  groups: ReadonlyMap<string, ReactNode>,
+): SelectOption[] => {
+  if (!items.length || !normalizedQuery) return [...items];
+  const segments: { group: ReactNode; prefix: SelectOption[]; rest: SelectOption[] }[] = [];
+  for (const item of items) {
+    const group = groups.get(item.value);
+    let current = segments[segments.length - 1];
+    if (!current || current.group !== group) {
+      current = { group, prefix: [], rest: [] };
+      segments.push(current);
+    }
+    if (searchText(item).toLocaleLowerCase().startsWith(normalizedQuery)) {
+      current.prefix.push(item);
+    } else {
+      current.rest.push(item);
+    }
+  }
+  return segments.flatMap((segment) => [...segment.prefix, ...segment.rest]);
+};
 /** Internal rendering primitive; public Select defaults are resolved at its boundary. */
 export const SelectControl = forwardRef<HTMLInputElement, SelectProps>(function SelectControl(
   props: SelectProps,
@@ -245,6 +381,10 @@ export const SelectControl = forwardRef<HTMLInputElement, SelectProps>(function 
               ? filterOption(searchQuery, option)
               : searchText(option).toLocaleLowerCase().includes(normalizedQuery),
           );
+    const ordered =
+      normalizedQuery && showSearch && filterOption === true
+        ? sortMatchesPrefixFirst(matched, normalizedQuery, optionGroups)
+        : matched;
     const newValue = searchQuery.trim();
     const createOption =
       allowCreate &&
@@ -252,8 +392,8 @@ export const SelectControl = forwardRef<HTMLInputElement, SelectProps>(function 
       !options.some((option) => option.value === newValue || searchText(option) === newValue)
         ? { value: newValue, label: newValue }
         : null;
-    return { createOption, filtered: createOption ? [...matched, createOption] : matched };
-  }, [options, searchQuery, showSearch, filterOption, allowCreate]);
+    return { createOption, filtered: createOption ? [...ordered, createOption] : ordered };
+  }, [options, searchQuery, showSearch, filterOption, allowCreate, optionGroups]);
   const rows = useMemo(() => {
     const entries: { key: string; option?: SelectOption; group?: ReactNode; index: number }[] = [];
     let previousGroup: ReactNode;
@@ -356,6 +496,12 @@ export const SelectControl = forwardRef<HTMLInputElement, SelectProps>(function 
       }
     }
   };
+  const activeSearchQuery = showSearch ? searchQuery : '';
+  const highlightMatch = (node: ReactNode) => highlightNode(node, activeSearchQuery);
+  const optionRenderContext: SelectOptionRenderContext = {
+    query: activeSearchQuery,
+    highlight: highlightMatch,
+  };
   const renderOption = (option: SelectOption, index: number) => (
     <button
       key={option.value}
@@ -385,9 +531,9 @@ export const SelectControl = forwardRef<HTMLInputElement, SelectProps>(function 
             })}
           </>
         ) : optionRender ? (
-          optionRender(option)
+          optionRender(option, optionRenderContext)
         ) : (
-          option.label
+          highlightMatch(option.label)
         )}
       </span>
     </button>

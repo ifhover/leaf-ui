@@ -180,8 +180,14 @@ export type { ScrollAreaProps } from './scrollarea';
 export { ScrollArea } from './scrollarea';
 export type { ScrollbarProps } from './scrollbar';
 export { Scrollbar } from './scrollbar';
-export type { SelectOption, SelectOptionGroup, SelectProps } from './select';
+export type {
+  SelectOption,
+  SelectOptionGroup,
+  SelectOptionRenderContext,
+  SelectProps,
+} from './select';
 export { Select } from './select';
+export type { ChoiceBreakpoint, ChoiceColumns } from './shared/choice-columns';
 export type { DateFormat, DatePreset } from './shared/date-format';
 export type { DialogFocusOptions, FocusTarget } from './shared/dialog';
 export type { PopupOptions } from './shared/floating';
@@ -228,6 +234,8 @@ export type {
   TablePaginationProps,
   TablePresentationProps,
   TableProps,
+  TableRowGroup,
+  TableRowGroupInfo,
   TableRowKey,
   TableRowProps,
   TableRowSelection,

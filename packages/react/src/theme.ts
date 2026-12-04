@@ -33,10 +33,14 @@ export interface LeafComponentTokens {
   gap?: string | number;
   fontSize?: string | number;
   color?: string;
+  mutedColor?: string;
   background?: string;
   borderColor?: string;
   headerBackground?: string;
   footerBackground?: string;
+  indicatorColor?: string;
+  indicatorBackground?: string;
+  indicatorShadow?: string;
   shadow?: string;
   hover?: LeafComponentStateTokens;
   active?: LeafComponentStateTokens;
@@ -285,10 +289,14 @@ export function leafThemeVariables(theme: LeafTheme): LeafThemeStyle {
     gap: 'gap',
     fontSize: 'font-size',
     color: 'color',
+    mutedColor: 'muted-color',
     background: 'background',
     borderColor: 'border-color',
     headerBackground: 'header-background',
     footerBackground: 'footer-background',
+    indicatorColor: 'indicator-color',
+    indicatorBackground: 'indicator-background',
+    indicatorShadow: 'indicator-shadow',
     shadow: 'shadow',
   } as const;
   const stateKeys = {

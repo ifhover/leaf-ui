@@ -122,6 +122,7 @@ export function TooltipControl({
         },
       })}
       <FloatingPanel
+        resetSurfaceGeometry
         open={open}
         render={popupRender}
         container={getPopupContainer}

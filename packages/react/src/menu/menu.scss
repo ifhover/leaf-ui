@@ -257,10 +257,24 @@
     }
     &--collapsed &__item {
       gap: 0;
-      padding-inline: 14px;
+      justify-content: center;
+      padding-inline: 0;
     }
     &--collapsed {
       width: var(--leaf-component-menu-collapsed-width, 60px);
+    }
+    &--embedded,
+    &[data-custom-background='true'] {
+      --leaf-menu-neutral-background: #{mixins.neutral-option-background()};
+    }
+    &--embedded {
+      width: 100%;
+      --leaf-surface-padding: 0px;
+      padding: 0;
+      background: transparent;
+    }
+    &--embedded#{&}--collapsed {
+      width: 100%;
     }
     &__submenu {
       display: grid;
@@ -285,8 +299,8 @@
     &__submenu &__item {
       width: 100%;
       margin-inline-start: 0;
-      min-height: max(24px, calc(var(--leaf-control-height) - 2px));
-      padding-block: max(2px, calc(var(--leaf-density-option-padding) - 2px));
+      min-height: var(--leaf-control-height);
+      padding-block: var(--leaf-density-option-padding);
     }
     &__submenu-content {
       display: flex;
@@ -341,17 +355,17 @@
     > .leaf-floating__viewport > .leaf-scrollbar__content {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
     .leaf-floating__option {
       position: relative;
       isolation: isolate;
-      min-height: max(24px, calc(var(--leaf-control-height) - 2px));
+      min-height: var(--leaf-control-height);
       gap: 12px;
       margin: 0;
       padding-inline: var(--leaf-density-field-padding);
-      padding-block: max(2px, calc(var(--leaf-density-option-padding) - 2px));
+      padding-block: var(--leaf-density-option-padding);
       text-decoration: none;
       line-height: var(--leaf-line-height);
       font-size: inherit;

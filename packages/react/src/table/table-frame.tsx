@@ -14,7 +14,7 @@ import {
 } from 'react';
 import { ButtonControl } from '../button/button';
 import { LoadingControl as Loading } from '../loading/loading';
-import { Result as PublicResult, ResultControl as Result } from '../result/result';
+import { ResultControl as Result } from '../result/result';
 import { ScrollbarControl as Scrollbar } from '../scrollbar/scrollbar';
 import { classes } from '../shared/classes';
 import { useMergedRef } from '../shared/field';
@@ -22,9 +22,13 @@ import { inertProps } from '../shared/inert';
 import { useText } from '../shared/use-text';
 import type { TableCellProps, TableHeaderCellProps, TableRowProps } from './types';
 
+declare const process: { env: { NODE_ENV?: string } };
+
 export interface TableFrameProps extends TableHTMLAttributes<HTMLTableElement> {
   size?: 'sm' | 'md';
   bordered?: boolean;
+  headerSplit?: boolean;
+  headerFontWeight?: 400 | 500 | 600 | 700;
   striped?: boolean;
   maxHeight?: CSSProperties['maxHeight'];
   minWidth?: CSSProperties['minWidth'];
@@ -62,6 +66,8 @@ const TableRootControl = forwardRef<HTMLTableElement, TableFrameProps>(function 
   {
     size = 'md',
     bordered = false,
+    headerSplit = true,
+    headerFontWeight,
     striped = false,
     maxHeight,
     minWidth,
@@ -86,6 +92,20 @@ const TableRootControl = forwardRef<HTMLTableElement, TableFrameProps>(function 
   const [viewportWidth, setViewportWidth] = useState<number>();
   const pinningOverflow =
     pinnedWidth !== undefined && viewportWidth !== undefined && pinnedWidth > viewportWidth;
+  const warnedPinningOverflow = useRef(false);
+  useEffect(() => {
+    if (
+      typeof process !== 'undefined' &&
+      process.env?.NODE_ENV !== 'production' &&
+      pinningOverflow &&
+      !warnedPinningOverflow.current
+    ) {
+      warnedPinningOverflow.current = true;
+      console.warn(
+        `Leaf UI: Table pinned columns width (${pinnedWidth}px) exceeds viewport width (${viewportWidth}px); disabling sticky pinning.`,
+      );
+    }
+  }, [pinningOverflow, pinnedWidth, viewportWidth]);
   const [headerHeight, setHeaderHeight] = useState(0);
   const [verticalOverflow, setVerticalOverflow] = useState(false);
   const [scrollEdges, setScrollEdges] = useState({ start: true, end: true });
@@ -194,12 +214,16 @@ const TableRootControl = forwardRef<HTMLTableElement, TableFrameProps>(function 
         'leaf-table',
         `leaf-table--${normalizedSize}`,
         bordered && 'leaf-table--bordered',
+        !headerSplit && 'leaf-table--no-header-split',
         striped && 'leaf-table--striped',
         className,
       )}
       style={
         {
           ...style,
+          ...(headerFontWeight !== undefined
+            ? { '--leaf-table-header-font-weight': String(headerFontWeight) }
+            : {}),
           '--leaf-table-viewport-width':
             viewportWidth === undefined ? undefined : `${viewportWidth}px`,
         } as CSSProperties
@@ -217,7 +241,7 @@ const TableRootControl = forwardRef<HTMLTableElement, TableFrameProps>(function 
         contentStyle={{ minWidth }}
         maxHeight={maxHeight}
         verticalOffset={headerHeight}
-        orientation="both"
+        orientation={maxHeight === undefined ? 'horizontal' : 'both'}
         role="region"
         aria-label={`${props['aria-label'] ?? t('table.table')} · ${t('table.scrollArea')}`}
         {...inertProps(loading)}
@@ -352,10 +376,6 @@ export const TableColumnHeaderControl = forwardRef<
   );
 });
 
-function isResultElement(children: ReactNode) {
-  return isValidElement(children) && (children.type === Result || children.type === PublicResult);
-}
-
 function TableStateRow({ colSpan, children }: { colSpan: number; children: ReactNode }) {
   return (
     <TableRowControl className="leaf-table__state-row">
@@ -369,7 +389,7 @@ function TableStateRow({ colSpan, children }: { colSpan: number; children: React
 export function TableEmptyControl({ colSpan = 1, children }: TableStateProps) {
   const t = useText();
   const title = typeof children === 'boolean' ? undefined : children;
-  const content = isResultElement(children) ? (
+  const content = isValidElement(children) ? (
     children
   ) : (
     <Result status="empty" role="status" title={title ?? t('common.noData')} />
@@ -391,7 +411,7 @@ export function TableLoadingControl({ colSpan = 1, children }: TableStateProps) 
 export function TableErrorControl({ colSpan = 1, children, onRetry }: TableErrorProps) {
   const t = useText();
   const title = typeof children === 'boolean' ? undefined : children;
-  const content = isResultElement(children) ? (
+  const content = isValidElement(children) ? (
     children
   ) : (
     <Result

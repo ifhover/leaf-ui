@@ -100,6 +100,17 @@
       .leaf-tree {
         color: var(--leaf-component-tree-color, inherit);
         font-size: var(--leaf-component-tree-font-size, inherit);
+        &:not(.leaf-tree--lines) {
+          > .leaf-scrollbar__viewport > .leaf-scrollbar__content,
+          .leaf-tree__group-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+          }
+          .leaf-tree__group[data-open='true'] .leaf-tree__group-content {
+            padding-top: 2px;
+          }
+        }
       }
       .leaf-tree__toggle {
         flex-basis: 24px;

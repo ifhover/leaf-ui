@@ -571,4 +571,36 @@ describe('Table component', () => {
     expect(html).toContain('Alice');
     expect(html).toContain('data-selected="true"');
   });
+
+  it('renders contiguous rowGroup headers spanning all columns and passes header presentation props', () => {
+    const { container } = render(
+      <Table
+        data={members}
+        columns={baseColumns}
+        rowKey="id"
+        headerSplit={false}
+        headerFontWeight={500}
+        minWidth={840}
+        rowGroup={{
+          getGroupKey: (row) => (row.role === 'Engineer' ? 'eng' : 'other'),
+          renderGroupHeader: (group) => (
+            <span data-testid={`group-${group.key}`}>
+              {group.key} ({group.rows.length})
+            </span>
+          ),
+        }}
+        aria-label="Grouped Table"
+      />,
+    );
+    const root = container.querySelector<HTMLElement>('.leaf-table');
+    expect(root).toHaveClass('leaf-table--no-header-split');
+    expect(root?.style.getPropertyValue('--leaf-table-header-font-weight')).toBe('500');
+    const groupRows = [...container.querySelectorAll('.leaf-table__group-row')];
+    expect(groupRows.length).toBeGreaterThanOrEqual(2);
+    expect(groupRows[0]?.querySelector('.leaf-table__group-cell')).toHaveAttribute(
+      'colspan',
+      String(baseColumns.length),
+    );
+    expect(groupRows[0]?.querySelector('.leaf-table__group-content')).toBeInTheDocument();
+  });
 });

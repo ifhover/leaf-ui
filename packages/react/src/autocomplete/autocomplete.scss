@@ -36,8 +36,11 @@
     );
     justify-content: space-between;
   }
-  .leaf-autocomplete__panel .leaf-floating__options {
-    gap: 0;
+  .leaf-autocomplete__panel .leaf-floating__options,
+  .leaf-autocomplete__panel > .leaf-floating__viewport > .leaf-scrollbar__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
   .leaf-floating.leaf-autocomplete__panel {
     @include mixins.floating-paint(auto-complete);

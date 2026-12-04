@@ -57,7 +57,7 @@ Set `direction="vertical"` for a vertical group. Plain options also support supp
 
 ### Card choices
 
-Set `variant="card"` to render choices as clickable cards, optionally with icons and descriptions.
+Set `variant="card"` to render choices as clickable cards, optionally with icons and descriptions; pass `columns` for a fixed column count or responsive breakpoint map.
 
 <ComponentExample exampleId="surfaces" preview={<RadioCards />} fileName="surfaces.tsx">
 
@@ -126,6 +126,7 @@ Manage the selected value and layout of a group of radio options.
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
 | `variant` | `'plain' \| 'card' \| 'list'` | `'plain'` | Plain choices, a card grid or a list with shared borders and dividers. |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction |
+| `columns` | `number \| Partial<Record<ChoiceBreakpoint, number>>` | — | Column count or responsive breakpoint map when variant="card". |
 | `required` | `boolean` | `false` | Require a non-empty value; compound controls validate once. |
 | `onChange` | `ChangeEventHandler<HTMLInputElement>` | — | Read event.target.value |
 | `disabled` | `boolean` | `false` | Disable interaction. |

@@ -18,6 +18,12 @@
       align-items: center;
       gap: 12px;
     }
+    &__prefix {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+    }
     &__viewport {
       position: relative;
       display: flex;
@@ -297,6 +303,9 @@
       @include mixins.line-header-divider(
         var(--leaf-component-tabs-border-color, var(--leaf-color-divider))
       );
+    }
+    &--line#{&}--undivided > &__header::before {
+      display: none;
     }
     &--line > &__header &__indicator[data-animate='true'] {
       transition:

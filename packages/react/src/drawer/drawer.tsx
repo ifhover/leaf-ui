@@ -34,8 +34,6 @@ export interface DrawerProps
   /** Embedded tabs placed below the heading, or replacing it when no title is supplied. */
   tabs?: DrawerTabsProps;
   icon?: ReactNode;
-  /** Separate the header and footer with subtle borders. */
-  divided?: boolean;
   /** Customize inner padding for the drawer or individual header/body/footer regions. */
   padding?: ContainerPadding;
   footer?: ReactNode;
@@ -271,7 +269,6 @@ function DrawerSurface({
   description,
   tabs,
   icon,
-  divided = false,
   padding,
   footer,
   extra,
@@ -407,7 +404,6 @@ function DrawerSurface({
           'leaf-drawer',
           `leaf-drawer--placement-${placement}`,
           swipeHandleVisible && 'leaf-drawer--swipeable',
-          divided && 'leaf-drawer--divided',
           hasHeading && 'leaf-drawer--headed',
           hasTabs && 'leaf-drawer--tabbed',
           closable && 'leaf-drawer--closable',

@@ -10,6 +10,7 @@ import { TableStates } from '../../../src/examples/en/table/states';
 import { TableSizing } from '../../../src/examples/en/table/sizing';
 import { TableColumns } from '../../../src/examples/en/table/columns';
 import { TableTree } from '../../../src/examples/en/table/tree';
+import { TableRowGroupDemo } from '../../../src/examples/en/table/row-group';
 import { TableEditable } from '../../../src/examples/en/table/editable';
 import { TableVirtual } from '../../../src/examples/en/table/advanced';
 import { TableServer } from '../../../src/examples/en/table/server';
@@ -116,7 +117,7 @@ Render expandable row details via `expandable.expandedRowRender`, and restrict e
 
 ### Empty, loading, and error
 
-Use `loading`, `emptyContent`, `error`, and `onRetry` to handle loading, empty, and error states. Default empty and error states render with [`Result`](./result), or you can pass custom text or a `Result` element.
+Use `loading`, `emptyContent`, `error`, and `onRetry` to handle loading, empty, and error states. Default empty and error states render with [`Result`](./result), or you can pass custom text or any React element directly.
 
 <ComponentExample exampleId="states" preview={<TableStates />} fileName="states.tsx" width="100%">
 
@@ -159,6 +160,18 @@ Records containing a `children` array automatically render as expandable nested 
 <ComponentExample exampleId="tree" preview={<TableTree />} fileName="tree.tsx" width="100%">
 
 ```tsx lineNumbers file="../../../src/examples/en/table/tree.tsx"
+
+```
+
+</ComponentExample>
+
+### Row groups
+
+Use `rowGroup` to insert sticky full-width group header rows whenever consecutive rows share a key.
+
+<ComponentExample exampleId="row-group" preview={<TableRowGroupDemo />} fileName="row-group.tsx" width="100%">
+
+```tsx lineNumbers file="../../../src/examples/en/table/row-group.tsx"
 
 ```
 
@@ -215,9 +228,12 @@ Configure data, columns, row interactions, and presentation options.
 | `rowKey` | [`TableRowKey`](#tablerowkey)`<TData>` | Required | A required string/number identity field, or a function returning a string/number identity. |
 | `size` | `'sm' \| 'md'` | `'md'` | Presentation size. |
 | `bordered` | `boolean` | `false` | Show outer border and cell grid lines. |
+| `headerSplit` | `boolean` | `true` | Show short vertical split dividers between non-bordered column headers. |
+| `headerFontWeight` | `400 \| 500 \| 600 \| 700` | 600 for md, 400 for sm | Override column header font weight. |
 | `striped` | `boolean` | `false` | Show alternating row backgrounds. |
 | `rowSelection` | [`TableRowSelection`](#tablerowselection)`<TData>` | — | Row selection options (multiple or single). |
 | `expandable` | [`TableExpandable`](#tableexpandable)`<TData>` | — | Expandable detail row and tree row options. |
+| `rowGroup` | [`TableRowGroup`](#tablerowgroup)`<TData>` | — | Group adjacent rows and render sticky full-width group header rows. |
 | `sort` | [`TableSorterState`](#tablesorterstate)` \| readonly `[`TableSorterState`](#tablesorterstate)`[] \| null` | — | Controlled sorting state. |
 | `defaultSort` | [`TableSorterState`](#tablesorterstate)` \| readonly `[`TableSorterState`](#tablesorterstate)`[] \| null` | — | Initial sorting state in uncontrolled mode. |
 | `onSortChange` | `(sorter: `[`TableSorterState`](#tablesorterstate)` \| null, sorters: `[`TableSorterState`](#tablesorterstate)`[]) => void` | — | Called when sorting changes with the primary sorter and full sorter list. |
@@ -300,6 +316,26 @@ Configure expandable detail rows and nested tree rows.
 | `onExpand` | `(expanded: boolean, record: TData) => void` | — | Called when a single row expands or collapses. |
 | `indentSize` | `number` | `16` | Indentation in pixels per tree depth level. |
 | `childrenColumnName` | `keyof TData \| (string & {})` | `'children'` | Field name holding nested tree child rows. |
+
+### TableRowGroup
+
+Configure how consecutive rows are grouped and how each group header renders.
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `getGroupKey` | `(row: TData, index: number) => string \| number \| null \| undefined` | Required | Return a group key per row (adjacent equal keys share a group), or null/undefined to leave ungrouped. |
+| `renderGroupHeader` | `(group: `[`TableRowGroupInfo`](#tablerowgroupinfo)`<TData>) => ReactNode` | Required | Render group header content given the group info. |
+
+### TableRowGroupInfo
+
+Metadata supplied to `renderGroupHeader` for each contiguous row group.
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `key` | `string` | Required | Resolved group key string. |
+| `rows` | `readonly TData[]` | Required | Top-level records in this contiguous group. |
+| `firstRow` | `TData` | Required | First record in this group. |
+| `groupIndex` | `number` | Required | Zero-based index of this group in the rendered slice. |
 
 ### TableVirtualOptions
 

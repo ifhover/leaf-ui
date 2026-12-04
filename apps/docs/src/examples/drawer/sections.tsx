@@ -11,7 +11,6 @@ export function DrawerSections() {
         open={open}
         title="编辑名称"
         description="新名称会同步应用到文档列表与分享链接。"
-        divided
         onClose={() => setOpen(false)}
         footer={
           <>

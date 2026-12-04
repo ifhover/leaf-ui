@@ -23,7 +23,7 @@ test('tables use subtle neutral headers with trailing short column dividers', as
   assert.equal(surface.background, 'var(--leaf-table-surface)');
   assert.equal(
     surface['--leaf-table-header-background'],
-    'var(--leaf-component-table-background,color-mix(in srgb,var(--leaf-table-surface),var(--leaf-color-surface-muted)))',
+    'var(--leaf-component-table-header-background,var(--leaf-component-table-background,color-mix(in srgb,var(--leaf-table-surface),var(--leaf-color-surface-muted))))',
   );
   assert.equal(surface['--leaf-table-header-color'], 'var(--leaf-table-text)');
   assert.equal(surface['border-radius'], 'var(--leaf-table-radius)var(--leaf-table-radius)0 0');
@@ -113,7 +113,14 @@ test('headers use semibold typography and sm/md size-dependent padding', async (
   const table = await compiledStyles('table/table.scss');
   assert.equal(table('.leaf-table__column-header')['font-size'], 'inherit');
   assert.equal(table('.leaf-table')['line-height'], '1.5714285714');
-  assert.equal(table('.leaf-table__column-header')['font-weight'], '600');
+  assert.equal(
+    table('.leaf-table__column-header')['font-weight'],
+    'var(--leaf-table-header-font-weight,600)',
+  );
+  assert.equal(
+    table('.leaf-table--sm .leaf-table__column-header')['font-weight'],
+    'var(--leaf-table-header-font-weight,400)',
+  );
   assert.equal(
     table('.leaf-table__column-header')['padding-block'],
     'var(--leaf-table-heading-gap)',
@@ -242,35 +249,36 @@ test('table outer cell insets and utility columns align with reading edges in bo
       'var(--leaf-component-table-padding-left,var(--leaf-table-padding-inline))',
     );
   }
+  assert.equal(root['--leaf-table-utility-padding-start'], 'var(--leaf-table-edge-start)');
   const utility = table('.leaf-table__utility');
   assert.equal(utility['text-align'], 'start');
   assert.equal(
     table('.leaf-table__selection')['--leaf-table-selection-width'],
-    'calc(var(--leaf-table-edge-start)+ 18px)',
+    'calc(var(--leaf-table-utility-padding-start)+ 18px)',
   );
   assert.equal(table('.leaf-table__selection').width, 'var(--leaf-table-selection-width)');
   assert.equal(table('.leaf-table__selection')['min-width'], 'var(--leaf-table-selection-width)');
   assert.equal(table('.leaf-table__selection-col').width, 'var(--leaf-table-selection-width)');
   assert.equal(
     table('.leaf-table--bordered .leaf-table__selection')['--leaf-table-selection-width'],
-    'calc(var(--leaf-table-edge-start)+ 18px + var(--leaf-table-border-width))',
+    'calc(var(--leaf-table-utility-padding-start)+ 18px + var(--leaf-table-border-width))',
   );
   assert.equal(
     table('.leaf-table--bordered .leaf-table__selection-col')['--leaf-table-selection-width'],
-    'calc(var(--leaf-table-edge-start)+ 18px + var(--leaf-table-border-width))',
+    'calc(var(--leaf-table-utility-padding-start)+ 18px + var(--leaf-table-border-width))',
   );
   assert.equal(
     table('.leaf-table__cell.leaf-table__selection')['padding-inline'],
-    'var(--leaf-table-edge-start)0',
+    'var(--leaf-table-utility-padding-start)0',
   );
   assert.equal(table('.leaf-table__expansion')['--leaf-table-expansion-start'], '8px');
   assert.equal(
     table('.leaf-table__expansion:first-child')['--leaf-table-expansion-start'],
-    'max(0px,calc(var(--leaf-table-edge-start)-(var(--leaf-table-expand-size)- 14px)/2))',
+    'max(0px,calc(var(--leaf-table-utility-padding-start)-(var(--leaf-table-expand-size)- 14px)/2))',
   );
   assert.equal(
     table('.leaf-table__expansion-col:first-child')['--leaf-table-expansion-start'],
-    'max(0px,calc(var(--leaf-table-edge-start)-(var(--leaf-table-expand-size)- 14px)/2))',
+    'max(0px,calc(var(--leaf-table-utility-padding-start)-(var(--leaf-table-expand-size)- 14px)/2))',
   );
   assert.equal(table('.leaf-table__expansion').width, 'var(--leaf-table-expansion-width)');
   assert.equal(table('.leaf-table__expansion')['min-width'], 'var(--leaf-table-expansion-width)');
@@ -394,7 +402,7 @@ test('compiled content components retain semantic roles independent of SCSS layo
   }
 });
 
-test('Card headings use text role and restore 0.17.3 transparent footer, layered and selected modifiers', async () => {
+test('Card headings use text role, transparent footer, and selected modifier without layered styles', async () => {
   const card = await compiledStyles('card/card.scss');
   assert.equal(
     card('.leaf-card-title')['--leaf-card-title-color'],
@@ -412,7 +420,7 @@ test('Card headings use text role and restore 0.17.3 transparent footer, layered
     card('.leaf-card--selected')['border-color'],
     'var(--leaf-component-card-border-color,var(--leaf-color-primary))',
   );
-  assert.equal(card('.leaf-card--layered').background, 'var(--leaf-card-canvas)');
+  assert.throws(() => card('.leaf-card--layered'), /missing compiled rule/u);
   assert.throws(
     () => card('.leaf-card--divided > .leaf-card__panel > .leaf-card__footer'),
     /missing compiled rule/u,
@@ -467,25 +475,24 @@ test('Cards keep independent section padding fallbacks when header-only tabs or 
   );
 });
 
-test('Modal and Drawer share embedded line tab bars while restoring divided header dividers outside mini', async () => {
+test('Modal and Drawer share embedded line tab bars without header or footer section dividers', async () => {
   const modal = await compiledStyles('modal/modal.scss');
-  assert.equal(
-    modal(
-      '.leaf-modal--divided:not(.leaf-modal--mini) > .leaf-modal__header:not(.leaf-modal__header--compact)',
-    )['border-block-end'],
-    '1px solid var(--leaf-dialog-divider)',
+  assert.throws(
+    () =>
+      modal(
+        '.leaf-modal--divided:not(.leaf-modal--mini) > .leaf-modal__header:not(.leaf-modal__header--compact)',
+      ),
+    /missing compiled rule/u,
+  );
+  assert.throws(
+    () => modal('.leaf-modal--tabbed > .leaf-modal__header:not(.leaf-modal__header--compact)'),
+    /missing compiled rule/u,
   );
   assert.equal(
-    modal('.leaf-modal--tabbed > .leaf-modal__header:not(.leaf-modal__header--compact)')[
-      'border-block-end'
-    ],
-    '0px',
-  );
-  assert.equal(
     modal(
-      '.leaf-modal--tabbed.leaf-modal--divided:not(.leaf-modal--mini) > .leaf-modal__header:not(.leaf-modal__header--compact)',
-    )['border-block-end'],
-    '0px',
+      '.leaf-modal--tabbed:not([data-header-padding]) > .leaf-modal__header:not(.leaf-modal__header--compact)',
+    )['padding-block-end'],
+    'var(--leaf-spacing-xs)',
   );
   assert.equal(
     modal('.leaf-dialog-tabs.leaf-tabs--line > .leaf-tabs__header::before')[
@@ -501,17 +508,22 @@ test('Modal and Drawer share embedded line tab bars while restoring divided head
   );
 
   const drawer = await compiledStyles('drawer/drawer.scss');
-  assert.equal(
-    drawer(
-      '.leaf-drawer--divided:not(.leaf-drawer--mini) > .leaf-drawer__header:not(.leaf-drawer__header--compact)',
-    )['border-block-end'],
-    '1px solid var(--leaf-dialog-divider)',
+  assert.throws(
+    () =>
+      drawer(
+        '.leaf-drawer--divided:not(.leaf-drawer--mini) > .leaf-drawer__header:not(.leaf-drawer__header--compact)',
+      ),
+    /missing compiled rule/u,
+  );
+  assert.throws(
+    () => drawer('.leaf-drawer--tabbed > .leaf-drawer__header:not(.leaf-drawer__header--compact)'),
+    /missing compiled rule/u,
   );
   assert.equal(
-    drawer('.leaf-drawer--tabbed > .leaf-drawer__header:not(.leaf-drawer__header--compact)')[
-      'border-block-end'
-    ],
-    '0px',
+    drawer(
+      '.leaf-drawer--tabbed:not([data-header-padding]) > .leaf-drawer__header:not(.leaf-drawer__header--compact)',
+    )['padding-block-end'],
+    'var(--leaf-spacing-xs)',
   );
   assert.equal(
     drawer('.leaf-dialog-tabs.leaf-tabs--line > .leaf-tabs__header::before')[

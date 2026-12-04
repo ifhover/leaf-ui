@@ -158,4 +158,27 @@ describe('Tabs', () => {
     );
     expect(root).toHaveClass('leaf-tabs--card');
   });
+
+  it('supports divided=false and prefix slot inside header without breaking tablist navigation', () => {
+    render(
+      <Tabs
+        type="line"
+        divided={false}
+        prefix={<span data-testid="tabs-prefix">Section</span>}
+        aria-label="Views"
+        items={[
+          { key: 'a', label: 'A' },
+          { key: 'b', label: 'B' },
+        ]}
+      />,
+    );
+    const root = screen.getByRole('tablist').closest('.leaf-tabs');
+    expect(root).toHaveClass('leaf-tabs--undivided');
+    const header = root?.querySelector('.leaf-tabs__header');
+    const prefix = header?.querySelector('.leaf-tabs__prefix');
+    const viewport = header?.querySelector('.leaf-tabs__viewport');
+    expect(prefix).toHaveTextContent('Section');
+    expect(header?.firstElementChild).toBe(prefix);
+    expect(prefix?.nextElementSibling).toBe(viewport);
+  });
 });

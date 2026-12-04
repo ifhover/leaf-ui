@@ -7,6 +7,30 @@ footer: false
 
 记录每个 npm 版本的新增功能、体验改进与问题修复。
 
+## 0.24.0 - 2026-12-04
+
+### 新增功能
+
+- **Table 行分组与列头展示配置**：新增 `rowGroup`（`TableRowGroup` / `TableRowGroupInfo`）按相邻行分组渲染横跨整表宽度的吸顶分组标题行；新增 `headerSplit`（控制非全边框模式下表头短竖分隔线）、`headerFontWeight`（覆盖表头字重，`md` 默认 `600`、`sm` 默认不加粗 `400`）；支持通过 `--leaf-component-table-header-background` / `ConfigProvider` `components.Table.headerBackground` 自定义表头背景，并在固定列总宽超出视口回退时输出开发期警告。
+- **Tabs、Menu 与 Layout 扩展**：`Tabs`（及 `CardTabsProps`）新增 `divided`（控制线形标签栏底线，默认 `true`）与前置 `prefix` 插槽；`Menu` 新增 `embedded` 嵌入模式；`Layout.Sider` 新增 `header` 与 `footer` 插槽。
+- **Badge 独立展示与选择卡片列数**：`BadgeProps.children` 改为可选，省略时直接在当前文档流内联渲染胶囊或圆点；`RadioGroup` 与 `CheckboxGroup` 的卡片外观（`variant="card"`）新增 `columns` 列数与响应式断点配置。
+- **Select 本地搜索排序与命中高亮**：默认本地筛选（`filterOption === true`）保持全局子串匹配并将前缀匹配项优先排序（保留分组结构与组内顺序），自动以主色高亮字符串、数字及简单 JSX `label` 中的命中子串，并向 `optionRender` 第二个参数透传 `{ query, highlight }` 上下文。
+- **组件主题变量扩展**：`LeafComponentTokens` 新增 `mutedColor`、`indicatorColor`、`indicatorBackground`、`indicatorShadow`。
+
+### 改进与修复
+
+- **DatePicker 输入图标与日历格布局**：日期/时间输入图标调整为前置纯展示图标并保持清除按钮贴合尾部；日历日期格统一为 `1:1` 正方形（`aspect-ratio: 1`），月/季/年粗粒度格收窄居中对齐。
+- **浮层候选项间距与菜单行高调整**：`Select`（含虚拟列表）、`Dropdown`、`AutoComplete`、`Mentions` 与非树线模式 `TreeSelect` 候选项统一增加 `2px` 间隙；`Menu` 内联二级及更深子菜单、折叠浮动子菜单行最小高度提升至 `var(--leaf-control-height)`（默认 `32px`），`neutral` 外观未选中文字混色基准改为 `transparent` 以适配自定义或透明背景。
+- **Table 滚动边界、工具列内边距与状态内容**：未传入 `maxHeight` 时默认仅开启横向滚动并收紧末行固定列阴影底边偏移，消除无高度限制时的纵向微滚动；选择列与独立展开列起始内边距改由独立变量 `--leaf-table-utility-padding-start`（默认承接 `--leaf-table-edge-start`）控制；`Table.Empty` / `Table.Error` 直接透传任意有效 `ReactElement` 而不再强行包裹在 `Result` 标题中。
+- **浮层几何隔离与按钮悬停背景**：`FloatingPanel`（含 `Tooltip`、`Popover`、`Tour`）过滤外层容器私有变量并重置浮层表面几何；修复描边 `Button` 悬停背景变量以稳定保持内容表面色。
+
+### 破坏性变更与迁移说明
+
+- **移除 `Modal` / `Drawer` / `Confirm` 分区分隔线及默认底部浅灰底**：移除 `ModalProps.divided`、`DrawerProps.divided`、`Confirm` 内置底部横线及 `.leaf-modal--divided` / `.leaf-drawer--divided`，弹窗与抽屉统一通过容器留白组织层次（内嵌 `tabs` 顶部线形标签栏底线保持不变）；`Modal` 与 `Confirm` 页脚默认背景改为 `transparent`（如需浅灰底请通过 `ConfigProvider` 的 `components.Modal.footerBackground` / `components.Confirm.footerBackground` 显式配置），并在透明页脚上方补充隔离间距及无标题可关闭正文的右上角关闭按钮避让。
+- **移除 `Card` 分层外观变体**：移除 `CardProps.variant`（`'default' | 'layered'`）与 `.leaf-card--layered` 样式，保留单一默认外观；请直接使用默认 `Card`。
+- **`ScopedPortal` 局部变量隔离**：`ScopedPortal`（`Modal` / `Drawer`）不再从非 `ConfigProvider` 外层容器收集局部 `--leaf-component-*` 与组件内部私有变量（如 `--leaf-card-*`、`--leaf-tabs-*`），仅继承全局主题 token 与最近 `ConfigProvider` 的作用域配置；若曾依赖非 `ConfigProvider` 父容器局部变量穿透至弹窗内部，请改用 `ConfigProvider` 或直接传给弹窗自身。
+- **组件默认外观与行为调整**：`Table` `size="sm"` 列头默认改为 `400` 不加粗（`md` 保持 `600`，需旧字重请显式传入 `headerFontWeight={600}`）；`Badge` 省略 `children` 时以独立内联模式渲染（显式传 `false` 仍不渲染）；浮层候选项默认保留 `2px` 间隙（如需紧凑排布可通过对应浮层 gap 变量覆盖）。
+
 ## 0.23.1 - 2026-12-01
 
 ### 改进与修复

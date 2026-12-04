@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { CSSProperties } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { testThemes } from '../../tests/fixtures/theme-data';
 import { ConfigProvider } from '../config-provider/config-provider';
@@ -111,5 +112,48 @@ describe('portal theme resets', () => {
     await userEvent.click(screen.getByRole('combobox', { name: 'Light select' }));
     const popup = screen.getByRole('listbox').closest<HTMLElement>('[data-leaf-popup]');
     expect(popup).toHaveAttribute('data-leaf-theme', 'light');
+  });
+
+  it('blocks non-provider container component and private variable overrides from leaking into ScopedPortal', async () => {
+    render(
+      <ConfigProvider
+        theme={{
+          components: {
+            Tabs: { fontSize: 15, indicatorColor: '#112233' },
+          },
+        }}
+      >
+        <div
+          style={
+            {
+              '--leaf-component-tabs-font-size': '20px',
+              '--leaf-component-tabs-border-color': 'transparent',
+              '--leaf-card-padding': '0px',
+              '--leaf-tabs-item-padding': '24px',
+            } as CSSProperties
+          }
+        >
+          <ScopedPortal>
+            <span>Portal isolation target</span>
+          </ScopedPortal>
+          <Select aria-label="Isolated select" options={[{ value: 'a', label: 'A' }]} />
+        </div>
+      </ConfigProvider>,
+    );
+
+    const scope = screen
+      .getByText('Portal isolation target')
+      .closest<HTMLElement>('.leaf-portal-scope');
+    if (!scope) throw new Error('Portal scope missing');
+    expect(scope.style.getPropertyValue('--leaf-component-tabs-font-size')).toBe('15px');
+    expect(scope.style.getPropertyValue('--leaf-component-tabs-indicator-color')).toBe('#112233');
+    expect(scope.style.getPropertyValue('--leaf-component-tabs-border-color')).toBe('');
+    expect(scope.style.getPropertyValue('--leaf-card-padding')).toBe('');
+    expect(scope.style.getPropertyValue('--leaf-tabs-item-padding')).toBe('');
+
+    await userEvent.click(screen.getByRole('combobox', { name: 'Isolated select' }));
+    const popup = screen.getByRole('listbox').closest<HTMLElement>('[data-leaf-popup]');
+    expect(popup?.style.getPropertyValue('--leaf-card-padding')).toBe('');
+    expect(popup?.style.getPropertyValue('--leaf-tabs-item-padding')).toBe('');
   });
 });

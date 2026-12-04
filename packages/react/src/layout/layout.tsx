@@ -30,6 +30,8 @@ export interface LayoutSiderProps extends HTMLAttributes<HTMLElement> {
   breakpoint?: number;
   onCollapse?: (collapsed: boolean) => void;
   trigger?: ReactNode;
+  header?: ReactNode;
+  footer?: ReactNode;
 }
 export const LayoutSider = forwardRef<HTMLElement, LayoutSiderProps>(function LayoutSider(
   rawProps: LayoutSiderProps,
@@ -44,6 +46,8 @@ export const LayoutSider = forwardRef<HTMLElement, LayoutSiderProps>(function La
     breakpoint,
     onCollapse,
     trigger,
+    header,
+    footer,
     className,
     children,
     style,
@@ -79,9 +83,11 @@ export const LayoutSider = forwardRef<HTMLElement, LayoutSiderProps>(function La
       data-collapsed={folded || undefined}
       style={{ width: folded ? collapsedWidth : width, ...style }}
     >
+      {header != null && <div className="leaf-layout__sider-header">{header}</div>}
       <ScrollbarControl className="leaf-layout__sider-content" role="presentation" tabIndex={-1}>
         {children}
       </ScrollbarControl>
+      {footer != null && <div className="leaf-layout__sider-footer">{footer}</div>}
       {collapsible && !narrow && (
         <ButtonControl
           variant="text"

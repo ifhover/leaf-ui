@@ -39,6 +39,8 @@ export interface ModalBaseProps extends ModalProps {
   closeOnConfirm?: boolean;
   /** 仅供内部确认服务在异步 onConfirm 失败后关闭当前框并弹出失败提示。 */
   onConfirmError?: (reason: unknown) => void;
+  /** 区分 Modal 与 Confirm 的主题组件键，保持分区背景覆盖一致。 */
+  themeKey?: 'Modal' | 'Confirm';
   /** 由公开 Modal 注入内嵌标签页布局，避免 Confirm 与 ConfigProvider 静态依赖 Tabs。 */
   renderTabsLayout?: ComponentType<ModalTabsRenderProps>;
 }
@@ -85,7 +87,6 @@ function ModalSurface({
   icon,
   size = 'md',
   danger = false,
-  divided = true,
   padding,
   footer,
   confirmText,
@@ -109,6 +110,7 @@ function ModalSurface({
   container: _container,
   closeOnConfirm = false,
   onConfirmError,
+  themeKey = 'Modal',
   renderTabsLayout: RenderTabsLayout,
   children,
   className,
@@ -234,9 +236,14 @@ function ModalSurface({
   const paddingStyle = resolvePaddingVars('modal', padding);
   const paddingFlags = resolveDialogPaddingFlags(padding);
   const modalTheme = theme.components?.Modal;
+  const confirmTheme = themeKey === 'Confirm' ? theme.components?.Confirm : undefined;
   const surfaceFlags = {
-    ...(modalTheme?.headerBackground !== undefined ? { 'data-header-surface': '' } : {}),
-    ...(modalTheme?.footerBackground !== undefined ? { 'data-footer-surface': '' } : {}),
+    ...((confirmTheme?.headerBackground ?? modalTheme?.headerBackground) !== undefined
+      ? { 'data-header-surface': '' }
+      : {}),
+    ...((confirmTheme?.footerBackground ?? modalTheme?.footerBackground) !== undefined
+      ? { 'data-footer-surface': '' }
+      : {}),
   };
   const closeButton = closable ? (
     <button
@@ -290,7 +297,6 @@ function ModalSurface({
           'leaf-modal',
           size === 'mini' && 'leaf-modal--mini',
           danger && 'leaf-modal--danger',
-          divided && 'leaf-modal--divided',
           hasHeading && 'leaf-modal--headed',
           hasTabs && 'leaf-modal--tabbed',
           closable && 'leaf-modal--closable',

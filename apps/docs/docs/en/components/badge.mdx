@@ -14,7 +14,7 @@ Show counts or unread notifications.
 
 ## Basic usage
 
-Set a count with `count` and pass `children` to attach the badge to content.
+Set a count with `count` and pass `children` to attach the badge to content; omit `children` to render standalone inline, or pass `false` to hide it.
 
 <ComponentExample exampleId="basic" preview={<BadgeBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -70,7 +70,7 @@ Configuration for badge counts, dot indicators and attachment placement.
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `children` | `ReactNode` | Required | Content the indicator attaches to; no badge renders without content |
+| `children` | `ReactNode` | Required | Content the badge attaches to; renders standalone inline when omitted, or pass false to hide. |
 | `count` | `number \| string` | — | Badge content |
 | `max` | `number` | `99` | Display max+ above this count |
 | `showZero` | `boolean` | `false` | Show a zero count |

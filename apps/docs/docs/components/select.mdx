@@ -66,7 +66,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 ### 搜索
 
-`showSearch` 开启本地筛选。`label` 是 React 节点时，使用 `searchLabel` 提供搜索文字；远程筛选可设置 `filterOption={false}`，再通过 `onSearch` 更新选项。
+`showSearch` 开启本地筛选。默认按子串匹配（自动读取字符串、数字及简单 JSX `label` 文本，可通过 `searchLabel` 覆盖），命中项会将前缀匹配优先排在前面并高亮匹配词；自定义 `filterOption` 或远程筛选 `filterOption={false}` 保持传入顺序，再通过 `onSearch` 更新选项。
 
 <ComponentExample exampleId="search" preview={<SelectSearch />} fileName="search.tsx">
 
@@ -156,7 +156,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 ### 自定义选项内容
 
-使用 `optionRender` 补充选项内容，选中值仍使用 `label`。
+使用 `optionRender` 补充选项内容，选中值仍使用 `label`；第二个参数提供 `{ query, highlight }` 方便在自定义结构中高亮匹配文本。
 
 <ComponentExample exampleId="rich-options" preview={<SelectRichOptions />} fileName="rich-options.tsx">
 
@@ -230,7 +230,7 @@ Select 的组件参数。
 | `allowCreate` | `boolean` | `false` | 允许选择新建项；查询文字与已有 value 或搜索文字完全相同时不出现新建项，同时启用搜索。 |
 | `onCreate` | `(option: `[`SelectOption`](#selectoption)`) => void` | — | 选择新建项后返回该选项；组件内部保留它，需要持久保存时由应用更新 options。 |
 | `labelRender` | `(option: `[`SelectOption`](#selectoption)`) => ReactNode` | — | 自定义选中值的展示。 |
-| `optionRender` | `(option: `[`SelectOption`](#selectoption)`) => ReactNode` | — | 自定义选项内容 |
+| `optionRender` | `(option: `[`SelectOption`](#selectoption)`, context: `[`SelectOptionRenderContext`](#selectoptionrendercontext)`) => ReactNode` | — | 自定义选项内容；第二个参数提供当前搜索词与高亮辅助函数。 |
 | `tagRender` | `(option: `[`SelectOption`](#selectoption)`, remove: () => void) => ReactNode` | — | 自定义选中标签；通过 remove 请求移除。 |
 | `open` | `boolean` | — | 控制面板是否展开。 |
 | `defaultOpen` | `boolean` | `false` | 面板初始展开状态。 |
@@ -271,3 +271,12 @@ Select 的组件参数。
 | --- | --- | --- | --- |
 | `label` | `ReactNode` | 必填 | 展示文字或内容。 |
 | `options` | `readonly `[`SelectOption`](#selectoption)`[]` | 必填 | 可供选择的选项。 |
+
+### SelectOptionRenderContext
+
+`optionRender` 的第二个上下文参数，用于复用当前搜索查询与匹配高亮能力。
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `query` | `string` | 必填 | 当前搜索输入词（未开启或未输入搜索时为空字符串）。 |
+| `highlight` | `(node: ReactNode) => ReactNode` | 必填 | 高亮字符串或简单 JSX 节点中命中当前搜索词的文本片段。 |

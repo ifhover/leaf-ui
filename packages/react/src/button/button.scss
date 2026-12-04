@@ -163,6 +163,7 @@
         --leaf-component-button-color,
         var(--leaf-color-primary-hover)
       );
+      --leaf-button-hover-background: var(--leaf-button-base-background);
       --leaf-button-hover-border: var(
         --leaf-component-button-border-color,
         var(--leaf-frame-border-color, var(--leaf-color-primary-hover))

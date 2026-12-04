@@ -129,12 +129,30 @@ export interface TableVirtualOptions {
   overscan?: number;
 }
 
+export interface TableRowGroupInfo<TData = Record<string, unknown>> {
+  key: string;
+  rows: readonly TData[];
+  firstRow: TData;
+  groupIndex: number;
+}
+
+export interface TableRowGroup<TData = Record<string, unknown>> {
+  /** 根据行数据返回分组键（相邻相同键归为同一视觉分组）；返回 null/undefined 表示不分组。 */
+  getGroupKey: (row: TData, index: number) => string | number | null | undefined;
+  /** 渲染整行横跨表宽的分组标题内容。 */
+  renderGroupHeader: (group: TableRowGroupInfo<TData>) => ReactNode;
+}
+
 /** 与业务行类型无关的共享展示参数，供 ConfigProvider components.Table 区域默认配置使用。 */
 export interface TablePresentationProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> {
   size?: 'sm' | 'md';
   /** 开启外框与全单元格网格线，同时隐藏表头短竖分隔线。 */
   bordered?: boolean;
+  /** 是否在非全边框模式下显示表头列间短竖分隔线，默认 true。 */
+  headerSplit?: boolean;
+  /** 表头字重（md 默认 600，sm 默认 400）。 */
+  headerFontWeight?: 400 | 500 | 600 | 700;
   /** 开启斑马条纹交替背景并隐藏行间横向分割线。 */
   striped?: boolean;
   /** 表格视口最大高度，表头始终固定并在内部滚动。 */

@@ -7,6 +7,30 @@ footer: false
 
 Features, improvements and fixes included in each npm release.
 
+## 0.24.0 - 2026-12-04
+
+### Features
+
+- **`Table` row groups and header presentation props**: Added `rowGroup` (`TableRowGroup` / `TableRowGroupInfo`) to render sticky full-width group header rows across contiguous matching records; added `headerSplit` (toggling short vertical header dividers in non-bordered tables) and `headerFontWeight` (overriding column header weight; `md` defaults to `600` and `sm` defaults to `400`); added `--leaf-component-table-header-background` / `ConfigProvider` `components.Table.headerBackground` support and a development warning when total pinned column width exceeds the viewport.
+- **`Tabs`, `Menu`, and `Layout` extensions**: Added `divided` (controlling the line tab bar bottom divider, default `true`) and leading `prefix` slot to `Tabs` (and `CardTabsProps`); added `embedded` mode to `Menu`; added `header` and `footer` slots to `Layout.Sider`.
+- **Standalone `Badge` and choice card columns**: Made `BadgeProps.children` optional so omitting it renders an inline standalone pill or dot in document flow; added `columns` (count or responsive breakpoint map) to `RadioGroup` and `CheckboxGroup` when `variant="card"`.
+- **`Select` prefix ranking and query highlighting**: Default local search (`filterOption === true`) preserves global substring matching while ranking prefix (`startsWith`) matches ahead of non-prefix matches within each group, highlights matched substrings in string, number, and simple JSX labels with primary color, and passes `{ query, highlight }` as the second argument to `optionRender`.
+- **Additional component theme tokens**: Added `mutedColor`, `indicatorColor`, `indicatorBackground`, and `indicatorShadow` to `LeafComponentTokens`.
+
+### Improvements and fixes
+
+- **`DatePicker` icon placement and calendar cell geometry**: Moved the calendar/clock icon to a static leading indicator while keeping the clear button anchored at the trailing edge; unified calendar day cells to `1:1` squares (`aspect-ratio: 1`) with narrower centered cells for month, quarter, and year pickers.
+- **Floating option gaps and `Menu` submenu sizing**: Standardized a `2px` gap between candidate options in `Select` (including virtual lists), `Dropdown`, `AutoComplete`, `Mentions`, and non-line `TreeSelect` popups; raised the minimum row height for nested inline and collapsed floating `Menu` submenus to `var(--leaf-control-height)` (`32px` default) and changed `neutral` unselected text mixing from surface to `transparent` for custom/transparent menu backgrounds.
+- **`Table` scroll bounds, utility padding, and state content**: Restricted `Scrollbar` to horizontal-only scrolling (`orientation="horizontal"`) and tightened bottom pinned shadow offsets when `maxHeight` is omitted to avoid vertical micro-scrolls; decoupled selection and leading expand column start padding via `--leaf-table-utility-padding-start` (defaulting to `--leaf-table-edge-start`); rendered arbitrary valid `ReactElement` values passed to `Table.Empty` / `Table.Error` directly without wrapping them inside `Result`.
+- **Floating geometry isolation and outline button hover**: Filtered container-private variables and reset popup surface geometry in `FloatingPanel` (`Tooltip`, `Popover`, and `Tour`); fixed the outline `Button` hover background variable so it stays on the content surface.
+
+### Breaking changes and migration
+
+- **Removed `Modal` / `Drawer` / `Confirm` section dividers and default tinted footers**: Removed `ModalProps.divided`, `DrawerProps.divided`, built-in `Confirm` footer rules, and `.leaf-modal--divided` / `.leaf-drawer--divided` in favor of spacing-based section separation (top `line` tab dividers in `tabs` mode remain); changed default `Modal` and `Confirm` footer backgrounds to `transparent` (configure `ConfigProvider` `components.Modal.footerBackground` / `components.Confirm.footerBackground` explicitly if a tinted footer is needed), and added spacing above transparent footers plus close-button clearance on titleless closable bodies.
+- **Removed `Card` layered variant**: Removed `CardProps.variant` (`'default' | 'layered'`) and `.leaf-card--layered`, retaining the single default presentation.
+- **`ScopedPortal` variable isolation**: `ScopedPortal` (`Modal` / `Drawer`) no longer collects local `--leaf-component-*` or container-private variables (such as `--leaf-card-*` or `--leaf-tabs-*`) from non-`ConfigProvider` ancestors, inheriting only global tokens and the nearest `ConfigProvider` scope; move any ancestor CSS overrides onto `ConfigProvider` or the dialog itself.
+- **Default appearance and behavior updates**: `Table` `size="sm"` column headers now default to `400` weight (`md` stays `600`; pass `headerFontWeight={600}` to preserve the previous weight); `Badge` renders inline when `children` is omitted (passing `false` still hides it); floating option lists now include a `2px` gap by default (override the popup gap CSS variable for compact spacing).
+
 ## 0.23.1 - 2026-12-01
 
 ### Improvements and fixes

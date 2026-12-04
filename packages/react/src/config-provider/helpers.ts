@@ -4,6 +4,7 @@ import { useLeafConfig } from './context';
 export function useSystemAppearance(initial: 'light' | 'dark' = 'light') {
   const [appearance, setAppearance] = useState(initial);
   useEffect(() => {
+    if (typeof matchMedia !== 'function') return;
     const media = matchMedia('(prefers-color-scheme: dark)');
     const update = () => setAppearance(media.matches ? 'dark' : 'light');
     update();
@@ -31,10 +32,12 @@ export function colorContrast(foreground: string, background: string, canvas = '
 }
 export function useBreakpoint(
   initial: Partial<Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', boolean>> = {},
+  enabled = true,
 ) {
   const { theme } = useLeafConfig();
   const [matches, setMatches] = useState(initial);
   useEffect(() => {
+    if (!enabled || typeof matchMedia !== 'function') return;
     const sizes = { xs: 0, sm: 576, md: 768, lg: 992, xl: 1200, ...theme.breakpoints };
     const queries = Object.entries(sizes).map(
       ([key, width]) => [key, matchMedia(`(min-width: ${width}px)`)] as const,
@@ -46,6 +49,6 @@ export function useBreakpoint(
     return () => {
       for (const [, query] of queries) query.removeEventListener('change', update);
     };
-  }, [theme.breakpoints]);
+  }, [enabled, theme.breakpoints]);
   return matches;
 }

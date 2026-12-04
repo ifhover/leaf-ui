@@ -30,6 +30,7 @@ export function SelectVirtualList({
     count: rows.length,
     getScrollElement: () => panelRef.current,
     estimateSize: () => Math.max(24, optionHeight),
+    gap: 2,
     overscan: 5,
     getItemKey: (index) => rows[index]?.key ?? index,
     enabled,

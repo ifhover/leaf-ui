@@ -1,6 +1,7 @@
 import { type FieldsetHTMLAttributes, type ReactNode, useId, useRef } from 'react';
 import { useComponentProps } from '../config-provider/component-defaults';
 import { FieldScope, useFormField } from '../form/form';
+import { type ChoiceColumns, useChoiceColumns } from '../shared/choice-columns';
 import { classes } from '../shared/classes';
 import { FormValue, useFieldValue } from '../shared/field';
 import type { ControlSize } from '../shared/types';
@@ -24,6 +25,8 @@ export interface CheckboxGroupProps
   variant?: 'plain' | 'card' | 'list';
   required?: boolean;
   direction?: 'horizontal' | 'vertical';
+  /** Number of columns in card layout, or responsive breakpoint map. */
+  columns?: ChoiceColumns;
 }
 export function CheckboxGroup(rawProps: CheckboxGroupProps) {
   const {
@@ -35,11 +38,13 @@ export function CheckboxGroup(rawProps: CheckboxGroupProps) {
     size,
     variant = 'plain',
     direction = 'horizontal',
+    columns,
     name,
     form,
     required,
     disabled: disabledProp,
     className,
+    style,
     ...props
   } = useComponentProps('CheckboxGroup', rawProps);
   const field = useFormField();
@@ -47,12 +52,15 @@ export function CheckboxGroup(rawProps: CheckboxGroupProps) {
   const disabled = disabledProp || field?.disabled;
   const trigger = useRef<HTMLInputElement>(null);
   const [current, setCurrent] = useFieldValue(value, defaultValue, trigger, form);
+  const { resolvedColumns, styleVars } = useChoiceColumns(columns);
   const items: CheckboxOption[] = options.map((option) =>
     typeof option === 'string' ? { value: option, label: option } : option,
   );
   return (
     <fieldset
       {...props}
+      style={styleVars ? { ...styleVars, ...style } : style}
+      data-columns={resolvedColumns}
       disabled={disabled}
       className={classes(
         'leaf-checkbox-group',

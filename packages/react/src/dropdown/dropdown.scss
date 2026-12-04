@@ -19,7 +19,12 @@
       width: max-content;
     }
     flex-direction: column;
-    gap: var(--leaf-component-dropdown-gap, 0px);
+    gap: var(--leaf-component-dropdown-gap, 2px);
+    > .leaf-floating__viewport > .leaf-scrollbar__content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--leaf-component-dropdown-gap, 2px);
+    }
     // Resolve sizes inside the portal snapshot, independently of the trigger Button.
     @each $size, $suffix, $option-height,
       $option-padding

@@ -26,7 +26,7 @@ Snapshot: 0.9.0 development sources, generated from a static source scan. The ch
 | Legal color-mix exceptions | 5 | 5 |
 | Reviewed derived-token exceptions | 5 | 5 |
 | Reviewed color-scale step exceptions | 0 | 0 |
-| Reviewed field-structure exceptions | 16 | 25 |
+| Reviewed field-structure exceptions | 16 | 24 |
 
 Registered undefined-token risk occurrences: 0.
 
@@ -82,7 +82,7 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 
 | Token | Component files | Shared/infrastructure files | Occurrences |
 | --- | ---: | ---: | ---: |
-| `--leaf-color-border` | 28 | 4 | 62 |
+| `--leaf-color-border` | 28 | 4 | 61 |
 | `--leaf-color-border-hover` | 7 | 2 | 11 |
 | `--leaf-color-danger` | 7 | 1 | 10 |
 | `--leaf-color-danger-active` | 0 | 0 | 0 |
@@ -90,7 +90,7 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 | `--leaf-color-danger-ink` | 7 | 1 | 12 |
 | `--leaf-color-danger-soft` | 0 | 1 | 2 |
 | `--leaf-color-danger-soft-hover` | 0 | 1 | 1 |
-| `--leaf-color-divider` | 18 | 6 | 35 |
+| `--leaf-color-divider` | 17 | 6 | 34 |
 | `--leaf-color-info` | 2 | 0 | 2 |
 | `--leaf-color-info-ink` | 0 | 1 | 1 |
 | `--leaf-color-info-soft` | 0 | 1 | 1 |
@@ -101,8 +101,8 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 | `--leaf-color-on-primary` | 9 | 1 | 13 |
 | `--leaf-color-on-success` | 1 | 1 | 2 |
 | `--leaf-color-on-warning` | 1 | 1 | 2 |
-| `--leaf-color-option-hover` | 8 | 2 | 20 |
-| `--leaf-color-primary` | 22 | 3 | 64 |
+| `--leaf-color-option-hover` | 8 | 2 | 19 |
+| `--leaf-color-primary` | 23 | 3 | 64 |
 | `--leaf-color-primary-active` | 4 | 0 | 6 |
 | `--leaf-color-primary-alpha-20` | 0 | 1 | 1 |
 | `--leaf-color-primary-alpha-4` | 1 | 0 | 1 |
@@ -116,13 +116,13 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 | `--leaf-color-success-ink` | 0 | 1 | 1 |
 | `--leaf-color-success-soft` | 0 | 1 | 1 |
 | `--leaf-color-success-soft-hover` | 0 | 0 | 0 |
-| `--leaf-color-surface` | 33 | 5 | 62 |
+| `--leaf-color-surface` | 33 | 5 | 59 |
 | `--leaf-color-surface-alpha-55` | 1 | 0 | 1 |
 | `--leaf-color-surface-alpha-90` | 1 | 0 | 1 |
-| `--leaf-color-surface-muted` | 24 | 4 | 47 |
-| `--leaf-color-surface-raised` | 5 | 2 | 7 |
-| `--leaf-color-text` | 52 | 4 | 112 |
-| `--leaf-color-text-muted` | 46 | 6 | 106 |
+| `--leaf-color-surface-muted` | 23 | 4 | 46 |
+| `--leaf-color-surface-raised` | 6 | 2 | 8 |
+| `--leaf-color-text` | 52 | 4 | 111 |
+| `--leaf-color-text-muted` | 46 | 6 | 105 |
 | `--leaf-color-text-subtle` | 13 | 1 | 18 |
 | `--leaf-color-text-subtle-alpha-9` | 1 | 0 | 1 |
 | `--leaf-color-warning` | 2 | 1 | 3 |
@@ -206,7 +206,7 @@ These entries are controlled exceptions, not compliance claims. Their exact expr
 
 ### `datepicker/datepicker.scss`
 - fieldFamilyBorders: `border-color:var(--leaf-color-border)` x1 - Calendar day geometry/disabled day boundary or inner action reset; not the outer date field.
-- fieldFamilyBorders: `border:0` x3 - Native inner control/action border reset or moving-highlight transparency; the outer field is painted by the shared field recipe.
+- fieldFamilyBorders: `border:0` x2 - Native inner control/action border reset or moving-highlight transparency; the outer field is painted by the shared field recipe.
 - fieldFamilyBorders: `border:1px solid transparent` x1 - Calendar day geometry/disabled day boundary or inner action reset; not the outer date field.
 
 ### `filelist/filelist.scss`

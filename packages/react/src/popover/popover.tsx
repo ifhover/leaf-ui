@@ -171,6 +171,7 @@ export function PopoverControl({
         },
       })}
       <FloatingPanel
+        resetSurfaceGeometry
         open={open}
         render={popupRender}
         container={getPopupContainer}

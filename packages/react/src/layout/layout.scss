@@ -44,9 +44,19 @@
       padding: 0;
       overflow: hidden;
     }
+    &__sider-header {
+      flex: none;
+      min-width: 0;
+      margin-bottom: var(--leaf-spacing-sm);
+    }
     &__sider-content {
       flex: 1;
       min-height: 0;
+    }
+    &__sider-footer {
+      flex: none;
+      min-width: 0;
+      margin-top: var(--leaf-spacing-sm);
     }
     &__sider[data-collapsed] > .leaf-button {
       width: 100%;

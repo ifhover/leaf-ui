@@ -459,4 +459,32 @@ describe('Menu popup navigation', () => {
     expect(popupDesign).toHaveClass('custom-design');
     expect(popupDesign.closest('[data-custom-link="design"]')).not.toBeNull();
   });
+
+  it('supports embedded mode, custom menu background, and opaque collapsed popups on transparent menus', async () => {
+    const { container } = render(
+      <ConfigProvider theme={{ components: { Menu: { background: 'transparent' } } }}>
+        <Menu
+          embedded
+          collapsed
+          items={[
+            {
+              key: 'resources',
+              label: 'Resources',
+              children: [{ key: 'design', label: 'Design' }],
+            },
+          ]}
+        />
+      </ConfigProvider>,
+    );
+    const nav = container.querySelector('.leaf-menu');
+    expect(nav).toHaveClass('leaf-menu--embedded', 'leaf-menu--collapsed');
+    expect(nav).toHaveAttribute('data-custom-background', 'true');
+
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Resources' }));
+    const popup = document.body.querySelector<HTMLElement>('.leaf-menu__popup');
+    expect(popup).not.toBeNull();
+    expect(popup?.style.getPropertyValue('--leaf-component-menu-background')).toBe(
+      'var(--leaf-color-surface-raised)',
+    );
+  });
 });

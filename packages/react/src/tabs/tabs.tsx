@@ -30,7 +30,7 @@ export interface TabItem {
   icon?: ReactNode;
   closable?: boolean;
 }
-export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'prefix'> {
   items: readonly TabItem[];
   activeKey?: string;
   defaultActiveKey?: string;
@@ -40,8 +40,11 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChang
   size?: ControlSize;
   /** Fill the available width with equally sized tabs. */
   block?: boolean;
+  /** Show the bottom hairline divider on line tabs. */
+  divided?: boolean;
   activationMode?: 'automatic' | 'manual';
   destroyInactive?: boolean;
+  prefix?: ReactNode;
   extra?: ReactNode;
   onClose?: (key: string, event: MouseEvent<HTMLButtonElement>) => void;
   onAdd?: () => void;
@@ -69,8 +72,10 @@ export function useTabsParts({
   placement = 'top',
   size = 'md',
   block = false,
+  divided = true,
   activationMode = 'automatic',
   destroyInactive = false,
+  prefix,
   extra,
   onClose,
   onAdd,
@@ -258,6 +263,7 @@ export function useTabsParts({
   };
   const headerBar = (
     <div className="leaf-tabs__header">
+      {prefix != null && prefix !== false && <div className="leaf-tabs__prefix">{prefix}</div>}
       <div className="leaf-tabs__viewport">
         <ScrollbarControl
           ref={list}
@@ -342,6 +348,7 @@ export function useTabsParts({
         `leaf-tabs--${placement}`,
         `leaf-tabs--${size}`,
         block && 'leaf-tabs--block',
+        !divided && 'leaf-tabs--undivided',
         className,
       ),
     },

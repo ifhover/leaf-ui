@@ -18,7 +18,7 @@ export const leafDoc = { component: 'Tabs', primaryApi: 'TabsProps' };
 
 ## 基础用法
 
-通过 `items` 定义标签和内容，点击标签切换当前面板。线形标签默认呈现开放式底部基准分割线，交互和选中时通过主题色文字与平滑移动的指示条反馈当前项。
+通过 `items` 定义标签和内容，点击标签切换当前面板。线形标签默认呈现开放式底部基准分割线，交互和选中时通过主题色文字与平滑移动的指示条反馈当前项；可通过 `divided={false}` 隐藏底线，并通过 `prefix` 在标签栏起始位置插入前置内容。
 
 <ComponentExample exampleId="basic" preview={<TabsBasic />} fileName="basic.tsx">
 
@@ -136,8 +136,10 @@ export const leafDoc = { component: 'Tabs', primaryApi: 'TabsProps' };
 | `placement` | `'top' \| 'bottom'` | `'top'` | 标签栏位置 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 标签尺寸。 |
 | `block` | `boolean` | `false` | 标签等宽铺满可用宽度 |
+| `divided` | `boolean` | `true` | 在线形标签栏底部显示基准分隔线；设为 false 可隐藏。 |
 | `activationMode` | `'automatic' \| 'manual'` | `'automatic'` | 方向键直接激活 / 回车或空格激活 |
 | `destroyInactive` | `boolean` | `false` | 切走时卸载内容 |
+| `prefix` | `ReactNode` | — | 标签栏起始位置的前置自定义内容。 |
 | `extra` | `ReactNode` | — | 标签栏附加内容 |
 | `onClose` | `(key: string, event: MouseEvent<HTMLButtonElement>) => void` | — | 请求关闭，由应用移除 items 中的项；可阻止默认切换 |
 | `onAdd` | `() => void` | — | 添加页签，传入后显示添加按钮 |

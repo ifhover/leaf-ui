@@ -127,4 +127,38 @@ describe('rich checkbox choices', () => {
       expect(form.checkValidity()).toBe(false);
     },
   );
+
+  it('supports fixed and responsive card columns via --leaf-choice-columns', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query.includes('0px') || query.includes('576px'),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    try {
+      const { container, rerender } = render(
+        <CheckboxGroup
+          legend="Channels"
+          variant="card"
+          columns={2}
+          options={['Email', 'SMS', 'Push']}
+        />,
+      );
+      const group = container.querySelector<HTMLElement>('.leaf-checkbox-group');
+      expect(group).toHaveAttribute('data-columns', '2');
+      expect(group?.style.getPropertyValue('--leaf-choice-columns')).toBe('2');
+
+      rerender(
+        <CheckboxGroup
+          legend="Channels"
+          variant="card"
+          columns={{ xs: 1, sm: 2, lg: 4 }}
+          options={['Email', 'SMS', 'Push']}
+        />,
+      );
+      expect(group).toHaveAttribute('data-columns', '2');
+      expect(group?.style.getPropertyValue('--leaf-choice-columns')).toBe('2');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

@@ -11,7 +11,6 @@ export function DrawerSections() {
         open={open}
         title="Edit name"
         description="The updated name appears in document lists and shared links."
-        divided
         onClose={() => setOpen(false)}
         footer={
           <>

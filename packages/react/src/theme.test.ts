@@ -250,13 +250,28 @@ describe('component padding geometry', () => {
   it('merges and emits section surfaces through ConfigProvider theme inputs', () => {
     const theme = mergeLeafTheme(
       { components: { Modal: { footerBackground: '#f5f5f5', borderColor: '#ddd' } } },
-      { tokens: { dividerColor: '#ccc' }, components: { Modal: { headerBackground: '#fff' } } },
+      {
+        tokens: { dividerColor: '#ccc' },
+        components: {
+          Modal: { headerBackground: '#fff' },
+          Tabs: {
+            indicatorColor: '#007aff',
+            indicatorBackground: '#fff',
+            indicatorShadow: 'none',
+            mutedColor: '#666',
+          },
+        },
+      },
     );
     const variables = leafThemeVariables(theme);
     expect(variables['--leaf-color-divider']).toBe('#ccc');
     expect(variables['--leaf-component-modal-footer-background']).toBe('#f5f5f5');
     expect(variables['--leaf-component-modal-header-background']).toBe('#fff');
     expect(variables['--leaf-component-modal-border-color']).toBe('#ddd');
+    expect(variables['--leaf-component-tabs-indicator-color']).toBe('#007aff');
+    expect(variables['--leaf-component-tabs-indicator-background']).toBe('#fff');
+    expect(variables['--leaf-component-tabs-indicator-shadow']).toBe('none');
+    expect(variables['--leaf-component-tabs-muted-color']).toBe('#666');
   });
   it.each([
     [6, ['6px', '6px', '6px', '6px']],
