@@ -18,9 +18,9 @@ import {
   version,
 } from 'react';
 import { tabbable } from 'tabbable';
-import { useButtonGroup } from '../button/group-context';
 import { useComponentProps } from '../config-provider/component-defaults';
 import { useLeafConfig } from '../config-provider/context';
+import { useButtonGroup } from '../shared/button-group-context';
 import { classes } from '../shared/classes';
 import { useMergedRef } from '../shared/field';
 import type { PopupOptions } from '../shared/floating';
@@ -685,7 +685,8 @@ function MenuAction({
 export function Dropdown(rawProps: DropdownProps) {
   const group = useButtonGroup();
   const configProps = useComponentProps('Dropdown', rawProps);
-  const size = rawProps.size ?? group?.size ?? configProps.size;
+  const groupSize: ControlSize | undefined = group?.size === 'xs' ? 'sm' : group?.size;
+  const size = rawProps.size ?? groupSize ?? configProps.size;
   const disabled = group?.disabled ? true : (rawProps.disabled ?? configProps.disabled);
   const props: DropdownProps = {
     ...configProps,

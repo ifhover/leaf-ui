@@ -40,10 +40,10 @@ These fields all belong inside `theme`. Set only what you want to change.
 | `controlHeight` | `40`                      | Set the base single-line control height; small and large sizes follow.                                                       |
 | `fontSize`      | `14`                      | Set the base component font size.                                                                                            |
 | `lineHeight`    | `20`                      | Set the body line height; numbers are pixels, `1`–`4` keep the legacy multiplier meaning, and CSS lengths are also accepted. |
-| `fontFamily`    | `'Inter, sans-serif'`     | Set the font family; your application loads the font files.                                                                  |
+| `fontFamily`    | `'Inter, sans-serif'`     | Set the font family; local Noto Sans SC subsets are built in by default, while custom fonts are loaded by your application. |
 | `motion`        | `false`                   | Disable regional animations while keeping interactions available.                                                            |
 
-Unspecified fields inherit the outer configuration. Defaults are light appearance, a 10px base radius, 32px base control height, 14px font size and a 20px body line height.
+Unspecified fields inherit the outer configuration. Defaults are light appearance, a 10px base radius, 36px base control height, 14px font size and a 20px body line height.
 
 See [LeafTheme](/en/components/config-provider#leaftheme) for all theme fields. For individual text colors, backgrounds or sizes, use [LeafThemeTokens](/en/api/theme-tokens#leafthemetokens).
 
@@ -149,9 +149,9 @@ For one control, prefer its `size="sm"` or `size="lg"` prop. To make an entire r
 </ConfigProvider>
 ```
 
-`density` is a sibling of `theme`. It defaults to `'comfortable'`. The `'compact'` preset tightens control, form and popup spacing and changes the base control height from 32px to 28px without reducing text size.
+`density` is a sibling of `theme`. It defaults to `'comfortable'`. The `'compact'` preset tightens control, form and popup spacing and changes the base control height from 36px to 32px without reducing text size.
 
-Set `theme.controlHeight` when you need an explicit height; it overrides the density preset. For example, `controlHeight: 40` produces 34px / 40px / 46px controls. See [ConfigProvider](/en/components/config-provider#base-height) for a size comparison.
+Set `theme.controlHeight` when you need an explicit height; it overrides the density preset. For example, `controlHeight: 40` produces 36px / 40px / 44px controls. See [ConfigProvider](/en/components/config-provider#base-height) for a size comparison.
 
 ## Advanced customization
 
@@ -251,7 +251,7 @@ ConfigProvider exposes `--leaf-*` CSS variables within its region. Your own cont
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
 | `--leaf-color-primary`                                                   | Current primary color (supports `'neutral'` for adaptive light/dark high contrast).                                                   |
 | `--leaf-color-<family>-soft` / `-soft-hover`                             | Soft semantic surfaces and hover feedback fills.                                                                                      |
-| `--leaf-color-primary-hover` / `-active`, `--leaf-color-danger-active`   | Interactive hover and active fills for primary and danger controls.                                                                   |
+| `--leaf-color-primary-hover` / `-active`, `--leaf-color-danger-hover` / `-active`   | Interactive hover and active fills for primary and danger controls.                                                                   |
 | `--leaf-color-{primary,danger,warning}-border`                           | Semantic border roles.                                                                                                                |
 | `--leaf-color-{success,danger,warning,info}-ink`                         | Readable semantic text on ordinary surfaces and soft fills (built-in primary displays consume `--leaf-color-primary` directly).        |
 | `--leaf-color-on-primary` / `on-success` / `on-danger` / `on-warning` / `on-info` | Content colors on solid fills.                                                                                             |

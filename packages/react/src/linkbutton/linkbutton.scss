@@ -1,0 +1,144 @@
+@use '../styles/layers';
+@use '../styles/mixins' as mixins;
+
+@layer leaf-ui.primitives {
+  .leaf-link-button {
+    --leaf-link-button-gap: 4px;
+    --leaf-link-button-font-size: var(--leaf-font-size);
+    --leaf-link-button-icon-size: 20px;
+    --leaf-link-button-rest-color: var(--leaf-color-primary);
+    --leaf-link-button-hover-color: var(
+      --leaf-color-primary-link-hover,
+      var(--leaf-link-button-rest-color)
+    );
+    --leaf-link-button-active-color: var(
+      --leaf-color-primary-link-active,
+      var(--leaf-link-button-hover-color)
+    );
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--leaf-component-link-button-gap, var(--leaf-link-button-gap));
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--leaf-component-link-button-radius, var(--leaf-radius-sm));
+    background: transparent;
+    font-family: var(--leaf-font-family);
+    font-size: var(--leaf-component-link-button-font-size, var(--leaf-link-button-font-size));
+    font-weight: var(--leaf-font-weight);
+    line-height: var(--leaf-line-height);
+    text-decoration: none;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    appearance: none;
+    transition: color var(--leaf-motion-color) cubic-bezier(0.645, 0.045, 0.355, 1);
+
+    &--xs {
+      --leaf-link-button-font-size: max(1px, calc(var(--leaf-font-size) - 2px));
+      --leaf-link-button-icon-size: 14px;
+      line-height: max(1px, calc(var(--leaf-line-height) - 4px));
+    }
+
+    &--sm {
+      --leaf-link-button-font-size: var(--leaf-font-size-sm);
+      --leaf-link-button-icon-size: 18px;
+      line-height: var(--leaf-line-height-sm);
+    }
+
+    &--secondary {
+      --leaf-link-button-rest-color: var(--leaf-color-text-muted);
+      --leaf-link-button-hover-color: var(--leaf-color-text);
+      --leaf-link-button-active-color: var(--leaf-color-text);
+    }
+
+    &--primary,
+    &--secondary {
+      --leaf-link-button-base-color: var(
+        --leaf-component-link-button-color,
+        var(--leaf-link-button-rest-color)
+      );
+      color: var(--leaf-link-button-base-color);
+
+      &:focus-visible:not(:disabled):not([aria-disabled='true']) {
+        color: var(--leaf-component-link-button-focus-color, var(--leaf-link-button-base-color));
+        @include mixins.focus-ring(3px);
+      }
+
+      &:hover:not(:disabled):not([aria-disabled='true']):not([data-loading]):where(
+          :not(:focus-visible)
+        ) {
+        color: var(--leaf-component-link-button-hover-color, var(--leaf-link-button-hover-color));
+      }
+
+      &:active:not(:disabled):not([aria-disabled='true']):not([data-loading]) {
+        color: var(--leaf-component-link-button-active-color, var(--leaf-link-button-active-color));
+      }
+
+      &:disabled,
+      &[aria-disabled='true'] {
+        color: var(--leaf-component-link-button-disabled-color, var(--leaf-link-button-base-color));
+      }
+    }
+
+    &--underline-always {
+      text-decoration: underline;
+    }
+
+    &--underline-hover:hover:not(:disabled):not([aria-disabled='true']):not([data-loading]) {
+      text-decoration: underline;
+    }
+
+    &--underline-none {
+      text-decoration: none;
+    }
+
+    &:disabled:not([data-loading]),
+    &[aria-disabled='true']:not([data-loading]) {
+      cursor: not-allowed;
+      opacity: 0.45;
+      text-decoration: none;
+    }
+
+    &[data-loading] {
+      cursor: default;
+      opacity: 1;
+      text-decoration: none;
+    }
+
+    > svg {
+      flex-shrink: 0;
+      pointer-events: none;
+      &:not([class*='size-']) {
+        width: var(--leaf-link-button-icon-size);
+        height: var(--leaf-link-button-icon-size);
+      }
+    }
+
+    &__spinner {
+      animation: var(
+        --leaf-motion-animation,
+        leaf-spin calc(var(--leaf-motion-duration) * 4.5) linear infinite
+      );
+      animation-play-state: var(--leaf-motion-play-state);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .leaf-link-button {
+      color: LinkText;
+      &:disabled,
+      &[aria-disabled='true'] {
+        color: GrayText;
+      }
+      &:focus-visible {
+        outline-color: Highlight;
+      }
+    }
+  }
+}

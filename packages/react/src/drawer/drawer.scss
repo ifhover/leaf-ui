@@ -62,7 +62,7 @@
         --leaf-component-drawer-border-color,
         var(--leaf-frame-border-color, var(--leaf-color-border))
       );
-    border-radius: var(--leaf-component-drawer-radius, var(--leaf-radius-lg));
+    border-radius: var(--leaf-component-drawer-radius, var(--leaf-radius-xl));
     color: var(--leaf-component-drawer-color, var(--leaf-color-text));
     background: var(--leaf-component-drawer-background, var(--leaf-color-surface));
     font: var(--leaf-component-drawer-font-size, var(--leaf-font-size)) / var(--leaf-line-height)

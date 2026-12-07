@@ -26,7 +26,7 @@ pnpm dev
 
 ## 尺寸与样式约定
 
-**默认单行控件高度是 32px**。Button、Input、Select 及后续表单组件必须共用 --leaf-control-height；小、大尺寸共用 --leaf-control-height-sm / --leaf-control-height-lg（默认 26 / 38px）。不要在每个组件中重复建立不同的尺寸基准。
+**默认单行控件高度是 36px**。Button、Input、Select 及后续表单组件必须共用 --leaf-control-height；小、大尺寸共用 --leaf-control-height-sm / --leaf-control-height-lg（默认 32 / 40px）。不要在每个组件中重复建立不同的尺寸基准。
 
 公共 SCSS mixin 位于 src/styles/_mixins.scss，提供 control-size、field、choice 和 focus-ring。主题色、危险色、圆角、尺寸及动效使用 --leaf-* CSS 变量，SCSS 负责样式复用与组织。颜色遵守 [颜色系统规范](../../COLOR-SYSTEM.md)：组件优先使用共享用途角色，家族 recipe 只负责复用实现；派生公式集中维护并保证局部主题继承，不为组件自行增加近似比例色或颜色层。
 
@@ -66,7 +66,7 @@ pnpm --dir packages/react pack
 
 Rslib 与 Rspress 均通过 @rsbuild/plugin-sass 编译 SCSS。构建输出 ESM、CommonJS、独立 CSS 和类型声明。浏览器组件入口自动加载样式，显式 CSS 入口继续保留。
 
-check:package 确认每个组件的两种模块导出和服务端渲染、声明入口、32px 公共 token、编译后的样式及 React / Lucide 外部依赖。
+check:package 确认每个组件的两种模块导出和服务端渲染、声明入口、36px 公共 token、编译后的样式及 React / Lucide 外部依赖。
 
 ## 自定义浮层与表单
 

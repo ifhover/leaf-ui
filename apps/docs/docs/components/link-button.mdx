@@ -1,0 +1,82 @@
+import { ComponentExample } from '../../src/components/component-example';
+import { LinkButtonBasic } from '../../src/examples/link-button/basic';
+import { LinkButtonVariants } from '../../src/examples/link-button/variants';
+import { LinkButtonSizes } from '../../src/examples/link-button/sizes';
+import { LinkButtonStates } from '../../src/examples/link-button/states';
+
+export const leafDoc = { component: 'LinkButton', primaryApi: 'LinkButtonProps' };
+
+# LinkButton 链接按钮
+
+以轻量行内文本样式承载页面跳转或次要操作。
+
+{/* leaf:section basic */}
+
+## 基础用法
+
+传入 `href` 时渲染原生 `<a>` 链接；未传入 `href` 时渲染原生 `<button>`，适合放入工具栏或表单辅助操作。
+
+<ComponentExample exampleId="basic" preview={<LinkButtonBasic />} fileName="basic.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../src/examples/link-button/basic.tsx"
+```
+
+</ComponentExample>
+
+{/* leaf:section examples */}
+
+## 示例
+
+### 外观与下划线
+
+使用 `variant` 切换 `primary`（主题色）或 `secondary`（中性次要文字）；通过 `underline` 控制悬停显示（默认 `'hover'`）、始终显示（`'always'`）或关闭下划线（`false` / `'none'`）。
+
+<ComponentExample exampleId="variants" preview={<LinkButtonVariants />} fileName="variants.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../src/examples/link-button/variants.tsx"
+```
+
+</ComponentExample>
+
+### 尺寸、图标与新标签页打开
+
+`size` 支持 `xs`、`sm`、`md`（默认）三档字号与图标比例；前置图标可通过 `icon` 传入，设置 `external` 会在传有 `href` 时自动附加 `target="_blank"` 与安全 `rel`。
+
+<ComponentExample exampleId="sizes" preview={<LinkButtonSizes />} fileName="sizes.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../src/examples/link-button/sizes.tsx"
+```
+
+</ComponentExample>
+
+### 禁用与加载
+
+`disabled` 会禁止点击，并在链接形态下移除 `href` 与键盘焦点；`loading` 会在图标位置显示加载指示器并暂停交互。
+
+<ComponentExample exampleId="states" preview={<LinkButtonStates />} fileName="states.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../src/examples/link-button/states.tsx"
+```
+
+</ComponentExample>
+
+{/* leaf:section api */}
+
+## API
+
+### LinkButton API
+
+支持原生 `<a>`（传入 `href` 时）或 `<button>`（未传 `href` 时）属性。
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `href` | `string \| undefined` | — | 跳转地址；传入时渲染 `<a>`，未传时渲染 `<button>`。 |
+| `variant` | `'primary' \| 'secondary'` | `'primary'` | 链接文字配色变体。 |
+| `size` | `'xs' \| 'sm' \| 'md'` | `'md'` | 字号与图标尺寸档位。 |
+| `underline` | `boolean \| 'hover' \| 'always' \| 'none'` | `'hover'` | 下划线展示时机；`true` 等同 `'hover'`，`false` 等同 `'none'`。 |
+| `external` | `boolean` | `false` | 传入 `href` 时在新标签页打开并附带安全关系属性。 |
+| `icon` | `ReactNode` | — | 前置图标。 |
+| `disabled` | `boolean` | `false` | 禁用交互。 |
+| `loading` | `boolean` | `false` | 显示加载指示器并阻止点击或跳转。 |
+| `children` | `ReactNode` | — | 子内容。 |
+| `className` | `string` | — | 添加到组件外层的 CSS 类名。 |

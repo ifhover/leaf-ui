@@ -4,9 +4,8 @@ import { Fragment } from 'react';
 const options = [
   { value: 'outline', label: '描边', text: '保存' },
   { value: 'solid', label: '实底', text: '保存' },
+  { value: 'ghost', label: '浅底', text: '保存' },
   { value: 'danger', label: '危险', text: '删除' },
-  { value: 'text', label: '文字', text: '保存' },
-  { value: 'link', label: '链接', text: '保存' },
 ] as const;
 
 export function ButtonVariants() {

@@ -26,7 +26,7 @@ describe('table column sizing and pinning', () => {
         density: 'comfortable',
         direction: 'ltr',
       }),
-    ).toEqual({ selectionWidth: 34, expansionWidth: 34 });
+    ).toEqual({ selectionWidth: 34, expansionWidth: 40 });
 
     expect(
       resolveUtilityWidths({
@@ -49,7 +49,7 @@ describe('table column sizing and pinning', () => {
         density: 'comfortable',
         direction: 'ltr',
       }),
-    ).toEqual({ selectionWidth: 0, expansionWidth: 44 });
+    ).toEqual({ selectionWidth: 0, expansionWidth: 47 });
   });
 
   it('orders columns as start-pinned, center, then end-pinned and deduplicates keys', () => {

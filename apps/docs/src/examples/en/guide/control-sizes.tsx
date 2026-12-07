@@ -22,7 +22,7 @@ export function ControlSizes() {
               { label: 'Active', value: 'active' },
             ]}
           />
-          <Button size={size}>Search</Button>
+          <Button size={size === 'lg' ? 'md' : size}>Search</Button>
         </Flex>
       ))}
     </Flex>

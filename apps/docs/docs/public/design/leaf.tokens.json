@@ -334,6 +334,15 @@
           "hex": "#ffffff"
         }
       },
+      "danger-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.47058823529411764, 0.4588235294117647],
+          "alpha": 1,
+          "hex": "#ff7875"
+        }
+      },
       "danger-active": {
         "$type": "color",
         "$value": {
@@ -779,6 +788,15 @@
           "hex": "#ffffff"
         }
       },
+      "danger-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.47058823529411764, 0.4588235294117647],
+          "alpha": 1,
+          "hex": "#ff7875"
+        }
+      },
       "danger-active": {
         "$type": "color",
         "$value": {
@@ -894,7 +912,7 @@
       "control-height": {
         "$type": "dimension",
         "$value": {
-          "value": 32,
+          "value": 36,
           "unit": "px"
         }
       },
@@ -929,7 +947,7 @@
       "density-option-height": {
         "$type": "dimension",
         "$value": {
-          "value": 28,
+          "value": 32,
           "unit": "px"
         }
       },
@@ -975,7 +993,7 @@
       "control-height": {
         "$type": "dimension",
         "$value": {
-          "value": 28,
+          "value": 32,
           "unit": "px"
         }
       },
@@ -1010,7 +1028,7 @@
       "density-option-height": {
         "$type": "dimension",
         "$value": {
-          "value": 24,
+          "value": 28,
           "unit": "px"
         }
       },
@@ -1055,7 +1073,7 @@
     "radiusSm": {
       "$type": "dimension",
       "$value": {
-        "value": 5,
+        "value": 4,
         "unit": "px"
       }
     },
@@ -1080,17 +1098,31 @@
         "unit": "px"
       }
     },
-    "radiusMd": {
+    "radiusPopup": {
       "$type": "dimension",
       "$value": {
         "value": 14,
         "unit": "px"
       }
     },
-    "radiusLg": {
+    "radiusMd": {
       "$type": "dimension",
       "$value": {
         "value": 16,
+        "unit": "px"
+      }
+    },
+    "radiusLg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "radiusXl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
         "unit": "px"
       }
     },

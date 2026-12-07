@@ -1,4 +1,4 @@
-.rp-doc-layout__sidebar:has(.leaf-component-sidebar) {
+.rp-doc-layout__sidebar:has(.leaf-doc-sidebar) {
   display: flex;
   flex-direction: column;
   padding: 0;
@@ -6,30 +6,116 @@
   scrollbar-gutter: auto;
 }
 
-.leaf-component-sidebar {
+.leaf-doc-sidebar {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-height: 0;
 
-  &__filter {
+  &__header {
+    display: flex;
     flex: 0 0 auto;
-    padding: var(--rp-sidebar-padding);
-    border-bottom: 1px solid var(--leaf-site-divider);
-    background: var(--rp-c-bg);
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 16px 8px;
   }
 
-  &__list {
+  &__brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 28px;
+
+    .leaf-docs-versions {
+      margin-inline-start: 0;
+
+      &__trigger.leaf-button {
+        background: var(--leaf-site-panel);
+      }
+
+      &__menu {
+        inset-inline-start: auto;
+        inset-inline-end: 0;
+      }
+    }
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--leaf-site-text);
+    text-decoration: none;
+
+    img {
+      flex: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--leaf-site-text);
+      outline-offset: 3px;
+      border-radius: var(--leaf-control-radius-sm);
+    }
+  }
+
+  &__wordmark {
+    display: inline-block;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  &__filter {
+    flex: 0 0 auto;
+    padding: 2px 16px 8px;
+
+    .leaf-input {
+      border-color: var(--leaf-site-border);
+      border-radius: 9px;
+      background: var(--leaf-site-panel);
+      box-shadow: none;
+    }
+  }
+
+  &__body {
     flex: 1;
     min-height: 0;
-    padding: 0 var(--rp-sidebar-padding) var(--rp-sidebar-padding);
+    padding: 8px 14px 28px;
     overflow: auto;
     overscroll-behavior: contain;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 8px,
+      #000 calc(100% - 20px),
+      transparent 100%
+    );
   }
 
   &__empty {
     margin-block: var(--rp-sidebar-padding);
+    padding-inline: 6px;
     color: var(--leaf-site-muted);
     font-size: 13px;
+  }
+}
+
+@media (width <= 768px) {
+  .leaf-doc-sidebar {
+    &__header {
+      display: none;
+    }
+
+    &__filter {
+      padding: 14px 14px 8px;
+    }
+
+    &__body {
+      padding: 4px 14px 100px;
+      mask-image: none;
+    }
   }
 }

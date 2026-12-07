@@ -31,11 +31,11 @@ Default light base colors come from `colors.ts`: primary uses `#007aff`, success
 | `borderWidth` | `number \| string` | — | Border width for controls, content surfaces and popups; numbers are px. |
 | `controlShadow` | `string` | — | Default shadow for interactive controls. |
 | `surfaceShadow` | `string` | — | Default shadow for content surfaces and popups; component elevation remains the fallback. |
-| `borderRadiusSm` | `number \| string` | `Base × 0.5` | Small / large radius override |
-| `borderRadiusMd` | `number \| string` | `Base × 1.4` | Medium radius override for content surfaces such as cards and alerts |
-| `borderRadiusLg` | `number \| string` | Base × 1.6 | Large radius override |
-| `controlHeightSm` | `number \| string` | Base height − 6px (minimum 1px) | Small control height override |
-| `controlHeightLg` | `number \| string` | Base height + 6px | Large control height override |
+| `borderRadiusSm` | `number \| string` | `Base − 6px` (default `4px`) | Small tag radius override |
+| `borderRadiusMd` | `number \| string` | `Base + 6px` (default `16px`) | Medium radius override for content surfaces such as cards |
+| `borderRadiusLg` | `number \| string` | `Base + 10px` (default `20px`) | Large radius override for floating surfaces such as popovers |
+| `controlHeightSm` | `number \| string` | Base height − 4px (minimum 1px) | Small control height override |
+| `controlHeightLg` | `number \| string` | Base height + 4px | Large control height override |
 | `fontSizeSm` | `number \| string` | `Base − 1px` | Small / large font override |
 | `fontSizeLg` | `number \| string` | Base font size + 2px | Large font size override |
 | `fontWeight` | `400 \| 500 \| 700` | `500` | Emphasis weight for buttons, labels and component titles |
@@ -47,13 +47,14 @@ Default light base colors come from `colors.ts`: primary uses `#007aff`, success
 | `messageZIndex` | `number` | `1200` | Popup / modal / message stacking |
 | `buttonBorderRadius` | `number \| string` | Control size | Button-only radius / shared height override |
 | `buttonHeight` | `number \| string` | Control size | Button-only radius / shared height override |
-| `choiceBorderRadius` | `number \| string` | Base × 0.5 | Checkbox radius |
+| `choiceBorderRadius` | `number \| string` | `Base − 6px` (default `4px`) | Checkbox radius |
 | `focusColor` | `string` | Semantic color | Focus outlines |
 | `primaryHoverColor` | `string` | Primary color | Hover / pressed primary states |
 | `primaryActiveColor` | `string` | Primary color | Hover / pressed primary states |
 | `primarySoftColor` | `string` | Primary color | Soft primary backgrounds and states |
 | `primarySoftHoverColor` | `string` | Primary color | Soft primary backgrounds and states |
 | `primaryBorderColor` | `string` | Primary color | Primary border |
+| `dangerHoverColor` | `string` | Derived from danger color | Danger solid hover color; derived from the danger base when omitted. |
 | `dangerActiveColor` | `string` | Danger color | Hover / pressed danger states |
 | `spacingSm` | `number \| string` | — | Override small spacing; uses the base spacing when omitted. |
 | `spacingLg` | `number \| string` | — | Override large spacing; uses three times the base spacing when omitted. |

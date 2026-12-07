@@ -2,6 +2,7 @@ import { ComponentExample } from '../../../src/components/component-example';
 import { TabsBasic } from '../../../src/examples/en/tabs/basic';
 import { TabsSizes } from '../../../src/examples/en/tabs/sizes';
 import { TabsAppearances } from '../../../src/examples/en/tabs/appearances';
+import { TabsCount } from '../../../src/examples/en/tabs/count';
 import { TabsViewSwitcher } from '../../../src/examples/en/tabs/view-switcher';
 import { TabsPreserved } from '../../../src/examples/en/tabs/preserved';
 import { TabsClosable } from '../../../src/examples/en/tabs/closable';
@@ -18,7 +19,7 @@ Switch content within one region.
 
 ## Basic usage
 
-Define labels and content with `items`; select a tab to switch panels. Line tabs display an open baseline divider with primary interactive text feedback and a smooth sliding indicator; pass `divided={false}` to hide the divider or `prefix` to place leading content in the header bar.
+Define labels and content with `items`, optionally adding `icon` and `count` for leading icons and trailing counter badges, and select a tab to switch panels. Line tabs display an open baseline divider with primary interactive text feedback and a smooth sliding indicator; pass `divided={false}` to hide the divider or `prefix` to place leading content in the header bar.
 
 <ComponentExample exampleId="basic" preview={<TabsBasic />} fileName="basic.tsx">
 
@@ -51,6 +52,18 @@ Use `type` to choose between `line`, `card` and `segmented` tab appearances. Lin
 <ComponentExample exampleId="appearances" preview={<TabsAppearances />} fileName="appearances.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/tabs/appearances.tsx"
+
+```
+
+</ComponentExample>
+
+### Icons and counts
+
+Use `icon` and `count` on `TabItem` to add a leading icon and trailing count badge. Line tabs highlight the active badge with a soft primary surface and accent text, while card and segmented appearances keep clean neutral contrast; `0` is displayed as well.
+
+<ComponentExample exampleId="count" preview={<TabsCount />} fileName="count.tsx">
+
+```tsx lineNumbers file="../../../src/examples/en/tabs/count.tsx"
 
 ```
 
@@ -159,4 +172,5 @@ Define an individual tab key, label and content.
 | `children` | `ReactNode` | — | Optional panel content; omit it to render only the tab bar |
 | `disabled` | `boolean` | `false` | Disable interaction. |
 | `icon` | `ReactNode` | — | Leading icon |
+| `count` | `ReactNode` | — | Trailing count badge displayed beside the tab label. |
 | `closable` | `boolean` | `false` | Show a close button; requires onClose |

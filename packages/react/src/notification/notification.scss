@@ -67,7 +67,7 @@
         --leaf-component-notification-border-color,
         var(--leaf-frame-border-color, var(--leaf-color-divider))
       );
-    border-radius: var(--leaf-component-notification-radius, var(--leaf-radius-lg));
+    border-radius: var(--leaf-component-notification-radius, var(--leaf-radius-md));
     background: var(
       --leaf-component-notification-background,
       var(--leaf-color-surface-raised, var(--leaf-color-surface))

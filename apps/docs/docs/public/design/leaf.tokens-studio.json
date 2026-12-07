@@ -149,6 +149,10 @@
         "type": "color",
         "value": "#ffffff"
       },
+      "danger-hover": {
+        "type": "color",
+        "value": "#ff7875"
+      },
       "danger-active": {
         "type": "color",
         "value": "rgba(230, 69, 71, 1)"
@@ -349,6 +353,10 @@
         "type": "color",
         "value": "#ffffff"
       },
+      "danger-hover": {
+        "type": "color",
+        "value": "#ff7875"
+      },
       "danger-active": {
         "type": "color",
         "value": "rgba(230, 69, 71, 1)"
@@ -403,7 +411,7 @@
     "dimension": {
       "control-height": {
         "type": "dimension",
-        "value": "32px"
+        "value": "36px"
       },
       "spacing": {
         "type": "dimension",
@@ -423,7 +431,7 @@
       },
       "density-option-height": {
         "type": "dimension",
-        "value": "28px"
+        "value": "32px"
       },
       "density-option-padding": {
         "type": "dimension",
@@ -451,7 +459,7 @@
     "dimension": {
       "control-height": {
         "type": "dimension",
-        "value": "28px"
+        "value": "32px"
       },
       "spacing": {
         "type": "dimension",
@@ -471,7 +479,7 @@
       },
       "density-option-height": {
         "type": "dimension",
-        "value": "24px"
+        "value": "28px"
       },
       "density-option-padding": {
         "type": "dimension",
@@ -498,7 +506,7 @@
   "foundation": {
     "radiusSm": {
       "type": "dimension",
-      "value": "5px"
+      "value": "4px"
     },
     "controlRadiusSm": {
       "type": "dimension",
@@ -512,13 +520,21 @@
       "type": "dimension",
       "value": "12px"
     },
-    "radiusMd": {
+    "radiusPopup": {
       "type": "dimension",
       "value": "14px"
     },
-    "radiusLg": {
+    "radiusMd": {
       "type": "dimension",
       "value": "16px"
+    },
+    "radiusLg": {
+      "type": "dimension",
+      "value": "20px"
+    },
+    "radiusXl": {
+      "type": "dimension",
+      "value": "24px"
     },
     "fontWeightNormal": {
       "type": "fontWeight",

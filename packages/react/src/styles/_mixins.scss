@@ -75,8 +75,8 @@
 
 // Form popups use the same theme slot as their field, not the generic dialog radius.
 @mixin field-popup($component) {
-  --leaf-surface-radius: var(--leaf-component-#{$component}-radius, var(--leaf-radius));
-  --leaf-floating-option-radius: max(0px, calc(var(--leaf-surface-radius) - 2px));
+  --leaf-surface-radius: var(--leaf-component-#{$component}-radius, var(--leaf-radius-popup));
+  --leaf-floating-option-radius: max(0px, calc(var(--leaf-surface-radius) - 4px));
 }
 
 // Keep pressed surfaces subtle in both appearances without adding a semantic tint.
@@ -134,7 +134,7 @@
     );
     --leaf-current-font-size: var(--leaf-component-#{$component}-font-size, var(--leaf-font-size));
   } @else {
-    --leaf-current-control-height: var(--leaf-control-height, 32px);
+    --leaf-current-control-height: var(--leaf-control-height, 36px);
     --leaf-current-font-size: var(--leaf-font-size);
   }
   @if $with-radius {
@@ -149,7 +149,7 @@
       );
       --leaf-current-font-size: var(--leaf-font-size-sm);
     } @else {
-      --leaf-current-control-height: var(--leaf-control-height-sm, 26px);
+      --leaf-current-control-height: var(--leaf-control-height-sm, 32px);
       --leaf-current-font-size: var(--leaf-font-size-sm, 13px);
     }
     @if $with-radius {
@@ -165,7 +165,7 @@
       );
       --leaf-current-font-size: var(--leaf-font-size-lg);
     } @else {
-      --leaf-current-control-height: var(--leaf-control-height-lg, 38px);
+      --leaf-current-control-height: var(--leaf-control-height-lg, 40px);
       --leaf-current-font-size: var(--leaf-font-size-lg, 16px);
     }
     @if $with-radius {

@@ -1,9 +1,11 @@
 import type { LeafComponentDefaults } from '../src';
 import {
   Button,
+  ButtonGroup,
   DatePicker,
   FormList,
   InputNumber,
+  LinkButton,
   MenuGroup,
   Modal,
   Select,
@@ -84,18 +86,34 @@ export function componentDefaultsTypeContracts() {
   const groupTitle: LeafComponentDefaults = { MenuGroup: { title: 'Global title' } };
   // @ts-expect-error Provider defaults do not relax required group titles.
   const missingGroupTitle = <MenuGroup />;
-  // @ts-expect-error Borderless ghost controls are no longer a public Button appearance.
-  const removedButtonVariant = <Button variant="ghost" />;
+  // @ts-expect-error Text and link variants are no longer public Button appearances.
+  const removedButtonVariant = <Button variant="text" />;
+  // @ts-expect-error Inline link variant has moved to the standalone LinkButton component.
+  const removedLinkVariant = <Button variant="link" />;
   // @ts-expect-error Regional defaults use the same public Button appearances.
-  const removedButtonDefault: LeafComponentDefaults = { Button: { variant: 'ghost' } };
+  const removedButtonDefault: LeafComponentDefaults = { Button: { variant: 'link' } };
   // @ts-expect-error Soft is no longer a public Button appearance.
   const removedSoftButtonVariant = <Button variant="soft" />;
   // @ts-expect-error Regional defaults use the same public Button appearances.
   const removedSoftButtonDefault: LeafComponentDefaults = { Button: { variant: 'soft' } };
+  const ghostButtonVariant = <Button variant="ghost" />;
+  const ghostButtonDefault: LeafComponentDefaults = { Button: { variant: 'ghost' } };
   const dangerButtonVariant = <Button variant="danger" />;
   const dangerButtonDefault: LeafComponentDefaults = { Button: { variant: 'danger' } };
   const iconButtonVariant = <Button size="icon" aria-label="Add" />;
   const iconButtonDefault: LeafComponentDefaults = { Button: { size: 'icon-sm' } };
+  const xsButtonVariant = <Button size="xs">Compact</Button>;
+  const xsIconButtonVariant = <Button size="icon-xs" aria-label="Compact add" />;
+  const xsGroupVariant = <ButtonGroup size="xs" />;
+  const xsLinkButtonVariant = <LinkButton size="xs">More</LinkButton>;
+  // @ts-expect-error Large size has been removed from public Button, ButtonGroup, and LinkButton APIs.
+  const removedLargeButton = <Button size="lg" />;
+  // @ts-expect-error Large icon size has been removed from public Button APIs.
+  const removedLargeIconButton = <Button size="icon-lg" aria-label="Add" />;
+  // @ts-expect-error Large size has been removed from public ButtonGroup APIs.
+  const removedLargeButtonGroup = <ButtonGroup size="lg" />;
+  // @ts-expect-error Large size has been removed from public LinkButton APIs.
+  const removedLargeLinkButton = <LinkButton size="lg">More</LinkButton>;
   // @ts-expect-error Removed startIcon slot in favor of passing icons as children.
   const removedStartIcon = <Button startIcon={<span />} />;
   // @ts-expect-error Removed endIcon slot in favor of passing icons as children.
@@ -119,13 +137,24 @@ export function componentDefaultsTypeContracts() {
     groupTitle,
     missingGroupTitle,
     removedButtonVariant,
+    removedLinkVariant,
     removedButtonDefault,
     removedSoftButtonVariant,
     removedSoftButtonDefault,
+    ghostButtonVariant,
+    ghostButtonDefault,
     dangerButtonVariant,
     dangerButtonDefault,
     iconButtonVariant,
     iconButtonDefault,
+    xsButtonVariant,
+    xsIconButtonVariant,
+    xsGroupVariant,
+    xsLinkButtonVariant,
+    removedLargeButton,
+    removedLargeIconButton,
+    removedLargeButtonGroup,
+    removedLargeLinkButton,
     removedStartIcon,
     removedEndIcon,
     multi,

@@ -28,6 +28,8 @@ export interface TabItem {
   children?: ReactNode;
   disabled?: boolean;
   icon?: ReactNode;
+  /** 标签右侧展示的计数徽标。 */
+  count?: ReactNode;
   closable?: boolean;
 }
 export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'prefix'> {
@@ -206,8 +208,15 @@ export function useTabsParts({
             }
           }}
         >
-          {item.icon && <span aria-hidden="true">{item.icon}</span>}
+          {item.icon && (
+            <span className="leaf-tabs__icon" aria-hidden="true">
+              {item.icon}
+            </span>
+          )}
           {item.label}
+          {item.count != null && item.count !== false && (
+            <span className="leaf-tabs__count">{item.count}</span>
+          )}
         </button>
         {item.closable && (
           <button

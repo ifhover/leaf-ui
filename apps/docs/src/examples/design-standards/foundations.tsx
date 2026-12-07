@@ -7,6 +7,7 @@ import {
   Form,
   FormField,
   Input,
+  LinkButton,
   Modal,
   Select,
   Space,
@@ -62,7 +63,7 @@ export function FoundationPreview() {
             <Flex justify="end" gap={8} wrap>
               <Button>描边按钮</Button>
               <Button variant="danger">危险操作</Button>
-              <Button variant="link">文字操作</Button>
+              <LinkButton>链接操作</LinkButton>
               <Button variant="solid" onClick={() => setOpen(true)}>
                 打开弹窗
               </Button>

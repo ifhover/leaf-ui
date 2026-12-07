@@ -71,6 +71,51 @@ export function PackageInstall({
   if (typeof children === 'string') return <>{children}</>;
   const panels = Children.toArray(children).filter(isValidElement);
 
+  if (variant === 'hero') {
+    const active = packageManagers.find((item) => item.key === manager) ?? packageManagers[2];
+    const command = `${active.key} ${active.action} @ifhover/leaf-ui`;
+    return (
+      <div
+        className="leaf-package-install leaf-package-install--hero rp-not-doc"
+        data-variant="hero"
+      >
+        <Tabs
+          type="segmented"
+          size="sm"
+          aria-label={t('选择包管理器', 'Choose a package manager')}
+          activeKey={active.key}
+          onChange={selectManager}
+          overflow={false}
+          items={packageManagers.map((item) => ({
+            key: item.key,
+            label: item.label,
+            icon: (
+              <img
+                src={withBase(`/package-managers/${item.key}.svg`)}
+                alt=""
+                width={15}
+                height={15}
+                aria-hidden="true"
+                data-no-zoom=""
+              />
+            ),
+          }))}
+        />
+        <div className="leaf-package-install__inline">
+          <div className="leaf-package-install__command">
+            <span className="leaf-package-install__prompt" aria-hidden="true">
+              $
+            </span>
+            <code>
+              <span>{active.key}</span> {active.action} @ifhover/leaf-ui
+            </code>
+          </div>
+          <CopyButton text={command} label={t('复制安装命令', 'Copy install command')} iconOnly />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="leaf-package-install rp-not-doc" data-variant={variant}>
       <Tabs
@@ -80,14 +125,14 @@ export function PackageInstall({
         size="md"
         overflow={false}
         destroyInactive
-        items={packageManagers.map((manager, index) => {
-          const command = `${manager.key} ${manager.action} @ifhover/leaf-ui`;
+        items={packageManagers.map((item, index) => {
+          const command = `${item.key} ${item.action} @ifhover/leaf-ui`;
           return {
-            key: manager.key,
-            label: manager.label,
+            key: item.key,
+            label: item.label,
             icon: (
               <img
-                src={withBase(`/package-managers/${manager.key}.svg`)}
+                src={withBase(`/package-managers/${item.key}.svg`)}
                 alt=""
                 width={18}
                 height={18}
@@ -101,7 +146,7 @@ export function PackageInstall({
                   $
                 </span>
                 <code>
-                  <span>{manager.key}</span> {manager.action} @ifhover/leaf-ui
+                  <span>{item.key}</span> {item.action} @ifhover/leaf-ui
                 </code>
                 <CopyButton
                   text={command}

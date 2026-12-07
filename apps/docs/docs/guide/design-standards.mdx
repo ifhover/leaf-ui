@@ -38,7 +38,7 @@ import { DataRegion } from '../../src/examples/design-standards/data-region';
 | 控件与普通标题     | 默认字重 500    | `--leaf-font-weight`；使用 Button、Card、Modal 与 Drawer 等组件默认值（Table `md` 表头使用 600，`sm` 使用 400）。 |
 | 强调文字与醒目标题 | 默认字重 700    | `Text strong` 或标题组件；标题使用 `--leaf-heading-weight`，不要把所有正文加粗。                  |
 
-优先用 Typography、Text、Paragraph、CardTitle 和 Title。自定义页面根节点应继承 `--leaf-font-family`、`--leaf-font-size` 与 `--leaf-line-height`；ConfigProvider 提供变量，不会自动把任意原生文本变成库的排版。默认字体栈以 Inter 开始并包含系统与中文回退，配置 `theme.fontFamily` 后继续继承，不另引入展示字体。
+优先用 Typography、Text、Paragraph、CardTitle 和 Title。自定义页面根节点应继承 `--leaf-font-family`、`--leaf-font-size` 与 `--leaf-line-height`；ConfigProvider 提供变量，不会自动把任意原生文本变成库的排版。默认字体栈以 Inter 开始，在系统字体 `PingFang SC` 之后内置并自动按需加载思源黑体（`Noto Sans SC Variable`）本地分片，并以 `Microsoft YaHei` 等作为回退；Apple 设备优先命中 `PingFang SC` 保持零下载，其他环境按渲染字符分片补齐字重，配置 `theme.fontFamily` 后继续继承，不另引入展示字体。
 
 CardTitle 与 Card 标题的 `sm / md / lg` 默认分别为 14/20、16/22、18/24px，`sm / md` 使用常规控件字重（默认 500），`lg` 使用强标题字重（默认 700）。Title 的 `level={1..6}` 同时决定语义与默认大小：依次为基础字号的 2.3、1.85、1.5、1.25、1.1、1 倍，行高 1.3；它不是固定的整数像素表。选择真实的标题层级，不用较大的标题级别充当普通标签。
 
@@ -60,15 +60,15 @@ Flex 的 `gap="sm|md|lg"` 与 Space 的 `size="sm|md|lg"` 直接读取对应变�
 
 | 几何角色                 | 宽松默认       | 紧凑默认       | 使用方式                                                                                                              |
 | ------------------------ | -------------- | -------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 控件 `sm / md / lg` 高度 | 26 / 32 / 38px | 22 / 28 / 34px | `size` 选择局部尺寸；自定义布局读取 `--leaf-control-height-sm`、`--leaf-control-height`、`--leaf-control-height-lg`。 |
+| 控件 `sm / md / lg` 高度 | 32 / 36 / 40px | 28 / 32 / 36px | `size` 选择局部尺寸；自定义布局读取 `--leaf-control-height-sm`、`--leaf-control-height`、`--leaf-control-height-lg`。 |
 | 表单行 / 标签间距        | 16 / 6px       | 12 / 4px       | 交给 Form / FormField；对应 `--leaf-density-form-gap` / `--leaf-density-label-gap`。                                  |
 | 列表行纵向内边距         | 12px           | 8px            | 由组件密度处理；不要设成固定行高裁切多行内容。                                                                        |
-| 浮层选项最小高度         | 28px           | 24px           | 跟随控件高度，保留组件键盘与点击区域。                                                                                |
+| 浮层选项最小高度         | 32px           | 28px           | 跟随控件高度，保留组件键盘与点击区域。                                                                                |
 | 对话框块向 / 行向内边距  | 20 / 20px      | 16 / 16px      | 沿用 Modal / Drawer 的现有结构，不为页面另造一套弹窗间距。                                                            |
 
 尺寸和密度是两个维度：同一行控件使用一致 `size`；通过 ConfigProvider 统一密度，不逐个缩放。触屏操作应提供更宽松的目标，不因套用紧凑表格而缩小所有按钮。
 
-圆角使用 `--leaf-radius-sm`、`--leaf-control-radius-sm`、`--leaf-radius`、`--leaf-control-radius-lg`、`--leaf-radius-md`、`--leaf-radius-lg`，默认为 `5 / 8 / 10 / 12 / 14 / 16px`，随基础圆角按整数偏移步进派生（控件和分段标签按 `sm / md / lg` 对应 `8 / 10 / 12px`，卡片和带边框描述列表对应 `12 / 14 / 16px`，直角主题时全数归零）。通常由组件处理内外嵌套，不手工覆盖内部 `.leaf-*` 圆角。
+圆角使用 `--leaf-radius-sm`、`--leaf-control-radius-sm`、`--leaf-radius`、`--leaf-control-radius-lg`、`--leaf-radius-popup`、`--leaf-radius-md`、`--leaf-radius-lg`、`--leaf-radius-xl`，默认为 `4 / 8 / 10 / 12 / 14 / 16 / 20 / 24px`，随基础圆角派生（控件和分段标签按 `sm / md / lg` 对应 `8 / 10 / 12px`，选择浮层默认 `14px` 配 `10px` 选项，卡片和带边框描述列表对应 `12 / 16 / 20px`，气泡浮层 `20px`，弹窗与抽屉 `24px`，直角主题时全数归零）。通常由组件处理内外嵌套，不手工覆盖内部 `.leaf-*` 圆角。
 
 阴影使用库提供的 `--leaf-shadow-xs`、`--leaf-shadow-sm`、`--leaf-shadow-md`、`--leaf-shadow-lg`：Card 的静止反馈最轻（`shadow-xs`），Segmented Tabs 选中滑块使用 `shadow-sm`，浮层使用更高层级。优先使用组件默认值，不在容器外重复添加阴影；悬停不抬升、不放大、不切换阴影等级。需要覆盖时通过主题配置，保留用户 `controlShadow` / `surfaceShadow` 设置。
 
@@ -81,7 +81,7 @@ Input、InputNumber、InputSearch、Select、AutoComplete、Cascader、TreeSelec
 | 正文、说明                 | `--leaf-color-text`、`--leaf-color-text-muted`；Text / Paragraph 的 `tone`。不要给整段正文加 opacity 代替文字角色。                   |
 | 内容面、柔和底板、浮起表面 | `--leaf-color-surface`、`--leaf-color-surface-muted`、`--leaf-color-surface-raised`。不把“白色卡片”写成固定白色。                     |
 | 外框、交互边框、分割线     | `--leaf-color-border`、`--leaf-color-border-hover`、`--leaf-color-divider`；不把分割线全部改成外框色。                                |
-| 普通表面上的主题色文字     | `--leaf-color-primary`（或 `Text tone="primary"` / Link）；主色展示直接使用当前主题原色。                                             |
+| 普通表面上的主题色文字     | `--leaf-color-primary`（或 `Text tone="primary"` / [LinkButton](/components/link-button)）；主色展示直接使用当前主题原色。 |
 | 主题色实底与其文字         | `--leaf-color-primary` 配 `--leaf-color-on-primary`，优先使用 `Button variant="solid"`，不要自行指定白字。                            |
 | 成功、警告、危险、信息     | 使用对应状态组件；自定义语义文字使用该 family 的 `*-ink`，浅底使用 `*-soft`，实底与 `on-*` 成对使用。状态色表达含义，不装饰普通分区。 |
 
@@ -111,7 +111,7 @@ Input、InputNumber、InputSearch、Select、AutoComplete、Cascader、TreeSelec
 
 ## 选择合适的外观
 
-- 一般操作使用默认描边按钮，主要操作使用 `variant="solid"`；低强调局部操作可用 `text`，行内链接式操作可用 `link`，危险操作使用 `variant="danger"`。
+- 一般操作使用默认描边按钮，主要操作使用 `variant="solid"`，轻量主题色辅助操作使用 `variant="ghost"`；行内链接式操作使用独立 [LinkButton](/components/link-button)，危险操作使用实底红 `variant="danger"`，相关操作分组与切换使用独立 [ButtonGroup](/components/button-group)。
 - 不在页面 CSS 中额外叠加悬停抬起、缩放、彩色光晕或装饰渐变。保留组件自身的交互反馈，不在页面中重新设计每种状态。
 - 输入和选择类字段悬停时边框切换至 `--leaf-color-primary-hover`，聚焦或展开时默认使用清晰的 `--leaf-color-primary` 主题色边框并叠加克制的 2px 淡主题色外环；Textarea、Mentions 和 InputNumber 也遵循同一规则。错误、警告和禁用状态保留各自反馈（其中错误、警告聚焦时同步呈现对应语义外环）；按钮保留中性键盘焦点轮廓。
 

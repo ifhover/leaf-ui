@@ -38,7 +38,7 @@ Canvas and content surface are roles, not fixed light gray and pure white. Prese
 | Controls and ordinary headings     | Default weight 500         | `--leaf-font-weight`; use Button, Card, Modal and Drawer component defaults (Table headers use 600 for `md`, 400 for `sm`). |
 | Strong text and prominent headings | Default weight 700         | `Text strong` or heading components; headings use `--leaf-heading-weight`. Do not make all body text bold. |
 
-Prefer Typography, Text, Paragraph, CardTitle and Title. Custom page roots should inherit `--leaf-font-family`, `--leaf-font-size` and `--leaf-line-height`; ConfigProvider supplies variables but does not automatically apply library typography to arbitrary native text. The default family starts with Inter and includes system and Chinese fallbacks. Continue inheriting `theme.fontFamily` rather than adding a display font.
+Prefer Typography, Text, Paragraph, CardTitle and Title. Custom page roots should inherit `--leaf-font-family`, `--leaf-font-size` and `--leaf-line-height`; ConfigProvider supplies variables but does not automatically apply library typography to arbitrary native text. The default family starts with Inter, builds in local `Noto Sans SC Variable` subsets after `PingFang SC` automatically on demand, and falls back to `Microsoft YaHei` and system fonts; Apple devices match `PingFang SC` with zero downloads while other platforms load subsets only for rendered characters. Continue inheriting `theme.fontFamily` rather than adding a display font.
 
 CardTitle and Card headings default to 14/20, 16/22 and 18/24px for `sm / md / lg`; `sm` and `md` use the regular 500 control weight while `lg` uses the 700 heading weight. Title's `level={1..6}` determines both semantics and default size: 2.3, 1.85, 1.5, 1.25, 1.1 and 1 times the base font size, with line height 1.3. This is not a rounded integer-pixel scale. Choose a meaningful heading level rather than using a large heading as a regular label.
 
@@ -60,15 +60,15 @@ Flex's `gap="sm|md|lg"` and Space's `size="sm|md|lg"` read these variables. Grid
 
 | Geometry role                  | Comfortable default | Compact default | Usage                                                                                                                          |
 | ------------------------------ | ------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Control `sm / md / lg` height  | 26 / 32 / 38px      | 22 / 28 / 34px  | Choose a local `size`; custom layouts read `--leaf-control-height-sm`, `--leaf-control-height` and `--leaf-control-height-lg`. |
+| Control `sm / md / lg` height  | 32 / 36 / 40px      | 28 / 32 / 36px  | Choose a local `size`; custom layouts read `--leaf-control-height-sm`, `--leaf-control-height` and `--leaf-control-height-lg`. |
 | Form row / label gap           | 16 / 6px            | 12 / 4px        | Let Form / FormField handle these; variables are `--leaf-density-form-gap` / `--leaf-density-label-gap`.                       |
 | List row vertical padding      | 12px                | 8px             | Let component density handle it; do not clip multiline content with a fixed row height.                                        |
-| Floating option minimum height | 28px                | 24px            | Follows control height; retain the component's keyboard and hit-target behavior.                                               |
+| Floating option minimum height | 32px                | 28px            | Follows control height; retain the component's keyboard and hit-target behavior.                                               |
 | Dialog block / inline padding  | 20 / 20px           | 16 / 16px       | Retain the Modal / Drawer structure instead of inventing another dialog spacing scale.                                         |
 
 Size and density are separate dimensions. Use consistent `size` values in one row and ConfigProvider for regional density instead of scaling each control. Provide more generous touch targets rather than shrinking all actions to match a compact table.
 
-Use `--leaf-radius-sm`, `--leaf-control-radius-sm`, `--leaf-radius`, `--leaf-control-radius-lg`, `--leaf-radius-md` and `--leaf-radius-lg`: defaults are `5 / 8 / 10 / 12 / 14 / 16px`, derived from the base with whole-pixel integer offsets (`borderRadius: 0` zeroes all derived radii, so `sm / md / lg` controls use `8 / 10 / 12px` and sized cards / bordered descriptions use `12 / 14 / 16px`). Components normally handle their own nested geometry; do not override internal `.leaf-*` radii.
+Use `--leaf-radius-sm`, `--leaf-control-radius-sm`, `--leaf-radius`, `--leaf-control-radius-lg`, `--leaf-radius-popup`, `--leaf-radius-md`, `--leaf-radius-lg` and `--leaf-radius-xl`: defaults are `4 / 8 / 10 / 12 / 14 / 16 / 20 / 24px`, derived from the base (`borderRadius: 0` zeroes all derived radii; `sm / md / lg` controls use `8 / 10 / 12px`, choice popups use `14px` with `10px` options, sized cards / bordered descriptions use `12 / 16 / 20px`, popovers use `20px`, and modals / drawers use `24px`). Components normally handle their own nested geometry; do not override internal `.leaf-*` radii.
 
 Use the library's `--leaf-shadow-xs`, `--leaf-shadow-sm`, `--leaf-shadow-md` and `--leaf-shadow-lg` roles: Card uses the lightest resting feedback (`shadow-xs`), Segmented Tabs active pills use `shadow-sm`, and floating panels use higher levels. Prefer component defaults without adding duplicate shadows around containers. Hover does not lift, enlarge or raise shadow levels. Configure necessary overrides through the theme and preserve user `controlShadow` / `surfaceShadow` settings.
 
@@ -81,7 +81,7 @@ Input, InputNumber, InputSearch, Select, AutoComplete, Cascader, TreeSelect and 
 | Body and supporting text                      | `--leaf-color-text`, `--leaf-color-text-muted`; Text / Paragraph `tone`. Do not replace text roles with opacity on a whole paragraph.                                                                    |
 | Content surface, muted canvas, raised surface | `--leaf-color-surface`, `--leaf-color-surface-muted`, `--leaf-color-surface-raised`. A "white card" does not mean hard-coded white.                                                                      |
 | Frame, interactive border, divider            | `--leaf-color-border`, `--leaf-color-border-hover`, `--leaf-color-divider`; do not use the frame color for every divider.                                                                                |
-| Brand-colored text on ordinary surfaces       | `--leaf-color-primary` (or `Text tone="primary"` / Link); brand displays consume the base primary directly.                                                                                              |
+| Brand-colored text on ordinary surfaces       | `--leaf-color-primary` (or `Text tone="primary"` / [LinkButton](/en/components/link-button)); brand displays consume the base primary directly. |
 | Solid brand fill and its foreground           | Pair `--leaf-color-primary` with `--leaf-color-on-primary`; prefer `Button variant="solid"` rather than manually specifying white text.                                                                  |
 | Success, warning, danger, information         | Use the corresponding status component. Custom semantic text uses the family's `*-ink`, soft fills use `*-soft`, and solid fills pair with `on-*`. Status colors convey meaning, not section decoration. |
 
@@ -111,7 +111,7 @@ Place the page within the current ConfigProvider region. These styles need not b
 
 ## Choose an appearance
 
-- Use default outlined buttons for ordinary actions and `variant="solid"` for primary actions. Use `text` for quieter local actions, `link` for inline link-style actions, and `variant="danger"` for destructive actions.
+- Use default outlined buttons for ordinary actions, `variant="solid"` for primary actions, and `variant="ghost"` for subtle accent secondary actions. Use standalone [LinkButton](/en/components/link-button) for inline link actions, solid `variant="danger"` for destructive actions, and standalone [ButtonGroup](/en/components/button-group) for related or selectable action groups.
 - Do not add custom hover lifts, scaling, colored halos or decorative gradients in page CSS. Keep components' built-in feedback instead of redesigning every state.
 - Input and picker fields shift their border to `--leaf-color-primary-hover` on hover and pair a crisp `--leaf-color-primary` border with a restrained 2px translucent primary outer ring when focused or open by default. Textarea, Mentions and InputNumber follow the same rule. Error, warning and disabled states retain their feedback (with semantic focus rings on error/warning fields); buttons retain a neutral keyboard focus outline.
 

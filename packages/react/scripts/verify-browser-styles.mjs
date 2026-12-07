@@ -262,7 +262,7 @@ for (const engine of ['rspack', 'vite']) {
     if (fixture.include.length) {
       assert.match(
         css,
-        /--leaf-control-height:\s*32px/,
+        /--leaf-control-height:\s*36px/,
         `${engine} ${name} includes theme defaults`,
       );
       assert.ok(css.includes('.leaf-floating'), `${engine} ${name} includes shared popup styles`);
@@ -301,6 +301,51 @@ for (const engine of ['rspack', 'vite']) {
     styles.get('button').match(/--leaf-control-height:/g)?.length,
     `${engine}: an explicit legacy stylesheet must not duplicate the shared foundation`,
   );
+  // 校验默认组件自动带入思源黑体规则，多组件自动导入共享同一份字体且未用样式的入口不引入字体
+  assert.ok(
+    styles.get('button').includes('@font-face') &&
+      styles.get('button').includes('Noto Sans SC Variable'),
+    `${engine}: button automatically loads built-in Noto Sans SC font rules`,
+  );
+  const buttonFontFaceCount = styles.get('button').match(/@font-face/g)?.length ?? 0;
+  assert.ok(buttonFontFaceCount > 0, `${engine}: button emits @font-face rules`);
+  for (const multiFixture of ['fields', 'table', 'config']) {
+    const multiCount = styles.get(multiFixture).match(/@font-face/g)?.length ?? 0;
+    assert.equal(
+      multiCount,
+      buttonFontFaceCount,
+      `${engine}: ${multiFixture} deduplicates built-in @font-face rules`,
+    );
+  }
+  for (const emptyFixture of ['helper', 'unused']) {
+    assert.equal(styles.get(emptyFixture), '', `${engine}: ${emptyFixture} emits no CSS or fonts`);
+  }
+  const baseFontFaceCount = styles.get('base').match(/@font-face/g)?.length ?? 0;
+  assert.ok(baseFontFaceCount > 0, `${engine}: base stylesheet emits @font-face rules`);
+  if (engine === 'rspack') {
+    assert.equal(
+      baseFontFaceCount,
+      buttonFontFaceCount,
+      'rspack: an explicit legacy stylesheet must not duplicate @font-face rules',
+    );
+  } else {
+    // Vite 的 postcss-import 会独立展开兼容旧入口 base.css 中的 @import，且 esbuild CSS 压缩器不合并 @font-face，
+    // 但生成的 .woff2 静态字体资源按内容哈希去重，二进制产物数量与单组件自动入口完全一致
+    const countWoff2 = async (fixtureName) =>
+      (await readdir(path.join(output, engine, fixtureName, 'dist'), { recursive: true })).filter(
+        (file) => file.endsWith('.woff2'),
+      ).length;
+    const [baseWoff2Count, buttonWoff2Count] = await Promise.all([
+      countWoff2('base'),
+      countWoff2('button'),
+    ]);
+    assert.ok(buttonWoff2Count > 0, 'vite: button emits woff2 font assets');
+    assert.equal(
+      baseWoff2Count,
+      buttonWoff2Count,
+      'vite: base fixture deduplicates emitted woff2 font assets',
+    );
+  }
 }
 await writeFile(path.join(output, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
 await writeFile(

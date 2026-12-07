@@ -4,9 +4,8 @@ import { Fragment } from 'react';
 const options = [
   { value: 'outline', label: 'Outline', text: 'Save' },
   { value: 'solid', label: 'Solid', text: 'Save' },
+  { value: 'ghost', label: 'Ghost', text: 'Save' },
   { value: 'danger', label: 'Danger', text: 'Delete' },
-  { value: 'text', label: 'Text', text: 'Save' },
-  { value: 'link', label: 'Link', text: 'Save' },
 ] as const;
 
 export function ButtonVariants() {

@@ -7,7 +7,6 @@ import { ButtonStates } from '../../src/examples/button/states';
 import { ButtonIcons } from '../../src/examples/button/icons';
 import { ButtonFullWidth } from '../../src/examples/button/full-width';
 import { ButtonLoading } from '../../src/examples/button/loading';
-import { ButtonGroupDemo } from '../../src/examples/button/button-group';
 
 export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
@@ -37,7 +36,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 ### 按钮外观
 
-通过 `variant` 选择外观：默认描边（`outline`）、实底（`solid`）、文字（`text`）、行内链接（`link`）或危险（`danger`）。默认 `outline` 带轻微底部阴影，悬停时边框与文字转为主色悬停态、按下后进一步变深；实底（`solid`）带轻量底部阴影，悬停切换主色悬停态、按下加深；行内链接默认使用主题色，悬停时文字变亮，按下时变深，默认颜色过渡为 200ms。
+通过 `variant` 选择外观：默认描边（`outline`）、实底（`solid`）、浅底（`ghost`）或危险（`danger`）。默认 `outline` 带轻微底部阴影，悬停时边框与文字转为主色悬停态、按下后进一步变深；实底（`solid`）带轻量底部阴影，悬停切换主色悬停态、按下加深；`ghost` 采用浅主题底配主题色文字；行内链接与文字跳转请使用独立的 [LinkButton](/components/link-button)，组合操作与选中工具栏请使用 [ButtonGroup](/components/button-group)。
 
 <ComponentExample exampleId="variants" preview={<ButtonVariants />} fileName="variants.tsx" width="fit-content">
 
@@ -49,7 +48,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 ### 尺寸
 
-通过 `size` 设置尺寸，默认为 `md`。
+通过 `size` 设置尺寸，提供 `xs`、`sm`、`md` 三档，默认为 `md`（36px 基准高度）。
 
 <ComponentExample exampleId="sizes" preview={<ButtonSizes />} fileName="sizes.tsx" width="fit-content">
 
@@ -61,7 +60,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 ### 危险操作
 
-设置 `variant="danger"` 表示删除、清空等危险操作；危险按钮仅保留浅红底色与危险文字这一种外观。兼容属性 `danger` 已废弃，请改用 `variant="danger"`。
+设置 `variant="danger"` 表示删除、清空等危险操作，采用纯色危险红底配白色文字外观，悬停提亮、按下加深。兼容属性 `danger` 已废弃，请改用 `variant="danger"`。
 
 <ComponentExample exampleId="danger" preview={<ButtonDanger />} fileName="danger.tsx" width="fit-content">
 
@@ -85,7 +84,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 ### 图标
 
-将图标作为子元素直接传入，图标尺寸（`sm` 14px / `md` 16px / `lg` 18px）、图文间距与图标所在一侧的内边距会随按钮 `size` 自动协调；当图标位于包装元素内部或使用自定义按钮元素时，可按需添加 `data-icon="inline-start"` 或 `data-icon="inline-end"`。纯图标按钮使用 `size="icon"`、`icon-sm` 或 `icon-lg` 并提供 `aria-label`。
+将图标作为子元素直接传入，图标尺寸（`xs` 14px / `sm` 18px / `md` 20px）、图文间距与图标所在一侧的内边距会随按钮 `size` 自动协调；当图标位于包装元素内部或使用自定义按钮元素时，可按需添加 `data-icon="inline-start"` 或 `data-icon="inline-end"`。纯图标按钮使用 `size="icon-xs"`、`icon-sm` 或 `icon` 并提供 `aria-label`。
 
 <ComponentExample exampleId="icons" preview={<ButtonIcons />} fileName="icons.tsx" width="fit-content">
 
@@ -121,18 +120,6 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 </ComponentExample>
 
-### 按钮组
-
-使用 `ButtonGroup` 连接相邻操作并统一配置尺寸、外观或禁用状态；搭配 `Dropdown` 与图标按钮即可组合出主操作加扩展菜单的分裂按钮效果。
-
-<ComponentExample exampleId="button-group" preview={<ButtonGroupDemo />} fileName="button-group.tsx" width="fit-content">
-
-```tsx lineNumbers file="../../src/examples/button/button-group.tsx"
-
-```
-
-</ComponentExample>
-
 {/* leaf:section api */}
 
 ## API
@@ -143,22 +130,11 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `variant` | `'solid' \| 'outline' \| 'text' \| 'link' \| 'danger'` | `'outline'` | 视觉样式 |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'icon' \| 'icon-sm' \| 'icon-lg'` | `'md'` | 按钮尺寸或纯图标正方形尺寸 |
+| `variant` | `'solid' \| 'outline' \| 'ghost' \| 'danger'` | `'outline'` | 视觉样式 |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'icon-xs' \| 'icon-sm' \| 'icon'` | `'md'` | 按钮尺寸或纯图标正方形尺寸 |
 | `danger` | `boolean` | `false` | 已废弃，改用 `variant="danger"`；传入时统一回退为危险按钮外观 |
 | `loading` | `boolean` | `false` | 显示加载指示器并禁用交互 |
-| `fullWidth` | `boolean` | `false` | 填满父容器宽度 |
 | `disabled` | `boolean` | `false` | 禁用交互。 |
+| `fullWidth` | `boolean` | `false` | 填满父容器宽度 |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | 原生按钮类型 |
 | `ref` | `Ref<HTMLButtonElement>` | — | 按钮 DOM 引用 |
-
-### ButtonGroupProps API
-
-用于组合一组相关按钮的参数。
-
-| 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `size` | `'sm' \| 'md' \| 'lg'` | — | 按钮尺寸，同时会将组内 `size="icon"` 自动适配为对应尺寸的图标按钮 |
-| `variant` | `'solid' \| 'outline' \| 'text' \| 'link' \| 'danger'` | — | 组内按钮默认视觉样式 |
-| `disabled` | `boolean` | — | 禁用交互。 |
-| `attached` | `boolean` | `true` | 连接相邻按钮 |

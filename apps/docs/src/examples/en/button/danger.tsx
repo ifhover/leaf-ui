@@ -1,10 +1,5 @@
-import { Button, ButtonGroup, Dropdown, Flex } from '@ifhover/leaf-ui';
-import { ChevronDown, Trash2 } from 'lucide-react';
-
-const items = [
-  { key: 'trash', label: 'Move to trash' },
-  { key: 'purge', label: 'Delete permanently', danger: true },
-];
+import { Button, Flex } from '@ifhover/leaf-ui';
+import { Trash2 } from 'lucide-react';
 
 export function ButtonDanger() {
   return (
@@ -14,14 +9,12 @@ export function ButtonDanger() {
         <Trash2 />
         Delete
       </Button>
-      <ButtonGroup variant="danger">
-        <Button>Delete</Button>
-        <Dropdown items={items}>
-          <Button size="icon" aria-label="More delete actions">
-            <ChevronDown />
-          </Button>
-        </Dropdown>
-      </ButtonGroup>
+      <Button variant="danger" size="icon" aria-label="Delete">
+        <Trash2 />
+      </Button>
+      <Button variant="danger" disabled>
+        Disabled
+      </Button>
     </Flex>
   );
 }

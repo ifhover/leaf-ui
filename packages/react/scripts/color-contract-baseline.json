@@ -22,6 +22,7 @@
     "--leaf-color-danger",
     "--leaf-color-danger-active",
     "--leaf-color-danger-border",
+    "--leaf-color-danger-hover",
     "--leaf-color-danger-ink",
     "--leaf-color-danger-soft",
     "--leaf-color-danger-soft-hover",
@@ -111,6 +112,11 @@
       "kind": "global-token-add",
       "token": "--leaf-color-neutral",
       "reason": "ConfigProvider neutralColor configures the sixth shared base and its existing neutral role consumers."
+    },
+    {
+      "kind": "global-token-add",
+      "token": "--leaf-color-danger-hover",
+      "reason": "Button variant=\"danger\" uses solid danger styling (solid fill + white text) and consumes --leaf-color-danger-hover symmetrically with --leaf-color-primary-hover."
     }
   ],
   "fieldFamily": {
@@ -422,14 +428,18 @@
     "button/button.scss": {
       "mixFormulas": [
         {
+          "expression": "color-mix(in srgb,var(--leaf-color-primary)16%,var(--leaf-color-primary-soft-hover))",
+          "count": 1,
+          "reason": "Ghost button pressed state mixes 16% primary into primary-soft-hover so press deepens cleanly without adding a separate primary-soft-active token."
+        }
+      ]
+    },
+    "buttongroup/buttongroup.scss": {
+      "mixFormulas": [
+        {
           "expression": "color-mix(in srgb,var(--leaf-button-on-color)32%,transparent)",
           "count": 1,
-          "reason": "Solid split-action separator follows its own on-fill foreground; not an ordinary border or standalone action color."
-        },
-        {
-          "expression": "color-mix(in srgb,var(--leaf-danger-soft-active-background)50%,var(--leaf-danger-soft-background))",
-          "count": 1,
-          "reason": "Filled danger button hover blends 50% of danger-soft-active-background into danger-soft-background before stepping to danger-soft-active-background on press."
+          "reason": "Solid and danger split-action separators follow their own on-fill foreground; not an ordinary border or standalone action color."
         }
       ]
     },

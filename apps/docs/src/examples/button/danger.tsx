@@ -1,10 +1,5 @@
-import { Button, ButtonGroup, Dropdown, Flex } from '@ifhover/leaf-ui';
-import { ChevronDown, Trash2 } from 'lucide-react';
-
-const items = [
-  { key: 'trash', label: '移至回收站' },
-  { key: 'purge', label: '彻底删除', danger: true },
-];
+import { Button, Flex } from '@ifhover/leaf-ui';
+import { Trash2 } from 'lucide-react';
 
 export function ButtonDanger() {
   return (
@@ -14,14 +9,12 @@ export function ButtonDanger() {
         <Trash2 />
         删除
       </Button>
-      <ButtonGroup variant="danger">
-        <Button>删除</Button>
-        <Dropdown items={items}>
-          <Button size="icon" aria-label="更多删除操作">
-            <ChevronDown />
-          </Button>
-        </Dropdown>
-      </ButtonGroup>
+      <Button variant="danger" size="icon" aria-label="删除">
+        <Trash2 />
+      </Button>
+      <Button variant="danger" disabled>
+        禁止删除
+      </Button>
     </Flex>
   );
 }

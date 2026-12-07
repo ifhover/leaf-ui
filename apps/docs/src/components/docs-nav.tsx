@@ -8,16 +8,12 @@ import {
   usePage,
   withBase,
 } from '@rspress/core/runtime';
-import {
-  IconGithub,
-  Link,
-  type NavProps,
-  Search,
-  useLinkNavigate,
-} from '@rspress/core/theme-original';
+import { IconGithub, Link, type NavProps, useLinkNavigate } from '@rspress/core/theme-original';
 import { ArrowRight, ArrowUpRight, ChevronDown, Languages, Menu } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
+import { useDocsSearch } from './docs-search';
 import { useDocsLocale } from './i18n';
+import { SearchButton } from './search-button';
 import { SwitchAppearance } from './switch-appearance';
 import { ThemeColorSwitcher } from './theme-color-switcher';
 import './docs-nav.scss';
@@ -32,7 +28,7 @@ function navigationDescription(link: string, english: boolean) {
   return english ? 'Start building with Leaf UI' : '从安装到定制，轻松开始';
 }
 
-function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
+export function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
   const items = useNav().filter((item): item is NavItemWithLink => 'link' in item);
   const { pathname } = useLocation();
   const { english } = useDocsLocale();
@@ -63,7 +59,7 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function LanguageSwitcher({ onNavigate }: { onNavigate?: () => void }) {
+export function LanguageSwitcher({ onNavigate }: { onNavigate?: () => void }) {
   const { english, t } = useDocsLocale();
   const { pathname, search, hash } = useLocation();
   const navigate = useLinkNavigate();
@@ -100,20 +96,20 @@ function LanguageSwitcher({ onNavigate }: { onNavigate?: () => void }) {
         onNavigate?.();
       }}
     >
-      <button
-        type="button"
+      <Button
+        size="sm"
         className="leaf-docs-nav__language"
         aria-label={t('选择语言', 'Select language')}
       >
-        <Languages size={18} aria-hidden="true" />
+        <Languages size={16} aria-hidden="true" />
         <span>{english ? 'English' : '简体中文'}</span>
         <ChevronDown size={14} aria-hidden="true" />
-      </button>
+      </Button>
     </Dropdown>
   );
 }
 
-function SourceLink() {
+export function SourceLink() {
   const { t } = useDocsLocale();
   return (
     <Link
@@ -126,6 +122,29 @@ function SourceLink() {
       <span>GitHub</span>
       <ArrowUpRight className="leaf-docs-nav__source-arrow" size={16} aria-hidden="true" />
     </Link>
+  );
+}
+
+/** 桌面文档阅读栏内的清爽单行顶部栏，仅在左右分栏模式下展示。 */
+export function DocTopBar() {
+  const { t } = useDocsLocale();
+  const { setFocused } = useDocsSearch();
+
+  return (
+    <div className="leaf-doc-topbar">
+      <nav className="leaf-doc-topbar__nav" aria-label={t('文档分区导航', 'Section navigation')}>
+        <NavigationLinks />
+      </nav>
+      <div className="leaf-doc-topbar__tools">
+        <div className="leaf-doc-topbar__search">
+          <SearchButton setFocused={setFocused} />
+        </div>
+        <ThemeColorSwitcher />
+        <LanguageSwitcher />
+        <SwitchAppearance />
+        <SourceLink />
+      </div>
+    </div>
   );
 }
 
@@ -142,7 +161,9 @@ export function DocsNav({
 }: NavProps) {
   const { t, url } = useDocsLocale();
   const { pathname, search } = useLocation();
+  const { setFocused } = useDocsSearch();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const drawerId = useId();
   const close = () => setOpen(false);
 
@@ -150,7 +171,14 @@ export function DocsNav({
   useEffect(() => setOpen(false), [pathname, search]);
 
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 1440px)');
+    const syncScroll = () => setScrolled(window.scrollY > 8);
+    syncScroll();
+    window.addEventListener('scroll', syncScroll, { passive: true });
+    return () => window.removeEventListener('scroll', syncScroll);
+  }, []);
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 960px)');
     const closeOnDesktop = () => {
       if (desktop.matches) setOpen(false);
     };
@@ -160,29 +188,23 @@ export function DocsNav({
 
   return (
     <>
-      <header className="rp-nav leaf-docs-nav">
+      <header className="rp-nav leaf-docs-nav" data-scrolled={scrolled || undefined}>
         <div className="leaf-docs-nav__inner">
-          <div className="leaf-docs-nav__brand">
-            {beforeNavTitle}
-            {navTitle ?? (
-              <Link
-                href={url('/')}
-                className="leaf-docs-nav__home"
-                aria-label={t('Leaf UI 首页', 'Leaf UI home')}
-              >
-                <img src={withBase('/leaf.svg')} width={36} height={36} alt="" data-no-zoom />
-                <span className="leaf-docs-nav__wordmark">
-                  <span>Leaf UI</span>
-                  <span>{t('React 组件库', 'React components')}</span>
-                </span>
-              </Link>
-            )}
-            {afterNavTitle}
-          </div>
-          <div className="leaf-docs-nav__search">
-            <Search />
-          </div>
-          <div className="leaf-docs-nav__tools">
+          <div className="leaf-docs-nav__left">
+            <div className="leaf-docs-nav__brand">
+              {beforeNavTitle}
+              {navTitle ?? (
+                <Link
+                  href={url('/')}
+                  className="leaf-docs-nav__home"
+                  aria-label={t('Leaf UI 首页', 'Leaf UI home')}
+                >
+                  <img src={withBase('/leaf.svg')} width={28} height={28} alt="" data-no-zoom />
+                  <span className="leaf-docs-nav__wordmark">Leaf UI</span>
+                </Link>
+              )}
+              {afterNavTitle}
+            </div>
             <nav className="leaf-docs-nav__desktop" aria-label={t('主导航', 'Main navigation')}>
               {beforeLeftNavItems}
               {afterLeftNavItems}
@@ -190,6 +212,11 @@ export function DocsNav({
               <NavigationLinks />
               {afterRightNavItems}
             </nav>
+          </div>
+          <div className="leaf-docs-nav__tools">
+            <div className="leaf-docs-nav__search">
+              <SearchButton setFocused={setFocused} />
+            </div>
             {beforeNavMenu}
             <div className="leaf-docs-nav__preferences">
               <ThemeColorSwitcher />
@@ -202,7 +229,7 @@ export function DocsNav({
             {afterNavMenu}
             <Button
               className="leaf-docs-nav__menu"
-              size="icon"
+              size="icon-sm"
               aria-label={t('打开导航菜单', 'Open navigation menu')}
               aria-haspopup="dialog"
               aria-expanded={open}

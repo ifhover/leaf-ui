@@ -10,7 +10,7 @@ export function ConfigProviderInheritance() {
             <Button>Continue</Button>
           </Flex>
         </Grid>
-        <ConfigProvider components={{ Button: { size: 'lg' } }}>
+        <ConfigProvider components={{ Button: { size: 'xs' } }}>
           <Grid columns={1} gap={24}>
             <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
               <Text tone="muted">Inner override</Text>

@@ -104,6 +104,7 @@ export interface LeafThemeTokens {
   primarySoftColor?: string;
   primarySoftHoverColor?: string;
   primaryBorderColor?: string;
+  dangerHoverColor?: string;
   dangerActiveColor?: string;
   spacingSm?: number | string;
   spacingLg?: number | string;
@@ -202,6 +203,7 @@ const tokenVariables = {
   primarySoftColor: 'color-primary-soft',
   primarySoftHoverColor: 'color-primary-soft-hover',
   primaryBorderColor: 'color-primary-border',
+  dangerHoverColor: 'color-danger-hover',
   dangerActiveColor: 'color-danger-active',
   spacingSm: 'spacing-sm',
   spacingLg: 'spacing-lg',
@@ -315,10 +317,12 @@ export function leafThemeVariables(theme: LeafTheme): LeafThemeStyle {
           variables[`--leaf-component-${name}-${token}`] =
             typeof value === 'number' ? length(value) : value;
         if (key === 'controlHeight') {
+          variables[`--leaf-component-${name}-height-xs`] =
+            `max(24px, calc(var(--leaf-component-${name}-height) - 12px))`;
           variables[`--leaf-component-${name}-height-sm`] =
-            `max(1px, calc(var(--leaf-component-${name}-height) - 6px))`;
+            `max(1px, calc(var(--leaf-component-${name}-height) - 4px))`;
           variables[`--leaf-component-${name}-height-lg`] =
-            `calc(var(--leaf-component-${name}-height) + 6px)`;
+            `calc(var(--leaf-component-${name}-height) + 4px)`;
         }
         if (key === 'padding') {
           const sides = paddingSides(length(value));
@@ -334,18 +338,21 @@ export function leafThemeVariables(theme: LeafTheme): LeafThemeStyle {
   }
   if (theme.borderRadius !== undefined) {
     variables['--leaf-radius'] = length(theme.borderRadius);
-    variables['--leaf-radius-sm'] = 'max(0px, calc(var(--leaf-radius) - 5px))';
+    variables['--leaf-radius-sm'] = 'max(0px, calc(var(--leaf-radius) - 6px))';
     variables['--leaf-control-radius-sm'] = 'max(0px, calc(var(--leaf-radius) - 2px))';
     variables['--leaf-control-radius-lg'] =
       'calc(var(--leaf-radius) + min(var(--leaf-radius), 2px))';
-    variables['--leaf-radius-md'] = 'calc(var(--leaf-radius) + min(var(--leaf-radius), 4px))';
-    variables['--leaf-radius-lg'] = 'calc(var(--leaf-radius) + min(var(--leaf-radius), 6px))';
-    variables['--leaf-choice-radius'] = 'max(0px, calc(var(--leaf-radius) - 5px))';
+    variables['--leaf-radius-popup'] = 'calc(var(--leaf-radius) + min(var(--leaf-radius), 4px))';
+    variables['--leaf-radius-md'] = 'calc(var(--leaf-radius) + min(var(--leaf-radius), 6px))';
+    variables['--leaf-radius-lg'] = 'calc(var(--leaf-radius) + min(var(--leaf-radius), 10px))';
+    variables['--leaf-radius-xl'] =
+      'calc(var(--leaf-radius) + min(var(--leaf-radius) * 1.4, 14px))';
+    variables['--leaf-choice-radius'] = 'max(0px, calc(var(--leaf-radius) - 6px))';
   }
   if (theme.controlHeight !== undefined) {
     variables['--leaf-control-height'] = length(theme.controlHeight);
-    variables['--leaf-control-height-sm'] = 'max(1px, calc(var(--leaf-control-height) - 6px))';
-    variables['--leaf-control-height-lg'] = 'calc(var(--leaf-control-height) + 6px)';
+    variables['--leaf-control-height-sm'] = 'max(1px, calc(var(--leaf-control-height) - 4px))';
+    variables['--leaf-control-height-lg'] = 'calc(var(--leaf-control-height) + 4px)';
   }
   if (theme.fontSize !== undefined) {
     variables['--leaf-font-size'] = length(theme.fontSize);

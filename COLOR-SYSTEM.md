@@ -15,7 +15,7 @@
 | --------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | 基色输入  | `primary`、`success`、`danger`、`warning`、`info` 与 `neutral` 中性基色（`primary` 支持 `'neutral'`）                 | 表达业务和默认语义；具体 HEX 等显式基色保持原值，不能被改写或强制成某一档             |
 | JS 派生层 | 内部 `generateColorShades`（7 个语义 `light-N` / `dark-N`）与 `generateColorScale`（neutral `100`–`900`）             | 作为 JS 颜色计算地基用于映射用途角色及文档/工具计算；不再作为 44 个无消费变量写入 CSS |
-| 用途映射  | 文字、表面、边框、选项反馈、`soft`、`border`、`ink`、`on-*` 和实际消费的交互角色（50 个全局 CSS 变量 + 6 个光学配方） | 由 `resolveColorRoles` / `deriveColors` 统一选档输出；组件只消费这些有效角色          |
+| 用途映射  | 文字、表面、边框、选项反馈、`soft`、`border`、`ink`、`on-*` 和实际消费的交互角色（51 个全局 CSS 变量 + 6 个光学配方） | 由 `resolveColorRoles` / `deriveColors` 统一选档输出；组件只消费这些有效角色          |
 
 五种语义基色在浅深模式保持相同原值（`primaryColor: 'neutral'` 例外：随明暗外观在 `#0d0d0d` / `#f5f5f5` 间自动切换，且 `on-primary` 对应反转为 `#ffffff` / `#0d0d0d`），独立于彼此。内部 `generateColorShades` 使用 `light-3`、`light-7`、`light-9`、`dark-1`、`dark-3`、`dark-7`、`dark-9` 七档（数字表示白色或黑色的 sRGB 混色占比，单位 10%）；中性色带由 `color-scale.ts` 按固定 OKLCH 明度序列（`100: 0.97` 至 `900: 0.16`）生成，默认中性基色为纯灰色 `#707070`，可通过 `neutralColor` 修改。`generateColorScale`、`neutralColorScale` 与 `generateColorShades` 继续从 JS 包导出供应用按需计算，但全局 CSS 与 Tailwind 不再生成零消费的 `neutral-100..900` 与 `<family>-light-N/-dark-N` 变量。
 
@@ -23,7 +23,7 @@
 
 ### 当前可复用角色
 
-以下是当前实际输出且存在消费者的全局角色集合（对应契约基线 50 个 `globalTokens` 与 6 个光学配方），不是要求恢复零消费 token 的模板。调整全局角色集合必须更新本表与契约基线，并通过新增准入；不能在组件中创造同义的全局变量。
+以下是当前实际输出且存在消费者的全局角色集合（对应契约基线 51 个 `globalTokens` 与 6 个光学配方），不是要求恢复零消费 token 的模板。调整全局角色集合必须更新本表与契约基线，并通过新增准入；不能在组件中创造同义的全局变量。
 
 | 用途               | 现有入口                                                                                                                                                  |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -33,12 +33,12 @@
 | 结构边界           | `--leaf-color-border`、`--leaf-color-border-hover`、`--leaf-color-divider`                                                                                |
 | 语义用途映射       | `--leaf-color-<family>-soft`、`-soft-hover`（所有语义）；`--leaf-color-{primary,danger,warning}-border`；`--leaf-color-{success,danger,warning,info}-ink` |
 | 实色前景           | `--leaf-color-on-primary`、`--leaf-color-on-success`、`--leaf-color-on-danger`、`--leaf-color-on-warning`、`--leaf-color-on-info`                         |
-| 动作交互           | `--leaf-color-primary-hover`、`--leaf-color-primary-active`、`--leaf-color-danger-active`                                                                 |
+| 动作交互           | `--leaf-color-primary-hover`、`--leaf-color-primary-active`、`--leaf-color-danger-hover`、`--leaf-color-danger-active`                                    |
 | 链接文字反馈       | `--leaf-color-primary-link-hover` / `-link-active`                                                                                                        |
 | 普通选项反馈       | `--leaf-color-option-hover`；不为每个列表再建 selected / hover 近似色                                                                                     |
 | 显式焦点与局部配方 | `--leaf-color-focus`（可选显式焦点覆盖入口）；`field` 配方内部的 `--leaf-field-rest-border`、`--leaf-field-color`、`--leaf-field-background`              |
 
-`--leaf-color-primary-soft` 及同类 `*-soft` 角色始终由用途映射生成；`primarySoftColor` 等只是显式覆盖入口，不是唯一来源。此前无真实内置组件消费的 `*-soft-active`、`success/info-border`、`danger-hover`、`danger-link-hover` / `-link-active`、`primary-indicator`、`primary-focus`、`primary-fill-border`、`primary-ink` / `-ink-hover` / `-ink-active` 以及 44 个阶梯/明暗 CSS 变量已随 `0.18.0` 精简策略移除。`--leaf-color-focus` 是显式覆盖入口，不代表所有组件必须采用同一种焦点外观。
+`--leaf-color-primary-soft` 及同类 `*-soft` 角色始终由用途映射生成；`primarySoftColor` 等只是显式覆盖入口，不是唯一来源。`--leaf-color-danger-hover` 现服务实底危险按钮的悬停状态；此前无真实内置组件消费的 `*-soft-active`、`success/info-border`、`danger-link-hover` / `-link-active`、`primary-indicator`、`primary-focus`、`primary-fill-border`、`primary-ink` / `-ink-hover` / `-ink-active` 以及 44 个阶梯/明暗 CSS 变量已随 `0.18.0` 精简策略移除。`--leaf-color-focus` 是显式覆盖入口，不代表所有组件必须采用同一种焦点外观。
 
 ### 角色映射与选阶
 
@@ -94,7 +94,7 @@ Table 的表面、表头浅灰、排序、条纹、悬停、选中、柔化框�
 
 | 配方                                        | 责任与实际消费者                                                                                                                                                                                                                                                                                     |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `danger-soft-feedback-family`               | 危险浅底反馈，供 Button `variant="danger"`、Dropdown / Menu 危险操作及 Form 错误摘要复用（悬停 / 按下共用 `--leaf-color-danger-soft-hover`）                                                                                                                                                         |
+| `danger-soft-feedback-family`               | 危险浅底反馈，供 Dropdown / Menu 危险操作及 Form 错误摘要复用（悬停 / 按下共用 `--leaf-color-danger-soft-hover`） |
 | `status-ink-family` / `status-label-family` | 五种语义的文字、浅底标签和实底前景（其中 `primary` 展示文字直接使用 `--leaf-color-primary`，其余四种语义小字继续消费 `*-ink`，Modal `danger`、Confirm 与 Result 语义状态图标底座消费未加深基色 `--leaf-status-label-base` 配 `*-soft` 减淡底色）；Typography / FileList / Tag 不再自行选择 `text-80` |
 | `panel-canvas-family`                       | 显式 card 型日期面板的柔和画布；Modal 与 Drawer 直接使用 surface                                                                                                                                                                                                                                     |
 | `segmented-surface-family`                  | 分段 `Tabs` 与 `Calendar` 视图切换共用 `surface-muted` 轨道、透明外框、`surface` 选中滑块与 `--leaf-color-text` / `--leaf-color-text-muted` 文字                                                                                                                                                     |
@@ -102,11 +102,11 @@ Table 的表面、表头浅灰、排序、条纹、悬停、选中、柔化框�
 | `calendar-selection-family`                 | Calendar 与日期选择共用基于 `primary-soft` 的 opaque 范围底、整格选中底和 soft-hover 反馈；不等于普通选项反馈                                                                                                                                                                                        |
 | `accent-halo-family`                        | Slider 滑块 `:focus-visible` 使用的 `--leaf-color-primary-alpha-20` 强调光晕；字段家族聚焦外环改由各自的 `field-ring-variables`（2px 10% 透明）承担                                                                                                                                                  |
 
-文字按钮及紧凑的清除、关闭、显隐动作共用 `text-action-family` / `text-action`：默认正文文字、透明底，悬停使用 `option-hover` 的 50% 透明混合浅灰底，按下使用完整 `option-hover` 灰底，不改变几何。Button `variant="danger"` 作为独立外观，仅保留危险浅底与文字样式：静止直接使用 `--leaf-color-danger` 前景与 `--leaf-color-danger-soft` 背景，悬停向 `--leaf-color-danger-soft-hover` 混合 50%、按下切至完整的 `--leaf-color-danger-soft-hover`（兼容属性 `danger` 内部回退至此唯一外观）。链接按钮与 Typography 链接使用主题基色 `primary`，悬停和按下使用 `primary-link-hover` / `primary-link-active`。线形 Tabs 恢复主题色交互强调：未选中标签使用 `--leaf-color-text`，悬停使用 `--leaf-color-primary-hover`，按下使用 `--leaf-color-primary-link-active`，选中标签与底部滑移指示条使用 `--leaf-color-primary`（显式组件文字和指示颜色覆盖优先）。
+内部 `ButtonControl` 的 `text` 形态以及紧凑的清除、关闭、显隐动作共用 `text-action-family` / `text-action`：默认正文文字、透明底，悬停使用 `option-hover` 的 50% 透明混合浅灰底，按下使用完整 `option-hover` 灰底，不改变几何。公开 `Button` 的 `variant="ghost"` 使用 `--leaf-color-primary-soft` 浅底与 `--leaf-color-primary` 前景，悬停切至 `--leaf-color-primary-soft-hover`，按下采用 16% `--leaf-color-primary` 与 `--leaf-color-primary-soft-hover` 混合过渡。Button `variant="danger"` 改为实底危险样式：静止直接使用 `--leaf-color-danger` 背景、`--leaf-color-on-danger` 前景与透明边框，悬停提亮至 `--leaf-color-danger-hover`，按下加深至 `--leaf-color-danger-active`（兼容属性 `danger` 内部回退至此唯一外观）。独立 `LinkButton` 的 `primary` 变体使用主题基色 `primary`，悬停和按下使用 `primary-link-hover` / `primary-link-active`；`secondary` 变体使用 `--leaf-color-text-muted` 并在悬停时转向 `--leaf-color-text`。`ButtonGroup` 默认共享外框采用 `--leaf-color-surface` 底面与 `--leaf-color-border` 外框及内部分隔线，选中项使用 `--leaf-color-primary-soft` 与 `--leaf-color-primary`；显式实底/浅底拼接模式（`.leaf-button-group--filled`）内部分隔线通过 `--leaf-button-on-color` 的 32% 混合产生。线形 Tabs 恢复主题色交互强调：未选中标签使用 `--leaf-color-text`，悬停使用 `--leaf-color-primary-hover`，按下使用 `--leaf-color-primary-link-active`，选中标签与底部滑移指示条使用 `--leaf-color-primary`（显式组件文字和指示颜色覆盖优先）。
 
-Button / Typography 的链接文字反馈按 HSV 规则与 `generateColorShades` 派生（`primaryColor: 'neutral'` 时映射到对应高对比中性阶梯）；`primary` 的 hover、active 显式配置仍覆盖对应链接状态。浅深模式（具体十六进制主色下）使用同一基色算法，区域主题通过 JS 配置重新派生；CSS 表达式和半透明输入保留原有混色回退，不读取 DOM。链接文字动作色不进行可读 ink 的对比度修正，应用需确认自定义颜色的实际对比度。组件 paint / 状态覆盖优先，不新增公共配置槽。链接颜色默认过渡 200ms、使用 Ant Design ease-in-out 曲线，线形 Tabs 文字与指示条过渡使用 `calc(var(--leaf-motion-color) * 1.5) ease`；两者随 motionDuration 缩放并遵守减少动态效果设置。
+`LinkButton` 与组件链接文字反馈按 HSV 规则与 `generateColorShades` 派生（`primaryColor: 'neutral'` 时映射到对应高对比中性阶梯）；`primary` 的 hover、active 显式配置仍覆盖对应链接状态。浅深模式（具体十六进制主色下）使用同一基色算法，区域主题通过 JS 配置重新派生；CSS 表达式和半透明输入保留原有混色回退，不读取 DOM。链接文字动作色不进行可读 ink 的对比度修正，应用需确认自定义颜色的实际对比度。组件 paint / 状态覆盖优先，不新增公共配置槽。链接颜色默认过渡 200ms、使用 Ant Design ease-in-out 曲线，线形 Tabs 文字与指示条过渡使用 `calc(var(--leaf-motion-color) * 1.5) ease`；两者随 motionDuration 缩放并遵守减少动态效果设置。
 
-配方只增加内部共享变量，不扩展 `LeafThemeTokens` 派生色阶配置矩阵（`frameBorderColor` 仅作为全局统一外框描边入口与 `borderColor` 解耦）。Button 实底与危险外观默认透明边框，不因基色与背景接近而自动增加对比边框；显式 `frameBorderColor`、组件和状态边框配置仍优先（仅调整常规 `borderColor` 时不改变实底、文字与危险按钮的无边框外观），系统 forced-colors 的可辨识边界保留。实底与描边按钮共享极轻底阴影 `--leaf-shadow-control`：实底悬停使用 `--leaf-color-primary-hover`，按下由基色混黑 10% 生成，不为满足前景对比而反向变亮；描边按钮悬停时边框与文字切至 `--leaf-color-primary-hover`，按下时边框与文字进一步加深至 `--leaf-color-primary-link-active` 且保持位置静止。
+配方只增加内部共享变量，不扩展 `LeafThemeTokens` 派生色阶配置矩阵（`frameBorderColor` 仅作为全局统一外框描边入口与 `borderColor` 解耦，`dangerHoverColor` 为准入的 51 个全局角色之一）。Button 实底与危险外观默认透明边框，不因基色与背景接近而自动增加对比边框；显式 `frameBorderColor`、组件和状态边框配置仍优先（仅调整常规 `borderColor` 时不改变实底、文字与危险按钮的无边框外观），系统 forced-colors 的可辨识边界保留。`solid`、`outline` 与 `danger` 按钮及默认外框 `ButtonGroup` 共享极轻底阴影 `--leaf-shadow-control`：`solid` 悬停使用 `--leaf-color-primary-hover`、按下由基色混黑 10% 生成，`danger` 悬停使用 `--leaf-color-danger-hover`、按下使用 `--leaf-color-danger-active`；`outline` 按钮悬停时边框与文字切至 `--leaf-color-primary-hover`，按下时边框与文字进一步加深至 `--leaf-color-primary-link-active` 且保持位置静止。
 
 Switch 关闭态使用中性灰轨道与亮色滑块：浅色与深色区域均消费 `option-hover` 轨道，滑块分别消费 `surface` / `text`，通过区域的 CSS `light-dark()` 选择，不新增颜色角色或运行时推断。默认边框与轨道同色，显式 `frameBorderColor` / 组件边框仍优先；关闭态 loading 图标使用对比清晰的中性色，不混入主题色。开启态继续使用 primary 轨道、`on-primary` 滑块与 primary loading 图标；显式 `onPrimaryColor` 只影响开启态，不改写关闭态滑块。
 

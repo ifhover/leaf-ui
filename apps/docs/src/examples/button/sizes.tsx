@@ -2,9 +2,9 @@ import { Button, Flex, Grid, Text } from '@ifhover/leaf-ui';
 import { Fragment } from 'react';
 
 const options = [
+  { value: 'xs', label: '超小' },
   { value: 'sm', label: '小' },
-  { value: 'md', label: '中' },
-  { value: 'lg', label: '大' },
+  { value: 'md', label: '中（默认）' },
 ] as const;
 
 export function ButtonSizes() {

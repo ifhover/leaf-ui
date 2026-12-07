@@ -7,7 +7,6 @@ import { ButtonStates } from '../../../src/examples/en/button/states';
 import { ButtonIcons } from '../../../src/examples/en/button/icons';
 import { ButtonFullWidth } from '../../../src/examples/en/button/full-width';
 import { ButtonLoading } from '../../../src/examples/en/button/loading';
-import { ButtonGroupDemo } from '../../../src/examples/en/button/button-group';
 
 export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
@@ -37,7 +36,7 @@ Use button text that clearly describes the action and handle clicks through `onC
 
 ### Appearance
 
-Use `variant` for `outline` (the default), `solid`, `text`, `link` or `danger` appearance. Default `outline` pairs a subtle bottom shadow with primary hover border and text colors that darken on press; `solid` also carries the subtle bottom shadow, brightens to the primary hover shade on hover and darkens on press; inline links use the theme color by default, brighten on hover and darken when pressed, with a default color transition of 200ms.
+Use `variant` for `outline` (the default), `solid`, `ghost` or `danger` appearance. Default `outline` pairs a subtle bottom shadow with primary hover border and text colors that darken on press; `solid` also carries the subtle bottom shadow, brightens to the primary hover shade on hover and darkens on press; `ghost` uses a soft primary fill with accent text. For inline links see [LinkButton](/en/components/link-button), and for grouped or selectable toolbars see [ButtonGroup](/en/components/button-group).
 
 <ComponentExample exampleId="variants" preview={<ButtonVariants />} fileName="variants.tsx" width="fit-content">
 
@@ -49,7 +48,7 @@ Use `variant` for `outline` (the default), `solid`, `text`, `link` or `danger` a
 
 ### Sizes
 
-Set the size with `size`; the default is `md`.
+Set the size with `size` (`xs`, `sm`, or `md`); the default is `md` (36px).
 
 <ComponentExample exampleId="sizes" preview={<ButtonSizes />} fileName="sizes.tsx" width="fit-content">
 
@@ -61,7 +60,7 @@ Set the size with `size`; the default is `md`.
 
 ### Danger actions
 
-Set `variant="danger"` for destructive actions such as deleting or clearing. It uses a single soft danger fill and danger color appearance. The `danger` prop is deprecated; use `variant="danger"`.
+Set `variant="danger"` for destructive actions such as deleting or clearing. It uses a solid danger fill with white foreground, brightening on hover and darkening on press. The `danger` prop is deprecated; use `variant="danger"`.
 
 <ComponentExample exampleId="danger" preview={<ButtonDanger />} fileName="danger.tsx" width="fit-content">
 
@@ -85,7 +84,7 @@ Set `variant="danger"` for destructive actions such as deleting or clearing. It 
 
 ### Icons
 
-Pass icons directly as children so icon sizes (`14px` / `16px` / `18px`), gaps and reduced padding on the icon side adjust cleanly with `size`. For wrapped icons or custom `.leaf-button` elements, you can also mark them with `data-icon="inline-start"` or `data-icon="inline-end"`. For icon-only buttons, use `size="icon"`, `"icon-sm"` or `"icon-lg"` together with an `aria-label`.
+Pass icons directly as children so icon sizes (`14px` / `18px` / `20px`), gaps and reduced padding on the icon side adjust cleanly with `size`. For wrapped icons or custom `.leaf-button` elements, you can also mark them with `data-icon="inline-start"` or `data-icon="inline-end"`. For icon-only buttons, use `size="icon-xs"`, `"icon-sm"` or `"icon"` together with an `aria-label`.
 
 <ComponentExample exampleId="icons" preview={<ButtonIcons />} fileName="icons.tsx" width="fit-content">
 
@@ -121,18 +120,6 @@ Control `loading` with application state. The timer simulates a request; replace
 
 </ComponentExample>
 
-### Button group
-
-Use `ButtonGroup` to join adjacent actions and share a size, variant or disabled state; compose with `Dropdown` and an icon `Button` (`size="icon"`) for a primary action with a related menu.
-
-<ComponentExample exampleId="button-group" preview={<ButtonGroupDemo />} fileName="button-group.tsx" width="fit-content">
-
-```tsx lineNumbers file="../../../src/examples/en/button/button-group.tsx"
-
-```
-
-</ComponentExample>
-
 {/* leaf:section api */}
 
 ## API
@@ -143,22 +130,11 @@ Supports native `button` attributes such as `onClick`, `name`, `form`, `aria-*` 
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `'solid' \| 'outline' \| 'text' \| 'link' \| 'danger'` | `'outline'` | Visual style |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'icon' \| 'icon-sm' \| 'icon-lg'` | `'md'` | Button size or square icon-only size |
+| `variant` | `'solid' \| 'outline' \| 'ghost' \| 'danger'` | `'outline'` | Visual style |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'icon-xs' \| 'icon-sm' \| 'icon'` | `'md'` | Button size or square icon-only size |
 | `danger` | `boolean` | `false` | Deprecated; use `variant="danger"`. Falls back to the danger variant when set |
 | `loading` | `boolean` | `false` | Show loading and disable interaction |
-| `fullWidth` | `boolean` | `false` | Fill the parent width |
 | `disabled` | `boolean` | `false` | Disable interaction. |
+| `fullWidth` | `boolean` | `false` | Fill the parent width |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type |
 | `ref` | `Ref<HTMLButtonElement>` | — | DOM reference |
-
-### ButtonGroupProps API
-
-Props for grouping related buttons.
-
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `size` | `'sm' \| 'md' \| 'lg'` | — | Button size; also adapts `size="icon"` buttons inside the group |
-| `variant` | `'solid' \| 'outline' \| 'text' \| 'link' \| 'danger'` | — | Default visual style for buttons in the group |
-| `disabled` | `boolean` | — | Disable interaction. |
-| `attached` | `boolean` | `true` | Join adjacent buttons |

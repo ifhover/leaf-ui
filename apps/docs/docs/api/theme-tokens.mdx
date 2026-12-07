@@ -31,11 +31,11 @@
 | `borderWidth` | `number \| string` | — | 控件、内容表面和浮层的边框宽度；数字为 px。 |
 | `controlShadow` | `string` | — | 可交互控件的默认阴影。 |
 | `surfaceShadow` | `string` | — | 内容表面与浮层的默认阴影；未设置时保留组件的分层阴影。 |
-| `borderRadiusSm` | `number \| string` | `基础圆角 × 0.5` | 单独覆盖小 / 大圆角 |
-| `borderRadiusMd` | `number \| string` | `基础圆角 × 1.4` | 单独覆盖卡片、提示等内容表面的中圆角 |
-| `borderRadiusLg` | `number \| string` | 基础圆角 × 1.6 | 单独覆盖大圆角 |
-| `controlHeightSm` | `number \| string` | 基础高度 − 6px，最小 1px | 单独覆盖小尺寸控件高度 |
-| `controlHeightLg` | `number \| string` | 基础高度 + 6px | 单独覆盖大尺寸控件高度 |
+| `borderRadiusSm` | `number \| string` | `基础圆角 − 6px`（默认 `4px`） | 单独覆盖小标签圆角 |
+| `borderRadiusMd` | `number \| string` | `基础圆角 + 6px`（默认 `16px`） | 单独覆盖卡片等内容的面板中圆角 |
+| `borderRadiusLg` | `number \| string` | `基础圆角 + 10px`（默认 `20px`） | 单独覆盖气泡浮层等大圆角 |
+| `controlHeightSm` | `number \| string` | 基础高度 − 4px，最小 1px | 单独覆盖小尺寸控件高度 |
+| `controlHeightLg` | `number \| string` | 基础高度 + 4px | 单独覆盖大尺寸控件高度 |
 | `fontSizeSm` | `number \| string` | `基础字号 − 1px` | 单独覆盖小 / 大字号 |
 | `fontSizeLg` | `number \| string` | 基础字号 + 2px | 单独覆盖大字号 |
 | `fontWeight` | `400 \| 500 \| 700` | `500` | 按钮、标签与组件标题的强调字重 |
@@ -47,13 +47,14 @@
 | `messageZIndex` | `number` | `1200` | 浮层 / 弹窗 / 消息层级 |
 | `buttonBorderRadius` | `number \| string` | 当前控件尺寸 | 仅按钮的圆角 / 共用高度覆盖 |
 | `buttonHeight` | `number \| string` | 当前控件尺寸 | 仅按钮的圆角 / 共用高度覆盖 |
-| `choiceBorderRadius` | `number \| string` | 基础圆角 × 0.5 | 复选框圆角 |
+| `choiceBorderRadius` | `number \| string` | `基础圆角 − 6px`（默认 `4px`） | 复选框圆角 |
 | `focusColor` | `string` | 当前语义色自动生成 | 焦点轮廓颜色 |
 | `primaryHoverColor` | `string` | 主题色自动生成 | 主色悬停 / 按下 |
 | `primaryActiveColor` | `string` | 主题色自动生成 | 主色悬停 / 按下 |
 | `primarySoftColor` | `string` | 主题色自动生成 | 主色柔和背景与交互状态 |
 | `primarySoftHoverColor` | `string` | 主题色自动生成 | 主色柔和背景与交互状态 |
 | `primaryBorderColor` | `string` | 主题色自动生成 | 主题色边框 |
+| `dangerHoverColor` | `string` | 由危险色自动生成 | 危险实底悬停颜色；未设置时由危险基色自动生成。 |
 | `dangerActiveColor` | `string` | 危险色自动生成 | 危险状态悬停 / 按下 |
 | `spacingSm` | `number \| string` | — | 覆盖小号间距；未指定时使用基础 spacing。 |
 | `spacingLg` | `number \| string` | — | 覆盖大号间距；未指定时为基础 spacing 的 3 倍。 |

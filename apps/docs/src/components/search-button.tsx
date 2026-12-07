@@ -11,24 +11,26 @@ export function SearchButton({ setFocused }: SearchButtonProps) {
     setShortcut(/Mac|iPhone|iPod|iPad/i.test(navigator.platform) ? '⌘K' : 'Ctrl K');
   }, []);
 
-  const label = t('搜索文档', 'Search documentation');
+  const ariaLabel = t('搜索文档', 'Search documentation');
+  const displayLabel = t('搜索文档', 'Search');
   return (
     <>
       <Button
         className="leaf-docs-search-button"
         variant="outline"
-        aria-label={label}
+        size="sm"
+        aria-label={ariaLabel}
         aria-keyshortcuts="Control+K Meta+K"
         onClick={() => setFocused(true)}
       >
         <Search aria-hidden="true" />
-        <span className="leaf-docs-search-label">{label}</span>
+        <span className="leaf-docs-search-label">{displayLabel}</span>
         <kbd>{shortcut}</kbd>
       </Button>
       <Button
         className="leaf-docs-search-mobile"
-        size="icon"
-        aria-label={label}
+        size="icon-sm"
+        aria-label={ariaLabel}
         onClick={() => setFocused(true)}
       >
         <Search aria-hidden="true" />

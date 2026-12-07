@@ -2,45 +2,52 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: 24px;
+  gap: 20px;
   color: var(--leaf-color-text);
   font: 14px/1.5 var(--leaf-font-family);
 
   &__column {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 20px;
     min-width: 0;
   }
   &__sign-in,
   &__pulse,
-  &__invite {
+  &__preferences {
     display: grid;
-    gap: 24px;
+    gap: 18px;
     min-width: 0;
   }
   &__brand {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--leaf-radius-md);
-    background: var(--leaf-color-primary);
-    color: var(--leaf-color-on-primary);
+    width: 40px;
+    height: 40px;
+    border-radius: var(--leaf-radius);
+    background: var(--leaf-color-primary-soft);
+    color: var(--leaf-color-primary);
   }
   &__sign-in-title {
-    margin: 0 0 6px;
-    font-size: 20px;
+    margin: 0 0 4px;
+    font-size: 18px;
     line-height: 1.4;
     font-weight: 600;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.02em;
   }
-  &__description,
-  &__sign-in-note {
+  &__description {
     margin: 0;
     color: var(--leaf-color-text-muted);
     font-size: 13px;
-    line-height: 1.7;
+    line-height: 1.65;
+  }
+  &__role-group {
+    display: flex;
+    width: 100%;
+
+    > button {
+      flex: 1;
+    }
   }
   &__remember,
   &__progress-label {
@@ -51,6 +58,31 @@
   }
   &__remember {
     flex-wrap: wrap;
+  }
+  &__action-groups {
+    display: grid;
+    gap: 14px;
+  }
+  &__action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  &__action-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--leaf-color-divider);
+  }
+  &__tag-row {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
   }
   &__stats {
     display: grid;
@@ -68,8 +100,8 @@
   }
   &__activity {
     display: grid;
-    gap: 18px;
-    padding-top: 20px;
+    gap: 14px;
+    padding-top: 16px;
     border-top: 1px solid var(--leaf-color-divider);
   }
   &__activity-row {
@@ -82,14 +114,14 @@
     }
     small {
       display: block;
-      margin-top: 3px;
+      margin-top: 2px;
       color: var(--leaf-color-text-muted);
       font-size: 12px;
     }
   }
   &__notifications {
     display: grid;
-    gap: 16px;
+    gap: 14px;
   }
   &__notification {
     display: flex;
@@ -97,60 +129,64 @@
     justify-content: space-between;
     gap: 16px;
     + .leaf-component-scene__notification {
-      padding-top: 16px;
+      padding-top: 14px;
       border-top: 1px dashed var(--leaf-color-divider);
     }
     > label {
       min-width: 0;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
     }
     small {
       display: block;
-      margin-top: 3px;
+      margin-top: 2px;
       color: var(--leaf-color-text-muted);
       font-size: 12px;
-      line-height: 1.6;
+      font-weight: 400;
+      line-height: 1.5;
     }
+  }
+  &__collapse {
+    padding-top: 14px;
+    border-top: 1px solid var(--leaf-color-divider);
   }
   &__price {
     white-space: nowrap;
     font-size: 13px;
     font-weight: 500;
   }
-  &__invite-field {
-    display: flex;
-    gap: 8px;
-    min-width: 0;
-  }
-  &__invite-input {
-    flex: 1;
-    min-width: 0;
-    width: 0;
-  }
-  &__teammates {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    padding-top: 20px;
-    border-top: 1px solid var(--leaf-color-divider);
-    color: var(--leaf-color-text-muted);
-    font-size: 13px;
-  }
-  &__action-groups {
+  &__tasks {
     display: grid;
     gap: 12px;
+    margin-top: -4px;
+
+    .leaf-tabs--line {
+      --leaf-tabs-item-gap: 6px;
+      --leaf-tabs-line-padding-inline: 6px;
+
+      .leaf-tabs__tab {
+        gap: 5px;
+        font-size: 13px;
+      }
+    }
   }
-  &__action-row,
-  &__tag-row {
+  &__task-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  &__task-item {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    padding-block: 2px;
+    font-size: 13px;
   }
-  &__tag-groups {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+  &__task-done {
+    color: var(--leaf-color-text-muted);
+    text-decoration: line-through;
   }
 }
 @media (max-width: 1000px) {
@@ -161,9 +197,6 @@
       grid-column: 1 / -1;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
-    }
-    &__tags {
-      grid-column: 1 / -1;
     }
   }
 }

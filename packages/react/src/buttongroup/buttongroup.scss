@@ -1,0 +1,358 @@
+@use '../styles/layers';
+@use '../styles/mixins' as mixins;
+
+@layer leaf-ui.primitives {
+  .leaf-button-group {
+    --leaf-current-control-height: var(
+      --leaf-component-button-group-height,
+      var(--leaf-control-height)
+    );
+    --leaf-current-font-size: var(--leaf-component-button-group-font-size, var(--leaf-font-size));
+    --leaf-current-radius: var(--leaf-radius);
+    --leaf-button-group-border-width: var(
+      --leaf-component-button-group-border-width,
+      var(--leaf-border-width, 1px)
+    );
+    --leaf-button-group-item-height: max(
+      1px,
+      calc(var(--leaf-current-control-height) - 2 * var(--leaf-button-group-border-width))
+    );
+    --leaf-button-group-item-padding-x: 12px;
+    --leaf-button-group-item-gap: 6px;
+    --leaf-button-group-item-icon-size: 20px;
+    --leaf-button-group-divider-color: var(
+      --leaf-component-button-group-border-color,
+      var(--leaf-frame-border-color, var(--leaf-color-border))
+    );
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: stretch;
+    gap: var(--leaf-component-button-group-gap, 8px);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    &--xs {
+      --leaf-current-control-height: var(
+        --leaf-component-button-group-height-xs,
+        max(24px, calc(var(--leaf-control-height) - 12px))
+      );
+      --leaf-current-font-size: max(1px, calc(var(--leaf-font-size) - 2px));
+      --leaf-current-radius: var(--leaf-radius-sm);
+      --leaf-button-group-item-padding-x: 10px;
+      --leaf-button-group-item-gap: 4px;
+      --leaf-button-group-item-icon-size: 14px;
+    }
+
+    &--sm {
+      --leaf-current-control-height: var(
+        --leaf-component-button-group-height-sm,
+        var(--leaf-control-height-sm)
+      );
+      --leaf-current-font-size: var(--leaf-font-size-sm);
+      --leaf-current-radius: var(--leaf-control-radius-sm);
+      --leaf-button-group-item-padding-x: 10px;
+      --leaf-button-group-item-gap: 4px;
+      --leaf-button-group-item-icon-size: 18px;
+    }
+
+    &__item {
+      --leaf-button-group-item-color: var(
+        --leaf-component-button-group-item-color,
+        var(--leaf-component-button-group-color, var(--leaf-color-text))
+      );
+      --leaf-button-group-item-background: var(
+        --leaf-component-button-group-background,
+        var(--leaf-color-surface)
+      );
+      box-sizing: border-box;
+      display: inline-flex;
+      position: relative;
+      align-items: center;
+      justify-content: center;
+      gap: var(--leaf-button-group-item-gap);
+      min-height: var(--leaf-current-control-height);
+      padding: 0
+        max(
+          0px,
+          calc(var(--leaf-button-group-item-padding-x) - var(--leaf-button-group-border-width))
+        );
+      border: var(--leaf-button-group-border-width) solid var(--leaf-button-group-divider-color);
+      border-radius: var(--leaf-component-button-group-radius, var(--leaf-current-radius));
+      background: var(--leaf-button-group-item-background);
+      box-shadow: var(
+        --leaf-component-button-group-shadow,
+        var(--leaf-control-shadow, var(--leaf-shadow-control))
+      );
+      color: var(--leaf-button-group-item-color);
+      font-family: var(--leaf-font-family);
+      font-size: var(--leaf-component-button-group-font-size, var(--leaf-current-font-size));
+      font-weight: var(--leaf-font-weight);
+      line-height: var(--leaf-line-height);
+      white-space: nowrap;
+      vertical-align: middle;
+      cursor: pointer;
+      user-select: none;
+      appearance: none;
+      @include mixins.action-transition;
+
+      &:hover:not(:disabled):not([data-loading]):where(:not(:focus-visible)):not(
+          [data-selected]
+        ):not([aria-pressed='true']) {
+        background: var(
+          --leaf-component-button-group-item-hover-background,
+          var(--leaf-color-surface-muted)
+        );
+      }
+
+      &[data-selected],
+      &[aria-pressed='true'] {
+        background: var(
+          --leaf-component-button-group-item-selected-background,
+          var(--leaf-color-surface-muted)
+        );
+        color: var(--leaf-button-group-item-color);
+      }
+
+      &:active:not(:disabled):not([data-loading]) {
+        background: var(
+          --leaf-component-button-group-item-active-background,
+          var(--leaf-color-option-hover)
+        );
+      }
+
+      &:focus-visible {
+        z-index: 2;
+        @include mixins.focus-ring;
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+
+      &[data-loading] {
+        cursor: default;
+        opacity: 1;
+        > svg:not(.leaf-button-group__spinner) {
+          display: none;
+        }
+      }
+
+      &:is(&--icon, &--icon-xs, &--icon-sm) {
+        width: var(--leaf-current-control-height);
+        padding: 0;
+      }
+
+      &:is(&--icon, &--icon-xs, &--icon-sm)[data-loading] > :not(.leaf-button-group__spinner) {
+        display: none;
+      }
+
+      > svg {
+        flex-shrink: 0;
+        pointer-events: none;
+        &:not([class*='size-']) {
+          width: var(--leaf-button-group-item-icon-size);
+          height: var(--leaf-button-group-item-icon-size);
+        }
+      }
+
+      &--xs,
+      &--icon-xs {
+        --leaf-current-control-height: var(
+          --leaf-component-button-group-height-xs,
+          max(24px, calc(var(--leaf-control-height) - 12px))
+        );
+        --leaf-current-font-size: max(1px, calc(var(--leaf-font-size) - 2px));
+        --leaf-current-radius: var(--leaf-radius-sm);
+        --leaf-button-group-item-padding-x: 10px;
+        --leaf-button-group-item-gap: 4px;
+        --leaf-button-group-item-icon-size: 14px;
+        line-height: max(1px, calc(var(--leaf-line-height) - 4px));
+      }
+
+      &--sm,
+      &--icon-sm {
+        --leaf-current-control-height: var(
+          --leaf-component-button-group-height-sm,
+          var(--leaf-control-height-sm)
+        );
+        --leaf-current-font-size: var(--leaf-font-size-sm);
+        --leaf-current-radius: var(--leaf-control-radius-sm);
+        --leaf-button-group-item-padding-x: 10px;
+        --leaf-button-group-item-gap: 4px;
+        --leaf-button-group-item-icon-size: 18px;
+      }
+    }
+
+    &__spinner {
+      animation: var(
+        --leaf-motion-animation,
+        leaf-spin calc(var(--leaf-motion-duration) * 4.5) linear infinite
+      );
+      animation-play-state: var(--leaf-motion-play-state);
+    }
+
+    // 默认紧贴容器：参考 BoardUI，共用外层 1px 边框、圆角与阴影，内部项用 1px 分隔线区分。
+    &--attached:not(&--filled) {
+      gap: 0;
+      isolation: isolate;
+      overflow: hidden;
+      border: var(--leaf-button-group-border-width) solid var(--leaf-button-group-divider-color);
+      border-radius: var(--leaf-component-button-group-radius, var(--leaf-current-radius));
+      background: var(--leaf-component-button-group-background, var(--leaf-color-surface));
+      box-shadow: var(
+        --leaf-component-button-group-shadow,
+        var(--leaf-control-shadow, var(--leaf-shadow-control))
+      );
+
+      > .leaf-button-group__item {
+        --leaf-button-group-item-background: transparent;
+        min-height: var(--leaf-button-group-item-height);
+        padding: 0 var(--leaf-button-group-item-padding-x);
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+
+        &:focus-visible {
+          outline: var(--leaf-focus-outline);
+          outline-offset: -2px;
+        }
+
+        &:is(&--icon, &--icon-xs, &--icon-sm) {
+          width: var(--leaf-button-group-item-height);
+          padding: 0;
+        }
+      }
+
+      // 兼容放在常规紧贴按钮组内的描边 Button / Dropdown 触发器，消除双重边框并统一内高与反馈。
+      > .leaf-button--outline {
+        min-height: var(--leaf-button-group-item-height);
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        color: var(--leaf-color-text);
+
+        &:hover:not(:disabled):not([data-loading]):where(:not(:focus-visible)) {
+          border-color: transparent;
+          background: var(--leaf-color-surface-muted);
+          color: var(--leaf-color-text);
+        }
+
+        &:active:not(:disabled):not([data-loading]) {
+          border-color: transparent;
+          background: var(--leaf-color-option-hover);
+          color: var(--leaf-color-text);
+        }
+
+        &:focus-visible {
+          z-index: 2;
+          outline: var(--leaf-focus-outline);
+          outline-offset: -2px;
+        }
+
+        &:is(.leaf-button--icon, .leaf-button--icon-xs, .leaf-button--icon-sm) {
+          width: var(--leaf-button-group-item-height);
+          padding: 0;
+        }
+      }
+
+      > :is(.leaf-button-group__item, .leaf-button) + :is(.leaf-button-group__item, .leaf-button) {
+        border-inline-start: var(--leaf-button-group-border-width) solid
+          var(--leaf-button-group-divider-color);
+      }
+    }
+
+    // 显式使用实底或浅主色外观（solid / danger / ghost）时，采用无外框拼接模式保留按钮各自底色与按需分割线。
+    &--attached.leaf-button-group--filled {
+      gap: 0;
+      isolation: isolate;
+
+      > :is(.leaf-button-group__item, .leaf-button) {
+        position: relative;
+        z-index: 1;
+
+        &:not(:first-child) {
+          border-start-start-radius: 0;
+          border-end-start-radius: 0;
+        }
+
+        &:not(:last-child) {
+          border-start-end-radius: 0;
+          border-end-end-radius: 0;
+        }
+
+        &:hover:not(:disabled),
+        &:active:not(:disabled),
+        &:focus-visible {
+          z-index: 2;
+        }
+      }
+
+      > .leaf-button--outline:not(:first-child) {
+        margin-inline-start: calc(-1 * var(--leaf-button-border-width));
+      }
+
+      > :is(.leaf-button-group__item, .leaf-button) + .leaf-button:not(.leaf-button--outline) {
+        &::before {
+          content: '';
+          position: absolute;
+          z-index: 2;
+          inset-block: calc(-1 * var(--leaf-button-border-width));
+          inset-inline-start: 0;
+          width: 1px;
+          background: var(
+            --leaf-component-button-border-color,
+            var(--leaf-frame-border-color, var(--leaf-color-border))
+          );
+          pointer-events: none;
+        }
+
+        &:is(.leaf-button--solid, .leaf-button--danger)::before {
+          background: color-mix(in srgb, var(--leaf-button-on-color) 32%, transparent);
+        }
+
+        &.leaf-button--ghost::before {
+          background: var(--leaf-color-primary-border);
+        }
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .leaf-button-group__item {
+      border-color: ButtonText;
+
+      &:disabled {
+        color: GrayText;
+        border-color: GrayText;
+      }
+
+      &:focus-visible {
+        outline-color: Highlight;
+      }
+
+      &[data-selected],
+      &[aria-pressed='true'] {
+        background: SelectedItem;
+        color: SelectedItemText;
+      }
+    }
+
+    .leaf-button-group--attached:not(.leaf-button-group--filled) {
+      border-color: ButtonText;
+
+      > :is(.leaf-button-group__item, .leaf-button) + :is(.leaf-button-group__item, .leaf-button) {
+        border-inline-start-color: ButtonText;
+      }
+    }
+
+    .leaf-button-group--attached.leaf-button-group--filled
+      > :is(.leaf-button-group__item, .leaf-button)
+      + .leaf-button:not(.leaf-button--outline)::before {
+      background: ButtonText;
+    }
+  }
+}

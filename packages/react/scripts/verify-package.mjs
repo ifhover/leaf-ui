@@ -37,6 +37,33 @@ for (const [subpath, targets] of Object.entries(manifest.exports)) {
     if (subpath === './tailwind.css') {
       const { leafTailwindTokens } = await import('../dist/esm/tailwind-tokens.js');
       assert.equal(await readFile(file, 'utf8'), renderTailwindTheme(leafTailwindTokens));
+    } else if (subpath === './fonts.css') {
+      const styles = await readFile(file, 'utf8');
+      assert.ok(styles.includes('@font-face'), `${subpath} includes @font-face declarations`);
+      assert.ok(
+        styles.includes("'Noto Sans SC Variable'"),
+        `${subpath} declares Noto Sans SC Variable family`,
+      );
+      assert.ok(styles.includes('unicode-range'), `${subpath} includes unicode-range subsets`);
+      assert.ok(/font-display:\s*swap\b/.test(styles), `${subpath} configures font-display: swap`);
+      assert.ok(
+        !styles.includes('@use') && !styles.includes('@import'),
+        `${subpath} is self-contained CSS`,
+      );
+      const slices = [
+        ...new Set(
+          [...styles.matchAll(/url\(\s*['"]?\.\/files\/([^)'"\s]+)['"]?\s*\)/gu)].map(
+            (match) => match[1],
+          ),
+        ),
+      ];
+      assert.ok(slices.length > 1, `${subpath} contains multiple font slice files`);
+      for (const slice of slices) {
+        const sliceInfo = await stat(new URL(`dist/fonts/files/${slice}`, packageRoot));
+        assert.ok(sliceInfo.isFile() && sliceInfo.size > 0, `${subpath}: missing slice ${slice}`);
+      }
+      const licenseInfo = await stat(new URL('dist/fonts/LICENSE', packageRoot));
+      assert.ok(licenseInfo.isFile() && licenseInfo.size > 0, `${subpath}: missing LICENSE file`);
     } else if (subpath.endsWith('.css')) {
       const styles = await readFile(file, 'utf8');
       const shared =
@@ -130,7 +157,8 @@ const components = [
   ['Text', {}, 'Text', /leaf-text/],
   ['Title', { level: 2 }, 'Heading', /<h2/],
   ['Paragraph', {}, 'Paragraph', /<p/],
-  ['Link', { href: '/guide' }, 'Guide', /<a/],
+  ['LinkButton', { href: '/guide' }, 'Guide', /<a/],
+  ['LinkButton', {}, 'Action', /<button/],
   ['Statistic', { title: 'Total', value: 1234 }, null, /1,234/],
   ['Countdown', { value: Date.now() + 3600000 }, null, /leaf-statistic/],
   ['Anchor', { items: [{ key: 'intro', title: 'Intro', href: '#intro' }] }, null, /<nav/],
@@ -311,7 +339,8 @@ const components = [
   ],
   ['FileList', { items: [{ url: '/report.pdf' }] }, null, /leaf-file-list/],
   ['Upload', {}, null, /leaf-upload/],
-  ['ButtonGroup', {}, createElement('button', { type: 'button' }, 'Save'), /<fieldset/],
+  ['ButtonGroup', {}, createElement('button', { type: 'button' }, 'Save'), /role="group"/],
+  ['ButtonGroupItem', {}, 'Save', /leaf-button-group__item/],
   ['CheckboxGroup', { options: ['A', 'B'] }, null, /leaf-checkbox-group/],
   ['AvatarGroup', {}, 'Team', /leaf-avatar-group/],
   ['TagGroup', { options: [{ value: 'design', label: 'Design' }] }, null, /leaf-tag-group/],
@@ -460,7 +489,7 @@ for (const [format, api] of [
       api.ConfigProvider,
       {
         components: {
-          Button: { size: 'lg', variant: 'outline' },
+          Button: { size: 'xs', variant: 'outline' },
           Input: { size: 'sm', defaultValue: 'Leaf defaults' },
         },
       },
@@ -468,7 +497,7 @@ for (const [format, api] of [
       createElement(api.InputSearch, { 'aria-label': 'Search defaults', enterButton: 'Find' }),
     ),
   );
-  assert.match(defaults, /leaf-button--outline leaf-button--lg/);
+  assert.match(defaults, /leaf-button--outline leaf-button--xs/);
   assert.match(defaults, /leaf-button--solid leaf-button--sm/);
   assert.match(defaults, /value="Leaf defaults"/);
   const resetDefaults = renderToStaticMarkup(
@@ -583,7 +612,7 @@ const foundationCss = await readFile(
   new URL('dist/esm/styles/foundation.css', packageRoot),
   'utf8',
 );
-assert.match(foundationCss, /--leaf-control-height:\s*32px/);
+assert.match(foundationCss, /--leaf-control-height:\s*36px/);
 assert.match(foundationCss, /--leaf-font-size:\s*14px/);
 assert.match(foundationCss, /@layer\s+leaf-ui\b/);
 assert.match(
@@ -625,7 +654,7 @@ assert.match(baseCss, /components\/modal\.css/);
 assert.ok(!baseCss.includes('.leaf-table'), 'Base styles do not include ordinary component styles');
 const css = await readFile(new URL(manifest.exports['./styles/all.css'], packageRoot), 'utf8');
 assert.match(css, /@layer\s+leaf-ui\b/);
-assert.match(css, /--leaf-control-height:\s*32px/);
+assert.match(css, /--leaf-control-height:\s*36px/);
 assert.match(css, /--leaf-color-danger/);
 assert.doesNotMatch(css, /\.leaf-org-chart|\.leaf-list[\s.{:_-]|\.leaf-segmented/);
 for (const name of ['List', 'ListItem', 'OrgChart', 'Segmented']) {
@@ -814,7 +843,9 @@ for (const [format, extension] of [
 }
 
 for (const [specifier, expected, excluded] of [
-  ['button', ['button'], ['dropdown', 'table', 'modal', 'input']],
+  ['button', ['button'], ['button-group', 'link-button', 'dropdown', 'table', 'modal', 'input']],
+  ['button-group', ['button-group'], ['link-button', 'table', 'modal']],
+  ['link-button', ['link-button'], ['button-group', 'table', 'modal']],
   ['table', ['table', 'scrollbar', 'loading', 'checkbox', 'pagination'], ['color-picker']],
   ['date-picker', ['date-picker', 'calendar', 'time-picker'], ['color-picker']],
   ['config-provider', ['message', 'confirm', 'notification', 'loading-bar'], ['table']],
@@ -829,19 +860,68 @@ for (const [specifier, expected, excluded] of [
     platform: 'browser',
     outfile: 'automatic-styles.js',
     write: false,
+    loader: { '.woff2': 'file' },
     external: ['react', 'react-dom', 'react/*', 'react-dom/*'],
   });
   const styles = result.outputFiles.find((file) => file.path.endsWith('.css'))?.text ?? '';
   assert.match(
     styles,
-    /--leaf-control-height:\s*32px/,
+    /--leaf-control-height:\s*36px/,
     `${specifier} automatically loads theme defaults`,
   );
   for (const name of expected)
     assert.ok(styles.includes(`.leaf-${name}`), `${specifier} automatically loads ${name}`);
   for (const name of excluded)
     assert.ok(!styles.includes(`.leaf-${name}`), `${specifier} excludes ${name}`);
+  if (specifier === 'button') {
+    assert.ok(
+      styles.includes('@font-face') && styles.includes('Noto Sans SC Variable'),
+      'button automatic styles must load built-in Noto Sans SC @font-face rules',
+    );
+    assert.ok(
+      result.outputFiles.filter((file) => file.path.endsWith('.woff2')).length > 1,
+      'button automatic styles must emit woff2 font slices',
+    );
+  }
 }
+
+// 校验默认基础样式、全量样式及独立组件样式均自动引入内置字体，并保持字体栈顺序
+assert.ok(
+  foundationCss.includes("@import '../../fonts/noto-sans-sc.css';"),
+  'foundation.css must import built-in noto-sans-sc.css by default',
+);
+assert.ok(
+  css.startsWith("@import '../../fonts/noto-sans-sc.css';"),
+  'styles/all.css (dist/esm/styles/index.css) must start with built-in noto-sans-sc.css import',
+);
+assert.ok(
+  buttonStandaloneCss.startsWith("@import '../../fonts/noto-sans-sc.css';"),
+  'button/style.css must start with built-in noto-sans-sc.css import',
+);
+assert.match(
+  foundationCss,
+  /--leaf-font-family:[^;]*PingFang SC[^;]*Noto Sans SC Variable[^;]*Microsoft YaHei/u,
+  'foundation.css places Noto Sans SC Variable after PingFang SC and before Microsoft YaHei',
+);
+
+// 校验可选字体子路径可通过 esbuild 正确打包 CSS 与 woff2 分片资源
+const fontBundle = await build({
+  stdin: {
+    contents: "import '@ifhover/leaf-ui/fonts.css';",
+    resolveDir: fileURLToPath(packageRoot),
+  },
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  outfile: 'fonts-bundle.js',
+  write: false,
+  loader: { '.woff2': 'file' },
+});
+const bundledFontCss =
+  fontBundle.outputFiles.find((file) => file.path.endsWith('.css'))?.text ?? '';
+const bundledWoff2Files = fontBundle.outputFiles.filter((file) => file.path.endsWith('.woff2'));
+assert.ok(bundledFontCss.includes('@font-face'), 'fonts.css bundle emits @font-face rules');
+assert.ok(bundledWoff2Files.length > 1, 'fonts.css bundle emits woff2 slice assets');
 const commonJsBrowser = await build({
   stdin: {
     contents: "module.exports = require('@ifhover/leaf-ui/button');",
@@ -852,6 +932,7 @@ const commonJsBrowser = await build({
   platform: 'browser',
   outfile: 'cjs-browser.js',
   write: false,
+  loader: { '.woff2': 'file' },
   external: ['react', 'react-dom', 'react/*', 'react-dom/*'],
 });
 assert.ok(
@@ -859,8 +940,14 @@ assert.ok(
     (file) =>
       file.path.endsWith('.css') &&
       file.text.includes('.leaf-button') &&
-      /--leaf-control-height:\s*32px/.test(file.text),
+      file.text.includes('@font-face') &&
+      file.text.includes('Noto Sans SC Variable') &&
+      /--leaf-control-height:\s*36px/.test(file.text),
   ),
+);
+assert.ok(
+  commonJsBrowser.outputFiles.filter((file) => file.path.endsWith('.woff2')).length > 1,
+  'CommonJS browser entry emits woff2 font slices',
 );
 console.log(
   'Verified automatic browser CSS, scoped visual dependencies and CSS-free Node SSR entries.',

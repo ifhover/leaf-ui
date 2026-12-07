@@ -2,6 +2,7 @@ import { ComponentExample } from '../../src/components/component-example';
 import { TabsBasic } from '../../src/examples/tabs/basic';
 import { TabsSizes } from '../../src/examples/tabs/sizes';
 import { TabsAppearances } from '../../src/examples/tabs/appearances';
+import { TabsCount } from '../../src/examples/tabs/count';
 import { TabsViewSwitcher } from '../../src/examples/tabs/view-switcher';
 import { TabsPreserved } from '../../src/examples/tabs/preserved';
 import { TabsClosable } from '../../src/examples/tabs/closable';
@@ -18,7 +19,7 @@ export const leafDoc = { component: 'Tabs', primaryApi: 'TabsProps' };
 
 ## 基础用法
 
-通过 `items` 定义标签和内容，点击标签切换当前面板。线形标签默认呈现开放式底部基准分割线，交互和选中时通过主题色文字与平滑移动的指示条反馈当前项；可通过 `divided={false}` 隐藏底线，并通过 `prefix` 在标签栏起始位置插入前置内容。
+通过 `items` 定义标签和内容，支持通过 `icon` 与 `count` 为标签补充前置图标和右侧数量徽标，点击标签切换当前面板。线形标签默认呈现开放式底部基准分割线，交互和选中时通过主题色文字与平滑移动的指示条反馈当前项；可通过 `divided={false}` 隐藏底线，并通过 `prefix` 在标签栏起始位置插入前置内容。
 
 <ComponentExample exampleId="basic" preview={<TabsBasic />} fileName="basic.tsx">
 
@@ -51,6 +52,18 @@ export const leafDoc = { component: 'Tabs', primaryApi: 'TabsProps' };
 <ComponentExample exampleId="appearances" preview={<TabsAppearances />} fileName="appearances.tsx">
 
 ```tsx lineNumbers file="../../src/examples/tabs/appearances.tsx"
+
+```
+
+</ComponentExample>
+
+### 图标与计数
+
+通过 `TabItem` 的 `icon` 与 `count` 为标签补充前置图标与数量徽标。在线形标签下，当前选中项的计数徽标会高亮为主色浅底配主题色数字，其余形态保持清晰的中性表面对比；传入 `0` 同样正常展示。
+
+<ComponentExample exampleId="count" preview={<TabsCount />} fileName="count.tsx">
+
+```tsx lineNumbers file="../../src/examples/tabs/count.tsx"
 
 ```
 
@@ -159,4 +172,5 @@ export const leafDoc = { component: 'Tabs', primaryApi: 'TabsProps' };
 | `children` | `ReactNode` | — | 可选的面板内容；省略时只显示标签栏 |
 | `disabled` | `boolean` | `false` | 禁用交互。 |
 | `icon` | `ReactNode` | — | 前置图标 |
+| `count` | `ReactNode` | — | 标签右侧展示的计数徽标。 |
 | `closable` | `boolean` | `false` | 展示关闭按钮，需配合 onClose |

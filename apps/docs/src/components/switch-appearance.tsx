@@ -11,7 +11,7 @@ export function SwitchAppearance({ onClick }: { onClick?: () => void }) {
   return (
     <Button
       className="leaf-docs-theme-button"
-      size="icon"
+      size="icon-sm"
       aria-label={t(
         dark ? '切换到浅色主题' : '切换到深色主题',
         dark ? 'Switch to light theme' : 'Switch to dark theme',

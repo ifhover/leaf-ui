@@ -1,18 +1,14 @@
-import { Button, ButtonGroup, Dropdown, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, ButtonGroup, ButtonGroupItem, Dropdown, Flex, Text } from '@ifhover/leaf-ui';
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 
-export function ButtonGroupDemo() {
+export function ButtonGroupSplit() {
   const [result, setResult] = useState('');
 
   return (
-    <Flex direction="column" gap="md" align="start">
+    <Flex direction="column" gap="sm" align="start">
       <Flex align="center" gap={12} wrap>
-        <ButtonGroup aria-label="Step actions">
-          <Button>Previous</Button>
-          <Button>Next</Button>
-        </ButtonGroup>
-        <ButtonGroup variant="solid">
+        <ButtonGroup variant="solid" aria-label="Save actions">
           <Button onClick={() => setResult('Saved')}>Save</Button>
           <Dropdown
             items={[
@@ -25,10 +21,16 @@ export function ButtonGroupDemo() {
             </Button>
           </Dropdown>
         </ButtonGroup>
+        <ButtonGroup attached={false} defaultValue="list" aria-label="Detached options">
+          <ButtonGroupItem value="list">List</ButtonGroupItem>
+          <ButtonGroupItem value="board">Board</ButtonGroupItem>
+        </ButtonGroup>
       </Flex>
-      <Text tone="muted" role="status">
-        {result}
-      </Text>
+      {result && (
+        <Text tone="muted" role="status">
+          {result}
+        </Text>
+      )}
     </Flex>
   );
 }

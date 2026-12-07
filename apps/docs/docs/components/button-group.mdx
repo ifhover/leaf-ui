@@ -1,0 +1,92 @@
+import { ComponentExample } from '../../src/components/component-example';
+import { ButtonGroupBasic } from '../../src/examples/button-group/basic';
+import { ButtonGroupSelection } from '../../src/examples/button-group/selection';
+import { ButtonGroupSizes } from '../../src/examples/button-group/sizes';
+import { ButtonGroupSplit } from '../../src/examples/button-group/split';
+
+export const leafDoc = { component: 'ButtonGroup', primaryApi: 'ButtonGroupProps' };
+
+# ButtonGroup 按钮组
+
+将一组相关操作或工具切换融合在统一边界内，支持单选、多选与拼接按钮。
+
+{/* leaf:section basic */}
+
+## 基础用法
+
+默认以紧贴共用外框渲染，相邻 `ButtonGroupItem` 之间通过细分隔线区分，保持统一高度与轻量投影。
+
+<ComponentExample exampleId="basic" preview={<ButtonGroupBasic />} fileName="basic.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../src/examples/button-group/basic.tsx"
+```
+
+</ComponentExample>
+
+{/* leaf:section examples */}
+
+## 示例
+
+### 选中状态
+
+传入 `value`、`defaultValue` 或 `onValueChange` 即可切换为组级选中模式（搭配 `multiple` 支持多选），也可直接在子项传入 `selected` 控制局部激活态并自动维护 `aria-pressed`。
+
+<ComponentExample exampleId="selection" preview={<ButtonGroupSelection />} fileName="selection.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../src/examples/button-group/selection.tsx"
+```
+
+</ComponentExample>
+
+### 尺寸与图标
+
+通过 `size` 统一设定分组高度为 `xs`、`sm` 或 `md`（默认）；组内纯图标项传入 `size="icon"` 会自动对齐为对应正方形。
+
+<ComponentExample exampleId="sizes" preview={<ButtonGroupSizes />} fileName="sizes.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../src/examples/button-group/sizes.tsx"
+```
+
+</ComponentExample>
+
+### 分散与拼接操作
+
+设置 `attached={false}` 展示分散独立按钮；显式传入 `variant`（如 `solid`）并搭配 `Button` 与 `Dropdown` 时切换为实底拼接模式。
+
+<ComponentExample exampleId="split" preview={<ButtonGroupSplit />} fileName="split.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../src/examples/button-group/split.tsx"
+```
+
+</ComponentExample>
+
+{/* leaf:section api */}
+
+## API
+
+### ButtonGroup API
+
+用于分组、选择与统一样式继承的容器配置。
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `size` | `'xs' \| 'sm' \| 'md'` | `'md'` | 统一设置组内按钮尺寸，并将 `size="icon"` 自动适配为对应图标方按钮尺寸。 |
+| `variant` | `'solid' \| 'outline' \| 'ghost' \| 'danger'` | — | 统一设置组内 `Button` 外观；传入实色或浅底变体时自动转为无共用外框的拼接模式。 |
+| `disabled` | `boolean` | — | 禁用整组控件与组内操作。 |
+| `attached` | `boolean` | `true` | 相邻按钮是否紧贴连接并共享边框或拼接缝隙。 |
+| `multiple` | `boolean` | `false` | 启用组级多选模式；未开启时作为单选按钮组。 |
+| `value` | `string \| readonly string[]` | — | 组级受控选中值。 |
+| `defaultValue` | `string \| readonly string[]` | — | 组级初始选中值。 |
+| `onValueChange` | `(value: string \| string[]) => void` | — | 组级选中值变化回调。 |
+
+### ButtonGroupItem API
+
+分组子项，支持原生 `<button>` 属性。
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `value` | `string` | — | 在组级选中模式下的唯一值。 |
+| `selected` | `boolean` | — | 显式指定单项选中态；优先于组级受控或非受控选中。 |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'icon-xs' \| 'icon-sm' \| 'icon'` | — | 按钮尺寸或纯图标正方形尺寸；未指定时继承分组尺寸。 |
+| `loading` | `boolean` | `false` | 显示加载指示器并禁用当前项。 |
+| `disabled` | `boolean` | `false` | 禁用当前项。 |

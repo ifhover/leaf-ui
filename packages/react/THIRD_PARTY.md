@@ -18,6 +18,8 @@ Leaf UI 的样式、组件接口、主题和语言集成为项目源码。以下
 
 其他运行依赖（Lucide、tabbable）的许可证随对应依赖包分发。
 
+内置思源黑体分片样式（产物位于 `dist/fonts/noto-sans-sc.css` 与 `dist/fonts/files/`，同时保留独立入口 `@ifhover/leaf-ui/fonts.css`）随默认组件样式自动按需加载，内含并自包含分发来自 [@fontsource-variable/noto-sans-sc](https://github.com/fontsource/font-files/tree/main/fonts/variable/noto-sans-sc) 的 Noto Sans SC 可变字体分片（SIL Open Font License 1.1），完整许可证随 `dist/fonts/LICENSE` 分发。
+
 链接按钮和线形 Tabs 的动作色算法在 `src/action-colors.ts` 中适配自
 [@ant-design/colors 7.2.1](https://github.com/ant-design/ant-design-colors/blob/v7.2.1/src/generate.ts)
 的 HSV 色板算法，使用内部颜色工具计算，不增加运行依赖。

@@ -69,6 +69,8 @@ const CONTAINER_PRIVATE_PREFIXES = [
   '--leaf-badge-',
   // 触发器自身的组件及家族私有状态变量不应通过 FloatingPanel 跨门户泄漏到浮层内部控件。
   '--leaf-button-',
+  '--leaf-button-group-',
+  '--leaf-link-button-',
   '--leaf-danger-soft-',
   '--leaf-status-',
   '--leaf-text-action-',

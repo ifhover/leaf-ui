@@ -1,4 +1,4 @@
-import { Button, Flex, Link, Result, Space, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, LinkButton, Result, Space, Text } from '@ifhover/leaf-ui';
 import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 
@@ -19,10 +19,10 @@ export function ResultBasic() {
                 导入项目
               </Button>
             </Space>
-            <Link href="#result-api">
+            <LinkButton href="#result-api">
               了解更多
               <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
+            </LinkButton>
           </Flex>
         }
       />

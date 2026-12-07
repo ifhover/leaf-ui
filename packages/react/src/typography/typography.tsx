@@ -1,13 +1,5 @@
 import { Check, Copy, Pencil } from 'lucide-react';
-import {
-  type AnchorHTMLAttributes,
-  forwardRef,
-  type HTMLAttributes,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { forwardRef, type HTMLAttributes, useEffect, useRef, useState } from 'react';
 import { ButtonControl } from '../button/button';
 import { useComponentProps } from '../config-provider/component-defaults';
 import { classes } from '../shared/classes';
@@ -247,44 +239,5 @@ export const Title = forwardRef<HTMLHeadingElement, TitleProps>(function Title(
       ref={ref}
       className={classes('leaf-title', `leaf-title--${level}`, className)}
     />
-  );
-});
-export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
-  disabled?: boolean;
-  underline?: boolean;
-  external?: boolean;
-  icon?: ReactNode;
-}
-export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
-  rawProps: LinkProps,
-  ref,
-) {
-  const {
-    disabled,
-    underline = true,
-    external,
-    icon,
-    className,
-    children,
-    ...props
-  } = useComponentProps('Link', rawProps);
-  return (
-    <a
-      {...props}
-      ref={ref}
-      href={disabled ? undefined : props.href}
-      target={external ? '_blank' : props.target}
-      rel={external ? 'noopener noreferrer' : props.rel}
-      aria-disabled={disabled || undefined}
-      tabIndex={disabled ? -1 : props.tabIndex}
-      className={classes('leaf-link', underline && 'leaf-link--underline', className)}
-      onClick={(event) => {
-        if (disabled) event.preventDefault();
-        else props.onClick?.(event);
-      }}
-    >
-      {icon}
-      {children}
-    </a>
   );
 });

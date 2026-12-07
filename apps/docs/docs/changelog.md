@@ -7,6 +7,30 @@ footer: false
 
 记录每个 npm 版本的新增功能、体验改进与问题修复。
 
+## 0.25.0 - 2026-12-07
+
+### 新增功能
+
+- **独立新增 `LinkButton` 组件与子路径导出**：新增独立组件 `LinkButton`（导出路径 `@ifhover/leaf-ui` 与 `@ifhover/leaf-ui/link-button`，同步提供 `./link-button/style.css`），根据 `href` 自动渲染 `<a>` 或 `<button>`，支持 `variant`（`'primary' | 'secondary'`）、`size`（`'xs' | 'sm' | 'md'`）、`underline`（`boolean | 'hover' | 'always' | 'none'`）、`external`、`icon`、`disabled` 与 `loading`。
+- **独立重写 `ButtonGroup` 与新增 `ButtonGroupItem`**：独立导出 `ButtonGroup` 与 `ButtonGroupItem`（子路径 `@ifhover/leaf-ui/button-group` 及 `./button-group/style.css`）；默认连体外观（`attached={true}`）支持共享细边框与内部分隔线、单项 `selected` 以及组级受控/非受控单选与多选（`value` / `defaultValue` / `onValueChange` / `multiple`），也支持 `attached={false}` 独立间距及 `solid` / `danger` / `ghost` 按钮变体拼接模式。
+- **`Button` 新增 `ghost` 变体与 `xs` / `icon-xs` 尺寸**：`Button` 新增浅主色背景的 `variant="ghost"`；按钮族（`Button`、`ButtonGroup` / `ButtonGroupItem`、`LinkButton`）新增紧凑尺寸 `size="xs"` 与纯图标 `size="icon-xs"`（`24px` 高）；同步新增危险态悬停颜色角色 `--leaf-color-danger-hover` / `LeafThemeTokens.dangerHoverColor`。
+- **`Collapse` 分离卡片形态与标题增强**：新增 `variant="separated"` 分离卡片形态、`CollapseItem.icon` 前置引导图标、`CollapseItem.description` 标题说明，以及 `indicator`（`'chevron' | 'plus'`）展开指示器选项。
+- **`Tabs` 标签计数徽标与内置可变字体**：`TabItem` 新增 `count` 属性以在标签右侧显示数量徽标，线形标签新增左右水平内边距；新增自包含思源黑体可变字体分片入口 `@ifhover/leaf-ui/fonts.css`（并在全量样式入口自动按需引入）。
+
+### 改进与修复
+
+- **全库圆角阶梯与按钮视觉规整**：统一全库圆角阶梯至 `4 / 8 / 10 / 12 / 14 / 16 / 20 / 24px`（新增 `--leaf-radius-popup` 与 `--leaf-radius-xl`）；规范 `Button` 水平内边距（`9 / 9 / 11px`，含图标侧 `7px`）、图文间距（`4 / 4 / 6px`）与图标尺寸（`14 / 18 / 20px`）。
+- **`Tabs` 图标基线与指示条精度修复**：规范标签前置图标对齐，并修复高分屏缩放（如 125% DPR）下动画指示条底部 `2px` 边框亚像素变细及切换尺寸后的计算误差，保证线形选中指示条稳定呈现 2px。
+- **文档站首页与阅读体验升级**：升级首页与文档阅读页视觉布局，采用灰底无边框悬浮左侧导航栏、集成顶部搜索框及极光光影首页背景。
+
+### 破坏性变更与迁移说明
+
+- **默认控件高度与密度步进调整**：基础控件高度 `--leaf-control-height` 由 `32px` 调整为 `36px`，小 / 大尺寸步进由 `±6px` 调整为 `±4px`（宽松密度 `sm / md / lg` 为 `32 / 36 / 40px`，选项行默认 `32px`；紧凑密度 `sm / md / lg` 为 `28 / 32 / 36px`，选项行默认 `28px`）。依赖旧 `32px` 高度的布局可通过 `ConfigProvider theme={{ controlHeight: 32 }}` 或 `tokens={{ controlHeightSm: 26, controlHeightLg: 38 }}` 恢复。
+- **全库默认圆角阶梯升级**：保持 `--leaf-radius: 10px` 与 `borderRadius: 0` 全归零约定，部分组件默认圆角调整：`--leaf-radius-sm` / `--leaf-choice-radius`（`5px → 4px`）、`Tag` `sm / md / lg`（`4 / 5 / 6px → 4 / 6 / 8px`）、选择类与菜单浮层 `--leaf-radius-popup`（`14px` 外框搭 `10px` 选项，内联 `Menu` 项改为 `10px`）、`Card` 等内容面 `--leaf-radius-md`（`14px → 16px`）、气泡浮层 `--leaf-radius-lg`（`14px → 20px`）、弹窗与抽屉 `--leaf-radius-xl`（`14px / 16px → 24px`）。
+- **按钮族尺寸收口（移除 `lg` / `icon-lg`）**：`Button`、`ButtonGroup` / `ButtonGroupItem` 与 `LinkButton` 的公开尺寸调整为 `'xs' | 'sm' | 'md'`（`md` 对应 `36px` 为最大默认尺寸），移除公开 `size="lg"` 与 `size="icon-lg"`；`ConfigProvider` 的 `theme.components.<Name>.controlHeight` 同步派生 `--leaf-component-<name>-height-xs`（内部复合组件 `ButtonControl` 及 `FloatButton`、`Pagination`、`Input` 等其余常规控件尺寸不变）。
+- **`Button`、`Typography.Link` 与 `ButtonGroup` 接口重构**：移除公开 `Button` 的 `variant="text"` 与 `variant="link"`，以及 `Typography` 导出的 `Link` / `LinkProps`，请迁移至独立的 `<LinkButton>`；`Button` `variant="danger"` 由浅红底改为实底危险样式（配 `--leaf-color-on-danger` 与 `--leaf-shadow-control`）；`ButtonGroup` 由原 `./button` 移至独立入口 `@ifhover/leaf-ui/button-group`，并在 `ConfigProvider` 拆分为 `components.buttonGroup` / `components.buttonGroupItem` 独立配置。
+- **`Collapse` 默认外观调整**：默认外观（`variant="default"`）调整为无外框分割线样式并移除内容区 `26px` 左侧缩进，`bordered` 改为按变体自适应（`default` 下默认 `false`，`separated` 下默认 `true`）；需保留独立卡片与边框阴影可传入 `variant="separated"` 或显式指定 `bordered`。
+
 ## 0.24.0 - 2026-12-04
 
 ### 新增功能

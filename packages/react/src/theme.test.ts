@@ -328,13 +328,26 @@ describe('component padding geometry', () => {
   it('derives harmonic control and surface radii when borderRadius changes', () => {
     expect(leafThemeVariables({ borderRadius: 10 })).toEqual({
       '--leaf-radius': '10px',
-      '--leaf-radius-sm': 'max(0px, calc(var(--leaf-radius) - 5px))',
+      '--leaf-radius-sm': 'max(0px, calc(var(--leaf-radius) - 6px))',
       '--leaf-control-radius-sm': 'max(0px, calc(var(--leaf-radius) - 2px))',
       '--leaf-control-radius-lg': 'calc(var(--leaf-radius) + min(var(--leaf-radius), 2px))',
-      '--leaf-radius-md': 'calc(var(--leaf-radius) + min(var(--leaf-radius), 4px))',
-      '--leaf-radius-lg': 'calc(var(--leaf-radius) + min(var(--leaf-radius), 6px))',
-      '--leaf-choice-radius': 'max(0px, calc(var(--leaf-radius) - 5px))',
+      '--leaf-radius-popup': 'calc(var(--leaf-radius) + min(var(--leaf-radius), 4px))',
+      '--leaf-radius-md': 'calc(var(--leaf-radius) + min(var(--leaf-radius), 6px))',
+      '--leaf-radius-lg': 'calc(var(--leaf-radius) + min(var(--leaf-radius), 10px))',
+      '--leaf-radius-xl': 'calc(var(--leaf-radius) + min(var(--leaf-radius) * 1.4, 14px))',
+      '--leaf-choice-radius': 'max(0px, calc(var(--leaf-radius) - 6px))',
     });
     expect(leafThemeVariables({ borderRadius: 0 })['--leaf-radius']).toBe('0px');
+  });
+
+  it('derives component extra-small, small, and large height tokens from component controlHeight', () => {
+    expect(leafThemeVariables({ components: { Button: { controlHeight: 44 } } })).toMatchObject({
+      '--leaf-component-button-height': '44px',
+      '--leaf-component-button-height-xs':
+        'max(24px, calc(var(--leaf-component-button-height) - 12px))',
+      '--leaf-component-button-height-sm':
+        'max(1px, calc(var(--leaf-component-button-height) - 4px))',
+      '--leaf-component-button-height-lg': 'calc(var(--leaf-component-button-height) + 4px)',
+    });
   });
 });

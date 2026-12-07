@@ -51,6 +51,6 @@ it('inherits scoped theme appearance, direction, lang, and density tokens from c
   expect(slot).toHaveAttribute('data-leaf-theme', 'dark');
   expect(slot).toHaveAttribute('dir', 'rtl');
   expect(slot).toHaveAttribute('lang', 'ar-EG');
-  expect(slot?.style.getPropertyValue('--leaf-control-height')).toBe('28px');
+  expect(slot?.style.getPropertyValue('--leaf-control-height')).toBe('32px');
   expect(slot?.style.getPropertyValue('--leaf-color-primary')).toBe('#1d4ed8');
 });

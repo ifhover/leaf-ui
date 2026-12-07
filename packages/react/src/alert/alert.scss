@@ -129,7 +129,7 @@
     );
     border-radius: var(
       --leaf-component-confirm-radius,
-      var(--leaf-component-modal-radius, var(--leaf-radius-md))
+      var(--leaf-component-modal-radius, var(--leaf-radius-xl))
     );
     background: var(
       --leaf-component-confirm-background,
@@ -181,7 +181,7 @@
         calc(
           var(
               --leaf-component-confirm-radius,
-              var(--leaf-component-modal-radius, var(--leaf-radius-md))
+              var(--leaf-component-modal-radius, var(--leaf-radius-xl))
             ) - var(
               --leaf-component-confirm-border-width,
               var(--leaf-component-modal-border-width, var(--leaf-border-width, 1px))

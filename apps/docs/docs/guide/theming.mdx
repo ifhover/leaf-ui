@@ -40,10 +40,10 @@ import { ThemePresets } from '../../src/examples/theming/presets';
 | `controlHeight` | `40`                      | 调整单行控件的基础高度，小、大尺寸同步变化。                           |
 | `fontSize`      | `14`                      | 设置组件基础字号。                                                     |
 | `lineHeight`    | `20`                      | 设置正文行高；数字默认为 px，`1`–`4` 保留旧倍率语义，也支持 CSS 长度。 |
-| `fontFamily`    | `'Inter, sans-serif'`     | 设置字体；字体文件由应用加载。                                         |
+| `fontFamily`    | `'Inter, sans-serif'`     | 设置字体；默认已内置思源黑体本地分片，替换为其他字体时由应用加载对应字体文件。 |
 | `motion`        | `false`                   | 关闭当前区域的动效，保留正常操作。                                     |
 
-未设置的字段继承外层配置。默认使用浅色外观、10px 基础圆角、32px 基础控件高度、14px 字号和 20px 正文行高。
+未设置的字段继承外层配置。默认使用浅色外观、10px 基础圆角、36px 基础控件高度、14px 字号和 20px 正文行高。
 
 完整参数见 [LeafTheme](/components/config-provider#leaftheme)。需要单独调整文字色、背景色或某个尺寸时，再查阅 [LeafThemeTokens](/api/theme-tokens#leafthemetokens)。
 
@@ -149,9 +149,9 @@ export function AppTheme() {
 </ConfigProvider>
 ```
 
-`density` 与 `theme` 同级。默认值为 `'comfortable'`；`'compact'` 会同时收紧控件、表单和浮层的间距，基础控件高度从 32px 调整为 28px，字号保持不变。
+`density` 与 `theme` 同级。默认值为 `'comfortable'`；`'compact'` 会同时收紧控件、表单和浮层的间距，基础控件高度从 36px 调整为 32px，字号保持不变。
 
-需要指定高度时再设置 `theme.controlHeight`，它优先于密度预设。例如 `controlHeight: 40` 会生成 34px / 40px / 46px 三种控件高度。尺寸对比见 [ConfigProvider](/components/config-provider#基础高度)。
+需要指定高度时再设置 `theme.controlHeight`，它优先于密度预设。例如 `controlHeight: 40` 会生成 36px / 40px / 44px 三种控件高度。尺寸对比见 [ConfigProvider](/components/config-provider#基础高度)。
 
 ## 进阶定制
 
@@ -251,7 +251,7 @@ ConfigProvider 会在它包裹的区域提供 `--leaf-*` CSS 变量。业务内�
 | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `--leaf-color-primary`                                                | 当前主题色（支持 `'neutral'` 自适应黑白单色对比）。                                    |
 | `--leaf-color-<family>-soft` / `-soft-hover`                          | 各语义的柔和背景及悬停浅底反馈。                                                       |
-| `--leaf-color-primary-hover` / `-active`、`--leaf-color-danger-active` | 主要与危险操作的悬停/按下交互底色。                                                   |
+| `--leaf-color-primary-hover` / `-active`、`--leaf-color-danger-hover` / `-active` | 主要与危险操作的悬停/按下交互底色。 |
 | `--leaf-color-{primary,danger,warning}-border`                        | 对应语义的边框角色。                                                                   |
 | `--leaf-color-{success,danger,warning,info}-ink`                      | 各状态语义在普通表面与浅底上的可读文字色（主色文字直接使用 `--leaf-color-primary`）。  |
 | `--leaf-color-on-primary` / `on-success` / `on-danger` / `on-warning` / `on-info` | 各实色背景上的内容色。                                                     |

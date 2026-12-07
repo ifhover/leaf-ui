@@ -3,9 +3,9 @@ import { ArrowRight, Plus, Trash2 } from 'lucide-react';
 import { Fragment } from 'react';
 
 const options = [
+  { value: 'xs', iconSize: 'icon-xs', label: 'Extra small' },
   { value: 'sm', iconSize: 'icon-sm', label: 'Small' },
-  { value: 'md', iconSize: 'icon', label: 'Medium' },
-  { value: 'lg', iconSize: 'icon-lg', label: 'Large' },
+  { value: 'md', iconSize: 'icon', label: 'Medium (Default)' },
 ] as const;
 
 export function ButtonIcons() {

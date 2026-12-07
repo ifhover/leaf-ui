@@ -26,8 +26,14 @@ export function useMovingIndicator(
       }
       const bounds = host.getBoundingClientRect();
       const item = active.getBoundingClientRect();
-      const scaleX = host.offsetWidth ? bounds.width / host.offsetWidth : 1;
-      const scaleY = host.offsetHeight ? bounds.height / host.offsetHeight : 1;
+      const scaleX =
+        host.offsetWidth && Math.abs(bounds.width - host.offsetWidth) > 1
+          ? bounds.width / host.offsetWidth
+          : 1;
+      const scaleY =
+        host.offsetHeight && Math.abs(bounds.height - host.offsetHeight) > 1
+          ? bounds.height / host.offsetHeight
+          : 1;
       const geometry = {
         '--leaf-indicator-x': `${(item.left - bounds.left) / (scaleX || 1) + host.scrollLeft - host.clientLeft}px`,
         '--leaf-indicator-y': `${(item.top - bounds.top) / (scaleY || 1) + host.scrollTop - host.clientTop}px`,

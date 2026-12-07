@@ -1,4 +1,4 @@
-import { Button, Card, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, Card, Flex, LinkButton, Text } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function CardActions() {
@@ -8,9 +8,9 @@ export function CardActions() {
     <Card
       title="项目资料"
       extra={
-        <Button variant="link" disabled={!saved} onClick={() => setSaved(false)}>
+        <LinkButton disabled={!saved} onClick={() => setSaved(false)}>
           重置
-        </Button>
+        </LinkButton>
       }
       footer={
         <Flex justify="end" gap="sm">

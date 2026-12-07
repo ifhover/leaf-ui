@@ -2,7 +2,7 @@
 
 @layer leaf-ui {
   .leaf-popover {
-    --leaf-popover-radius: var(--leaf-component-popover-radius, var(--leaf-radius-md));
+    --leaf-popover-radius: var(--leaf-component-popover-radius, var(--leaf-radius-lg));
     --leaf-popover-padding-block: 14px;
     --leaf-popover-padding-inline: 16px;
     --leaf-surface-radius: var(--leaf-popover-radius);

@@ -1,8 +1,27 @@
 import { Tabs } from '@ifhover/leaf-ui';
+import { Activity, LayoutGrid, Settings } from 'lucide-react';
 
 const items = [
-  { key: 'overview', label: 'Overview', children: 'Overview content' },
-  { key: 'settings', label: 'Settings', children: 'Settings content' },
+  {
+    key: 'overview',
+    icon: <LayoutGrid aria-hidden="true" />,
+    label: 'Overview',
+    count: 12,
+    children: 'Overview content',
+  },
+  {
+    key: 'activity',
+    icon: <Activity aria-hidden="true" />,
+    label: 'Activity',
+    count: 4,
+    children: 'Activity content',
+  },
+  {
+    key: 'settings',
+    icon: <Settings aria-hidden="true" />,
+    label: 'Settings',
+    children: 'Settings content',
+  },
 ];
 
 export function TabsBasic() {

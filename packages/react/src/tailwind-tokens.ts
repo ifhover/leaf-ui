@@ -24,6 +24,7 @@ export const leafTailwindTokens = {
     'leaf-warning': 'var(--leaf-color-warning)',
     'leaf-on-warning': 'var(--leaf-color-on-warning)',
     'leaf-danger': 'var(--leaf-color-danger)',
+    'leaf-danger-hover': 'var(--leaf-color-danger-hover)',
     'leaf-danger-active': 'var(--leaf-color-danger-active)',
     'leaf-on-danger': 'var(--leaf-color-on-danger)',
     'leaf-info': 'var(--leaf-color-info)',
@@ -43,8 +44,10 @@ export const leafTailwindTokens = {
   borderRadius: {
     leaf: 'var(--leaf-radius)',
     'leaf-sm': 'var(--leaf-radius-sm)',
+    'leaf-popup': 'var(--leaf-radius-popup)',
     'leaf-md': 'var(--leaf-radius-md)',
     'leaf-lg': 'var(--leaf-radius-lg)',
+    'leaf-xl': 'var(--leaf-radius-xl)',
     'leaf-choice': 'var(--leaf-choice-radius)',
   },
   spacing: {

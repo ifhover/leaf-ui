@@ -181,4 +181,41 @@ describe('Tabs', () => {
     expect(header?.firstElementChild).toBe(prefix);
     expect(prefix?.nextElementSibling).toBe(viewport);
   });
+
+  it('renders trailing count badges including zero while omitting nullish and false counts', async () => {
+    const itemsWithCount = [
+      { key: 'all', label: '全部', count: 12 },
+      { key: 'unread', label: '未读', count: 0 },
+      { key: 'archived', label: '归档', count: null },
+      { key: 'muted', label: '免打扰', count: false as unknown as number },
+      { key: 'custom', label: '告警', count: '99+' },
+    ];
+    const { rerender } = render(<Tabs type="line" aria-label="计数标签" items={itemsWithCount} />);
+
+    const allTab = screen.getByRole('tab', { name: /全部/ });
+    const unreadTab = screen.getByRole('tab', { name: /未读/ });
+    const archivedTab = screen.getByRole('tab', { name: '归档' });
+    const mutedTab = screen.getByRole('tab', { name: '免打扰' });
+    const customTab = screen.getByRole('tab', { name: /告警/ });
+
+    expect(allTab.querySelector('.leaf-tabs__count')).toHaveTextContent('12');
+    expect(unreadTab.querySelector('.leaf-tabs__count')).toHaveTextContent('0');
+    expect(archivedTab.querySelector('.leaf-tabs__count')).toBeNull();
+    expect(mutedTab.querySelector('.leaf-tabs__count')).toBeNull();
+    expect(customTab.querySelector('.leaf-tabs__count')).toHaveTextContent('99+');
+
+    await userEvent.click(unreadTab);
+    expect(unreadTab).toHaveAttribute('aria-selected', 'true');
+    expect(unreadTab.querySelector('.leaf-tabs__count')).toHaveTextContent('0');
+
+    rerender(<Tabs type="card" aria-label="计数标签" items={itemsWithCount} />);
+    expect(
+      screen.getByRole('tab', { name: /全部/ }).querySelector('.leaf-tabs__count'),
+    ).toHaveTextContent('12');
+
+    rerender(<Tabs type="segmented" aria-label="计数标签" items={itemsWithCount} />);
+    expect(
+      screen.getByRole('tab', { name: /告警/ }).querySelector('.leaf-tabs__count'),
+    ).toHaveTextContent('99+');
+  });
 });

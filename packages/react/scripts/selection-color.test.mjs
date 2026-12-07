@@ -2,42 +2,53 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { compiledStyles } from './compiled-styles.mjs';
 
-test('link buttons brighten on hover and darken on press while danger is a single soft-fill variant', async () => {
+test('standalone LinkButton brightens on hover and darkens on press while Button danger is solid fill and ghost uses primary-soft', async () => {
   const button = await compiledStyles('button/button.scss');
   const base = button('.leaf-button');
-  assert.equal(
-    base['--leaf-button-ink-hover'],
-    'var(--leaf-color-primary-link-hover,var(--leaf-button-ink))',
-  );
-  assert.equal(
-    base['--leaf-button-ink-active'],
-    'var(--leaf-color-primary-link-active,var(--leaf-button-active))',
-  );
   assert.equal(base['--leaf-button-hover-color'], 'var(--leaf-button-base-color)');
   const danger = button('.leaf-button:is(.leaf-button--danger)');
-  assert.equal(danger['--leaf-button-rest-color'], 'var(--leaf-color-danger)');
-  assert.equal(danger['--leaf-button-rest-background'], 'var(--leaf-danger-soft-background)');
+  assert.equal(danger['--leaf-button-on-color'], 'var(--leaf-color-on-danger)');
+  assert.equal(danger['--leaf-button-rest-color'], 'var(--leaf-button-on-color)');
+  assert.equal(danger['--leaf-button-rest-background'], 'var(--leaf-color-danger)');
   assert.equal(danger['--leaf-button-rest-border'], 'transparent');
-  assert.equal(danger['--leaf-button-rest-shadow'], 'none');
+  assert.equal(danger['--leaf-button-rest-shadow'], 'var(--leaf-shadow-control)');
   assert.equal(
     danger['--leaf-button-hover-background'],
-    'color-mix(in srgb,var(--leaf-danger-soft-active-background)50%,var(--leaf-danger-soft-background))',
+    'var(--leaf-component-button-background,var(--leaf-color-danger-hover))',
   );
+  assert.equal(danger['--leaf-button-active-background'], 'var(--leaf-color-danger-active)');
+
+  const ghost = button('.leaf-button:is(.leaf-button--ghost)');
+  assert.equal(ghost['--leaf-button-rest-color'], 'var(--leaf-color-primary)');
+  assert.equal(ghost['--leaf-button-rest-background'], 'var(--leaf-color-primary-soft)');
+  assert.equal(ghost['--leaf-button-rest-border'], 'transparent');
+  assert.equal(ghost['--leaf-button-rest-shadow'], 'none');
+  assert.equal(ghost['--leaf-button-hover-background'], 'var(--leaf-color-primary-soft-hover)');
   assert.equal(
-    danger['--leaf-button-active-background'],
-    'var(--leaf-danger-soft-active-background)',
+    ghost['--leaf-button-active-background'],
+    'color-mix(in srgb,var(--leaf-color-primary)16%,var(--leaf-color-primary-soft-hover))',
   );
+
+  const linkButton = await compiledStyles('linkbutton/linkbutton.scss');
+  const linkBase = linkButton('.leaf-link-button');
   assert.equal(
-    button('.leaf-button--link').transition,
+    linkBase.transition,
     'color var(--leaf-motion-color)cubic-bezier(0.645,0.045,0.355,1)',
   );
-  const link = button('.leaf-button:is(.leaf-button--link)');
-  for (const state of ['hover', 'active']) {
-    assert.equal(
-      link[`--leaf-button-${state}-color`],
-      `var(--leaf-component-button-color,var(--leaf-button-ink-${state}))`,
-    );
-  }
+  assert.equal(linkBase['--leaf-link-button-rest-color'], 'var(--leaf-color-primary)');
+  assert.equal(
+    linkBase['--leaf-link-button-hover-color'],
+    'var(--leaf-color-primary-link-hover,var(--leaf-link-button-rest-color))',
+  );
+  assert.equal(
+    linkBase['--leaf-link-button-active-color'],
+    'var(--leaf-color-primary-link-active,var(--leaf-link-button-hover-color))',
+  );
+  const linkSecondary = linkButton('.leaf-link-button--secondary');
+  assert.equal(linkSecondary['--leaf-link-button-rest-color'], 'var(--leaf-color-text-muted)');
+  assert.equal(linkSecondary['--leaf-link-button-hover-color'], 'var(--leaf-color-text)');
+  assert.equal(linkSecondary['--leaf-link-button-active-color'], 'var(--leaf-color-text)');
+
   const solid = button('.leaf-button:is(.leaf-button--solid)');
   assert.equal(solid['--leaf-button-rest-shadow'], 'var(--leaf-shadow-control)');
   assert.equal(
@@ -70,11 +81,8 @@ test('link buttons brighten on hover and darken on press while danger is a singl
     'var(--leaf-component-button-border-color,var(--leaf-frame-border-color,var(--leaf-color-primary-link-active)))',
   );
   const variants =
-    '.leaf-button:is(.leaf-button--solid, .leaf-button--outline, .leaf-button--text, .leaf-button--link, .leaf-button--danger)';
-  assert.throws(
-    () => button(`${variants}:active:not(:disabled):not([data-loading]):not(.leaf-button--link)`),
-    /missing compiled rule/u,
-  );
+    '.leaf-button:is(.leaf-button--solid, .leaf-button--outline, .leaf-button--ghost, .leaf-button--text, .leaf-button--danger)';
+  assert.throws(() => button('.leaf-button--link'), /missing compiled rule/u);
   assert.equal(
     button(`${variants}:active:not(:disabled):not([data-loading])`).translate,
     undefined,
@@ -147,9 +155,11 @@ test('line Tabs use primary selection feedback and sliding indicator without sol
       'var(--leaf-component-tabs-color,var(--leaf-color-text))',
     );
   }
+  const indicatorAfter = tabs('.leaf-tabs__indicator::after');
+  assert.equal(indicatorAfter.inset, '0px');
   assert.equal(
-    tabs('.leaf-tabs__indicator::after').background,
-    'var(--leaf-component-tabs-indicator-color,var(--leaf-color-primary))',
+    indicatorAfter['box-shadow'],
+    'inset 0 -2px 0 0 var(--leaf-component-tabs-indicator-color,var(--leaf-color-primary))',
   );
   assert.equal(
     tabs('.leaf-tabs--segmented .leaf-tabs__indicator')['box-shadow'],
@@ -163,6 +173,42 @@ test('line Tabs use primary selection feedback and sliding indicator without sol
   ]) {
     assert.throws(() => tabs(selector), /missing compiled rule/u);
   }
+  const countBadge = tabs('.leaf-tabs__count');
+  assert.equal(countBadge['border-radius'], 'var(--leaf-radius-sm)');
+  assert.equal(countBadge.padding, '1px 4px');
+  assert.equal(countBadge['font-variant-numeric'], 'tabular-nums');
+  assert.equal(countBadge.background, 'var(--leaf-color-surface-muted)');
+  assert.equal(countBadge.color, 'var(--leaf-color-text-muted)');
+  assert.equal(
+    tabs('.leaf-tabs--line > .leaf-tabs__header .leaf-tabs__tab .leaf-tabs__count')[
+      'margin-inline-start'
+    ],
+    '2px',
+  );
+  const lineSelectedCount = tabs(
+    '.leaf-tabs--line > .leaf-tabs__header .leaf-tabs__tab[aria-selected=true] .leaf-tabs__count',
+  );
+  assert.equal(lineSelectedCount.background, 'var(--leaf-color-primary-soft)');
+  assert.equal(
+    lineSelectedCount.color,
+    'var(--leaf-component-tabs-color,var(--leaf-color-primary))',
+  );
+  const cardSelectedCount = tabs(
+    '.leaf-tabs--card .leaf-tabs__tab[aria-selected=true] .leaf-tabs__count',
+  );
+  assert.equal(cardSelectedCount.background, 'var(--leaf-color-surface)');
+  assert.equal(cardSelectedCount.color, 'var(--leaf-component-tabs-color,var(--leaf-color-text))');
+  const segmentedCount = tabs('.leaf-tabs--segmented .leaf-tabs__tab .leaf-tabs__count');
+  assert.equal(segmentedCount.background, 'var(--leaf-color-option-hover)');
+  assert.equal(segmentedCount.color, 'var(--leaf-color-text-muted)');
+  const segmentedSelectedCount = tabs(
+    '.leaf-tabs--segmented .leaf-tabs__tab[aria-selected=true] .leaf-tabs__count',
+  );
+  assert.equal(segmentedSelectedCount.background, 'var(--leaf-color-surface-muted)');
+  assert.equal(
+    segmentedSelectedCount.color,
+    'var(--leaf-component-tabs-color,var(--leaf-color-text))',
+  );
 });
 
 test('line Tabs share 0.17.x spacing, bottom hairline divider, and sliding indicator', async () => {
@@ -180,7 +226,8 @@ test('line Tabs share 0.17.x spacing, bottom hairline divider, and sliding indic
     assert.match(tabs(selector).gap, /--leaf-tabs-item-gap/);
   }
   const lineRoot = tabs('.leaf-tabs--line');
-  assert.equal(lineRoot['--leaf-tabs-item-gap'], '32px');
+  assert.equal(lineRoot['--leaf-tabs-item-gap'], '16px');
+  assert.equal(lineRoot['--leaf-tabs-line-padding-inline'], '8px');
   assert.equal(lineRoot['--leaf-tabs-line-padding-block'], '12px');
   assert.equal(
     lineRoot['--leaf-tabs-line-height'],
@@ -195,7 +242,13 @@ test('line Tabs share 0.17.x spacing, bottom hairline divider, and sliding indic
   assert.equal(lineSm['--leaf-current-font-size'], 'var(--leaf-font-size)');
   assert.equal(tabs('.leaf-tabs--line.leaf-tabs--lg')['--leaf-tabs-line-padding-block'], '16px');
   const line = tabs('.leaf-tabs--line > .leaf-tabs__header .leaf-tabs__tab');
-  assert.equal(line['padding-inline'], '0px');
+  assert.equal(line['padding-inline'], 'var(--leaf-tabs-line-padding-inline)');
+  assert.equal(tabs('.leaf-tabs__tab svg').display, 'block');
+  assert.equal(tabs('.leaf-tabs__icon').display, 'inline-flex');
+  const lineIndicator = tabs('.leaf-tabs--line > .leaf-tabs__header .leaf-tabs__indicator');
+  assert.equal(lineIndicator['inset-block'], '0px');
+  assert.equal(lineIndicator.height, 'auto');
+  assert.equal(lineIndicator.transform, 'translateX(var(--leaf-indicator-x,0px))');
   assert.equal(line['border-radius'], '0px');
   assert.equal(line['min-height'], 'var(--leaf-current-control-height)');
   assert.equal(line['line-height'], 'var(--leaf-tabs-line-height)');
@@ -210,11 +263,15 @@ test('line Tabs share 0.17.x spacing, bottom hairline divider, and sliding indic
     headerDivider['border-block-end-color'],
     'var(--leaf-component-tabs-border-color,var(--leaf-color-divider))',
   );
-  const bottomRule = tabs(
-    '.leaf-tabs--line.leaf-tabs--bottom > .leaf-tabs__header::before, .leaf-tabs--line.leaf-tabs--bottom > .leaf-tabs__header .leaf-tabs__indicator::after',
-  );
+  const bottomRule = tabs('.leaf-tabs--line.leaf-tabs--bottom > .leaf-tabs__header::before');
   assert.equal(bottomRule.top, '0px');
   assert.equal(bottomRule.bottom, 'auto');
+  assert.equal(
+    tabs('.leaf-tabs--line.leaf-tabs--bottom > .leaf-tabs__header .leaf-tabs__indicator::after')[
+      'box-shadow'
+    ],
+    'inset 0 2px 0 0 var(--leaf-component-tabs-indicator-color,var(--leaf-color-primary))',
+  );
   assert.throws(
     () => tabs('.leaf-tabs--line > .leaf-tabs__header .leaf-tabs__tab::after'),
     /missing compiled rule/u,

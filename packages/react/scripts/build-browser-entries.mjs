@@ -180,7 +180,11 @@ const componentStyles = path.join(sharedStyles, 'components');
 await mkdir(componentStyles, { recursive: true });
 for (const [name, css] of componentCss)
   await writeFile(path.join(componentStyles, `${name}.css`), css);
-await writeFile(path.join(sharedStyles, 'foundation.css'), base.css);
+// 将内置思源黑体分片放在 @layer 之前导入，使所有浏览器自动样式入口默认生效且不破坏 @import 位置规范
+await writeFile(
+  path.join(sharedStyles, 'foundation.css'),
+  `@import '../../fonts/noto-sans-sc.css';\n${base.css}`,
+);
 await writeFile(
   path.join(sharedStyles, 'base.css'),
   `@import './foundation.css';\n${serviceStyles.map((name) => `@import './components/${name}.css';`).join('\n')}\n`,

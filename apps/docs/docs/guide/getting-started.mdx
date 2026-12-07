@@ -49,7 +49,13 @@ Leaf UI 的样式包裹在 `@layer leaf-ui` 中，方便项目内的工具类或
 
 </ComponentExample>
 
-根入口是推荐的默认写法。在 Vite、Rsbuild / Rspack 的生产构建中，具名导入会按需保留组件及其内部依赖的样式，无需改用组件子路径。直接使用 esbuild 打包时，它会保留根入口遍历到的 CSS；此时可使用 `@ifhover/leaf-ui/button` 等子路径缩小样式体积。
+根入口是推荐的默认写法。在 Vite、Rsbuild / Rspack 的生产构建中，具名导入会按需保留组件及其内部依赖的样式，无需改用组件子路径。直接使用 esbuild CLI 打包时，它会保留根入口遍历到的 CSS 并需配置 `--loader:.woff2=file` 以处理内置字体分片；此时也可使用 `@ifhover/leaf-ui/button` 等子路径缩小样式体积。
+
+## 内置中文字体
+
+Leaf UI 默认随组件样式自动引入本地分片的思源黑体（Noto Sans SC），安装并引入任意组件即可生效，无需手动配置字体入口；如需脱离组件样式单独使用，也可额外导入 `@ifhover/leaf-ui/fonts.css`。
+
+默认字体栈将 `'Noto Sans SC Variable'` 排在 `'PingFang SC'` 之后、`'Microsoft YaHei'` 之前，并按 `unicode-range` 拆分分片：搭载 `PingFang SC` 的 Apple 设备会优先命中系统字体而不触发额外字体下载；Windows 等缺少 `500` 中等字重的平台则会按实际渲染字符按需加载分片，补齐 `400 / 500 / 700` 字重层级。需要替换为其他字体时，可通过 `ConfigProvider` 的 `theme.fontFamily` 覆盖。
 
 ## 接下来
 

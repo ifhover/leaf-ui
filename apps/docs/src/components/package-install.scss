@@ -15,10 +15,8 @@
   &__command {
     display: flex;
     align-items: center;
-    gap: 12px;
-    min-height: 56px;
-    padding: 10px 14px;
-    background: var(--leaf-site-soft);
+    gap: 10px;
+    min-width: 0;
 
     code {
       flex: 1;
@@ -26,7 +24,7 @@
       color: var(--leaf-site-text);
       font-family: var(--rp-font-family-mono);
       font-size: 13px;
-      line-height: 1.7;
+      line-height: 1.6;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
 
@@ -55,65 +53,86 @@
       padding-top: 8px;
     }
 
+    .leaf-package-install__command {
+      min-height: 56px;
+      padding: 10px 14px;
+      border-radius: var(--leaf-radius);
+      background: var(--leaf-site-soft);
+    }
+
     .rp-codeblock {
       margin-block: 0;
     }
   }
 
   &[data-variant='hero'] {
-    max-width: 410px;
-    overflow: clip;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: auto;
+    max-width: 100%;
+    padding: 5px 8px 5px 5px;
     border: 1px solid var(--leaf-site-border);
     border-radius: 12px;
     background: var(--leaf-site-panel);
+    box-shadow: var(--leaf-shadow-xs);
 
-    .leaf-tabs__header {
-      padding-inline: 12px;
-      border-bottom: 1px solid var(--leaf-site-divider);
-    }
-
-    .leaf-tabs__list {
+    .leaf-package-install__inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex: 1;
+      min-width: 0;
+      padding-inline-start: 2px;
     }
 
-    .leaf-tabs__track {
-      gap: 0;
-    }
-
-    .leaf-tabs__entry {
+    .leaf-package-install__command {
       flex: 1;
+      min-width: 0;
+
+      code {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
 
-    .leaf-tabs__tab {
-      flex: 1;
-      justify-content: center;
+    .leaf-button {
+      flex: none;
+      color: var(--leaf-site-muted);
     }
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 720px) {
   .leaf-package-install {
-    .leaf-tabs__track {
-      gap: 0;
-    }
-
-    .leaf-tabs__entry,
-    .leaf-tabs__tab {
-      flex: 1;
-    }
-
-    .leaf-tabs__tab {
-      gap: 6px;
-      padding-inline: 7px;
-    }
-
-    &__command {
+    &[data-variant='hero'] {
+      flex-direction: column;
+      align-items: stretch;
       gap: 8px;
-      padding-inline: 12px;
-    }
+      width: 100%;
+      max-width: 460px;
+      padding: 6px;
 
-    &[data-variant='hero'] .leaf-tabs__header {
-      padding-inline: 6px;
+      .leaf-tabs--segmented .leaf-tabs__viewport,
+      .leaf-tabs--segmented .leaf-tabs__scroll,
+      .leaf-tabs--segmented .leaf-tabs__list,
+      .leaf-tabs--segmented .leaf-tabs__entry,
+      .leaf-tabs--segmented .leaf-tabs__tab {
+        flex: 1;
+      }
+
+      .leaf-tabs__tab {
+        gap: 5px;
+        padding-inline: 8px;
+      }
+
+      .leaf-package-install__inline {
+        padding: 4px 6px 4px 10px;
+        border-radius: var(--leaf-control-radius-sm);
+        background: var(--leaf-site-soft);
+      }
     }
   }
 }

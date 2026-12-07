@@ -23,6 +23,7 @@ export function ComponentFilter({
   return (
     <div className="leaf-component-filter rp-not-doc">
       <Input
+        size="sm"
         type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}

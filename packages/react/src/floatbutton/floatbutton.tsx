@@ -4,6 +4,7 @@ import { ButtonControl, type ButtonProps } from '../button/button';
 import { useComponentProps } from '../config-provider/component-defaults';
 import { classes } from '../shared/classes';
 import { inertProps } from '../shared/inert';
+import type { ControlSize } from '../shared/types';
 import { useText } from '../shared/use-text';
 import { TooltipControl as Tooltip } from '../tooltip/tooltip';
 
@@ -17,10 +18,12 @@ export type FloatButtonPlacement =
   | 'top-right'
   | 'top-left';
 
-export interface FloatButtonProps extends ButtonProps {
+export interface FloatButtonProps extends Omit<ButtonProps, 'size'> {
   tooltip?: ReactNode;
   fixed?: boolean;
   placement?: FloatButtonPlacement;
+  /** 展示尺寸。 @default 'md' */
+  size?: ControlSize | 'icon' | 'icon-sm' | 'icon-lg';
 }
 export function FloatButtonControl({
   tooltip,

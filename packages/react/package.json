@@ -1,6 +1,6 @@
 {
   "name": "@ifhover/leaf-ui",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "description": "A lightweight React component library with CSS variable theming.",
   "homepage": "https://ifhover.github.io/leaf-ui/",
   "repository": {
@@ -212,6 +212,27 @@
       }
     },
     "./button/style.css": "./dist/esm/styles/button.css",
+    "./button-group": {
+      "browser": {
+        "import": {
+          "types": "./dist/esm/buttongroup/index.d.ts",
+          "default": "./dist/esm/browser/buttongroup.js"
+        },
+        "require": {
+          "types": "./dist/cjs/buttongroup/index.d.cts",
+          "default": "./dist/cjs/browser/buttongroup.cjs"
+        }
+      },
+      "import": {
+        "types": "./dist/esm/buttongroup/index.d.ts",
+        "default": "./dist/esm/buttongroup/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/buttongroup/index.d.cts",
+        "default": "./dist/cjs/buttongroup/index.cjs"
+      }
+    },
+    "./button-group/style.css": "./dist/esm/styles/buttongroup.css",
     "./calendar": {
       "browser": {
         "import": {
@@ -800,6 +821,27 @@
       }
     },
     "./layout/style.css": "./dist/esm/styles/layout.css",
+    "./link-button": {
+      "browser": {
+        "import": {
+          "types": "./dist/esm/linkbutton/index.d.ts",
+          "default": "./dist/esm/browser/linkbutton.js"
+        },
+        "require": {
+          "types": "./dist/cjs/linkbutton/index.d.cts",
+          "default": "./dist/cjs/browser/linkbutton.cjs"
+        }
+      },
+      "import": {
+        "types": "./dist/esm/linkbutton/index.d.ts",
+        "default": "./dist/esm/linkbutton/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/linkbutton/index.d.cts",
+        "default": "./dist/cjs/linkbutton/index.cjs"
+      }
+    },
+    "./link-button/style.css": "./dist/esm/styles/linkbutton.css",
     "./loading": {
       "browser": {
         "import": {
@@ -1633,6 +1675,7 @@
       }
     },
     "./tailwind.css": "./dist/tailwind.css",
+    "./fonts.css": "./dist/fonts/noto-sans-sc.css",
     "./flex": {
       "browser": {
         "import": {
@@ -1673,7 +1716,7 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "node scripts/generate-palette.mjs --check && node scripts/generate-locale.mjs --check && rslib build && node scripts/build-tailwind.mjs && node scripts/build-locales.mjs && node scripts/build-component-styles.mjs && node scripts/build-browser-entries.mjs",
+    "build": "node scripts/generate-palette.mjs --check && node scripts/generate-locale.mjs --check && rslib build && node scripts/build-tailwind.mjs && node scripts/build-fonts.mjs && node scripts/build-locales.mjs && node scripts/build-component-styles.mjs && node scripts/build-browser-entries.mjs",
     "generate:locale": "node scripts/generate-locale.mjs && biome format --write src/locales/zh-TW.json src/locales/schema.json src/locales/messages.ts",
     "generate:palette": "node scripts/generate-palette.mjs",
     "dev": "rslib build --watch",
@@ -1690,6 +1733,7 @@
     "react-dom": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
+    "@fontsource-variable/noto-sans-sc": "^5.3.1",
     "@rsbuild/plugin-react": "^2.1.1",
     "@rsbuild/plugin-sass": "^2.0.1",
     "@rslib/core": "^1.0.3",

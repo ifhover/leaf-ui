@@ -30,9 +30,9 @@ Snapshot: 0.9.0 development sources, generated from a static source scan. The ch
 
 Registered undefined-token risk occurrences: 0.
 
-Global color tokens: 50. Color recipes: 6. Field-family consumers: 9.
+Global color tokens: 51. Color recipes: 6. Field-family consumers: 9.
 
-Definition source counts (a token may have multiple sources): override 26, palette 49, recipe 6.
+Definition source counts (a token may have multiple sources): override 27, palette 50, recipe 6.
 
 ## Migration accounting
 
@@ -82,11 +82,12 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 
 | Token | Component files | Shared/infrastructure files | Occurrences |
 | --- | ---: | ---: | ---: |
-| `--leaf-color-border` | 28 | 4 | 61 |
+| `--leaf-color-border` | 29 | 4 | 61 |
 | `--leaf-color-border-hover` | 7 | 2 | 11 |
 | `--leaf-color-danger` | 7 | 1 | 10 |
-| `--leaf-color-danger-active` | 0 | 0 | 0 |
-| `--leaf-color-danger-border` | 2 | 1 | 5 |
+| `--leaf-color-danger-active` | 1 | 0 | 1 |
+| `--leaf-color-danger-border` | 1 | 1 | 4 |
+| `--leaf-color-danger-hover` | 1 | 0 | 1 |
 | `--leaf-color-danger-ink` | 7 | 1 | 12 |
 | `--leaf-color-danger-soft` | 0 | 1 | 2 |
 | `--leaf-color-danger-soft-hover` | 0 | 1 | 1 |
@@ -96,33 +97,33 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 | `--leaf-color-info-soft` | 0 | 1 | 1 |
 | `--leaf-color-info-soft-hover` | 0 | 0 | 0 |
 | `--leaf-color-neutral` | 1 | 0 | 1 |
-| `--leaf-color-on-danger` | 2 | 1 | 3 |
+| `--leaf-color-on-danger` | 3 | 1 | 4 |
 | `--leaf-color-on-info` | 2 | 1 | 3 |
 | `--leaf-color-on-primary` | 9 | 1 | 13 |
 | `--leaf-color-on-success` | 1 | 1 | 2 |
 | `--leaf-color-on-warning` | 1 | 1 | 2 |
-| `--leaf-color-option-hover` | 8 | 2 | 19 |
-| `--leaf-color-primary` | 23 | 3 | 64 |
+| `--leaf-color-option-hover` | 9 | 2 | 24 |
+| `--leaf-color-primary` | 24 | 3 | 65 |
 | `--leaf-color-primary-active` | 4 | 0 | 6 |
 | `--leaf-color-primary-alpha-20` | 0 | 1 | 1 |
 | `--leaf-color-primary-alpha-4` | 1 | 0 | 1 |
-| `--leaf-color-primary-border` | 0 | 0 | 0 |
+| `--leaf-color-primary-border` | 1 | 0 | 1 |
 | `--leaf-color-primary-hover` | 4 | 1 | 8 |
-| `--leaf-color-primary-link-active` | 2 | 0 | 4 |
-| `--leaf-color-primary-link-hover` | 2 | 0 | 2 |
-| `--leaf-color-primary-soft` | 2 | 2 | 7 |
-| `--leaf-color-primary-soft-hover` | 1 | 1 | 2 |
+| `--leaf-color-primary-link-active` | 3 | 0 | 4 |
+| `--leaf-color-primary-link-hover` | 1 | 0 | 1 |
+| `--leaf-color-primary-soft` | 3 | 2 | 8 |
+| `--leaf-color-primary-soft-hover` | 2 | 1 | 4 |
 | `--leaf-color-success` | 2 | 0 | 4 |
 | `--leaf-color-success-ink` | 0 | 1 | 1 |
 | `--leaf-color-success-soft` | 0 | 1 | 1 |
 | `--leaf-color-success-soft-hover` | 0 | 0 | 0 |
-| `--leaf-color-surface` | 33 | 5 | 59 |
+| `--leaf-color-surface` | 34 | 5 | 61 |
 | `--leaf-color-surface-alpha-55` | 1 | 0 | 1 |
 | `--leaf-color-surface-alpha-90` | 1 | 0 | 1 |
-| `--leaf-color-surface-muted` | 23 | 4 | 46 |
+| `--leaf-color-surface-muted` | 24 | 4 | 53 |
 | `--leaf-color-surface-raised` | 6 | 2 | 8 |
-| `--leaf-color-text` | 52 | 4 | 111 |
-| `--leaf-color-text-muted` | 46 | 6 | 105 |
+| `--leaf-color-text` | 54 | 4 | 117 |
+| `--leaf-color-text-muted` | 47 | 6 | 105 |
 | `--leaf-color-text-subtle` | 13 | 1 | 18 |
 | `--leaf-color-text-subtle-alpha-9` | 1 | 0 | 1 |
 | `--leaf-color-warning` | 2 | 1 | 3 |
@@ -134,14 +135,12 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 
 ### Tokens with zero direct component consumers
 
-- `--leaf-color-danger-active`
 - `--leaf-color-danger-soft`
 - `--leaf-color-danger-soft-hover`
 - `--leaf-color-info-ink`
 - `--leaf-color-info-soft`
 - `--leaf-color-info-soft-hover`
 - `--leaf-color-primary-alpha-20`
-- `--leaf-color-primary-border`
 - `--leaf-color-success-ink`
 - `--leaf-color-success-soft`
 - `--leaf-color-success-soft-hover`
@@ -166,8 +165,10 @@ These entries are controlled exceptions, not compliance claims. Their exact expr
 - fieldFamilyBorders: `border:0` x1 - Native inner control/action border reset or moving-highlight transparency; the outer field is painted by the shared field recipe.
 
 ### `button/button.scss`
-- mixFormulas: `color-mix(in srgb,var(--leaf-button-on-color)32%,transparent)` x1 - Solid split-action separator follows its own on-fill foreground; not an ordinary border or standalone action color.
-- mixFormulas: `color-mix(in srgb,var(--leaf-danger-soft-active-background)50%,var(--leaf-danger-soft-background))` x1 - Filled danger button hover blends 50% of danger-soft-active-background into danger-soft-background before stepping to danger-soft-active-background on press.
+- mixFormulas: `color-mix(in srgb,var(--leaf-color-primary)16%,var(--leaf-color-primary-soft-hover))` x1 - Ghost button pressed state mixes 16% primary into primary-soft-hover so press deepens cleanly without adding a separate primary-soft-active token.
+
+### `buttongroup/buttongroup.scss`
+- mixFormulas: `color-mix(in srgb,var(--leaf-button-on-color)32%,transparent)` x1 - Solid and danger split-action separators follow their own on-fill foreground; not an ordinary border or standalone action color.
 
 ### `cascader/cascader.scss`
 - fieldFamilyBorders: `border-inline-start:1px solid var(--leaf-color-divider)` x1 - Internal column separator inside the portaled popup consuming the shared divider role; not an independently chosen outer field border.

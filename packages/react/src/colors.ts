@@ -340,6 +340,14 @@ export function resolveColorRoles(
         );
       }
     } else if (family === 'danger') {
+      const hoverValue = concreteOpaque(seed)
+        ? actionColor(seed, -1)
+        : (mixColors(seed, solidForeground.white, 90) ?? seed);
+      assign(
+        'danger-hover',
+        hoverValue,
+        concreteOpaque(seed) ? 'antd-palette(danger, 5)' : 'mix(danger, white, 90%)',
+      );
       assign('danger-active', shades['dark-1'], 'danger-dark-1');
     }
   }

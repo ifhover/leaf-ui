@@ -1,16 +1,20 @@
 import { createContext, useContext } from 'react';
-import type { ControlSize } from '../shared/types';
-import type { ButtonVariant } from './button';
+import type { ButtonVariant } from '../button/button';
 
 export interface ButtonGroupContextValue {
-  size?: ControlSize;
+  size?: 'xs' | 'sm' | 'md';
   variant?: ButtonVariant;
   disabled?: boolean;
+  attached?: boolean;
+  multiple?: boolean;
+  selectionMode?: boolean;
+  isSelected?: (value: string) => boolean;
+  toggleValue?: (value: string) => void;
 }
 
 export const ButtonGroupContext = createContext<ButtonGroupContextValue | null>(null);
 
-/** 读取所属 ButtonGroup 的共享配置上下文。 */
+/** 读取所属 ButtonGroup 的共享配置与选中态上下文。 */
 export function useButtonGroup(): ButtonGroupContextValue | null {
   return useContext(ButtonGroupContext);
 }

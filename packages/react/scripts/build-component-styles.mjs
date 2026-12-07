@@ -120,7 +120,10 @@ for (const name of directories) {
   });
   const output = path.join(root, 'dist/esm/styles');
   await mkdir(output, { recursive: true });
-  await writeFile(path.join(output, `${name}.css`), prunePalette(compiled.css));
+  await writeFile(
+    path.join(output, `${name}.css`),
+    `@import '../../fonts/noto-sans-sc.css';\n${prunePalette(compiled.css)}`,
+  );
   count++;
 }
 console.log(`Built ${count} standalone component styles, including their visual dependencies.`);

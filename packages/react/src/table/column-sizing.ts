@@ -109,9 +109,9 @@ export function resolveUtilityWidths({
   const buttonHeight = parsePx(theme.components?.Button?.controlHeight);
   const expandButtonSize =
     buttonHeight !== undefined
-      ? Math.max(1, buttonHeight - 6)
+      ? Math.max(1, buttonHeight - 4)
       : (parsePx(theme.tokens?.controlHeightSm) ??
-        Math.max(1, estimateControlHeight(theme, density) - 6));
+        Math.max(1, estimateControlHeight(theme, density) - 4));
   const expansionStart = selection
     ? EXPANSION_TRAILING_GAP
     : Math.max(0, edgeStart - (expandButtonSize - EXPANSION_ICON_SIZE) / 2);

@@ -1,0 +1,92 @@
+import { ComponentExample } from '../../../src/components/component-example';
+import { ButtonGroupBasic } from '../../../src/examples/en/button-group/basic';
+import { ButtonGroupSelection } from '../../../src/examples/en/button-group/selection';
+import { ButtonGroupSizes } from '../../../src/examples/en/button-group/sizes';
+import { ButtonGroupSplit } from '../../../src/examples/en/button-group/split';
+
+export const leafDoc = { component: 'ButtonGroup', primaryApi: 'ButtonGroupProps' };
+
+# ButtonGroup
+
+Join related toolbar actions or toggle options inside a unified border, supporting single/multiple selection and split buttons.
+
+{/* leaf:section basic */}
+
+## Basic usage
+
+Renders inside a shared outer border by default, separating adjacent `ButtonGroupItem` controls with 1px hairlines and consistent height.
+
+<ComponentExample exampleId="basic" preview={<ButtonGroupBasic />} fileName="basic.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../../src/examples/en/button-group/basic.tsx"
+```
+
+</ComponentExample>
+
+{/* leaf:section examples */}
+
+## Examples
+
+### Selection
+
+Pass `value`, `defaultValue` or `onValueChange` for group-managed single or `multiple` selection, or set `selected` directly on a `ButtonGroupItem` with automatic `aria-pressed` semantics.
+
+<ComponentExample exampleId="selection" preview={<ButtonGroupSelection />} fileName="selection.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../../src/examples/en/button-group/selection.tsx"
+```
+
+</ComponentExample>
+
+### Sizes and icons
+
+Use `size` (`xs`, `sm`, `md`) to unify heights across items; icon-only items using `size="icon"` match the group height as a square.
+
+<ComponentExample exampleId="sizes" preview={<ButtonGroupSizes />} fileName="sizes.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../../src/examples/en/button-group/sizes.tsx"
+```
+
+</ComponentExample>
+
+### Detached and split actions
+
+Set `attached={false}` to space items apart, or pass `variant` (such as `solid`) with `Button` and `Dropdown` for a flush split-button action.
+
+<ComponentExample exampleId="split" preview={<ButtonGroupSplit />} fileName="split.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../../src/examples/en/button-group/split.tsx"
+```
+
+</ComponentExample>
+
+{/* leaf:section api */}
+
+## API
+
+### ButtonGroup API
+
+Container settings for grouping, selection and shared defaults.
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `'xs' \| 'sm' \| 'md'` | `'md'` | Sets the unified control size for children and adapts `size="icon"` to the matching square button. |
+| `variant` | `'solid' \| 'outline' \| 'ghost' \| 'danger'` | — | Applies a shared variant to `Button` children; solid, danger, and ghost variants switch attached groups into borderless split mode. |
+| `disabled` | `boolean` | — | Disables the group and its interactive children. |
+| `attached` | `boolean` | `true` | Joins adjacent controls into a seamless attached group. |
+| `multiple` | `boolean` | `false` | Enables multi-select mode; defaults to single-select when omitted. |
+| `value` | `string \| readonly string[]` | — | Controlled selected value for the group. |
+| `defaultValue` | `string \| readonly string[]` | — | Initial selected value when uncontrolled. |
+| `onValueChange` | `(value: string \| string[]) => void` | — | Called when the group selection changes. |
+
+### ButtonGroupItem API
+
+Item action inside a button group; supports native `<button>` attributes.
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Unique value matched against the group selection. |
+| `selected` | `boolean` | — | Explicitly marks the item as selected, overriding group selection. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'icon-xs' \| 'icon-sm' \| 'icon'` | — | Item size or square icon preset; inherits the group size by default. |
+| `loading` | `boolean` | `false` | Shows a loading indicator and disables interaction for the item. |
+| `disabled` | `boolean` | `false` | Disables interaction for the item. |

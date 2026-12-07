@@ -22,7 +22,7 @@ export function ControlSizes() {
               { label: '进行中', value: 'active' },
             ]}
           />
-          <Button size={size}>查询</Button>
+          <Button size={size === 'lg' ? 'md' : size}>查询</Button>
         </Flex>
       ))}
     </Flex>

@@ -59,7 +59,7 @@ test('Tailwind exposes active semantic usage roles and omits pruned scale steps'
   for (const step of neutralSteps) assert.equal(tokens.colors[`leaf-neutral-${step}`], undefined);
   for (const shade of semanticShades)
     assert.equal(tokens.colors[`leaf-neutral-${shade}`], undefined);
-  assert.equal(tokens.colors['leaf-danger-hover'], undefined);
+  assert.equal(tokens.colors['leaf-danger-hover'], 'var(--leaf-color-danger-hover)');
   assert.equal(tokens.colors['leaf-primary-hover'], 'var(--leaf-color-primary-hover)');
   assert.equal(tokens.colors['leaf-primary-active'], 'var(--leaf-color-primary-active)');
   assert.equal(tokens.colors['leaf-danger-active'], 'var(--leaf-color-danger-active)');

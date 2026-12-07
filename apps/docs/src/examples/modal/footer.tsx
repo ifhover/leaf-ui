@@ -13,7 +13,7 @@ export function ModalFooter() {
         onClose={() => setOpen(false)}
         footer={({ cancelButton, confirmButton }) => (
           <>
-            <Button variant="text" onClick={() => setDetails(!details)}>
+            <Button variant="ghost" onClick={() => setDetails(!details)}>
               {details ? '收起详情' : '查看详情'}
             </Button>
             {cancelButton}

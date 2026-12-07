@@ -11,5 +11,11 @@ export function DocsCollapse({ title, children }: { title: string; children: Rea
       </section>
     );
   }
-  return <Collapse aria-label={title} items={[{ key: 'content', label: title, children }]} />;
+  return (
+    <Collapse
+      variant="separated"
+      aria-label={title}
+      items={[{ key: 'content', label: title, children }]}
+    />
+  );
 }

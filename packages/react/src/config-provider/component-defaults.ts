@@ -9,7 +9,7 @@ import type { BackTopProps } from '../backtop/backtop';
 import type { BadgeProps } from '../badge/badge';
 import type { BreadcrumbProps } from '../breadcrumb/breadcrumb';
 import type { ButtonProps } from '../button/button';
-import type { ButtonGroupProps } from '../button/group';
+import type { ButtonGroupItemProps, ButtonGroupProps } from '../buttongroup/buttongroup';
 import type { CalendarProps } from '../calendar/calendar';
 import type { CardProps } from '../card/card';
 import type { CardTitleProps } from '../card/title';
@@ -47,6 +47,7 @@ import type { InputMaskProps } from '../inputmask/inputmask';
 import type { InputNumberProps } from '../inputnumber/inputnumber';
 import type { InputOTPProps } from '../inputotp/inputotp';
 import type { LayoutProps, LayoutSiderProps } from '../layout/layout';
+import type { LinkButtonProps } from '../linkbutton/linkbutton';
 import type { LoadingProps } from '../loading/loading';
 import type { LoadingBarProps } from '../loadingbar/loadingbar';
 import type { MasonryProps } from '../masonry/masonry';
@@ -91,7 +92,6 @@ import type { TransferProps } from '../transfer/transfer';
 import type { TreeProps } from '../tree/tree';
 import type { TreeSelectProps } from '../treeselect/treeselect';
 import type {
-  LinkProps,
   ParagraphProps,
   TextProps,
   TitleProps,
@@ -117,6 +117,7 @@ interface ComponentPropsMap {
   Breadcrumb: BreadcrumbProps;
   Button: ButtonProps;
   ButtonGroup: ButtonGroupProps;
+  ButtonGroupItem: ButtonGroupItemProps;
   Calendar: CalendarProps;
   Card: CardProps;
   CardTitle: CardTitleProps;
@@ -160,7 +161,7 @@ interface ComponentPropsMap {
   LayoutFooter: HTMLAttributes<HTMLElement>;
   LayoutHeader: HTMLAttributes<HTMLElement>;
   LayoutSider: LayoutSiderProps;
-  Link: LinkProps;
+  LinkButton: LinkButtonProps;
   Loading: LoadingProps;
   LoadingBar: LoadingBarProps;
   Masonry: MasonryProps;
@@ -224,7 +225,10 @@ export interface LeafComponentDefaults {
   Badge?: Partial<Omit<BadgeProps, 'key' | 'ref'>> | null;
   Breadcrumb?: Partial<Omit<BreadcrumbProps, 'key' | 'ref' | 'items'>> | null;
   Button?: Partial<Omit<ButtonProps, 'key' | 'ref'>> | null;
-  ButtonGroup?: Partial<Omit<ButtonGroupProps, 'key' | 'ref'>> | null;
+  ButtonGroup?: Partial<
+    Omit<ButtonGroupProps, 'key' | 'ref' | 'value' | 'defaultValue' | 'onValueChange'>
+  > | null;
+  ButtonGroupItem?: Partial<Omit<ButtonGroupItemProps, 'key' | 'ref'>> | null;
   Calendar?: Partial<Omit<CalendarProps, 'key' | 'ref'>> | null;
   Card?: Partial<Omit<CardProps, 'key' | 'ref'>> | null;
   CardTitle?: Partial<Omit<CardTitleProps, 'key' | 'ref'>> | null;
@@ -288,7 +292,7 @@ export interface LeafComponentDefaults {
   LayoutFooter?: Partial<Omit<HTMLAttributes<HTMLElement>, 'key' | 'ref'>> | null;
   LayoutHeader?: Partial<Omit<HTMLAttributes<HTMLElement>, 'key' | 'ref'>> | null;
   LayoutSider?: Partial<Omit<LayoutSiderProps, 'key' | 'ref'>> | null;
-  Link?: Partial<Omit<LinkProps, 'key' | 'ref'>> | null;
+  LinkButton?: Partial<Omit<LinkButtonProps, 'key' | 'ref'>> | null;
   Loading?: Partial<Omit<LoadingProps, 'key' | 'ref'>> | null;
   LoadingBar?: Partial<Omit<LoadingBarProps, 'key' | 'ref' | 'active' | 'progress'>> | null;
   Masonry?: Partial<Omit<MasonryProps, 'key' | 'ref'>> | null;

@@ -1,10 +1,11 @@
 import './docs-sidebar.scss';
 import type { SidebarData } from '@rspress/core';
-import { useLocation, useSidebarDynamic } from '@rspress/core/runtime';
-import { Sidebar as RspressSidebar, SidebarList } from '@rspress/core/theme-original';
+import { useLocation, useSidebarDynamic, withBase } from '@rspress/core/runtime';
+import { Link, Sidebar as RspressSidebar, SidebarList } from '@rspress/core/theme-original';
 import { useRef, useState } from 'react';
 import { ComponentFilter, matchesComponentQuery } from './component-filter';
 import { useDocsLocale } from './i18n';
+import { VersionSwitcher } from './version-switcher';
 
 function filterSidebar(items: SidebarData, query: string): SidebarData {
   const filtered: SidebarData = [];
@@ -24,42 +25,62 @@ function filterSidebar(items: SidebarData, query: string): SidebarData {
   return filtered;
 }
 
-function ComponentSidebar() {
-  const { t } = useDocsLocale();
+export function DocsSidebar() {
+  const { t, url } = useDocsLocale();
+  const { pathname } = useLocation();
   const [sidebar, setSidebar] = useSidebarDynamic();
   const [query, setQuery] = useState('');
-  const listRef = useRef<HTMLElement>(null);
-  const filtered = query.trim() ? filterSidebar(sidebar, query) : sidebar;
+  const bodyRef = useRef<HTMLElement>(null);
+  const isComponents = /\/components(?:\/|$)/.test(pathname);
+  const filtered = isComponents && query.trim() ? filterSidebar(sidebar, query) : sidebar;
 
   return (
-    <div className="leaf-component-sidebar">
-      <div className="leaf-component-sidebar__filter">
-        <ComponentFilter
-          value={query}
-          onChange={(value) => {
-            setQuery(value);
-            if (listRef.current) listRef.current.scrollTop = 0;
-          }}
-          label={t('过滤组件菜单', 'Filter component menu')}
-        />
+    <div className="leaf-doc-sidebar">
+      <div className="leaf-doc-sidebar__header">
+        <div className="leaf-doc-sidebar__brand">
+          <Link
+            href={url('/')}
+            className="leaf-doc-sidebar__logo"
+            aria-label={t('Leaf UI 首页', 'Leaf UI home')}
+          >
+            <img src={withBase('/leaf.svg')} width={24} height={24} alt="" data-no-zoom />
+            <span className="leaf-doc-sidebar__wordmark">Leaf UI</span>
+          </Link>
+          <VersionSwitcher />
+        </div>
       </div>
+      {isComponents && (
+        <div className="leaf-doc-sidebar__filter">
+          <ComponentFilter
+            value={query}
+            onChange={(value) => {
+              setQuery(value);
+              if (bodyRef.current) bodyRef.current.scrollTop = 0;
+            }}
+            label={t('过滤组件菜单', 'Filter component menu')}
+          />
+        </div>
+      )}
       <nav
-        className="leaf-component-sidebar__list rp-scrollbar"
-        aria-label={t('组件菜单', 'Component menu')}
-        ref={listRef}
+        className="leaf-doc-sidebar__body rp-scrollbar"
+        aria-label={
+          isComponents ? t('组件菜单', 'Component menu') : t('文档菜单', 'Documentation menu')
+        }
+        ref={bodyRef}
       >
-        <SidebarList sidebarData={filtered} setSidebarData={setSidebar} />
-        {filtered.length === 0 && (
-          <p className="leaf-component-sidebar__empty" role="status">
-            {t('没有匹配的组件', 'No matching components')}
-          </p>
+        {isComponents ? (
+          <>
+            <SidebarList sidebarData={filtered} setSidebarData={setSidebar} />
+            {filtered.length === 0 && (
+              <p className="leaf-doc-sidebar__empty" role="status">
+                {t('没有匹配的组件', 'No matching components')}
+              </p>
+            )}
+          </>
+        ) : (
+          <RspressSidebar />
         )}
       </nav>
     </div>
   );
-}
-
-export function DocsSidebar() {
-  const { pathname } = useLocation();
-  return /\/components(?:\/|$)/.test(pathname) ? <ComponentSidebar /> : <RspressSidebar />;
 }

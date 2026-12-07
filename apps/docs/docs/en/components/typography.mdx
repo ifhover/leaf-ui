@@ -8,13 +8,13 @@ export const leafDoc = { component: 'Typography', primaryApi: 'TypographyProps' 
 
 # Typography
 
-Organize headings, body text and links.
+Organize headings, body text and inline formatting; use standalone [LinkButton](/en/components/link-button) for inline links.
 
 {/* leaf:section basic */}
 
 ## Basic usage
 
-Organize content with the title, paragraph, text and link components.
+Organize content with the title, paragraph and text components.
 
 <ComponentExample exampleId="basic" preview={<TypographyBasic />} fileName="basic.tsx">
 
@@ -111,14 +111,3 @@ Set the semantic heading level of the content.
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Heading level, rendering h1–h6. |
-
-### Link API
-
-Configure disabled state, underlining and external navigation.
-
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `disabled` | `boolean` | — | Disable interaction. |
-| `underline` | `boolean` | `true` | Show an underline. |
-| `external` | `boolean` | — | Open in a new tab with a safe rel attribute. |
-| `icon` | `ReactNode` | — | Icon content. |

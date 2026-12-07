@@ -4,14 +4,14 @@
 
 - Configure all six bases through ConfigProvider: `primaryColor` (including `'neutral'` for adaptive light `#0d0d0d` / dark `#f5f5f5` primary & inverted `on-primary`), `tokens.successColor`, `tokens.dangerColor`, `tokens.warningColor`, `tokens.infoColor`, and `tokens.neutralColor`. Update JS theme configuration to regenerate colors. DOM style/class changes no longer trigger JS derivation; CSS expressions remain CSS expressions and are not reinterpreted during hydration.
 - All solid `on-*` foregrounds default to white (except `'neutral'` primary in dark mode, where `primary` becomes `#f5f5f5` and `on-primary` inverts to `#0d0d0d`), including bright custom fills. Set `onPrimaryColor`, `onSuccessColor`, `onDangerColor`, `onWarningColor`, or `onInfoColor` to `#000000` when dark ink on a custom fill is needed. Soft ink remains separate.
-- Zero-consumer CSS variables are pruned from global stylesheet / `deriveColors()` / Tailwind outputs (neutral `100..900`, semantic `light-N`/`dark-N` shades, `primary-indicator`, `primary-focus`, `primary-fill-border`, `primary-ink`/`-ink-hover`/`-ink-active`, `danger-hover`, `danger-link-hover`/`danger-link-active`, `*-soft-active`, `success-border`, `info-border`, and 4 unused `primary-alpha-*` recipes), leaving 50 active global tokens + 6 retained optical recipes in `src/color-recipes.ts`. `generateColorScale`, `neutralColorScale`, and `generateColorShades` remain exported JS utilities for runtime/docs calculations.
+- Zero-consumer CSS variables are pruned from global stylesheet / `deriveColors()` / Tailwind outputs (neutral `100..900`, semantic `light-N`/`dark-N` shades, `primary-indicator`, `primary-focus`, `primary-fill-border`, `primary-ink`/`-ink-hover`/`-ink-active`, `danger-link-hover`/`danger-link-active`, `*-soft-active`, `success-border`, `info-border`, and 4 unused `primary-alpha-*` recipes), leaving 51 active global tokens + 6 retained optical recipes in `src/color-recipes.ts`. `generateColorScale`, `neutralColorScale`, and `generateColorShades` remain exported JS utilities for runtime/docs calculations.
 - Solid buttons use `--leaf-shadow-control`, shift to `primary-hover` on hover, and darken directly from the original base on press; outline buttons pair `--leaf-shadow-control` with `primary-hover` border/text on hover and `primary-link-active` border/text on press. Explicit component/state overrides remain authoritative.
 - Semantic ink preserves the original base when readable on all applicable surfaces; otherwise `generateColorShades` selects readable adjustments. Built-in `primary` text/badges consume `primary` directly.
 - Tabs segmented tracks (`surface-muted`) and inset picker canvases share `surface-muted`. Set `tokens.mutedSurfaceColor` to an exact color such as `rgb(244, 243, 239)`. Selected Tabs sliders (`surface` + `shadow-sm`), Card surfaces, Card/Drawer footers, and default pickers retain `surface` or `transparent`; explicit component backgrounds remain authoritative.
 
 Source-level review updated for the `0.18.0` monochrome redesign.
 
-- Scope: 78 public component exports and their concrete source directories.
+- Source: 80 public component directories / component inventories (including split `button-group` and `link-button`).
 - Every public export has an assigned color responsibility. The four source outcomes are shared family, inherited responsibility, no color responsibility, and explicit local exception.
 - "Reviewed" means the source ownership and token path were inspected. It does not mean that all exports received a separate browser visual check.
 
@@ -42,7 +42,8 @@ Single-consumer paint stays on direct semantic tokens or remains a documented lo
 | 6 | `back-top` | `backtop` | Inherits shared Button action paint | Inherited |
 | 7 | `badge` | `badge` | Status base and on-status foreground roles; inside placement has an explicitly fixed white separator ring, independent of theme surface and foreground | Reviewed |
 | 8 | `breadcrumb` | `breadcrumb` | Direct text and muted roles | Reviewed |
-| 9 | `button` | `button` | Local action stack (`--leaf-shadow-control` on `outline`/`solid`; `outline` uses `primary-hover`/`primary-link-active` border & text; `solid` uses `primary-hover` hover; supports adaptive `primaryColor: 'neutral'`); `danger-soft-feedback-family` with `--leaf-color-danger` text and 50% hover / full active `danger-soft-hover` for `variant="danger"`; local on-color and `danger-border` split dividers | Reviewed + exception |
+| 9 | `button` | `button` | Local action stack (`--leaf-shadow-control` on `outline`/`solid`/`danger`; `outline` uses `primary-hover`/`primary-link-active` border & text; `solid` uses `primary-hover` hover & `primary-active` press; `danger` uses solid `danger` / `on-danger` / `danger-hover` / `danger-active`; `ghost` uses soft `primary-soft` / `primary` / `primary-soft-hover`; supports adaptive `primaryColor: 'neutral'`); composite actions retain `text-action-family` | Reviewed + exception |
+| 10 | `button-group` | `buttongroup` | Neutral `surface` / `border` / `surface-muted` / `option-hover` outer frame with `text` foreground and `data-selected` neutral fill; `--filled` splits follow `on-color` / `primary-border` | Reviewed + exception |
 | 10 | `calendar` | `calendar` | `calendar-selection-family` and `segmented-surface-family`; `divider` hairline grid on `surface`; selected numeral uses `primary`, `on-primary`, and a `primary` boundary; today uses `primary` only; hover / press use the shared choice-option and `option-hover` backgrounds without overriding selected state | Reviewed |
 | 11 | `card` | `card` | Direct border and surface roles with `softened-frame-color` tab divider; `resting-surface-shadow`; `selected` primary frame; transparent undivided footer | Reviewed |
 | 12 | `carousel` | `carousel` | Local media-navigation controls over changing imagery | Exception |
@@ -72,7 +73,8 @@ Single-consumer paint stays on direct semantic tokens or remains a documented lo
 | 37 | `input-number` | `inputnumber` | Primary `field` focus; `option-hover` for stepper backgrounds | Reviewed |
 | 38 | `input-otp` | `inputotp` | Unified hover (`primary-hover`, excluding selected slots), `primary-soft` selected slots, active slot `primary` / validation borders, and shared 2px 10% `field-ring-variables` halo; field/base roles | Reviewed |
 | 39 | `layout` | `layout` | Direct surface, muted, and divider roles | Reviewed |
-| 40 | `loading` | `loading` | Primary/border roles for all 12 animation variants and local translucent surface scrim | Exception |
+| 40 | `link-button` | `linkbutton` | Standalone link roles (`primary` / `primary-link-hover` / `primary-link-active`, secondary `text-muted` / `text`) | Reviewed |
+| 41 | `loading` | `loading` | Primary/border roles for all 12 animation variants and local translucent surface scrim | Exception |
 | 41 | `loading-bar` | `loadingbar` | Direct primary role | Reviewed |
 | 42 | `masonry` | `masonry` | No color responsibility | No color |
 | 43 | `mentions` | `mentions` | `floating-paint`; `choice-option`; Textarea field/base roles | Inherited |
@@ -108,7 +110,7 @@ Single-consumer paint stays on direct semantic tokens or remains a documented lo
 | 73 | `transfer` | `transfer` | Direct `surface` and `border` panels (`--leaf-shadow-xs`); `surface-muted` selected rows with `text` label | Reviewed |
 | 74 | `tree` | `tree` | `choice-option` row feedback; `surface-muted` drop-inside and `text` insertion bar; `shadow-md` drag preview | Reviewed |
 | 75 | `tree-select` | `treeselect` | Primary `field` focus; `floating-paint`; `choice-option(false, true)` (`primary-soft` selection without trailing checks, immune to hover; checkboxes retained for `treeCheckable`) | Inherited |
-| 76 | `typography` | `typography` | `surface-muted` action hover; `status-ink-family`; `primary` link roles; inline warning mark keeps its translucent content-highlight role | Reviewed + exception |
+| 76 | `typography` | `typography` | `surface-muted` action hover; `status-ink-family`; inline warning mark keeps its translucent content-highlight role | Reviewed + exception |
 | 77 | `upload` | `upload` | Neutral `border-hover` / `surface-muted` hover and dragover feedback; `focus-ring` | Reviewed |
 | 78 | `virtual-list` | `virtuallist` | `focus-ring`; direct surface/text roles | Reviewed |
 
@@ -117,7 +119,7 @@ Single-consumer paint stays on direct semantic tokens or remains a documented lo
 `color-scale.ts` provides the shared neutral nine-step OKLCH generator and `color-shades.ts` provides the seven light/dark semantic shade names as JS foundation utilities. Global stylesheet output emits only purpose roles that have active built-in consumers:
 
 - Semantic soft surfaces map from the JS shade layer to `*-soft`, hover states use `*-soft-hover`, applicable borders use `*-border` (`primary`, `danger`, `warning`), readable text uses `*-ink` (for `success` / `warning` / `danger` / `info`, while built-in `primary` display layers consume `primary` directly), and solid fills use `on-*`.
-- `primary-hover`, `primary-active`, `primary-link-hover`, `primary-link-active`, `danger-active`, `danger-link-hover`, and `danger-link-active` are the active interactive roles; zero-consumer CSS outputs (`neutral-100..900`, `*-light-N`/`-dark-N`, `*-soft-active`, `success/info-border`, `danger-hover`, `primary-indicator`, `primary-focus`, `primary-fill-border`, `primary-ink*`, and unused `primary-alpha-*` recipes) are pruned.
+- `primary-hover`, `primary-active`, `primary-link-hover`, `primary-link-active`, `danger-hover`, `danger-active`, `danger-link-hover`, and `danger-link-active` are the active interactive roles; zero-consumer CSS outputs (`neutral-100..900`, `*-light-N`/`-dark-N`, `*-soft-active`, `success/info-border`, `primary-indicator`, `primary-focus`, `primary-fill-border`, `primary-ink*`, and unused `primary-alpha-*` recipes) are pruned.
 - Neutral `text`, `text-muted`, `text-subtle`, `surface`, `surface-muted`, `surface-raised`, `border`, `border-hover`, `divider`, and `option-hover` are emitted from the neutral OKLCH scale.
 - Checkbox and Radio checked fills, borders, and marks use the active `primary` and `on-primary` (both inverting automatically when `primaryColor: 'neutral'` is active in dark mode). Switch follows the same `primary` track/border and `on-primary` thumb split and keeps its spinner on `primary`.
 - Calendar selected numerals and DatePicker selected days pair `primary` paint and borders with `on-primary` content without changing geometry. Steps active/finished steps use monochrome `surface` and `text` tokens.
@@ -146,7 +148,7 @@ These roles stay with their component because the visual responsibility is not a
 - Typography's inline warning mark keeps its translucent content-highlight layer rather than adopting an opaque status surface.
 - Loading keeps its surface scrim, Progress and Skeleton their local shimmer/effect paint, and QRCode its exposed canvas foreground/background roles.
 - Tooltip keeps inverse-content contrast and Tour keeps spotlight contrast.
-- Button's solid split divider remains a local on-color separator role.
+- `ButtonGroup`'s `--filled` split divider remains a local on-color separator role.
 - Tag's close feedback stays `color-mix(currentColor 10%, transparent)` so it follows the actual solid/soft label foreground and does not reduce contrast over a pale hover fill.
 
 ## Verification boundary and commands

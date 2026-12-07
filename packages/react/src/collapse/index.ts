@@ -1,2 +1,7 @@
-export type { CollapseItem, CollapseProps } from './collapse';
+export type {
+  CollapseIndicator,
+  CollapseItem,
+  CollapseProps,
+  CollapseVariant,
+} from './collapse';
 export { Collapse } from './collapse';

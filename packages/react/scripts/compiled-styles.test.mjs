@@ -61,27 +61,35 @@ test('floating arrows swap dimensions on left/right sides and stay visible outsi
 test('button styles shrink padding only on the icon side with rtl mirroring and override priority', async () => {
   const styles = await compiledStyles('button/button.scss');
   const base = styles('.leaf-button');
-  assert.equal(base['--leaf-button-padding-x'], '15px');
-  assert.equal(base['--leaf-button-icon-padding-x'], '11px');
+  assert.equal(base['--leaf-button-padding-x'], '11px');
+  assert.equal(base['--leaf-button-icon-padding-x'], '7px');
+  assert.equal(base['--leaf-button-icon-size'], '20px');
+  assert.equal(base['--leaf-button-gap'], '6px');
   assert.equal(base['--leaf-button-padding-inline-start'], 'var(--leaf-button-padding-x)');
   assert.equal(base['--leaf-button-padding-inline-end'], 'var(--leaf-button-padding-x)');
   assert.equal(
     base.padding,
     'var(--leaf-component-button-padding,0 var(--leaf-button-padding-inline-end)0 var(--leaf-button-padding-inline-start))',
   );
+  const xs = styles('.leaf-button--xs');
+  assert.equal(xs['--leaf-button-padding-x'], '9px');
+  assert.equal(xs['--leaf-button-icon-padding-x'], '7px');
+  assert.equal(xs['--leaf-button-icon-size'], '14px');
+  assert.equal(xs['--leaf-button-gap'], '4px');
+  assert.equal(xs['--leaf-current-radius'], 'var(--leaf-radius-sm)');
+  assert.equal(styles('.leaf-button--icon-xs').padding, '0px');
   const small = styles('.leaf-button--sm');
-  assert.equal(small['--leaf-button-padding-x'], '11px');
+  assert.equal(small['--leaf-button-padding-x'], '9px');
   assert.equal(small['--leaf-button-icon-padding-x'], '7px');
-  const large = styles('.leaf-button--lg');
-  assert.equal(large['--leaf-button-padding-x'], '19px');
-  assert.equal(large['--leaf-button-icon-padding-x'], '15px');
+  assert.equal(small['--leaf-button-icon-size'], '18px');
+  assert.equal(small['--leaf-button-gap'], '4px');
   assert.equal(
     styles('.leaf-button:where(:dir(rtl))').padding,
     'var(--leaf-component-button-padding,0 var(--leaf-button-padding-inline-start)0 var(--leaf-button-padding-inline-end))',
   );
 
   const startRule = styles(
-    '.leaf-button:not(.leaf-button--link):is(:has([data-icon=inline-start]),\n' +
+    '.leaf-button:is(:has([data-icon=inline-start]),\n' +
       '  :not([data-loading]):not([data-leading-text]):has(> svg:not(.leaf-button__spinner):not([data-icon]):first-child))',
   );
   assert.equal(
@@ -91,81 +99,105 @@ test('button styles shrink padding only on the icon side with rtl mirroring and 
   assert.equal(startRule['--leaf-button-padding-inline-end'], undefined);
 
   const endRule = styles(
-    '.leaf-button:not(.leaf-button--link):is(:not([data-loading]):has([data-icon=inline-end]),\n' +
+    '.leaf-button:is(:not([data-loading]):has([data-icon=inline-end]),\n' +
       '  :has(> :not(svg)[data-icon=inline-end], > :not(svg) [data-icon=inline-end]),\n' +
       '  :not([data-loading]):not([data-trailing-text]):has(> svg:not(.leaf-button__spinner):not([data-icon]):last-child))',
   );
   assert.equal(endRule['--leaf-button-padding-inline-end'], 'var(--leaf-button-icon-padding-x)');
   assert.equal(endRule['--leaf-button-padding-inline-start'], undefined);
 
-  assert.equal(styles('.leaf-button--link').padding, '0px');
+  assert.throws(() => styles('.leaf-button--link'), /missing compiled rule \.leaf-button--link/);
   assert.equal(styles('.leaf-button--icon').padding, '0px');
+
+  const linkStyles = await compiledStyles('linkbutton/linkbutton.scss');
+  assert.equal(linkStyles('.leaf-link-button').padding, '0px');
+  assert.equal(linkStyles('.leaf-link-button')['--leaf-link-button-icon-size'], '20px');
+  assert.equal(linkStyles('.leaf-link-button--sm')['--leaf-link-button-icon-size'], '18px');
+  assert.equal(linkStyles('.leaf-link-button--xs')['--leaf-link-button-icon-size'], '14px');
+  assert.throws(
+    () => linkStyles('.leaf-link-button--lg'),
+    /missing compiled rule \.leaf-link-button--lg/,
+  );
 });
 
-test('attached button group carries split-button dividers across variants without leaf-split-button', async () => {
-  const styles = await compiledStyles('button/button.scss');
-  assert.throws(() => styles('.leaf-split-button'), /missing compiled rule \.leaf-split-button/);
+test('attached button group carries outer frame, selection states and filled split dividers without leaf-split-button', async () => {
+  const buttonStyles = await compiledStyles('button/button.scss');
+  assert.throws(
+    () => buttonStyles('.leaf-split-button'),
+    /missing compiled rule \.leaf-split-button/,
+  );
+  assert.throws(
+    () => buttonStyles('.leaf-button-group--attached'),
+    /missing compiled rule \.leaf-button-group--attached/,
+  );
 
-  const attached = styles('.leaf-button-group--attached');
-  assert.equal(attached.isolation, 'isolate');
-  assert.equal(attached.gap, '0px');
+  const styles = await compiledStyles('buttongroup/buttongroup.scss');
+  const xsGroup = styles('.leaf-button-group--xs');
+  assert.equal(xsGroup['--leaf-button-group-item-padding-x'], '10px');
+  assert.equal(xsGroup['--leaf-button-group-item-gap'], '4px');
+  assert.equal(xsGroup['--leaf-button-group-item-icon-size'], '14px');
+  assert.throws(
+    () => styles('.leaf-button-group--lg'),
+    /missing compiled rule \.leaf-button-group--lg/,
+  );
+  assert.throws(
+    () => styles('.leaf-button-group__item--lg'),
+    /missing compiled rule \.leaf-button-group__item--lg/,
+  );
+  const attachedFrame = styles('.leaf-button-group--attached:not(.leaf-button-group--filled)');
+  assert.equal(attachedFrame.isolation, 'isolate');
+  assert.equal(attachedFrame.gap, '0px');
+  assert.equal(attachedFrame.overflow, 'hidden');
+  assert.equal(
+    attachedFrame['border-radius'],
+    'var(--leaf-component-button-group-radius,var(--leaf-current-radius))',
+  );
+  assert.equal(
+    attachedFrame.background,
+    'var(--leaf-component-button-group-background,var(--leaf-color-surface))',
+  );
 
-  assert.equal(styles('.leaf-button-group--attached > .leaf-button')['z-index'], '1');
-  assert.equal(
-    styles('.leaf-button-group--attached > .leaf-button + .leaf-button:not(.leaf-button--outline)')[
-      'margin-inline-start'
-    ],
-    '0px',
+  const attachedOutline = styles(
+    '.leaf-button-group--attached:not(.leaf-button-group--filled) > .leaf-button--outline',
   );
+  assert.equal(attachedOutline['box-shadow'], 'none');
+  assert.equal(attachedOutline['border-radius'], '0px');
+  assert.equal(attachedOutline['min-height'], 'var(--leaf-button-group-item-height)');
+
+  const selectedItem = styles('.leaf-button-group__item[data-selected]');
   assert.equal(
-    styles('.leaf-button-group--attached > .leaf-button--outline')[
-      '--leaf-button-group-divider-color'
-    ],
-    'var(--leaf-component-button-border-color,var(--leaf-frame-border-color,var(--leaf-color-border)))',
-  );
-  assert.equal(
-    styles(
-      '.leaf-button-group--attached > .leaf-button--outline:not(:last-child):not(:hover):not(:active)',
-    )['border-inline-end-color'],
-    'var(--leaf-button-group-divider-color)',
-  );
-  assert.equal(
-    styles(
-      '.leaf-button-group--attached > .leaf-button--outline:not(:first-child):not(:hover):not(:active)',
-    )['border-inline-start-color'],
-    'var(--leaf-button-group-divider-color)',
+    selectedItem.background,
+    'var(--leaf-component-button-group-item-selected-background,var(--leaf-color-surface-muted))',
   );
 
   const attachedDivider = styles(
-    '.leaf-button-group--attached > .leaf-button + .leaf-button::before',
+    '.leaf-button-group--attached:not(.leaf-button-group--filled) > :is(.leaf-button-group__item, .leaf-button) + :is(.leaf-button-group__item, .leaf-button)',
   );
-  assert.equal(attachedDivider.width, '1px');
-  assert.equal(attachedDivider['inset-block'], 'calc(-1 * var(--leaf-button-border-width))');
   assert.equal(
-    styles('.leaf-button-group--attached > .leaf-button + .leaf-button.leaf-button--link::before')[
-      'inset-block'
-    ],
-    '0px',
+    attachedDivider['border-inline-start'],
+    'var(--leaf-button-group-border-width)solid var(--leaf-button-group-divider-color)',
   );
+
+  const filled = styles('.leaf-button-group--attached.leaf-button-group--filled');
+  assert.equal(filled.isolation, 'isolate');
+  assert.equal(filled.gap, '0px');
+
+  const filledDivider = styles(
+    '.leaf-button-group--attached.leaf-button-group--filled > :is(.leaf-button-group__item, .leaf-button) + .leaf-button:not(.leaf-button--outline)::before',
+  );
+  assert.equal(filledDivider.width, '1px');
+  assert.equal(filledDivider['inset-block'], 'calc(-1 * var(--leaf-button-border-width))');
   assert.match(
-    styles('.leaf-button-group--attached > .leaf-button + .leaf-button.leaf-button--solid::before')
-      .background,
+    styles(
+      '.leaf-button-group--attached.leaf-button-group--filled > :is(.leaf-button-group__item, .leaf-button) + .leaf-button:not(.leaf-button--outline):is(.leaf-button--solid, .leaf-button--danger)::before',
+    ).background,
     /var\(--leaf-button-on-color\)/,
   );
-  assert.match(
-    styles('.leaf-button-group--attached > .leaf-button + .leaf-button.leaf-button--danger::before')
-      .background,
-    /var\(--leaf-color-danger-border\)/,
-  );
   assert.equal(
-    styles('.leaf-button-group--attached > .leaf-button + .leaf-button.leaf-button--link')[
-      'margin-inline-start'
-    ],
-    '8px',
-  );
-  assert.equal(
-    styles('.leaf-button-group--attached > .leaf-button--outline + .leaf-button::before').display,
-    'none',
+    styles(
+      '.leaf-button-group--attached.leaf-button-group--filled > :is(.leaf-button-group__item, .leaf-button) + .leaf-button:not(.leaf-button--outline).leaf-button--ghost::before',
+    ).background,
+    'var(--leaf-color-primary-border)',
   );
 });
 
@@ -351,7 +383,7 @@ test('popover, tooltip and color-picker popups retain their padding, surface var
   const popover = full('.leaf-popover');
   assert.equal(
     popover['--leaf-popover-radius'],
-    'var(--leaf-component-popover-radius,var(--leaf-radius-md))',
+    'var(--leaf-component-popover-radius,var(--leaf-radius-lg))',
   );
   assert.equal(
     popover['--leaf-surface-padding-top'],
@@ -589,7 +621,7 @@ test('P3 compiled styles keep restrained BackTop motion, Popconfirm error typogr
   assert.match(rateCss, /@media \(forced-colors: active\)[\s\S]*\.leaf-rate__empty/u);
 });
 
-test('button isolates text variant from frame borders and keeps neutral borderColor scoped to outline', async () => {
+test('button isolates ghost and text variants from frame borders and keeps neutral borderColor scoped to outline', async () => {
   const styles = await compiledStyles('button/button.scss');
   const solid = styles('.leaf-button:is(.leaf-button--solid)');
   assert.equal(solid['--leaf-button-rest-border'], 'transparent');
@@ -601,10 +633,14 @@ test('button isolates text variant from frame borders and keeps neutral borderCo
     styles('.leaf-button:is(.leaf-button--outline)')['--leaf-button-rest-border'],
     'var(--leaf-color-border)',
   );
+  assert.equal(
+    styles('.leaf-button:is(.leaf-button--ghost)')['--leaf-button-frame-border'],
+    'var(--leaf-button-rest-border)',
+  );
   const text = styles('.leaf-button:is(.leaf-button--text)');
   assert.equal(text['--leaf-button-frame-border'], 'var(--leaf-button-rest-border)');
   const base = styles(
-    '.leaf-button:is(.leaf-button--solid, .leaf-button--outline, .leaf-button--text, .leaf-button--link, .leaf-button--danger)',
+    '.leaf-button:is(.leaf-button--solid, .leaf-button--outline, .leaf-button--ghost, .leaf-button--text, .leaf-button--danger)',
   );
   assert.equal(
     base['--leaf-button-base-border'],
@@ -621,6 +657,8 @@ test('foundation tokens, primitives and floating keep sub-layer order below comp
     ['styles/tokens.scss', 'leaf-ui.tokens'],
     ['scrollbar/scrollbar.scss', 'leaf-ui.primitives'],
     ['button/button.scss', 'leaf-ui.primitives'],
+    ['buttongroup/buttongroup.scss', 'leaf-ui.primitives'],
+    ['linkbutton/linkbutton.scss', 'leaf-ui.primitives'],
     ['shared/_floating.scss', 'leaf-ui.floating'],
   ]) {
     const { css } = await compile(file);

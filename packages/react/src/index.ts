@@ -23,12 +23,13 @@ export { Badge } from './badge';
 export type { BreadcrumbItem, BreadcrumbProps } from './breadcrumb';
 export { Breadcrumb } from './breadcrumb';
 export type {
-  ButtonGroupProps,
   ButtonProps,
   ButtonSize,
   ButtonVariant,
 } from './button';
-export { Button, ButtonGroup } from './button';
+export { Button } from './button';
+export type { ButtonGroupItemProps, ButtonGroupProps, ButtonGroupSize } from './buttongroup';
+export { ButtonGroup, ButtonGroupItem } from './buttongroup';
 export type { CalendarProps } from './calendar';
 export { Calendar } from './calendar';
 export type { CardProps, CardTabsProps, CardTitleProps } from './card';
@@ -39,7 +40,12 @@ export type { CascaderFieldNames, CascaderOption, CascaderProps } from './cascad
 export { Cascader, mapCascaderOptions } from './cascader';
 export type { CheckboxGroupProps, CheckboxOption, CheckboxProps } from './checkbox';
 export { Checkbox, CheckboxGroup } from './checkbox';
-export type { CollapseItem, CollapseProps } from './collapse';
+export type {
+  CollapseIndicator,
+  CollapseItem,
+  CollapseProps,
+  CollapseVariant,
+} from './collapse';
 export { Collapse } from './collapse';
 export type {
   ColorGradient,
@@ -139,6 +145,15 @@ export type { InputOTPProps } from './inputotp';
 export { InputOTP } from './inputotp';
 export type { LayoutProps, LayoutSiderProps } from './layout';
 export { Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutSider } from './layout';
+export type {
+  LinkButtonAnchorProps,
+  LinkButtonButtonProps,
+  LinkButtonProps,
+  LinkButtonSize,
+  LinkButtonUnderline,
+  LinkButtonVariant,
+} from './linkbutton';
+export { LinkButton } from './linkbutton';
 export type { LoadingProps, LoadingVariant } from './loading';
 export { Loading } from './loading';
 export type { LoadingBarApi, LoadingBarProps, LoadingBarProviderProps } from './loadingbar';
@@ -272,13 +287,12 @@ export { moveTreeNode, Tree } from './tree';
 export type { TreeSelectOption, TreeSelectProps, TreeSelectValue } from './treeselect';
 export { TreeSelect } from './treeselect';
 export type {
-  LinkProps,
   ParagraphProps,
   TextProps,
   TitleProps,
   TypographyProps,
 } from './typography';
-export { Link, Paragraph, Text, Title, Typography } from './typography';
+export { Paragraph, Text, Title, Typography } from './typography';
 export type {
   AvatarUploadProps,
   UploadChangeInfo,

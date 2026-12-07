@@ -644,6 +644,12 @@ const specificDefaults = {
   'CarouselProps.activeIndex': '—',
   'CollapseProps.activeKey': '—',
   'CollapseProps.defaultActiveKey': '`[]`',
+  'CollapseProps.variant': "`'default'`",
+  'CollapseProps.indicator': "`'chevron'`",
+  'CollapseProps.bordered': [
+    '默认样式下为 false，分离样式下为 true',
+    'false for default, true for separated',
+  ],
   'DateRangePickerProps.value': '—',
   'TimePickerModeProps.value': '—',
   'TimePickerModeProps.size': "`'md'`",
@@ -690,6 +696,18 @@ const specificDefaults = {
   'LeafThemeTokens.onDangerColor': '`#ffffff`',
   'LeafThemeTokens.onWarningColor': '`#ffffff`',
   'LeafThemeTokens.onInfoColor': '`#ffffff`',
+  'LeafThemeTokens.dangerHoverColor': ['由危险色自动生成', 'Derived from danger color'],
+  'ButtonGroupProps.size': "`'md'`",
+  'ButtonGroupProps.attached': '`true`',
+  'ButtonGroupProps.multiple': '`false`',
+  'ButtonGroupItemProps.loading': '`false`',
+  'ButtonGroupItemProps.disabled': '`false`',
+  'LinkButtonProps.variant': "`'primary'`",
+  'LinkButtonProps.size': "`'md'`",
+  'LinkButtonProps.underline': "`'hover'`",
+  'LinkButtonProps.external': '`false`',
+  'LinkButtonProps.disabled': '`false`',
+  'LinkButtonProps.loading': '`false`',
   'LeafTheme.primaryColor': "`'#007aff'`",
   'LeafTheme.borderRadius': '`10`',
   'ColorPickerProps.defaultValue': "`'#007aff'`",
@@ -797,6 +815,10 @@ const apiSectionOrder = {
     'TableVirtualOptions',
     'TablePaginationProps',
   ],
+  'components/button': ['ButtonProps'],
+  'components/button-group': ['ButtonGroupProps', 'ButtonGroupItemProps'],
+  'components/link-button': ['LinkButtonProps'],
+  'components/typography': ['TypographyProps', 'TextProps', 'ParagraphProps', 'TitleProps'],
   'components/avatar': ['AvatarProps', 'AvatarGroupProps'],
   'components/config-provider': ['ConfigProviderProps', 'LeafTheme'],
   'components/scroll-area': ['ScrollAreaProps'],
@@ -1052,6 +1074,28 @@ const apiPropertyOrder = {
   SkeletonInputProps: ['size', 'block', 'active'],
   SkeletonImageProps: ['size', 'active'],
   FloatButtonAction: ['key', 'label', 'icon', 'onClick', 'disabled'],
+  ButtonProps: ['variant', 'size', 'danger', 'loading', 'disabled', 'fullWidth'],
+  ButtonGroupProps: [
+    'size',
+    'variant',
+    'disabled',
+    'attached',
+    'multiple',
+    'value',
+    'defaultValue',
+    'onValueChange',
+  ],
+  ButtonGroupItemProps: ['value', 'selected', 'size', 'loading', 'disabled'],
+  LinkButtonProps: [
+    'href',
+    'variant',
+    'size',
+    'underline',
+    'external',
+    'icon',
+    'disabled',
+    'loading',
+  ],
   MessageApi: ['open', 'success', 'info', 'warning', 'danger', 'error', 'loading', 'close'],
   MessageOptions: ['content', 'type', 'duration', 'closable', 'key', 'onClose'],
   MessageProps: ['open', 'content', 'type', 'duration', 'closable', 'onClose', 'afterClose'],
@@ -1112,12 +1156,13 @@ const apiPropertyOrder = {
     'defaultActiveKey',
     'onChange',
     'accordion',
-    'disabled',
-    'size',
+    'variant',
+    'indicator',
     'bordered',
+    'size',
     'destroyInactive',
   ],
-  CollapseItem: ['key', 'label', 'children', 'disabled', 'extra'],
+  CollapseItem: ['key', 'label', 'description', 'icon', 'children', 'disabled', 'extra'],
   TimelineProps: ['items', 'mode', 'pending', 'reverse'],
   TimelineItem: ['key', 'children', 'label', 'color', 'dot'],
   QRCodeProps: [
@@ -2147,12 +2192,33 @@ const specific = {
     '展开项变化时始终返回字符串数组；全部关闭返回空数组。',
     'Always return a string array of open keys; an empty array means all are closed.',
   ],
+  'CollapseProps.variant': [
+    '展示形态：`default` 为简洁分割线样式，`separated` 为独立卡片分离样式。',
+    'Presentation variant: `default` for divided rows, or `separated` for individual cards.',
+  ],
+  'CollapseProps.indicator': [
+    '右侧展开指示器图标样式：箭头翻转或加号旋转。',
+    'Right-side expand indicator style: flipping chevron or rotating plus.',
+  ],
+  'CollapseProps.bordered': [
+    '是否显示外框与阴影；默认跟随 `variant`（`default` 不带边框，`separated` 带独立边框）。',
+    'Show borders and card shadow; defaults to `false` for `default` and `true` for `separated`.',
+  ],
   'CollapseProps.destroyInactive': [
     '退出动画后卸载关闭的内容；默认保留访问过的内容，未访问项延迟挂载。',
     'Unmount closed contents after the exit animation; visited contents are preserved by default, with unvisited items mounted lazily.',
   ],
   'CollapseItem.label': ['可展开标题。', 'Expandable item heading.'],
+  'CollapseItem.description': [
+    '标题下方的辅助说明文字。',
+    'Supporting description line shown under the heading.',
+  ],
+  'CollapseItem.icon': ['标题前的引导图标。', 'Leading icon rendered before the heading.'],
   'CollapseItem.children': ['展开后的内容。', 'Contents shown when expanded.'],
+  'TabItem.count': [
+    '标签右侧展示的计数徽标。',
+    'Trailing count badge displayed beside the tab label.',
+  ],
   'CollapseItem.disabled': [
     '禁止通过标题切换展开，不禁用 extra 中的独立操作。',
     'Prevent heading toggles without disabling independent extra actions.',
@@ -3650,8 +3716,8 @@ const specific = {
     'Global unified frame border color (`--leaf-frame-border-color`); when set, also outlines solid/danger buttons, switches, and muted tracks. Component and semantic state overrides take precedence.',
   ],
   'LeafTheme.borderRadius': [
-    '基础圆角；数字为 px，小标签按 0.5、sm/lg 控件按 0.8/1.2、内容面与浮层按 1.4/1.6 倍生成。',
-    'Base radius; small tags use × 0.5, sm/lg controls use × 0.8/1.2, and surface/popup radii use × 1.4/1.6.',
+    '基础圆角；数字为 px，小标签按 −6px（默认 4px）、sm/lg 控件按 ±2px、选择浮层 +4px、内容面 +6px、气泡浮层 +10px、弹窗与抽屉 +14px 派生。',
+    'Base radius; numbers are px, deriving small tags (−6px, default 4px), sm/lg controls (±2px), choice popups (+4px), content surfaces (+6px), popovers (+10px), and dialogs/drawers (+14px).',
   ],
   'LeafThemeTokens.onPrimaryColor': [
     '主题实底上的字色；默认白色，可手动设为 #000000。',
@@ -3728,6 +3794,76 @@ const specific = {
   'AnchorProps.offset': [
     '滚动目标距离容器顶部的像素数。',
     'Scroll-target distance from the container top in pixels.',
+  ],
+  'LeafThemeTokens.dangerHoverColor': [
+    '危险实底悬停颜色；未设置时由危险基色自动生成。',
+    'Danger solid hover color; derived from the danger base when omitted.',
+  ],
+  'ButtonGroupProps.size': [
+    '统一设置组内按钮尺寸，并将 `size="icon"` 自动适配为对应图标方按钮尺寸。',
+    'Sets the unified control size for children and adapts `size="icon"` to the matching square button.',
+  ],
+  'ButtonGroupProps.variant': [
+    '统一设置组内 `Button` 外观；传入实色或浅底变体时自动转为无共用外框的拼接模式。',
+    'Applies a shared variant to `Button` children; solid, danger, and ghost variants switch attached groups into borderless split mode.',
+  ],
+  'ButtonGroupProps.disabled': [
+    '禁用整组控件与组内操作。',
+    'Disables the group and its interactive children.',
+  ],
+  'ButtonGroupProps.attached': [
+    '相邻按钮是否紧贴连接并共享边框或拼接缝隙。',
+    'Joins adjacent controls into a seamless attached group.',
+  ],
+  'ButtonGroupProps.multiple': [
+    '启用组级多选模式；未开启时作为单选按钮组。',
+    'Enables multi-select mode; defaults to single-select when omitted.',
+  ],
+  'ButtonGroupProps.value': ['组级受控选中值。', 'Controlled selected value for the group.'],
+  'ButtonGroupProps.defaultValue': [
+    '组级初始选中值。',
+    'Initial selected value when uncontrolled.',
+  ],
+  'ButtonGroupProps.onValueChange': [
+    '组级选中值变化回调。',
+    'Called when the group selection changes.',
+  ],
+  'ButtonGroupItemProps.value': [
+    '在组级选中模式下的唯一值。',
+    'Unique value matched against the group selection.',
+  ],
+  'ButtonGroupItemProps.selected': [
+    '显式指定单项选中态；优先于组级受控或非受控选中。',
+    'Explicitly marks the item as selected, overriding group selection.',
+  ],
+  'ButtonGroupItemProps.size': [
+    '按钮尺寸或纯图标正方形尺寸；未指定时继承分组尺寸。',
+    'Item size or square icon preset; inherits the group size by default.',
+  ],
+  'ButtonGroupItemProps.loading': [
+    '显示加载指示器并禁用当前项。',
+    'Shows a loading indicator and disables interaction for the item.',
+  ],
+  'ButtonGroupItemProps.disabled': ['禁用当前项。', 'Disables interaction for the item.'],
+  'LinkButtonProps.href': [
+    '跳转地址；传入时渲染 `<a>`，未传时渲染 `<button>`。',
+    'Destination URL; renders `<a>` when provided and `<button>` otherwise.',
+  ],
+  'LinkButtonProps.variant': ['链接文字配色变体。', 'Text color variant of the link action.'],
+  'LinkButtonProps.size': ['字号与图标尺寸档位。', 'Font size and icon scale preset.'],
+  'LinkButtonProps.underline': [
+    "下划线展示时机；`true` 等同 `'hover'`，`false` 等同 `'none'`。",
+    "When to show the underline; `true` aliases `'hover'` and `false` aliases `'none'`.",
+  ],
+  'LinkButtonProps.external': [
+    '传入 `href` 时在新标签页打开并附带安全关系属性。',
+    'Opens `href` links in a new tab with safe `rel` attributes.',
+  ],
+  'LinkButtonProps.icon': ['前置图标。', 'Leading icon element.'],
+  'LinkButtonProps.disabled': ['禁用交互。', 'Disables click and navigation interaction.'],
+  'LinkButtonProps.loading': [
+    '显示加载指示器并阻止点击或跳转。',
+    'Shows a loading spinner and prevents clicks or navigation.',
   ],
 };
 // These types are explained beside their consuming props instead of duplicating their tables.
@@ -3871,6 +4007,8 @@ for (const [page, names] of byPage) {
         (page === 'components/card' && name === 'CardTabsProps') ||
         (page === 'components/modal' && name === 'ModalTabsProps') ||
         (page === 'components/drawer' && name === 'DrawerTabsProps') ||
+        (page === 'components/link-button' &&
+          (name === 'LinkButtonAnchorProps' || name === 'LinkButtonButtonProps')) ||
         (page === 'guide/theming' &&
           (name === 'SectionPadding' ||
             name === 'ContainerPadding' ||

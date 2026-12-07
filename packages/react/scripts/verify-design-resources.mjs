@@ -9,12 +9,14 @@ const root = path.resolve(import.meta.dirname, '../../..'),
 const tokens = JSON.parse(await readFile(path.join(assets, 'leaf.tokens.json'), 'utf8'));
 const studio = JSON.parse(await readFile(path.join(assets, 'leaf.tokens-studio.json'), 'utf8'));
 for (const [name, value] of Object.entries({
-  radiusSm: 5,
+  radiusSm: 4,
   controlRadiusSm: 8,
   radius: 10,
   controlRadiusLg: 12,
-  radiusMd: 14,
-  radiusLg: 16,
+  radiusPopup: 14,
+  radiusMd: 16,
+  radiusLg: 20,
+  radiusXl: 24,
 })) {
   assert.equal(tokens.foundation[name].$value.value, value);
   assert.equal(studio.foundation[name].value, `${value}px`);
@@ -62,10 +64,10 @@ const expectedShadeSteps = [
 const neutralColorScaleSteps = [100, 200, 300, 400, 500, 600, 700, 800, 900];
 assert.deepEqual([...semanticColorFamilies], expectedFamilies);
 assert.deepEqual([...semanticColorShadeSteps], expectedShadeSteps);
-assert.equal(tokens.comfortable.dimension['control-height'].$value.value, 32);
-assert.equal(tokens.compact.dimension['control-height'].$value.value, 28);
-assert.equal(tokens.comfortable.dimension['density-option-height'].$value.value, 28);
-assert.equal(tokens.compact.dimension['density-option-height'].$value.value, 24);
+assert.equal(tokens.comfortable.dimension['control-height'].$value.value, 36);
+assert.equal(tokens.compact.dimension['control-height'].$value.value, 32);
+assert.equal(tokens.comfortable.dimension['density-option-height'].$value.value, 32);
+assert.equal(tokens.compact.dimension['density-option-height'].$value.value, 28);
 assert.equal(tokens.foundation.fontSize.$value.value, 14);
 assert.equal(tokens.foundation.lineHeight.$type, 'dimension');
 assert.deepEqual(tokens.foundation.lineHeight.$value, { value: 20, unit: 'px' });

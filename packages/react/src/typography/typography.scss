@@ -114,31 +114,6 @@
       }
     }
   }
-  .leaf-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--leaf-color-primary);
-    text-decoration: none;
-    font: inherit;
-    text-underline-offset: 4px;
-    text-decoration-thickness: 1px;
-    transition: var(--leaf-action-transition);
-    &:hover:not([aria-disabled]) {
-      color: var(--leaf-color-primary-link-hover, var(--leaf-color-primary));
-    }
-    &:focus-visible {
-      @include mixins.focus-ring(3px);
-      border-radius: 2px;
-    }
-    &--underline:hover {
-      text-decoration: underline;
-    }
-    &[aria-disabled] {
-      color: var(--leaf-color-text-muted);
-      cursor: not-allowed;
-    }
-  }
 
   .leaf-text__editor {
     @include mixins.field-ring-variables(var(--leaf-color-primary));

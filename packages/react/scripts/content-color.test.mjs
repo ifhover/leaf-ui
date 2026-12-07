@@ -600,27 +600,72 @@ test('select hides input carets when readonly or closed', async () => {
   assert.equal(closedInput['caret-color'], 'transparent');
 });
 
-test('Collapse uses stepped base radius and row-padding header height', async () => {
+test('Collapse uses BoardUI accordion default divided and separated card tokens and indicator rotations', async () => {
   const collapse = await compiledStyles('collapse/collapse.scss');
   const root = collapse('.leaf-collapse');
-  assert.equal(
-    root['border-radius'],
-    'var(--leaf-component-collapse-radius,var(--leaf-current-radius))',
-  );
-  assert.equal(root['--leaf-current-radius'], 'var(--leaf-radius)');
-  assert.equal(root['--leaf-collapse-padding-block'], 'var(--leaf-density-row-padding)');
+  assert.equal(root['--leaf-collapse-radius'], 'var(--leaf-radius-md)');
+  assert.equal(root['--leaf-collapse-title-size'], 'var(--leaf-font-size-lg)');
+  assert.equal(root['--leaf-collapse-body-size'], 'var(--leaf-font-size)');
+  assert.equal(root['--leaf-collapse-icon-size'], '20px');
+  assert.equal(root['--leaf-collapse-padding-block'], '16px');
   assert.equal(root['--leaf-collapse-padding-inline'], '16px');
 
-  const sm = collapse('.leaf-collapse--sm');
-  assert.equal(sm['--leaf-current-radius'], 'var(--leaf-control-radius-sm)');
   assert.equal(
-    sm['--leaf-collapse-padding-block'],
-    'max(6px,calc(var(--leaf-density-row-padding)- 4px))',
+    collapse('.leaf-collapse--default').background,
+    'var(--leaf-component-collapse-background,transparent)',
   );
+  assert.equal(
+    collapse('.leaf-collapse--default .leaf-collapse__item + .leaf-collapse__item')['border-top'],
+    '1px solid var(--leaf-color-divider)',
+  );
+  assert.equal(
+    collapse('.leaf-collapse--default.leaf-collapse--bordered')['border-radius'],
+    'var(--leaf-component-collapse-radius,var(--leaf-collapse-radius))',
+  );
+  assert.equal(
+    collapse('.leaf-collapse--default.leaf-collapse--bordered')['box-shadow'],
+    'var(--leaf-component-collapse-shadow,var(--leaf-surface-shadow,var(--leaf-shadow-xs)))',
+  );
+
+  const separated = collapse('.leaf-collapse--separated');
+  assert.equal(separated.gap, '8px');
+  assert.equal(separated.background, 'transparent');
+  const separatedItem = collapse('.leaf-collapse--separated .leaf-collapse__item');
+  assert.equal(
+    separatedItem['border-radius'],
+    'var(--leaf-component-collapse-radius,var(--leaf-collapse-radius))',
+  );
+  assert.equal(
+    separatedItem.background,
+    'var(--leaf-component-collapse-background,var(--leaf-color-surface))',
+  );
+  assert.equal(
+    collapse('.leaf-collapse--separated.leaf-collapse--bordered .leaf-collapse__item')[
+      'box-shadow'
+    ],
+    'var(--leaf-component-collapse-shadow,var(--leaf-surface-shadow,var(--leaf-shadow-xs)))',
+  );
+
+  const sm = collapse('.leaf-collapse--sm');
+  assert.equal(sm['--leaf-collapse-radius'], 'var(--leaf-control-radius-lg)');
+  assert.equal(sm['--leaf-collapse-padding-block'], '12px');
   assert.equal(sm['--leaf-collapse-padding-inline'], '12px');
+  assert.equal(sm['--leaf-collapse-icon-size'], '18px');
 
   const lg = collapse('.leaf-collapse--lg');
-  assert.equal(lg['--leaf-current-radius'], 'var(--leaf-control-radius-lg)');
-  assert.equal(lg['--leaf-collapse-padding-block'], 'calc(var(--leaf-density-row-padding)+ 4px)');
+  assert.equal(lg['--leaf-collapse-radius'], 'var(--leaf-radius-lg)');
+  assert.equal(lg['--leaf-collapse-padding-block'], '20px');
   assert.equal(lg['--leaf-collapse-padding-inline'], '20px');
+  assert.equal(lg['--leaf-collapse-icon-size'], '20px');
+
+  assert.equal(
+    collapse('.leaf-collapse__item[data-open=true] .leaf-collapse__indicator').transform,
+    'rotate(180deg)',
+  );
+  assert.equal(
+    collapse(
+      '.leaf-collapse--indicator-plus .leaf-collapse__item[data-open=true] .leaf-collapse__indicator',
+    ).transform,
+    'rotate(45deg)',
+  );
 });

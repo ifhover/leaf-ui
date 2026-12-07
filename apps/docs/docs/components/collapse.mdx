@@ -1,6 +1,8 @@
 import { ComponentExample } from '../../src/components/component-example';
 import { CollapseBasic } from '../../src/examples/collapse/basic';
+import { CollapseSeparated } from '../../src/examples/collapse/separated';
 import { CollapseAccordion } from '../../src/examples/collapse/accordion';
+import { CollapseIndicator } from '../../src/examples/collapse/indicator';
 import { CollapsePreserveContent } from '../../src/examples/collapse/preserve-content';
 import { CollapseExtra } from '../../src/examples/collapse/extra';
 
@@ -14,7 +16,7 @@ export const leafDoc = { component: 'Collapse', primaryApi: 'CollapseProps' };
 
 ## 基础用法
 
-通过 `items` 提供标题与内容，`defaultActiveKey` 设置初始展开项。默认允许同时展开多个面板；`disabled` 禁止切换对应标题。
+默认采用简洁的分割线样式（`variant="default"`），通过 `items` 提供标题与内容，`defaultActiveKey` 设置初始展开项；默认允许同时展开多个面板，`disabled` 禁止切换对应标题。
 
 <ComponentExample exampleId="basic" preview={<CollapseBasic />} fileName="basic.tsx" width={600}>
 
@@ -27,6 +29,17 @@ export const leafDoc = { component: 'Collapse', primaryApi: 'CollapseProps' };
 
 ## 示例
 
+### 分离卡片与图标
+
+设置 `variant="separated"` 展示独立圆角卡片列表，可为条目配置前置 `icon` 与辅助 `description`；也可按需设置 `bordered` 显式开关边框。
+
+<ComponentExample exampleId="separated" preview={<CollapseSeparated />} fileName="separated.tsx" width={600}>
+
+```tsx lineNumbers file="../../src/examples/collapse/separated.tsx"
+```
+
+</ComponentExample>
+
 ### 手风琴
 
 设置 `accordion` 后最多展开一个面板，也可以全部收起。受控使用 `activeKey` 与 `onChange`；回调始终返回 `string[]`，包括手风琴模式。
@@ -34,6 +47,17 @@ export const leafDoc = { component: 'Collapse', primaryApi: 'CollapseProps' };
 <ComponentExample exampleId="accordion" preview={<CollapseAccordion />} fileName="accordion.tsx" width={600}>
 
 ```tsx lineNumbers file="../../src/examples/collapse/accordion.tsx"
+```
+
+</ComponentExample>
+
+### 指示器样式
+
+设置 `indicator="plus"` 将右侧箭头指示器切换为加号（展开时平滑旋转为关闭符号）。
+
+<ComponentExample exampleId="indicator" preview={<CollapseIndicator />} fileName="indicator.tsx" width={600}>
+
+```tsx lineNumbers file="../../src/examples/collapse/indicator.tsx"
 ```
 
 </ComponentExample>
@@ -75,8 +99,10 @@ export const leafDoc = { component: 'Collapse', primaryApi: 'CollapseProps' };
 | `defaultActiveKey` | `string \| readonly string[]` | `[]` | 非受控模式的初始展开项。 |
 | `onChange` | `(keys: string[]) => void` | — | 展开项变化时始终返回字符串数组；全部关闭返回空数组。 |
 | `accordion` | `boolean` | `false` | 同时只展开一个面板 |
+| `variant` | `'default' \| 'separated'` | `'default'` | 展示形态：`default` 为简洁分割线样式，`separated` 为独立卡片分离样式。 |
+| `indicator` | `'chevron' \| 'plus'` | `'chevron'` | 右侧展开指示器图标样式：箭头翻转或加号旋转。 |
+| `bordered` | `boolean` | 默认样式下为 false，分离样式下为 true | 是否显示外框与阴影；默认跟随 `variant`（`default` 不带边框，`separated` 带独立边框）。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 标题尺寸 |
-| `bordered` | `boolean` | `true` | 显示边框 |
 | `destroyInactive` | `boolean` | `false` | 退出动画后卸载关闭的内容；默认保留访问过的内容，未访问项延迟挂载。 |
 
 ### CollapseItem
@@ -87,6 +113,8 @@ export const leafDoc = { component: 'Collapse', primaryApi: 'CollapseProps' };
 | --- | --- | --- | --- |
 | `key` | `string` | 必填 | 唯一标识 |
 | `label` | `ReactNode` | 必填 | 可展开标题。 |
+| `description` | `ReactNode` | — | 标题下方的辅助说明文字。 |
+| `icon` | `ReactNode` | — | 标题前的引导图标。 |
 | `children` | `ReactNode` | 必填 | 展开后的内容。 |
 | `disabled` | `boolean` | `false` | 禁止通过标题切换展开，不禁用 extra 中的独立操作。 |
 | `extra` | `ReactNode` | — | 标题旁的内容 |

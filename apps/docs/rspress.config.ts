@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pluginSass } from '@rsbuild/plugin-sass';
@@ -47,6 +48,8 @@ const componentSidebar = [
       { text: 'ConfigProvider', tag: '全局配置,配置', link: '/components/config-provider' },
       { text: 'Typography', tag: '排版', link: '/components/typography' },
       { text: 'Button', tag: '按钮', link: '/components/button' },
+      { text: 'ButtonGroup', tag: '按钮组', link: '/components/button-group' },
+      { text: 'LinkButton', tag: '链接按钮', link: '/components/link-button' },
       { text: 'Divider', tag: '分割线', link: '/components/divider' },
     ],
   },
@@ -324,6 +327,10 @@ export default defineConfig({
         '@ifhover/leaf-ui/styles.css$': path.resolve(
           directory,
           '../../packages/react/src/styles/index.scss',
+        ),
+        '@ifhover/leaf-ui/fonts.css$': createRequire(import.meta.url).resolve(
+          '@fontsource-variable/noto-sans-sc/index.css',
+          { paths: [path.resolve(directory, '../../packages/react')] },
         ),
       },
     },

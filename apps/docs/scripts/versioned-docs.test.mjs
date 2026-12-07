@@ -301,12 +301,13 @@ test('merged mode APIs deduplicate top-level unions without breaking callback si
 
 test('component defaults stay scoped to their own function rather than sibling components', async () => {
   const entry = path.resolve(import.meta.dirname, '../../../packages/react/src/index.ts');
-  assert.equal((await properties(entry, 'TextProps')).get('underline').defaultValue, undefined);
+  assert.equal((await properties(entry, 'FormProps')).get('layout').defaultValue, "'horizontal'");
+  assert.equal((await properties(entry, 'FormFieldProps')).get('layout').defaultValue, undefined);
+  assert.equal((await properties(entry, 'UploadProps')).get('accept').defaultValue, undefined);
   assert.equal(
-    (await properties(entry, 'ParagraphProps')).get('underline').defaultValue,
-    undefined,
+    (await properties(entry, 'AvatarUploadProps')).get('accept').defaultValue,
+    "'image/*'",
   );
-  assert.equal((await properties(entry, 'LinkProps')).get('underline').defaultValue, 'true');
 });
 
 import {

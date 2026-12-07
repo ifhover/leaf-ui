@@ -8,17 +8,16 @@ import {
   type ReactNode,
 } from 'react';
 import { useComponentDefaults, useComponentProps } from '../config-provider/component-defaults';
+import { useButtonGroup } from '../shared/button-group-context';
 import { classes } from '../shared/classes';
-import type { ControlSize } from '../shared/types';
-import { useButtonGroup } from './group-context';
-
-export type ButtonVariant = 'solid' | 'outline' | 'text' | 'link' | 'danger';
-export type ButtonSize = ControlSize | 'icon' | 'icon-sm' | 'icon-lg';
+export type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'danger';
+export type ButtonSize = 'xs' | 'sm' | 'md' | 'icon-xs' | 'icon-sm' | 'icon';
+type ButtonControlSize = ButtonSize | 'lg' | 'icon-lg';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Visual style. @default 'outline' */
   variant?: ButtonVariant;
-  /** 按钮尺寸或纯图标正方形尺寸。 @default 'md' (32px) */
+  /** 按钮尺寸或纯图标正方形尺寸。 @default 'md' (36px) */
   size?: ButtonSize;
   /** @deprecated 改用 `variant="danger"`，传入时统一回退为危险按钮外观。 */
   danger?: boolean;
@@ -29,7 +28,14 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /** 将控件尺寸映射为对应的正方形纯图标按钮尺寸。 */
-export function toIconButtonSize(size: ButtonSize = 'md'): 'icon-sm' | 'icon' | 'icon-lg' {
+export function toIconButtonSize(size?: ButtonSize): 'icon-xs' | 'icon-sm' | 'icon';
+export function toIconButtonSize(
+  size?: ButtonControlSize,
+): 'icon-xs' | 'icon-sm' | 'icon' | 'icon-lg';
+export function toIconButtonSize(
+  size: ButtonControlSize = 'md',
+): 'icon-xs' | 'icon-sm' | 'icon' | 'icon-lg' {
+  if (size === 'xs' || size === 'icon-xs') return 'icon-xs';
   if (size === 'sm' || size === 'icon-sm') return 'icon-sm';
   if (size === 'lg' || size === 'icon-lg') return 'icon-lg';
   return 'icon';
@@ -78,63 +84,70 @@ function resolveTextBoundaries(children: ReactNode) {
   };
 }
 
+type ButtonControlVariant = ButtonVariant | 'text';
+
+/** 内部复合组件使用的扩展属性，额外保留透明文字操作变体与 lg 兼容尺寸。 */
+export interface ButtonControlProps extends Omit<ButtonProps, 'variant' | 'size'> {
+  variant?: ButtonControlVariant;
+  size?: ButtonControlSize;
+}
+
 /** Internal rendering primitive; its owner resolves defaults and interaction constraints. */
-export const ButtonControl = forwardRef<HTMLButtonElement, ButtonProps>(function ButtonControl(
-  rawProps: ButtonProps,
-  ref,
-) {
-  const {
-    variant = 'outline',
-    size = 'md',
-    danger = false,
-    loading = false,
-    fullWidth = false,
-    disabled = false,
-    type = 'button',
-    className,
-    children,
-    onClick,
-    'aria-busy': ariaBusy,
-    ...props
-  } = rawProps;
-  // 危险按钮仅保留单一外观，兼容期传入 danger 时统一回退到 variant="danger"。
-  const resolvedVariant: ButtonVariant = danger ? 'danger' : variant;
-  const isIconSize = size === 'icon' || size === 'icon-sm' || size === 'icon-lg';
-  const { leadingText, trailingText } =
-    !isIconSize && resolvedVariant !== 'link'
+export const ButtonControl = forwardRef<HTMLButtonElement, ButtonControlProps>(
+  function ButtonControl(rawProps: ButtonControlProps, ref) {
+    const {
+      variant = 'outline',
+      size = 'md',
+      danger = false,
+      loading = false,
+      fullWidth = false,
+      disabled = false,
+      type = 'button',
+      className,
+      children,
+      onClick,
+      'aria-busy': ariaBusy,
+      ...props
+    } = rawProps;
+    // 危险按钮仅保留单一外观，兼容期传入 danger 时统一回退到 variant="danger"。
+    const resolvedVariant: ButtonControlVariant = danger ? 'danger' : variant;
+    const isIconSize =
+      size === 'icon' || size === 'icon-xs' || size === 'icon-sm' || size === 'icon-lg';
+    const { leadingText, trailingText } = !isIconSize
       ? resolveTextBoundaries(children)
       : { leadingText: false, trailingText: false };
 
-  return (
-    <button
-      {...props}
-      ref={ref}
-      type={type}
-      className={classes(
-        'leaf-button',
-        `leaf-button--${resolvedVariant}`,
-        `leaf-button--${size}`,
-        fullWidth && 'leaf-button--full-width',
-        className,
-      )}
-      disabled={disabled || loading}
-      aria-busy={loading || ariaBusy}
-      data-loading={loading ? '' : undefined}
-      data-leading-text={leadingText ? '' : undefined}
-      data-trailing-text={trailingText ? '' : undefined}
-      onClick={onClick}
-    >
-      {loading && (
-        <LoaderCircle
-          className="leaf-button__spinner"
-          data-icon="inline-start"
-          aria-hidden="true"
-        />
-      )}
-      {children}
-    </button>
-  );
-});
+    return (
+      <button
+        {...props}
+        ref={ref}
+        type={type}
+        className={classes(
+          'leaf-button',
+          `leaf-button--${resolvedVariant}`,
+          `leaf-button--${size}`,
+          fullWidth && 'leaf-button--full-width',
+          className,
+        )}
+        disabled={disabled || loading}
+        aria-busy={loading || ariaBusy}
+        data-loading={loading ? '' : undefined}
+        data-leading-text={leadingText ? '' : undefined}
+        data-trailing-text={trailingText ? '' : undefined}
+        onClick={onClick}
+      >
+        {loading && (
+          <LoaderCircle
+            className="leaf-button__spinner"
+            data-icon="inline-start"
+            aria-hidden="true"
+          />
+        )}
+        {children}
+      </button>
+    );
+  },
+);
 ButtonControl.displayName = 'ButtonControl';
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(rawProps, ref) {

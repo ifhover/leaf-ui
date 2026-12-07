@@ -437,7 +437,7 @@ test('modal heading icons use compact borderless theme-radius surfaces and small
   );
   assert.equal(
     drawer('.leaf-drawer')['border-radius'],
-    'var(--leaf-component-drawer-radius,var(--leaf-radius-lg))',
+    'var(--leaf-component-drawer-radius,var(--leaf-radius-xl))',
   );
   assert.equal(drawer('.leaf-drawer')['will-change'], 'transform');
   assert.equal(
@@ -466,7 +466,7 @@ test('modal dividers use the shared divider role and medium radius across modal 
     shared['--leaf-dialog-divider'],
     'var(--leaf-component-modal-border-color,var(--leaf-color-divider))',
   );
-  assert.equal(shared['border-radius'], 'var(--leaf-component-modal-radius,var(--leaf-radius-md))');
+  assert.equal(shared['border-radius'], 'var(--leaf-component-modal-radius,var(--leaf-radius-xl))');
   assert.equal(
     shared['box-shadow'],
     'var(--leaf-component-modal-shadow,var(--leaf-surface-shadow,var(--leaf-shadow-md)))',
@@ -474,7 +474,7 @@ test('modal dividers use the shared divider role and medium radius across modal 
   const confirm = await compiledStyles('alert/alert.scss');
   assert.equal(
     confirm('.leaf-confirm')['border-radius'],
-    'var(--leaf-component-confirm-radius,var(--leaf-component-modal-radius,var(--leaf-radius-md)))',
+    'var(--leaf-component-confirm-radius,var(--leaf-component-modal-radius,var(--leaf-radius-xl)))',
   );
   assert.equal(
     confirm('.leaf-confirm')['box-shadow'],

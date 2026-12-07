@@ -79,13 +79,13 @@ describe('component defaults merging', () => {
     const innerStyle = { color: 'blue' };
     const innerCallback = vi.fn();
     const inner: LeafComponentDefaults = {
-      Button: { size: 'lg', style: innerStyle, onClick: innerCallback },
+      Button: { size: 'xs', style: innerStyle, onClick: innerCallback },
       Modal: { footer: null },
     };
     const merged = mergeComponentDefaults(parent, inner);
     expect(merged.Button).toEqual({
       variant: 'outline',
-      size: 'lg',
+      size: 'xs',
       style: innerStyle,
       onClick: innerCallback,
     });
@@ -107,8 +107,8 @@ describe('component defaults merging', () => {
     expect(parent.Button).toEqual({ variant: 'outline', size: 'sm' });
     expect(mergeComponentDefaults(cleared, { Button: null })).toBe(cleared);
     expect(mergeComponentDefaults(cleared, { Button: undefined })).toBe(cleared);
-    expect(mergeComponentDefaults(cleared, { Button: { size: 'lg' } }).Button).toEqual({
-      size: 'lg',
+    expect(mergeComponentDefaults(cleared, { Button: { size: 'xs' } }).Button).toEqual({
+      size: 'xs',
     });
     expect(mergeComponentProps(null, input)).toBe(input);
   });
@@ -250,9 +250,9 @@ describe('ConfigProvider component defaults', () => {
         <Button>Built in</Button>
         <ConfigProvider components={{ Button: { variant: 'outline', size: 'sm', danger: true } }}>
           <Button>Outer</Button>
-          <ConfigProvider components={{ Button: { size: 'lg', danger: false } }}>
+          <ConfigProvider components={{ Button: { size: 'xs', danger: false } }}>
             <Button size={undefined}>Inner</Button>
-            <Button size="md" variant="link">
+            <Button size="md" variant="ghost">
               Instance
             </Button>
           </ConfigProvider>
@@ -273,11 +273,11 @@ describe('ConfigProvider component defaults', () => {
     expect(screen.getByRole('button', { name: 'Outer' })).not.toHaveClass('leaf-button--outline');
     expect(screen.getByRole('button', { name: 'Inner' })).toHaveClass(
       'leaf-button--outline',
-      'leaf-button--lg',
+      'leaf-button--xs',
     );
     expect(screen.getByRole('button', { name: 'Inner' })).not.toHaveClass('leaf-button--danger');
     expect(screen.getByRole('button', { name: 'Instance' })).toHaveClass(
-      'leaf-button--link',
+      'leaf-button--ghost',
       'leaf-button--md',
     );
     expect(screen.getByRole('button', { name: 'Inherited' })).toHaveClass('leaf-button--sm');
@@ -396,7 +396,7 @@ describe('ConfigProvider component defaults', () => {
         components={{
           Input: { defaultValue: 'Leaf', allowClear: true, size: 'sm', onChange },
           InputSearch: { enterButton: 'Find', onSearch },
-          Button: { size: 'lg', type: 'submit', disabled: true },
+          Button: { size: 'xs', type: 'submit', disabled: true },
         }}
       >
         <form
@@ -628,10 +628,10 @@ describe('ConfigProvider component defaults', () => {
     rerender(example('en-US', defaults));
     expect(defaultRender).toHaveBeenCalledOnce();
     expect(configRender).toHaveBeenCalledTimes(2);
-    rerender(example('en-US', { Button: { size: 'lg' } }));
+    rerender(example('en-US', { Button: { size: 'xs' } }));
     expect(defaultRender).toHaveBeenCalledTimes(2);
     expect(configRender).toHaveBeenCalledTimes(2);
-    expect(screen.getByText('lg')).toBeInTheDocument();
+    expect(screen.getByText('xs')).toBeInTheDocument();
   });
 
   it('renders matching scoped defaults on the server and during hydration', async () => {

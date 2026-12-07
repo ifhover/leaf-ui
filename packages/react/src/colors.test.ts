@@ -537,14 +537,16 @@ describe('theme color derivation', () => {
         expect(values['--leaf-color-primary-link-hover']).toBe(linkHover);
         expect(values['--leaf-color-primary-hover']).toBe(tabHover);
         expect(values['--leaf-color-primary-link-active']).toBe(active);
+        expect(values['--leaf-color-danger-hover']).toBe(tabHover);
       }
     }
   });
   it('keeps expression and translucent action inputs browser-native and preserves alpha', () => {
     for (const seed of ['var(--brand)', 'rgba(22, 119, 255, 0.5)']) {
-      const values = deriveColors('dark', { primary: seed });
+      const values = deriveColors('dark', { primary: seed, danger: seed });
       expect(values['--leaf-color-primary-link-hover']).toBe(mixColors(seed, '#ffffff', 90));
       expect(values['--leaf-color-primary-link-active']).toBe(mixColors(seed, '#000000', 90));
+      expect(values['--leaf-color-danger-hover']).toBe(mixColors(seed, '#ffffff', 90));
     }
   });
   it('derives interaction colors for a custom palette while allowing explicit state overrides', () => {
@@ -568,11 +570,13 @@ describe('theme color derivation', () => {
       tokens: {
         primaryHoverColor: '#7c3aed',
         primaryActiveColor: '#4c1d95',
+        dangerHoverColor: '#f43f5e',
         dangerActiveColor: '#9f1239',
       },
     });
     expect(overridden['--leaf-color-primary-hover']).toBe('#7c3aed');
     expect(overridden['--leaf-color-primary-active']).toBe('#4c1d95');
+    expect(overridden['--leaf-color-danger-hover']).toBe('#f43f5e');
     expect(overridden['--leaf-color-danger-active']).toBe('#9f1239');
     expect(overridden['--leaf-color-primary-link-hover']).toBe('#7c3aed');
     expect(overridden['--leaf-color-primary-link-active']).toBe('#4c1d95');

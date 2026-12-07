@@ -549,7 +549,7 @@ export const SelectControl = forwardRef<HTMLInputElement, SelectProps>(function 
   const clearable = allowClear && values.length > 0 && !disabled && !inputProps.readOnly;
   const controlOptionHeight =
     optionHeightProp === undefined
-      ? 'var(--leaf-current-control-height, 32px)'
+      ? 'var(--leaf-current-control-height, 36px)'
       : `${Math.max(24, optionHeightProp)}px`;
   const automaticPopupWidth = popupWidth === 'trigger' || popupWidth === 'auto';
   const popupMinWidth =

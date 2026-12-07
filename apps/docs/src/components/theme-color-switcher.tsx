@@ -1,4 +1,4 @@
-import { Button, ColorPicker } from '@ifhover/leaf-ui';
+import { Button, ColorPicker, LinkButton } from '@ifhover/leaf-ui';
 import { useDark } from '@rspress/core/runtime';
 import { useDocsTheme } from './docs-theme';
 import { useDocsLocale } from './i18n';
@@ -57,9 +57,9 @@ export function ThemeColorSwitcher() {
               <span className="font-mono text-(--leaf-color-text-muted)">
                 {neutral ? 'neutral' : color.toUpperCase()}
               </span>
-              <Button variant="link" size="sm" onClick={() => setColor(defaultThemeColor)}>
+              <LinkButton size="sm" onClick={() => setColor(defaultThemeColor)}>
                 {t('恢复默认', 'Reset')}
-              </Button>
+              </LinkButton>
             </div>
           </div>
         </>

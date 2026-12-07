@@ -7,6 +7,30 @@ footer: false
 
 Features, improvements and fixes included in each npm release.
 
+## 0.25.0 - 2026-12-07
+
+### Features
+
+- **Standalone `LinkButton` component and subpath exports**: Added `LinkButton` (exported from `@ifhover/leaf-ui` and `@ifhover/leaf-ui/link-button`, with `./link-button/style.css`), rendering an `<a>` or `<button>` based on `href` with `variant` (`'primary' | 'secondary'`), `size` (`'xs' | 'sm' | 'md'`), `underline` (`boolean | 'hover' | 'always' | 'none'`), `external`, `icon`, `disabled`, and `loading`.
+- **Rewritten standalone `ButtonGroup` and `ButtonGroupItem`**: Moved and expanded `ButtonGroup` alongside `ButtonGroupItem` under `@ifhover/leaf-ui/button-group` (and `./button-group/style.css`); default attached segments (`attached={true}`) share a `1px` border and inner dividers with per-item `selected` and group single/multi selection (`value`, `defaultValue`, `onValueChange`, `multiple`), while also supporting unattached spacing (`attached={false}`) and `solid` / `danger` / `ghost` join layouts.
+- **`Button` `ghost` variant, `xs` / `icon-xs` sizes, and danger hover token**: Added light-tinted `variant="ghost"` to `Button`; added `size="xs"` and icon-only `size="icon-xs"` (`24px` tall) across `Button`, `ButtonGroup` / `ButtonGroupItem`, and `LinkButton`; added `--leaf-color-danger-hover` / `LeafThemeTokens.dangerHoverColor`.
+- **`Collapse` separated cards and header enhancements**: Added `variant="separated"` card layout, leading `CollapseItem.icon`, `CollapseItem.description`, and `indicator` (`'chevron' | 'plus'`).
+- **`Tabs` item counts and bundled variable font slices**: Added `TabItem.count` badges and horizontal bar padding to line `Tabs`; added self-contained Noto Sans SC variable font slices via `@ifhover/leaf-ui/fonts.css` (and automatic inclusion in full bundle styles).
+
+### Improvements and fixes
+
+- **Unified corner-radius scale and `Button` geometry**: Standardized defaults across the radius ramp (`4 / 8 / 10 / 12 / 14 / 16 / 20 / 24px`, introducing `--leaf-radius-popup` and `--leaf-radius-xl`), aligned button CSS horizontal padding (`9 / 9 / 11px`, `7px` on icon sides), icon gaps (`4 / 4 / 6px`), and icon sizes (`14 / 18 / 20px`).
+- **`Tabs` icon alignment and 2px indicator precision**: Aligned leading tab icons and fixed subpixel thinning at fractional device pixel ratios (such as 125% DPR) so active line-tab indicators render at a crisp `2px`.
+- **Documentation site homepage and reading layout**: Upgraded the homepage hero backdrop and doc reading view with a floating borderless gray sidebar and top-bar global search.
+
+### Breaking changes and migration
+
+- **Default control height and density step updates**: Raised base `--leaf-control-height` from `32px` to `36px` and narrowed small/large steps from `±6px` to `±4px` (`32 / 36 / 40px` for comfortable `sm / md / lg` with `32px` option rows; `28 / 32 / 36px` for compact density with `28px` option rows). Restore previous `32px` sizing via `ConfigProvider theme={{ controlHeight: 32 }}` or `tokens={{ controlHeightSm: 26, controlHeightLg: 38 }}`.
+- **Default corner-radius upgrades**: Kept `--leaf-radius: 10px` and the `borderRadius: 0` zeroing rule while updating default tiers: `--leaf-radius-sm` / `--leaf-choice-radius` (`5px → 4px`), `Tag` `sm / md / lg` (`4 / 5 / 6px → 4 / 6 / 8px`), select/menu `--leaf-radius-popup` (`14px` container with `10px` options; inline `Menu` items changed to `10px`), content surfaces `--leaf-radius-md` (`14px → 16px`), popovers `--leaf-radius-lg` (`14px → 20px`), and dialogs/drawers `--leaf-radius-xl` (`14px / 16px → 24px`).
+- **Button family size scale (`lg` / `icon-lg` removed)**: Narrowed public sizes for `Button`, `ButtonGroup` / `ButtonGroupItem`, and `LinkButton` to `'xs' | 'sm' | 'md'` (where `md` at `36px` is the largest default size) and derived `--leaf-component-<name>-height-xs` from `theme.components.<Name>.controlHeight`; internal composite `ButtonControl` and other regular inputs (`FloatButton`, `Pagination`, `Input`, etc.) keep their existing size ranges.
+- **`Button`, `Typography.Link`, and `ButtonGroup` API changes**: Removed public `Button` `variant="text"` / `variant="link"` and `Link` / `LinkProps` from `Typography` in favor of `<LinkButton>`; updated `Button` `variant="danger"` to a solid danger fill (`--leaf-color-danger` with `--leaf-color-on-danger` and `--leaf-shadow-control`); moved `ButtonGroup` from `./button` to `@ifhover/leaf-ui/button-group` with separate `components.buttonGroup` / `components.buttonGroupItem` defaults in `ConfigProvider`.
+- **`Collapse` default presentation**: Changed `variant="default"` to borderless dividers, removed the `26px` body indent, and made `bordered` default dynamically (`false` for `default`, `true` for `separated`); pass `variant="separated"` or explicit `bordered` to retain card borders and shadows.
+
 ## 0.24.0 - 2026-12-04
 
 ### Features

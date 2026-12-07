@@ -1,0 +1,82 @@
+import { ComponentExample } from '../../../src/components/component-example';
+import { LinkButtonBasic } from '../../../src/examples/en/link-button/basic';
+import { LinkButtonVariants } from '../../../src/examples/en/link-button/variants';
+import { LinkButtonSizes } from '../../../src/examples/en/link-button/sizes';
+import { LinkButtonStates } from '../../../src/examples/en/link-button/states';
+
+export const leafDoc = { component: 'LinkButton', primaryApi: 'LinkButtonProps' };
+
+# LinkButton
+
+Carry inline navigation or quiet text actions without button containers.
+
+{/* leaf:section basic */}
+
+## Basic usage
+
+Renders a native `<a>` when `href` is provided, and a native `<button>` otherwise so the same styling works for inline actions.
+
+<ComponentExample exampleId="basic" preview={<LinkButtonBasic />} fileName="basic.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../../src/examples/en/link-button/basic.tsx"
+```
+
+</ComponentExample>
+
+{/* leaf:section examples */}
+
+## Examples
+
+### Appearance and underline
+
+Switch between `primary` (accent color) and `secondary` (muted neutral) via `variant`, and control underlines with `underline` (`'hover'` by default, `'always'`, or `false` / `'none'`).
+
+<ComponentExample exampleId="variants" preview={<LinkButtonVariants />} fileName="variants.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../../src/examples/en/link-button/variants.tsx"
+```
+
+</ComponentExample>
+
+### Sizes, icons and external links
+
+`size` adjusts typography and icon scale across `xs`, `sm` and `md`. Pass a leading icon via `icon`; setting `external` adds `target="_blank"` and safe `rel` attributes when `href` is present.
+
+<ComponentExample exampleId="sizes" preview={<LinkButtonSizes />} fileName="sizes.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../../src/examples/en/link-button/sizes.tsx"
+```
+
+</ComponentExample>
+
+### Disabled and loading
+
+`disabled` blocks clicks and removes `href` and keyboard focus for anchor links; `loading` displays a spinner in place of the icon and prevents repeated activations.
+
+<ComponentExample exampleId="states" preview={<LinkButtonStates />} fileName="states.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../../src/examples/en/link-button/states.tsx"
+```
+
+</ComponentExample>
+
+{/* leaf:section api */}
+
+## API
+
+### LinkButton API
+
+Supports native `<a>` attributes when `href` is passed, or `<button>` attributes when `href` is omitted.
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string \| undefined` | — | Destination URL; renders `<a>` when provided and `<button>` otherwise. |
+| `variant` | `'primary' \| 'secondary'` | `'primary'` | Text color variant of the link action. |
+| `size` | `'xs' \| 'sm' \| 'md'` | `'md'` | Font size and icon scale preset. |
+| `underline` | `boolean \| 'hover' \| 'always' \| 'none'` | `'hover'` | When to show the underline; `true` aliases `'hover'` and `false` aliases `'none'`. |
+| `external` | `boolean` | `false` | Opens `href` links in a new tab with safe `rel` attributes. |
+| `icon` | `ReactNode` | — | Leading icon element. |
+| `disabled` | `boolean` | `false` | Disables click and navigation interaction. |
+| `loading` | `boolean` | `false` | Shows a loading spinner and prevents clicks or navigation. |
+| `children` | `ReactNode` | — | Child content. |
+| `className` | `string` | — | CSS class added to the component root. |

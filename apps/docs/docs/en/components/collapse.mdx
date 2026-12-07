@@ -1,6 +1,8 @@
 import { ComponentExample } from '../../../src/components/component-example';
 import { CollapseBasic } from '../../../src/examples/en/collapse/basic';
+import { CollapseSeparated } from '../../../src/examples/en/collapse/separated';
 import { CollapseAccordion } from '../../../src/examples/en/collapse/accordion';
+import { CollapseIndicator } from '../../../src/examples/en/collapse/indicator';
 import { CollapsePreserveContent } from '../../../src/examples/en/collapse/preserve-content';
 import { CollapseExtra } from '../../../src/examples/en/collapse/extra';
 
@@ -14,7 +16,7 @@ Expand or collapse a group of sections on demand.
 
 ## Basic usage
 
-Provide headers and content through `items`, and set the initial expanded panels with `defaultActiveKey`. Multiple panels can be expanded by default. `disabled` prevents toggling that header.
+Renders divided sections by default (`variant="default"`). Provide headers and content through `items`, and set the initial expanded panels with `defaultActiveKey`. Multiple panels can stay open; `disabled` prevents toggling that header.
 
 <ComponentExample exampleId="basic" preview={<CollapseBasic />} fileName="basic.tsx" width={600}>
 
@@ -27,6 +29,17 @@ Provide headers and content through `items`, and set the initial expanded panels
 
 ## Examples
 
+### Separated cards and icons
+
+Use `variant="separated"` to render each section as an independent bordered card. Items can display a leading `icon` and supporting `description`, and `bordered` explicitly overrides frame visibility.
+
+<ComponentExample exampleId="separated" preview={<CollapseSeparated />} fileName="separated.tsx" width={600}>
+
+```tsx lineNumbers file="../../../src/examples/en/collapse/separated.tsx"
+```
+
+</ComponentExample>
+
 ### Accordion
 
 Set `accordion` to allow at most one expanded panel; all panels can also be closed. For controlled state, use `activeKey` and `onChange`. The callback always returns `string[]`, including in accordion mode.
@@ -34,6 +47,17 @@ Set `accordion` to allow at most one expanded panel; all panels can also be clos
 <ComponentExample exampleId="accordion" preview={<CollapseAccordion />} fileName="accordion.tsx" width={600}>
 
 ```tsx lineNumbers file="../../../src/examples/en/collapse/accordion.tsx"
+```
+
+</ComponentExample>
+
+### Expand indicator
+
+Set `indicator="plus"` to swap the right-side chevron for a plus icon that rotates smoothly on expand.
+
+<ComponentExample exampleId="indicator" preview={<CollapseIndicator />} fileName="indicator.tsx" width={600}>
+
+```tsx lineNumbers file="../../../src/examples/en/collapse/indicator.tsx"
 ```
 
 </ComponentExample>
@@ -75,8 +99,10 @@ Configuration for panel entries, expanded state and accordion mode.
 | `defaultActiveKey` | `string \| readonly string[]` | `[]` | Initial open keys for uncontrolled usage. |
 | `onChange` | `(keys: string[]) => void` | — | Always return a string array of open keys; an empty array means all are closed. |
 | `accordion` | `boolean` | `false` | Expand one panel at a time |
+| `variant` | `'default' \| 'separated'` | `'default'` | Presentation variant: `default` for divided rows, or `separated` for individual cards. |
+| `indicator` | `'chevron' \| 'plus'` | `'chevron'` | Right-side expand indicator style: flipping chevron or rotating plus. |
+| `bordered` | `boolean` | false for default, true for separated | Show borders and card shadow; defaults to `false` for `default` and `true` for `separated`. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Header size |
-| `bordered` | `boolean` | `true` | Show border |
 | `destroyInactive` | `boolean` | `false` | Unmount closed contents after the exit animation; visited contents are preserved by default, with unvisited items mounted lazily. |
 
 ### CollapseItem
@@ -87,6 +113,8 @@ The title, content and state of a collapsible panel entry.
 | --- | --- | --- | --- |
 | `key` | `string` | Required | Unique key |
 | `label` | `ReactNode` | Required | Expandable item heading. |
+| `description` | `ReactNode` | — | Supporting description line shown under the heading. |
+| `icon` | `ReactNode` | — | Leading icon rendered before the heading. |
 | `children` | `ReactNode` | Required | Contents shown when expanded. |
 | `disabled` | `boolean` | `false` | Prevent heading toggles without disabling independent extra actions. |
 | `extra` | `ReactNode` | — | Header actions |

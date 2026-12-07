@@ -1,12 +1,12 @@
-import { Button, ConfigProvider, Flex, FormField, Grid, Slider, Text } from '@ifhover/leaf-ui';
+import { ConfigProvider, Flex, FormField, Grid, Input, Slider, Text } from '@ifhover/leaf-ui';
 import { Fragment, useState } from 'react';
 
 export function ConfigProviderSizes() {
-  const [height, setHeight] = useState(32);
+  const [height, setHeight] = useState(36);
   return (
     <Flex direction="column" gap="lg">
       <FormField label="Base height">
-        <Slider min={26} max={44} value={height} onChange={setHeight} showValue={false} />
+        <Slider min={28} max={44} value={height} onChange={setHeight} showValue={false} />
       </FormField>
       <Text tone="muted">Current height: {height}px</Text>
       <ConfigProvider theme={{ controlHeight: height }}>
@@ -21,7 +21,7 @@ export function ConfigProviderSizes() {
             <Fragment key={size}>
               <Text tone="muted">{label}</Text>
               <Flex align="start">
-                <Button size={size}>Button</Button>
+                <Input size={size} aria-label={label} defaultValue={label} style={{ width: 160 }} />
               </Flex>
             </Fragment>
           ))}

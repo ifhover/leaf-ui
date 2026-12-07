@@ -7,6 +7,7 @@ import {
   Card,
   ConfigProvider,
   Input,
+  LinkButton,
   Menu,
   Progress,
   Statistic,
@@ -15,6 +16,7 @@ import {
   Timeline,
 } from '@ifhover/leaf-ui';
 import {
+  ArrowRight,
   ArrowUpRight,
   Bell,
   CalendarDays,
@@ -24,8 +26,10 @@ import {
   FolderKanban,
   Inbox,
   LayoutDashboard,
+  LayoutGrid,
   Leaf,
   ListChecks,
+  PanelLeft,
   Plus,
   Search,
   Settings,
@@ -41,10 +45,11 @@ import { isNeutralThemeColor, themeColorPresets } from './theme-colors';
 import './home-showcase.scss';
 
 export function HomeShowcase() {
-  const { t } = useDocsLocale();
+  const { t, url } = useDocsLocale();
   const [scene, setScene] = useState('components');
   const [workspaceVisited, setWorkspaceVisited] = useState(false);
   const { color: accent, setColor: setAccent } = useDocsTheme();
+
   return (
     <section
       className="leaf-showroom rp-not-doc"
@@ -53,6 +58,7 @@ export function HomeShowcase() {
       <div className="leaf-showroom__toolbar">
         <Tabs
           type="segmented"
+          overflow={false}
           aria-label={t('预览场景', 'Preview scene')}
           activeKey={scene}
           onChange={(key) => {
@@ -60,28 +66,42 @@ export function HomeShowcase() {
             if (key === 'workspace') setWorkspaceVisited(true);
           }}
           items={[
-            { key: 'components', label: t('组件', 'Components') },
-            { key: 'workspace', label: t('工作台', 'Workspace') },
+            {
+              key: 'components',
+              icon: <LayoutGrid size={15} aria-hidden="true" />,
+              label: t('组件展示', 'Components'),
+            },
+            {
+              key: 'workspace',
+              icon: <PanelLeft size={15} aria-hidden="true" />,
+              label: t('工作台', 'Workspace'),
+            },
           ]}
         />
-        <fieldset className="leaf-showroom__colors" aria-label={t('场景主题色', 'Scene accent')}>
-          {themeColorPresets.map(({ color, zh, en }) => {
-            const neutral = isNeutralThemeColor(color);
-            return (
-              <button
-                key={color}
-                type="button"
-                aria-label={t(zh, en)}
-                aria-pressed={accent === color}
-                data-neutral={neutral || undefined}
-                style={neutral ? undefined : { background: color }}
-                onClick={() => setAccent(color)}
-              >
-                {accent === color && <Check size={14} />}
-              </button>
-            );
-          })}
-        </fieldset>
+        <div className="leaf-showroom__toolbar-right">
+          <fieldset className="leaf-showroom__colors" aria-label={t('场景主题色', 'Scene accent')}>
+            {themeColorPresets.map(({ color, zh, en }) => {
+              const neutral = isNeutralThemeColor(color);
+              return (
+                <button
+                  key={color}
+                  type="button"
+                  aria-label={t(zh, en)}
+                  aria-pressed={accent === color}
+                  data-neutral={neutral || undefined}
+                  style={neutral ? undefined : { background: color }}
+                  onClick={() => setAccent(color)}
+                >
+                  {accent === color && <Check size={12} aria-hidden="true" />}
+                </button>
+              );
+            })}
+          </fieldset>
+          <LinkButton size="sm" href={url('/components/index.html')}>
+            {t('全部组件', 'All components')}
+            <ArrowRight aria-hidden="true" />
+          </LinkButton>
+        </div>
       </div>
       <ConfigProvider theme={{ primaryColor: accent }}>
         <div hidden={scene !== 'components'}>
@@ -95,20 +115,33 @@ export function HomeShowcase() {
 
 function WorkspaceShowcase() {
   const { t } = useDocsLocale();
+  const [selectedNav, setSelectedNav] = useState('overview');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const sectionNames: Record<string, string> = {
+    overview: t('概览', 'Overview'),
+    projects: t('项目', 'Projects'),
+    tasks: t('任务', 'Tasks'),
+    calendar: t('日程', 'Calendar'),
+    inbox: t('收件箱', 'Inbox'),
+    members: t('成员', 'Members'),
+    settings: t('设置', 'Settings'),
+  };
+
   const metrics = [
     {
       key: 'projects',
       title: t('进行中项目', 'Active projects'),
       value: 24,
       change: '+3',
-      icon: <FolderKanban size={16} />,
+      icon: <FolderKanban size={16} aria-hidden="true" />,
     },
     {
       key: 'tasks',
       title: t('本周完成任务', 'Tasks completed'),
       value: 128,
       change: '+12.5%',
-      icon: <ListChecks size={16} />,
+      icon: <ListChecks size={16} aria-hidden="true" />,
     },
     {
       key: 'delivery',
@@ -117,7 +150,7 @@ function WorkspaceShowcase() {
       suffix: '%',
       precision: 1,
       change: '+2.1%',
-      icon: <Target size={16} />,
+      icon: <Target size={16} aria-hidden="true" />,
     },
   ];
   const projects = [
@@ -153,6 +186,16 @@ function WorkspaceShowcase() {
     },
   ] as const;
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredProjects = normalizedQuery
+    ? projects.filter(
+        (project) =>
+          project.title.toLowerCase().includes(normalizedQuery) ||
+          project.description.toLowerCase().includes(normalizedQuery) ||
+          project.status.toLowerCase().includes(normalizedQuery),
+      )
+    : projects;
+
   return (
     <section
       className="leaf-workspace"
@@ -161,7 +204,7 @@ function WorkspaceShowcase() {
       <aside className="leaf-workspace__sidebar">
         <div className="leaf-workspace__brand">
           <span className="leaf-workspace__brand-icon" aria-hidden="true">
-            <Leaf size={19} />
+            <Leaf size={18} />
           </span>
           <div>
             <strong>Leaf Studio</strong>
@@ -170,7 +213,8 @@ function WorkspaceShowcase() {
         </div>
         <Menu
           variant="raised"
-          selectedKey="overview"
+          selectedKey={selectedNav}
+          onSelect={(key) => setSelectedNav(key)}
           aria-label={t('工作台导航', 'Workspace navigation')}
           items={[
             {
@@ -218,8 +262,8 @@ function WorkspaceShowcase() {
           <Card size="sm">
             <div className="leaf-workspace__usage">
               <span className="leaf-workspace__usage-title">
-                <Sparkles size={15} />
-                {t('专业版空间', 'Pro workspace')}
+                <Sparkles size={15} aria-hidden="true" />
+                {t('团队版空间', 'Team workspace')}
               </span>
               <div className="leaf-workspace__usage-label">
                 <span>{t('已用席位', 'Seats used')}</span>
@@ -249,14 +293,17 @@ function WorkspaceShowcase() {
       <div className="leaf-workspace__main">
         <header className="leaf-workspace__topbar">
           <Input
+            size="sm"
             className="leaf-workspace__search"
-            prefix={<Search size={16} />}
-            aria-label={t('搜索工作空间', 'Search workspace')}
-            placeholder={t('搜索项目、任务、成员…', 'Search projects, tasks, people…')}
-            readOnly
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            allowClear
+            prefix={<Search size={15} />}
+            aria-label={t('搜索项目', 'Search projects')}
+            placeholder={t('过滤进行中的项目…', 'Filter active projects…')}
           />
           <div className="leaf-workspace__topbar-actions">
-            <Button variant="text" size="icon" aria-label={t('通知', 'Notifications')}>
+            <Button variant="outline" size="icon-sm" aria-label={t('通知', 'Notifications')}>
               <Bell aria-hidden="true" />
             </Button>
             <Avatar size="sm" alt={t('林小满', 'Lin Xiaoman')}>
@@ -265,16 +312,23 @@ function WorkspaceShowcase() {
           </div>
         </header>
         <div className="leaf-workspace__content">
-          <Breadcrumb items={[{ title: 'Leaf Studio' }, { title: t('概览', 'Overview') }]} />
+          <Breadcrumb
+            items={[
+              { title: 'Leaf Studio' },
+              { title: sectionNames[selectedNav] ?? t('概览', 'Overview') },
+            ]}
+          />
           <div className="leaf-workspace__heading">
             <div>
               <h2 className="leaf-workspace__title">
-                {t('欢迎回来，林小满', 'Welcome back, Lin')}
+                {selectedNav === 'overview'
+                  ? t('欢迎回来，林小满', 'Welcome back, Lin')
+                  : (sectionNames[selectedNav] ?? t('概览', 'Overview'))}
               </h2>
               <p className="leaf-workspace__description">
                 {t(
                   '新的一周，看看团队正在推进的事。',
-                  'A new week. Here’s what your team is moving forward.',
+                  'A new week. Here is what your team is moving forward.',
                 )}
               </p>
             </div>
@@ -307,7 +361,7 @@ function WorkspaceShowcase() {
                   />
                   <div className="leaf-workspace__trend">
                     <span>
-                      <ArrowUpRight size={14} />
+                      <ArrowUpRight size={14} aria-hidden="true" />
                       {metric.change}
                     </span>
                     {t('较上周', 'vs last week')}
@@ -319,14 +373,10 @@ function WorkspaceShowcase() {
           <div className="leaf-workspace__panels">
             <Card
               title={t('进行中的项目', 'Active projects')}
-              extra={
-                <Button variant="link" size="sm">
-                  {t('查看全部', 'View all')}
-                </Button>
-              }
+              extra={<LinkButton size="sm">{t('查看全部', 'View all')}</LinkButton>}
             >
               <div className="leaf-workspace__projects">
-                {projects.map((project) => (
+                {filteredProjects.map((project) => (
                   <div key={project.key} className="leaf-workspace__project">
                     <div className="leaf-workspace__project-heading">
                       <div>
@@ -355,6 +405,14 @@ function WorkspaceShowcase() {
                     </div>
                   </div>
                 ))}
+                {filteredProjects.length === 0 && (
+                  <div className="leaf-workspace__projects-empty">
+                    <span>{t('没有匹配的项目', 'No matching projects')}</span>
+                    <LinkButton size="sm" onClick={() => setSearchQuery('')}>
+                      {t('清空过滤条件', 'Clear filter')}
+                    </LinkButton>
+                  </div>
+                )}
               </div>
             </Card>
             <Card

@@ -134,6 +134,8 @@ export const additions = [
 export const updatedPages = new Set([
   'image',
   'button',
+  'button-group',
+  'link-button',
   'float-button',
   'popconfirm',
   'alert',
@@ -207,6 +209,7 @@ export function documentationPage(entry, availablePages) {
   const names = {
     autocomplete: 'auto-complete',
     backtop: 'back-top',
+    buttongroup: 'button-group',
     colorpicker: 'color-picker',
     datepicker: 'date-picker',
     daterangepicker: 'date-range-picker',
@@ -218,6 +221,7 @@ export function documentationPage(entry, availablePages) {
     inputotp: 'input-otp',
     inputmask: 'input-mask',
     infinitescroll: 'infinite-scroll',
+    linkbutton: 'link-button',
     loadingbar: 'loading-bar',
     scrollarea: 'scroll-area',
     timepicker: availablePages?.has('components/time-picker') ? 'time-picker' : 'date-picker',

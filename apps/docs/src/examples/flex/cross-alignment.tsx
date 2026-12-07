@@ -8,8 +8,8 @@ export function FlexCrossAlignment() {
           <Text tone="muted">{align}</Text>
           <Card size="sm">
             <Flex align={align} gap="sm" style={{ minHeight: 80 }}>
-              <Button>一</Button>
-              <Button size="lg">二</Button>
+              <Button size="xs">一</Button>
+              <Button>二</Button>
             </Flex>
           </Card>
         </Flex>

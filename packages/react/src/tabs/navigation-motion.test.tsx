@@ -387,4 +387,41 @@ describe('Navigation motion contracts', () => {
       rectSpy.mockRestore();
     }
   });
+
+  it('keeps actual subpixel indicator height instead of treating offset rounding as external scale', async () => {
+    const widthSpy = vi
+      .spyOn(HTMLElement.prototype, 'offsetWidth', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return this.classList.contains('leaf-tabs__track') ? 200 : 80;
+      });
+    const heightSpy = vi
+      .spyOn(HTMLElement.prototype, 'offsetHeight', 'get')
+      .mockImplementation(() => 48);
+    const rectSpy = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: HTMLElement) {
+        if (this.classList.contains('leaf-tabs__track')) return new DOMRect(0, 0, 200, 47.6);
+        if (this.hasAttribute('data-leaf-indicator-item')) return new DOMRect(0, 0, 80, 47.6);
+        return new DOMRect(0, 0, 200, 47.6);
+      });
+    try {
+      const { container } = render(
+        <Tabs
+          items={[
+            { key: 'first', label: 'First' },
+            { key: 'second', label: 'Second' },
+          ]}
+        />,
+      );
+      const marker = container.querySelector<HTMLElement>('.leaf-tabs__indicator');
+      await waitFor(() => {
+        expect(marker?.dataset.visible).toBe('true');
+      });
+      expect(marker?.style.getPropertyValue('--leaf-indicator-height')).toBe('47.6px');
+    } finally {
+      widthSpy.mockRestore();
+      heightSpy.mockRestore();
+      rectSpy.mockRestore();
+    }
+  });
 });

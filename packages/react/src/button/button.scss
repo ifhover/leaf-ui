@@ -3,15 +3,11 @@
 
 @layer leaf-ui.primitives {
   .leaf-button {
-    @include mixins.danger-soft-feedback-family;
     --leaf-button-border-width: var(
       --leaf-component-button-border-width,
       var(--leaf-border-width, 1px)
     );
     --leaf-button-color: var(--leaf-color-primary);
-    --leaf-button-ink: var(--leaf-button-color);
-    --leaf-button-ink-hover: var(--leaf-color-primary-link-hover, var(--leaf-button-ink));
-    --leaf-button-ink-active: var(--leaf-color-primary-link-active, var(--leaf-button-active));
     --leaf-button-on-color: var(--leaf-color-on-primary);
     --leaf-focus-color: var(--leaf-color-text-muted);
     --leaf-button-active: var(--leaf-color-primary-active, var(--leaf-button-color));
@@ -21,10 +17,10 @@
     --leaf-button-hover-border: var(--leaf-button-base-border);
     --leaf-button-hover-color: var(--leaf-button-base-color);
     --leaf-button-active-shadow: var(--leaf-button-base-shadow);
-    --leaf-button-icon-size: 16px;
-    --leaf-button-gap: 8px;
-    --leaf-button-padding-x: 15px;
-    --leaf-button-icon-padding-x: 11px;
+    --leaf-button-icon-size: 20px;
+    --leaf-button-gap: 6px;
+    --leaf-button-padding-x: 11px;
+    --leaf-button-icon-padding-x: 7px;
     --leaf-button-padding-inline-start: var(--leaf-button-padding-x);
     --leaf-button-padding-inline-end: var(--leaf-button-padding-x);
     box-sizing: border-box;
@@ -70,21 +66,21 @@
       opacity: 0.45;
     }
     // 参考 shadcn：存在图标时仅缩窄图标所在一侧的内边距（支持显式 data-icon 与直接子级 svg）。
-    &:not(.leaf-button--link):is(
-        :has([data-icon='inline-start']),
-        :not([data-loading]):not([data-leading-text]):has(
-            > svg:not(.leaf-button__spinner):not([data-icon]):first-child
-          )
-      ) {
+    &:is(
+      :has([data-icon='inline-start']),
+      :not([data-loading]):not([data-leading-text]):has(
+          > svg:not(.leaf-button__spinner):not([data-icon]):first-child
+        )
+    ) {
       --leaf-button-padding-inline-start: var(--leaf-button-icon-padding-x);
     }
-    &:not(.leaf-button--link):is(
-        :not([data-loading]):has([data-icon='inline-end']),
-        :has(> :not(svg)[data-icon='inline-end'], > :not(svg) [data-icon='inline-end']),
-        :not([data-loading]):not([data-trailing-text]):has(
-            > svg:not(.leaf-button__spinner):not([data-icon]):last-child
-          )
-      ) {
+    &:is(
+      :not([data-loading]):has([data-icon='inline-end']),
+      :has(> :not(svg)[data-icon='inline-end'], > :not(svg) [data-icon='inline-end']),
+      :not([data-loading]):not([data-trailing-text]):has(
+          > svg:not(.leaf-button__spinner):not([data-icon]):last-child
+        )
+    ) {
       --leaf-button-padding-inline-end: var(--leaf-button-icon-padding-x);
     }
     &[data-loading] {
@@ -94,7 +90,7 @@
         display: none;
       }
     }
-    &:is(&--icon, &--icon-sm, &--icon-lg)[data-loading] > :not(.leaf-button__spinner) {
+    &:is(&--icon, &--icon-xs, &--icon-sm, &--icon-lg)[data-loading] > :not(.leaf-button__spinner) {
       display: none;
     }
     > svg {
@@ -116,26 +112,14 @@
     &--full-width {
       width: 100%;
     }
-
-    &--link {
-      transition: color var(--leaf-motion-color) cubic-bezier(0.645, 0.045, 0.355, 1);
-      align-self: center;
-      min-height: 0;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      &:is(.leaf-button--icon, .leaf-button--icon-sm, .leaf-button--icon-lg) {
-        width: auto;
-      }
-    }
   }
 
   // Public and composite actions share the same paint API.
   .leaf-button {
     &:is(&--solid),
     &:is(&--outline),
+    &:is(&--ghost),
     &:is(&--text),
-    &:is(&--link),
     &:is(&--danger) {
       --leaf-button-rest-border: transparent;
       --leaf-button-rest-shadow: none;
@@ -178,16 +162,22 @@
         var(--leaf-frame-border-color, var(--leaf-color-primary-link-active))
       );
     }
-    &:is(&--link) {
-      --leaf-button-rest-color: var(--leaf-button-ink);
-      --leaf-button-rest-background: transparent;
+    &:is(&--ghost) {
+      // 参考 BoardUI 浅主题底无边框按钮：浅主色底配主题文字，悬停与按下逐级加深，不跟随常规外框。
+      --leaf-button-frame-border: var(--leaf-button-rest-border);
+      --leaf-button-rest-color: var(--leaf-color-primary);
+      --leaf-button-rest-background: var(--leaf-color-primary-soft);
 
-      --leaf-button-hover-color: var(--leaf-component-button-color, var(--leaf-button-ink-hover));
-      --leaf-button-active-color: var(--leaf-component-button-color, var(--leaf-button-ink-active));
+      --leaf-button-hover-background: var(--leaf-color-primary-soft-hover);
+      --leaf-button-active-background: color-mix(
+        in srgb,
+        var(--leaf-color-primary) 16%,
+        var(--leaf-color-primary-soft-hover)
+      );
     }
     &:is(&--text) {
       @include mixins.text-action-family;
-      // 纯文字按钮保持无框结构，不跟随全局统一描边变量。
+      // 内部复合动作保持无框结构，不跟随全局统一描边变量。
       --leaf-button-frame-border: var(--leaf-button-rest-border);
       --leaf-button-rest-color: var(--leaf-text-action-color);
       --leaf-button-rest-background: transparent;
@@ -195,18 +185,19 @@
       --leaf-button-active-background: var(--leaf-text-action-active-background);
     }
     &:is(&--danger) {
-      // 参考 Ant Design filled danger：浅红底配危险红字，悬停与按下逐级加深浅红底。
-      --leaf-button-rest-color: var(--leaf-color-danger);
-      --leaf-button-rest-background: var(--leaf-danger-soft-background);
+      // 参考 BoardUI 纯色危险实底按钮：危险实底配白色前景，悬停提亮至 danger-hover，按下加深至 danger-active。
+      --leaf-button-on-color: var(--leaf-color-on-danger);
+      --leaf-button-rest-color: var(--leaf-button-on-color);
+      --leaf-button-rest-background: var(--leaf-color-danger);
+      --leaf-button-rest-shadow: var(--leaf-shadow-control);
 
-      --leaf-button-hover-background: color-mix(
-        in srgb,
-        var(--leaf-danger-soft-active-background) 50%,
-        var(--leaf-danger-soft-background)
+      --leaf-button-hover-background: var(
+        --leaf-component-button-background,
+        var(--leaf-color-danger-hover)
       );
-      --leaf-button-active-background: var(--leaf-danger-soft-active-background);
+      --leaf-button-active-background: var(--leaf-color-danger-active);
     }
-    &:is(&--solid, &--outline, &--text, &--link, &--danger) {
+    &:is(&--solid, &--outline, &--ghost, &--text, &--danger) {
       --leaf-button-base-color: var(--leaf-component-button-color, var(--leaf-button-rest-color));
       --leaf-button-base-background: var(
         --leaf-component-button-background,
@@ -271,7 +262,7 @@
     .leaf-button:is(
       .leaf-button--solid,
       .leaf-button--outline,
-      .leaf-button--link,
+      .leaf-button--ghost,
       .leaf-button--text,
       .leaf-button--danger
     ) {
@@ -284,109 +275,26 @@
         outline-color: Highlight;
       }
     }
-    .leaf-button-group--attached > .leaf-button--outline {
-      &:not(:last-child) {
-        border-inline-end-color: ButtonText;
-      }
-      &:not(:first-child) {
-        border-inline-start-color: ButtonText;
-      }
-    }
-    .leaf-button-group--attached > .leaf-button + .leaf-button {
-      &::before,
-      &.leaf-button--solid::before {
-        background: ButtonText;
-      }
-    }
-  }
-
-  .leaf-button-group {
-    display: inline-flex;
-    align-items: stretch;
-    gap: 8px;
-    border: 0;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
-  }
-  .leaf-button-group--attached {
-    gap: 0;
-    isolation: isolate;
-    > .leaf-button {
-      position: relative;
-      z-index: 1;
-      &:not(:first-child) {
-        border-start-start-radius: 0;
-        border-end-start-radius: 0;
-        margin-inline-start: calc(-1 * var(--leaf-button-border-width));
-      }
-      &:not(:last-child) {
-        border-start-end-radius: 0;
-        border-end-end-radius: 0;
-      }
-      &:hover:not(:disabled),
-      &:active:not(:disabled),
-      &:focus-visible {
-        z-index: 2;
-      }
-    }
-    > .leaf-button--outline {
-      --leaf-button-group-divider-color: var(
-        --leaf-component-button-border-color,
-        var(--leaf-frame-border-color, var(--leaf-color-border))
-      );
-      // 紧贴分组静止时共享边与外边框同色，悬停或按下时恢复各自边框响应。
-      &:not(:last-child):not(:hover):not(:active) {
-        border-inline-end-color: var(--leaf-button-group-divider-color);
-      }
-      &:not(:first-child):not(:hover):not(:active) {
-        border-inline-start-color: var(--leaf-button-group-divider-color);
-      }
-    }
-    > .leaf-button + .leaf-button {
-      &:not(.leaf-button--outline) {
-        margin-inline-start: 0;
-      }
-      &::before {
-        content: '';
-        position: absolute;
-        z-index: 2;
-        inset-block: calc(-1 * var(--leaf-button-border-width));
-        inset-inline-start: 0;
-        width: 1px;
-        background: var(
-          --leaf-component-button-border-color,
-          var(--leaf-frame-border-color, var(--leaf-color-border))
-        );
-        pointer-events: none;
-      }
-      &.leaf-button--solid::before {
-        background: color-mix(in srgb, var(--leaf-button-on-color) 32%, transparent);
-      }
-      &.leaf-button--danger::before {
-        background: var(
-          --leaf-component-button-border-color,
-          var(--leaf-frame-border-color, var(--leaf-color-danger-border))
-        );
-      }
-      &.leaf-button--link {
-        margin-inline-start: 8px;
-        &::before {
-          inset-block: 0;
-          inset-inline-start: -4px;
-        }
-      }
-    }
-    > .leaf-button--outline + .leaf-button::before,
-    > .leaf-button + .leaf-button.leaf-button--outline::before {
-      display: none;
-    }
   }
 
   .leaf-button {
     --leaf-current-control-height: var(--leaf-component-button-height, var(--leaf-control-height));
     --leaf-current-font-size: var(--leaf-component-button-font-size, var(--leaf-font-size));
     --leaf-current-radius: var(--leaf-radius);
+  }
+  .leaf-button--xs,
+  .leaf-button--icon-xs {
+    --leaf-current-control-height: var(
+      --leaf-component-button-height-xs,
+      max(24px, calc(var(--leaf-control-height) - 12px))
+    );
+    --leaf-current-font-size: max(1px, calc(var(--leaf-font-size) - 2px));
+    --leaf-current-radius: var(--leaf-radius-sm);
+    line-height: max(1px, calc(var(--leaf-line-height) - 4px));
+    --leaf-button-icon-size: 14px;
+    --leaf-button-gap: 4px;
+    --leaf-button-padding-x: 9px;
+    --leaf-button-icon-padding-x: 7px;
   }
   .leaf-button--sm,
   .leaf-button--icon-sm {
@@ -396,11 +304,12 @@
     );
     --leaf-current-font-size: var(--leaf-font-size-sm);
     --leaf-current-radius: var(--leaf-control-radius-sm);
-    --leaf-button-icon-size: 14px;
-    --leaf-button-gap: 6px;
-    --leaf-button-padding-x: 11px;
+    --leaf-button-icon-size: 18px;
+    --leaf-button-gap: 4px;
+    --leaf-button-padding-x: 9px;
     --leaf-button-icon-padding-x: 7px;
   }
+  // 仅用于内部复合组件 ButtonControl（如 InputSearch、Pagination、Tabs、FloatButton）。
   .leaf-button--lg,
   .leaf-button--icon-lg {
     --leaf-current-control-height: var(
@@ -409,12 +318,13 @@
     );
     --leaf-current-font-size: var(--leaf-font-size-lg);
     --leaf-current-radius: var(--leaf-control-radius-lg);
-    --leaf-button-icon-size: 18px;
-    --leaf-button-gap: 8px;
-    --leaf-button-padding-x: 19px;
-    --leaf-button-icon-padding-x: 15px;
+    --leaf-button-icon-size: 20px;
+    --leaf-button-gap: 6px;
+    --leaf-button-padding-x: 13px;
+    --leaf-button-icon-padding-x: 9px;
   }
   .leaf-button--icon,
+  .leaf-button--icon-xs,
   .leaf-button--icon-sm,
   .leaf-button--icon-lg {
     width: var(--leaf-button-height, var(--leaf-current-control-height));
