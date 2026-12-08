@@ -1,8 +1,8 @@
-import { DateRangePicker, Space, Text } from '@ifhover/leaf-ui';
+import { DateRangePicker, Flex } from '@ifhover/leaf-ui';
 export function Capabilities({ english = false }) {
   return (
-    <Space direction="vertical" align="stretch">
-      <Text>{english ? 'Business hours for both endpoints' : '开始与结束均限制在营业时间'}</Text>
+    <Flex direction="column" align="stretch" gap="md">
+      <span>{english ? 'Business hours for both endpoints' : '开始与结束均限制在营业时间'}</span>
       <DateRangePicker
         picker="time"
         defaultValue={['09:00', '17:30']}
@@ -11,6 +11,6 @@ export function Capabilities({ english = false }) {
         use12Hours
         minuteStep={15}
       />
-    </Space>
+    </Flex>
   );
 }

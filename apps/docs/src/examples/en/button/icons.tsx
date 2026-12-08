@@ -1,4 +1,4 @@
-import { Button, Flex, Grid, Text } from '@ifhover/leaf-ui';
+import { Button, Flex } from '@ifhover/leaf-ui';
 import { ArrowRight, Plus, Trash2 } from 'lucide-react';
 import { Fragment } from 'react';
 
@@ -10,10 +10,17 @@ const options = [
 
 export function ButtonIcons() {
   return (
-    <Grid gap={16} align="center" style={{ gridTemplateColumns: 'max-content minmax(0, 1fr)' }}>
+    <div
+      style={{
+        display: 'grid',
+        gap: 16,
+        alignItems: 'center',
+        gridTemplateColumns: 'max-content minmax(0, 1fr)',
+      }}
+    >
       {options.map(({ value, iconSize, label }) => (
         <Fragment key={value}>
-          <Text tone="muted">{label}</Text>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{label}</span>
           <Flex align="center" gap={8} wrap>
             <Button size={value}>
               <Plus />
@@ -32,6 +39,6 @@ export function ButtonIcons() {
           </Flex>
         </Fragment>
       ))}
-    </Grid>
+    </div>
   );
 }

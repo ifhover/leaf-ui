@@ -1,4 +1,4 @@
-import { Button, Flex, Popconfirm, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, Popconfirm } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function PopconfirmBasic() {
@@ -14,7 +14,7 @@ export function PopconfirmBasic() {
           移除项目
         </Button>
       </Popconfirm>
-      {removed && <Text role="status">项目已移除。</Text>}
+      {removed && <span role="status">项目已移除。</span>}
     </Flex>
   );
 }

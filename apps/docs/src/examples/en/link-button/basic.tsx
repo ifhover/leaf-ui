@@ -1,4 +1,4 @@
-import { Flex, LinkButton, Text } from '@ifhover/leaf-ui';
+import { Flex, LinkButton } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function LinkButtonBasic() {
@@ -13,9 +13,9 @@ export function LinkButtonBasic() {
         </LinkButton>
       </Flex>
       {count > 0 && (
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           Triggered {count} times
-        </Text>
+        </span>
       )}
     </Flex>
   );

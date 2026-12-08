@@ -1,11 +1,11 @@
-import { Space, TagGroup, Text } from '@ifhover/leaf-ui';
+import { Flex, TagGroup } from '@ifhover/leaf-ui';
 
 import { useState } from 'react';
 
 export function TagSelection() {
   const [value, setValue] = useState<string[]>(['design']);
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <TagGroup
         options={[
           { value: 'design', label: 'Design' },
@@ -14,9 +14,9 @@ export function TagSelection() {
         value={value}
         onChange={setValue}
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Selected: {value.join(', ') || 'None'}
-      </Text>
-    </Space>
+      </span>
+    </Flex>
   );
 }

@@ -1,4 +1,4 @@
-import { Space, Tabs, Text } from '@ifhover/leaf-ui';
+import { Flex, Tabs } from '@ifhover/leaf-ui';
 
 const items = [
   { key: 'overview', label: 'Overview', children: 'Overview content' },
@@ -6,19 +6,19 @@ const items = [
 ];
 export function TabsAppearances() {
   return (
-    <Space direction="vertical" align="stretch" size="lg">
-      <Space direction="vertical" align="stretch" size="sm">
-        <Text tone="muted">Line</Text>
+    <Flex direction="column" align="stretch" gap="lg">
+      <Flex direction="column" align="stretch" gap="sm">
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Line</span>
         <Tabs aria-label="Line" type="line" items={items} />
-      </Space>
-      <Space direction="vertical" align="stretch" size="sm">
-        <Text tone="muted">Card</Text>
+      </Flex>
+      <Flex direction="column" align="stretch" gap="sm">
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Card</span>
         <Tabs aria-label="Card" type="card" items={items} />
-      </Space>
-      <Space direction="vertical" align="stretch" size="sm">
-        <Text tone="muted">Segmented</Text>
+      </Flex>
+      <Flex direction="column" align="stretch" gap="sm">
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Segmented</span>
         <Tabs aria-label="Segmented" type="segmented" items={items} />
-      </Space>
-    </Space>
+      </Flex>
+    </Flex>
   );
 }

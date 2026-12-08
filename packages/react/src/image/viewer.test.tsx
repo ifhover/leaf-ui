@@ -509,7 +509,7 @@ describe('self-contained image preview', () => {
     expect(await canvas()).not.toBe(image);
     expect(screen.getAllByRole('dialog')).toHaveLength(1);
     unmount();
-    expect(document.body.style.overflow).not.toBe('hidden');
+    expect(document.documentElement.style.overflow).not.toBe('hidden');
     expect(frames.size).toBe(0);
     expect(closed).not.toHaveBeenCalled();
   });
@@ -577,7 +577,7 @@ describe('self-contained image preview', () => {
       </Region>,
     );
     await waitFor(() => expect(opener).toHaveFocus());
-    expect(document.body.style.overflow).not.toBe('hidden');
+    expect(document.documentElement.style.overflow).not.toBe('hidden');
     expect(closed).not.toHaveBeenCalled();
   });
   it('stacks the preview viewer above an already-open modal without token overrides', async () => {

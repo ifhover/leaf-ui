@@ -1,4 +1,4 @@
-import { CardTitle, Flex, Input, Table, Text, Typography } from '@ifhover/leaf-ui';
+import { CardTitle, Flex, Input, Table } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const members = [
@@ -13,33 +13,31 @@ export function DataRegion() {
     member.name.toLowerCase().includes(search.trim().toLowerCase()),
   );
   return (
-    <Typography>
-      <Flex direction="column" gap="md">
-        <CardTitle level={2} size="lg" description="查看成员姓名与所属团队。">
-          团队成员
-        </CardTitle>
-        <Flex align="center" gap="sm" wrap>
-          <Input
-            aria-label="搜索成员"
-            placeholder="搜索成员"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-          />
-          <Text tone="muted" role="status">
-            {visible.length} 位成员
-          </Text>
-        </Flex>
-        <Table
-          aria-label="团队成员"
-          data={visible}
-          rowKey="id"
-          columns={[
-            { dataIndex: 'name', title: '成员' },
-            { dataIndex: 'team', title: '团队' },
-          ]}
-          pagination={false}
+    <Flex direction="column" gap="md">
+      <CardTitle level={2} size="lg" description="查看成员姓名与所属团队。">
+        团队成员
+      </CardTitle>
+      <Flex align="center" gap="sm" wrap>
+        <Input
+          aria-label="搜索成员"
+          placeholder="搜索成员"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
         />
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
+          {visible.length} 位成员
+        </span>
       </Flex>
-    </Typography>
+      <Table
+        aria-label="团队成员"
+        data={visible}
+        rowKey="id"
+        columns={[
+          { dataIndex: 'name', title: '成员' },
+          { dataIndex: 'team', title: '团队' },
+        ]}
+        pagination={false}
+      />
+    </Flex>
   );
 }

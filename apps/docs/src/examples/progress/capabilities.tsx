@@ -1,9 +1,9 @@
-import { Flex, Progress, Space, Text } from '@ifhover/leaf-ui';
+import { Flex, Progress } from '@ifhover/leaf-ui';
 export function Capabilities({ english = false }) {
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <Flex direction="column" gap="sm" align="center">
-        <Text>{english ? 'Segmented tasks' : '分段任务'}</Text>
+        <span>{english ? 'Segmented tasks' : '分段任务'}</span>
         <Progress
           percent={75}
           segments={[
@@ -13,13 +13,13 @@ export function Capabilities({ english = false }) {
         />
       </Flex>
       <Flex direction="column" gap="sm" align="center">
-        <Text>{english ? 'Discrete steps' : '分步进度'}</Text>
+        <span>{english ? 'Discrete steps' : '分步进度'}</span>
         <Progress percent={60} steps={10} />
       </Flex>
       <Flex direction="column" gap="sm" align="center">
-        <Text>{english ? 'Dashboard' : '仪表盘'}</Text>
+        <span>{english ? 'Dashboard' : '仪表盘'}</span>
         <Progress type="circle" dashboard percent={65} successPercent={30} />
       </Flex>
-    </Space>
+    </Flex>
   );
 }

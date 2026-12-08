@@ -1,5 +1,5 @@
 import type { MenuItem } from '@ifhover/leaf-ui';
-import { Menu, Space, Text } from '@ifhover/leaf-ui';
+import { Flex, Menu } from '@ifhover/leaf-ui';
 import { BookOpen, House } from 'lucide-react';
 import {
   type AnchorHTMLAttributes,
@@ -28,7 +28,7 @@ export function MenuRouting({ english = false }: { english?: boolean }) {
     },
   ];
   return (
-    <Space direction="vertical" align="center">
+    <Flex direction="column" align="center" gap="md">
       <Menu
         aria-label={english ? 'Application navigation' : '应用导航'}
         items={items}
@@ -46,11 +46,11 @@ export function MenuRouting({ english = false }: { english?: boolean }) {
           });
         }}
       />
-      <Text tone="muted">
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>
         {english
           ? `Current page: ${selected}. The example updates local state; replace the anchor with your router Link and retain its props.`
           : `当前页面：${selected}。示例切换本地状态；接入路由时使用自己的 Link，并保留传入属性。`}
-      </Text>
-    </Space>
+      </span>
+    </Flex>
   );
 }

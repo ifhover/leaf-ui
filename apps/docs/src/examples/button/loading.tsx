@@ -1,4 +1,4 @@
-import { Button, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, Flex } from '@ifhover/leaf-ui';
 import { useEffect, useRef, useState } from 'react';
 
 export function ButtonLoading() {
@@ -16,12 +16,17 @@ export function ButtonLoading() {
 
   return (
     <Flex direction="column" gap="md" align="start">
-      <Button loading={status === 'loading'} onClick={save}>
-        {status === 'saved' ? '再次保存' : '保存更改'}
-      </Button>
-      <Text tone="muted" role="status">
+      <Flex gap="sm" wrap align="center">
+        <Button loading={status === 'loading'} onClick={save}>
+          {status === 'saved' ? '再次保存' : '保存更改'}
+        </Button>
+        <Button loading={status === 'loading'} loadingMode="inline" onClick={save}>
+          {status === 'saved' ? '再次保存' : '保存更改'}
+        </Button>
+      </Flex>
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         {status === 'saved' ? '更改已保存' : '尚未保存'}
-      </Text>
+      </span>
     </Flex>
   );
 }

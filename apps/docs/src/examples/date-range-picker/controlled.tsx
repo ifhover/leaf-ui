@@ -1,4 +1,4 @@
-import { Button, type DateRange, DateRangePicker, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, type DateRange, DateRangePicker, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const initialRange: DateRange = [new Date(2026, 9, 5), new Date(2026, 9, 9)];
@@ -28,12 +28,12 @@ export function DateRangePickerControlled() {
           setDraft(`${position}: ${next.map(formatDate).join(' ~ ')}`);
         }}
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         已提交：{committed}
-      </Text>
-      <Text tone="muted" role="status">
+      </span>
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         最近面板操作：{draft}
-      </Text>
+      </span>
       <Button
         onClick={() => {
           setValue(initialRange);

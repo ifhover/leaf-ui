@@ -72,7 +72,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 ### 禁用与加载
 
-`disabled` 禁用按钮；`loading` 显示加载指示器并阻止重复点击。
+`disabled` 禁用按钮；`loading` 默认居中叠加加载指示器并保持按钮原有宽度不变，传入 `loadingMode="inline"` 可改为行内前置加载图标并平滑过渡宽度变化。两者均会阻止重复点击。
 
 <ComponentExample exampleId="states" preview={<ButtonStates />} fileName="states.tsx" width="fit-content">
 
@@ -110,7 +110,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 <a id="进阶用法"></a>
 
-通过应用状态控制 `loading`。示例使用定时器模拟请求，实际使用时替换为业务异步操作。
+通过应用状态控制 `loading`。默认保持原宽度居中展示加载动画，设置 `loadingMode="inline"` 时会在文字前展示加载图标并平滑过渡宽度变化。示例使用定时器模拟请求，实际使用时替换为业务异步操作。
 
 <ComponentExample exampleId="loading" preview={<ButtonLoading />} fileName="loading.tsx" width="fit-content">
 
@@ -134,6 +134,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 | `size` | `'xs' \| 'sm' \| 'md' \| 'icon-xs' \| 'icon-sm' \| 'icon'` | `'md'` | 按钮尺寸或纯图标正方形尺寸 |
 | `danger` | `boolean` | `false` | 已废弃，改用 `variant="danger"`；传入时统一回退为危险按钮外观 |
 | `loading` | `boolean` | `false` | 显示加载指示器并禁用交互 |
+| `loadingMode` | `'overlay' \| 'inline'` | `'overlay'` | 加载态布局：overlay（默认）居中覆盖展示并保持原宽度不变；inline 在行内显示加载图标并允许宽度平滑变化。 |
 | `disabled` | `boolean` | `false` | 禁用交互。 |
 | `fullWidth` | `boolean` | `false` | 填满父容器宽度 |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | 原生按钮类型 |

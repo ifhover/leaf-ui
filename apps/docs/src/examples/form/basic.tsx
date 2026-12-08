@@ -1,4 +1,4 @@
-import { Button, Flex, Form, FormField, Input, Select, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, Form, FormField, Input, Select } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function FormBasic() {
@@ -39,9 +39,9 @@ export function FormBasic() {
       </FormField>
       {result && (
         <FormField>
-          <Text role="status" tone="muted">
+          <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
             已提交：{result}
-          </Text>
+          </span>
         </FormField>
       )}
     </Form>

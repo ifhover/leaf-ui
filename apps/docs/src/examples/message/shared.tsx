@@ -1,4 +1,4 @@
-import { Button, Space, useMessage } from '@ifhover/leaf-ui';
+import { Button, Flex, useMessage } from '@ifhover/leaf-ui';
 import { useId } from 'react';
 
 function StartAction({ messageKey }: { messageKey: string }) {
@@ -22,9 +22,9 @@ function ResultAction({ messageKey }: { messageKey: string }) {
 export function MessageShared() {
   const messageKey = useId();
   return (
-    <Space wrap>
+    <Flex wrap align="center" gap="md">
       <StartAction messageKey={messageKey} />
       <ResultAction messageKey={messageKey} />
-    </Space>
+    </Flex>
   );
 }

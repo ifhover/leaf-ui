@@ -1,4 +1,4 @@
-import { ButtonGroup, ButtonGroupItem, Flex, Text } from '@ifhover/leaf-ui';
+import { ButtonGroup, ButtonGroupItem, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function ButtonGroupBasic() {
@@ -12,9 +12,9 @@ export function ButtonGroupBasic() {
         <ButtonGroupItem onClick={() => setAction('下一步')}>下一步</ButtonGroupItem>
       </ButtonGroup>
       {action && (
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           已触发：{action}
-        </Text>
+        </span>
       )}
     </Flex>
   );

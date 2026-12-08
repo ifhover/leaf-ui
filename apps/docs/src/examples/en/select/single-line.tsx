@@ -1,4 +1,4 @@
-import { Flex, Select, Text } from '@ifhover/leaf-ui';
+import { Flex, Select } from '@ifhover/leaf-ui';
 
 const options = [
   { value: 'design', label: 'Product design team with a longer name' },
@@ -12,20 +12,20 @@ export function SingleLine() {
   return (
     <Flex direction="column" gap="md">
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Default wrapping</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Default single line</span>
         <Select
-          aria-label="Wrapping team tags"
+          aria-label="Single-line team tags"
           multiple
           options={options}
           defaultValue={selected}
         />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Single line</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Allow wrapping</span>
         <Select
-          aria-label="Single-line team tags"
+          aria-label="Wrapping team tags"
           multiple
-          tagWrap={false}
+          tagWrap
           options={options}
           defaultValue={selected}
         />

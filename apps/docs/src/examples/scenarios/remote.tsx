@@ -1,4 +1,4 @@
-import { Flex, Select, type SelectOption, Text } from '@ifhover/leaf-ui';
+import { Flex, Select, type SelectOption } from '@ifhover/leaf-ui';
 import { useEffect, useRef, useState } from 'react';
 
 const teams = [
@@ -42,11 +42,11 @@ export function RemoteSelection({ english = false }: { english?: boolean }) {
         onChange={setValue}
         allowClear
       />
-      <Text tone="muted">
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>
         {english
           ? 'Selected labels remain visible when search results are replaced. Superseded requests cannot overwrite a later result.'
           : '搜索结果替换后仍保留选中项名称，过期请求不会覆盖较新的结果。'}
-      </Text>
+      </span>
     </Flex>
   );
 }

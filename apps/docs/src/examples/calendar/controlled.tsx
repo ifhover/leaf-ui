@@ -1,4 +1,4 @@
-import { Button, Calendar, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, Calendar, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 function formatDate(date: Date) {
@@ -24,9 +24,9 @@ export function CalendarControlled() {
           </Button>
         }
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         已选日期：{formatDate(value)}
-      </Text>
+      </span>
     </Flex>
   );
 }

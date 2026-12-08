@@ -1,17 +1,24 @@
-import { Avatar, Flex, Grid, Text } from '@ifhover/leaf-ui';
+import { Avatar, Flex } from '@ifhover/leaf-ui';
 export function AvatarFallback() {
   return (
-    <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
-      <Text tone="muted">Text fallback</Text>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+        gap: 16,
+        alignItems: 'center',
+      }}
+    >
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>Text fallback</span>
       <Flex align="center" wrap>
         <Avatar src="data:image/png;base64,broken" alt="Alex">
           AL
         </Avatar>
       </Flex>
-      <Text tone="muted">Default icon</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>Default icon</span>
       <Flex align="center" wrap>
         <Avatar alt="Guest" />
       </Flex>
-    </Grid>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Button, Flex, Splitter, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, Splitter } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function SplitterControlled() {
@@ -11,11 +11,13 @@ export function SplitterControlled() {
         sizes={sizes}
         onResize={setSizes}
         panels={[
-          { key: 'left', children: <Text>左侧面板</Text> },
-          { key: 'right', children: <Text>右侧面板</Text> },
+          { key: 'left', children: <span>左侧面板</span> },
+          { key: 'right', children: <span>右侧面板</span> },
         ]}
       />
-      <Text tone="muted">当前比例：{sizes.map((size) => `${Math.round(size)}%`).join(' / ')}</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>
+        当前比例：{sizes.map((size) => `${Math.round(size)}%`).join(' / ')}
+      </span>
       <Flex>
         <Button onClick={() => setSizes([35, 65])}>重置比例</Button>
       </Flex>

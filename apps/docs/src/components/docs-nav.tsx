@@ -128,7 +128,6 @@ export function SourceLink() {
 /** 桌面文档阅读栏内的清爽单行顶部栏，仅在左右分栏模式下展示。 */
 export function DocTopBar() {
   const { t } = useDocsLocale();
-  const { setFocused } = useDocsSearch();
 
   return (
     <div className="leaf-doc-topbar">
@@ -136,9 +135,6 @@ export function DocTopBar() {
         <NavigationLinks />
       </nav>
       <div className="leaf-doc-topbar__tools">
-        <div className="leaf-doc-topbar__search">
-          <SearchButton setFocused={setFocused} />
-        </div>
         <ThemeColorSwitcher />
         <LanguageSwitcher />
         <SwitchAppearance />

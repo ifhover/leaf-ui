@@ -1,4 +1,4 @@
-import { Flex, Text, TreeSelect, type TreeSelectOption } from '@ifhover/leaf-ui';
+import { Flex, TreeSelect, type TreeSelectOption } from '@ifhover/leaf-ui';
 
 const treeOptions: readonly TreeSelectOption[] = [
   {
@@ -26,11 +26,11 @@ export function TreeSelectStates() {
   return (
     <Flex direction="column" gap="md">
       <Flex direction="column" gap="sm">
-        <Text tone="muted">禁用</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>禁用</span>
         <TreeSelect aria-label="禁用的团队选择" options={treeOptions} disabled defaultValue="web" />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">错误</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>错误</span>
         <TreeSelect
           aria-label="有错误的团队选择"
           options={treeOptions}

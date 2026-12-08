@@ -1,4 +1,4 @@
-import { Card, Flex, Text, VirtualList } from '@ifhover/leaf-ui';
+import { Card, Flex, VirtualList } from '@ifhover/leaf-ui';
 
 const items = Array.from({ length: 1000 }, (_, index) => ({
   id: index + 1,
@@ -18,8 +18,8 @@ export function VirtualListDynamic() {
       renderItem={(item) => (
         <Card size="sm">
           <Flex direction="column" gap="sm">
-            <Text>{item.name}</Text>
-            <Text tone="muted">{item.description}</Text>
+            <span>{item.name}</span>
+            <span style={{ color: 'var(--leaf-color-text-muted)' }}>{item.description}</span>
           </Flex>
         </Card>
       )}

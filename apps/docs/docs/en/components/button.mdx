@@ -72,7 +72,7 @@ Set `variant="danger"` for destructive actions such as deleting or clearing. It 
 
 ### Disabled and loading
 
-`disabled` disables the button. `loading` shows a spinner and prevents repeated clicks.
+`disabled` disables the button. `loading` centers a spinner over the label by default to preserve width, or set `loadingMode="inline"` to place the spinner before the label with a smooth width transition; both prevent repeated clicks.
 
 <ComponentExample exampleId="states" preview={<ButtonStates />} fileName="states.tsx" width="fit-content">
 
@@ -110,7 +110,7 @@ Set `fullWidth` to fill the parent container.
 
 <a id="advanced-usage"></a>
 
-Control `loading` with application state. The timer simulates a request; replace it with your async operation.
+Control `loading` with application state. By default the spinner overlays the center to keep button width steady; setting `loadingMode="inline"` shows the spinner inline and smoothly transitions width changes. The timer simulates a request; replace it with your async operation.
 
 <ComponentExample exampleId="loading" preview={<ButtonLoading />} fileName="loading.tsx" width="fit-content">
 
@@ -134,6 +134,7 @@ Supports native `button` attributes such as `onClick`, `name`, `form`, `aria-*` 
 | `size` | `'xs' \| 'sm' \| 'md' \| 'icon-xs' \| 'icon-sm' \| 'icon'` | `'md'` | Button size or square icon-only size |
 | `danger` | `boolean` | `false` | Deprecated; use `variant="danger"`. Falls back to the danger variant when set |
 | `loading` | `boolean` | `false` | Show loading and disable interaction |
+| `loadingMode` | `'overlay' \| 'inline'` | `'overlay'` | Loading layout: overlay (default) centers the spinner while preserving button width; inline places the spinner before the label and transitions width smoothly. |
 | `disabled` | `boolean` | `false` | Disable interaction. |
 | `fullWidth` | `boolean` | `false` | Fill the parent width |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type |

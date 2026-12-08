@@ -1,4 +1,4 @@
-import { Space, Text, Tree, type TreeNode } from '@ifhover/leaf-ui';
+import { Flex, Tree, type TreeNode } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const treeData: TreeNode[] = [
@@ -24,7 +24,7 @@ const treeData: TreeNode[] = [
 export function TreeStrict() {
   const [checked, setChecked] = useState<string[]>(['components']);
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <Tree
         aria-label="Design resources"
         data={treeData}
@@ -35,9 +35,9 @@ export function TreeStrict() {
         checkedKeys={checked}
         onCheck={setChecked}
       />
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Checked keys: {checked.join(', ') || 'None'}
-      </Text>
-    </Space>
+      </span>
+    </Flex>
   );
 }

@@ -1,9 +1,9 @@
-import { Flex, Input, InputGroup, InputSearch, Select, Space, Text } from '@ifhover/leaf-ui';
+import { Flex, Input, InputGroup, InputSearch, Select } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 export function ExtensionDemo() {
   const [query, setQuery] = useState('');
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <label htmlFor="input-extension-1">
         搜索
         <InputSearch
@@ -15,7 +15,7 @@ export function ExtensionDemo() {
       </label>
       <p role="status">搜索内容：{query || '未搜索'}</p>
       <Flex direction="column" gap="sm" align="center">
-        <Text>输入组合</Text>
+        <span>输入组合</span>
         <InputGroup aria-label="网址">
           <Select
             style={{ width: 110 }}
@@ -25,6 +25,6 @@ export function ExtensionDemo() {
           <Input aria-label="域名" placeholder="example.com" />
         </InputGroup>
       </Flex>
-    </Space>
+    </Flex>
   );
 }

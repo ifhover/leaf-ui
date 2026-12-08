@@ -302,11 +302,6 @@ test('field popup text follows scoped control typography while keeping explicit 
       file,
     );
   }
-  const mentions = await compiledStyles('mentions/mentions.scss');
-  assert.equal(
-    mentions('.leaf-floating.leaf-mentions__panel')['font-size'],
-    'var(--leaf-component-mentions-font-size,var(--leaf-component-textarea-font-size,var(--leaf-current-font-size,var(--leaf-font-size))))',
-  );
   const treeSelect = await compiledStyles('treeselect/treeselect.scss');
   assert.equal(
     treeSelect('.leaf-tree-select__panel .leaf-tree')['font-size'],
@@ -483,7 +478,6 @@ test('choice rows retain neutral hover while accent-selected popups keep primary
     ['timepicker/timepicker.scss', '.leaf-time-picker__column .leaf-floating__option', true],
     ['tree/tree.scss', '.leaf-tree__row', false],
     ['autocomplete/autocomplete.scss', '.leaf-autocomplete__panel .leaf-floating__option', false],
-    ['mentions/mentions.scss', '.leaf-mentions__panel .leaf-floating__option', false],
     [
       'dropdown/dropdown.scss',
       '.leaf-dropdown:not(.leaf-menu__popup) .leaf-floating__option',

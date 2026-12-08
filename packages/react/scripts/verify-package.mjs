@@ -153,16 +153,8 @@ assert.match(localeCheck, /Translation valid/);
 assertPublicExports(esm, 'Root ESM');
 assertPublicExports(cjs, 'Root CommonJS');
 const components = [
-  ['Typography', {}, 'Text', /leaf-typography/],
-  ['Text', {}, 'Text', /leaf-text/],
-  ['Title', { level: 2 }, 'Heading', /<h2/],
-  ['Paragraph', {}, 'Paragraph', /<p/],
   ['LinkButton', { href: '/guide' }, 'Guide', /<a/],
   ['LinkButton', {}, 'Action', /<button/],
-  ['Statistic', { title: 'Total', value: 1234 }, null, /1,234/],
-  ['Countdown', { value: Date.now() + 3600000 }, null, /leaf-statistic/],
-  ['Anchor', { items: [{ key: 'intro', title: 'Intro', href: '#intro' }] }, null, /<nav/],
-  ['Affix', {}, 'Fixed', /leaf-affix/],
   [
     'Splitter',
     {
@@ -174,10 +166,6 @@ const components = [
     null,
     /role="separator"/,
   ],
-  ['Carousel', {}, ['A', 'B'], /aria-roledescription="轮播"/],
-  ['FloatButton', { label: 'Help' }, null, /<button/],
-  ['FloatButtonGroup', {}, 'Actions', /role="group"/],
-  ['Mentions', { options: [{ value: 'alice' }] }, null, /<textarea/],
   ['Avatar', { alt: 'Leaf' }, 'LF', /leaf-avatar/],
   ['Card', { title: 'Project' }, 'Details', /leaf-card/],
   ['CardTitle', { level: 2, size: 'lg' }, 'Section title', /<h2 class="leaf-card-title/],
@@ -197,7 +185,6 @@ const components = [
     /aria-expanded/,
   ],
   ['Divider', {}, null, /role="separator"/],
-  ['Empty', {}, null, /leaf-empty/],
   ['Result', { status: 'success' }, null, /leaf-result/],
   ['ColorPicker', { defaultValue: '#1e964f' }, null, /leaf-color-picker/],
   ['Tree', { data: [{ key: 'leaf', title: 'Leaf' }] }, null, /role="tree"/],
@@ -287,23 +274,12 @@ const components = [
   ['Modal', { open: false, title: 'Details' }, null, /<span/, false],
   ['Message', { open: false, content: 'Saved' }, null, /<span/, false],
   ['MessageProvider', {}, 'Content', /Content/, false],
-  ['Layout', {}, 'Content', /leaf-layout/],
-  ['LayoutSider', { collapsible: true }, 'Navigation', /leaf-layout__sider/],
-  ['Grid', { columns: 3 }, 'Grid content', /leaf-grid/],
-  ['Row', {}, 'Row content', /leaf-row/],
-  ['Col', { md: 12 }, 'Column', /leaf-col/],
-  ['Space', {}, 'Actions', /leaf-space/],
   ['Flex', { gap: 'sm', wrap: true }, 'Actions', /leaf-flex/],
-  ['ScrollArea', { height: 100 }, 'Content', /leaf-scroll-area/],
   ['Scrollbar', { height: 100 }, 'Content', /leaf-scrollbar/],
-  ['Masonry', {}, 'Cards', /leaf-masonry/],
   ['Menu', { items: [{ key: 'home', label: 'Home' }] }, null, /role="menu"/],
   ['MenuGroup', { title: 'Workspace' }, 'Custom content', /role="group"/],
-  ['BackTop', {}, null, /leaf-back-top/],
   ['Descriptions', { items: [{ key: 'name', label: 'Name', children: 'Leaf' }] }, null, /<dl/],
   ['ImagePreviewProvider', {}, 'Images', /Images/, false],
-  ['QRCode', { value: 'https://example.com' }, null, /<svg/],
-  ['Timeline', { items: [{ key: 'first', children: 'Created' }] }, null, /<ol/],
   [
     'VirtualList',
     { items: ['A', 'B'], itemKey: (item) => item, renderItem: (item) => item },
@@ -318,7 +294,6 @@ const components = [
     null,
     /role="combobox"/,
   ],
-  ['InputMask', { mask: '000-000', defaultValue: '123' }, null, /leaf-input/],
   ['Notification', { title: 'Saved', open: true }, null, /<span/, false],
   ['NotificationProvider', {}, 'Notifications', /Notifications/, false],
   [
@@ -328,15 +303,8 @@ const components = [
     /aria-haspopup="dialog"/,
     false,
   ],
-  ['ErrorBoundary', {}, 'Stable', /Stable/, false],
   ['LoadingBar', { active: true }, null, /<span/, false],
   ['LoadingBarProvider', {}, 'Progress', /Progress/, false],
-  [
-    'InfiniteScroll',
-    { dataLength: 0, hasMore: true, onLoadMore: async () => {} },
-    'Items',
-    /leaf-infinite-scroll/,
-  ],
   ['FileList', { items: [{ url: '/report.pdf' }] }, null, /leaf-file-list/],
   ['Upload', {}, null, /leaf-upload/],
   ['ButtonGroup', {}, createElement('button', { type: 'button' }, 'Save'), /role="group"/],
@@ -396,9 +364,6 @@ for (const [format, api] of [
     'moveTreeNode',
   ])
     assert.equal(typeof api[name], 'function', `${format} must export ${name}`);
-  assert.equal(typeof api.Tour, 'function');
-  assert.equal(api.ResizablePanels, api.Splitter);
-  assert.equal(api.FAB, api.FloatButton);
   assert.equal(typeof api.ConfirmProvider, 'function', `${format} must export ConfirmProvider`);
   assert.equal(api.Confirm, undefined, `${format} exposes confirmation only through its API`);
   assert.equal(api.Sortable, undefined, `${format} must not export the removed Sortable component`);
@@ -410,6 +375,39 @@ for (const [format, api] of [
     'TimePicker',
     'DateTimePicker',
     'TimeRangePicker',
+    'Affix',
+    'Anchor',
+    'BackTop',
+    'Carousel',
+    'Col',
+    'Countdown',
+    'Empty',
+    'ErrorBoundary',
+    'FAB',
+    'FloatButton',
+    'FloatButtonGroup',
+    'Grid',
+    'InfiniteScroll',
+    'InputMask',
+    'Layout',
+    'LayoutContent',
+    'LayoutFooter',
+    'LayoutHeader',
+    'LayoutSider',
+    'Masonry',
+    'Mentions',
+    'Paragraph',
+    'QRCode',
+    'ResizablePanels',
+    'Row',
+    'ScrollArea',
+    'Space',
+    'Statistic',
+    'Text',
+    'Timeline',
+    'Title',
+    'Tour',
+    'Typography',
   ])
     assert.equal(api[name], undefined, `${format} must not export the removed ${name} component`);
   function ManagedFeedback() {
@@ -656,13 +654,64 @@ const css = await readFile(new URL(manifest.exports['./styles/all.css'], package
 assert.match(css, /@layer\s+leaf-ui\b/);
 assert.match(css, /--leaf-control-height:\s*36px/);
 assert.match(css, /--leaf-color-danger/);
-assert.doesNotMatch(css, /\.leaf-org-chart|\.leaf-list[\s.{:_-]|\.leaf-segmented/);
-for (const name of ['List', 'ListItem', 'OrgChart', 'Segmented']) {
+assert.doesNotMatch(
+  css,
+  /\.leaf-org-chart|\.leaf-list[\s.{:_-]|\.leaf-segmented|\.leaf-empty\b|\.leaf-tour\b|\.leaf-carousel\b|\.leaf-masonry\b|\.leaf-float-button\b|\.leaf-back-top\b|\.leaf-timeline\b|\.leaf-layout\b|\.leaf-grid\b|\.leaf-typography\b/,
+);
+for (const name of [
+  'List',
+  'ListItem',
+  'OrgChart',
+  'Segmented',
+  'Empty',
+  'Space',
+  'ScrollArea',
+  'QRCode',
+  'InputMask',
+  'Carousel',
+  'Masonry',
+  'FloatButton',
+  'BackTop',
+  'Tour',
+  'Mentions',
+  'Anchor',
+  'Affix',
+  'ErrorBoundary',
+  'InfiniteScroll',
+  'Statistic',
+  'Countdown',
+  'Timeline',
+  'Layout',
+  'Grid',
+  'Typography',
+]) {
   assert.ok(!(name in esm), `${name} is no longer exported from ESM`);
   assert.ok(!(name in cjs), `${name} is no longer exported from CommonJS`);
 }
-assert.equal(manifest.exports['./segmented'], undefined);
-assert.equal(manifest.exports['./segmented/style.css'], undefined);
+for (const subpath of [
+  './segmented',
+  './segmented/style.css',
+  './anchor',
+  './back-top',
+  './carousel',
+  './empty',
+  './error-boundary',
+  './float-button',
+  './grid',
+  './infinite-scroll',
+  './input-mask',
+  './layout',
+  './masonry',
+  './mentions',
+  './qr-code',
+  './scroll-area',
+  './space',
+  './statistic',
+  './timeline',
+  './tour',
+  './typography',
+])
+  assert.equal(manifest.exports[subpath], undefined);
 for (const name of [
   'button',
   'input',
@@ -707,20 +756,12 @@ for (const name of [
   'tree',
   'tree-select',
   'color-picker',
-  'layout',
-  'grid',
-  'space',
   'flex',
-  'scroll-area',
   'scrollbar',
-  'masonry',
   'menu',
-  'back-top',
   'descriptions',
   'table',
   'image',
-  'qr-code',
-  'timeline',
   'virtual-list',
   'transfer',
   'input-otp',
@@ -728,7 +769,6 @@ for (const name of [
   'notification',
   'popconfirm',
   'loading-bar',
-  'infinite-scroll',
   'file-list',
   'upload',
 ]) {

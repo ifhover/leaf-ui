@@ -1,4 +1,4 @@
-import { Card, Flex, Text } from '@ifhover/leaf-ui';
+import { Card, Flex } from '@ifhover/leaf-ui';
 
 const sizes = [
   { size: 'sm', label: '小' },
@@ -11,7 +11,7 @@ export function CardSizes() {
     <Flex direction="column" gap="lg">
       {sizes.map(({ size, label }) => (
         <Flex key={size} direction="column" gap="sm">
-          <Text tone="muted">{label}</Text>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{label}</span>
           <Card title="项目资料" size={size}>
             相同的卡片内容。
           </Card>

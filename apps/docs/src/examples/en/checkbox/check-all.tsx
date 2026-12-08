@@ -1,4 +1,4 @@
-import { Checkbox, Flex, Text } from '@ifhover/leaf-ui';
+import { Checkbox, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const options = ['Design updates', 'Product news', 'Weekly updates'];
@@ -32,9 +32,9 @@ export function CheckboxCheckAll() {
           </Checkbox>
         ))}
       </Flex>
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Selected {selected.length} items
-      </Text>
+      </span>
     </Flex>
   );
 }

@@ -1,11 +1,11 @@
-import { Button, Flex, Progress, Space } from '@ifhover/leaf-ui';
+import { Button, Flex, Progress } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function ProgressControlled() {
   const [percent, setPercent] = useState(45);
 
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <Progress percent={percent} aria-label="上传进度" />
       <Flex gap="md" align="center" wrap>
         <Button
@@ -22,6 +22,6 @@ export function ProgressControlled() {
           增加
         </Button>
       </Flex>
-    </Space>
+    </Flex>
   );
 }

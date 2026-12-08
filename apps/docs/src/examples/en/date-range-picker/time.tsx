@@ -1,4 +1,4 @@
-import { DateRangePicker, Flex, Text, type TimeRange } from '@ifhover/leaf-ui';
+import { DateRangePicker, Flex, type TimeRange } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DateRangePickerTime() {
@@ -7,9 +7,9 @@ export function DateRangePickerTime() {
   return (
     <Flex direction="column" gap="sm" align="start">
       <DateRangePicker aria-label="Working hours" picker="time" value={value} onChange={setValue} />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Current value: {value ? value.join(' ~ ') : 'Empty'}
-      </Text>
+      </span>
     </Flex>
   );
 }

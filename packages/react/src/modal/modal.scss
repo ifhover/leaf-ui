@@ -39,6 +39,10 @@
     cursor: default;
     background: var(--leaf-overlay-background);
     @include backdrop.blur('.leaf-modal-mask');
+    animation-duration: calc(var(--leaf-motion-duration) * 1.5);
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    transition-duration: calc(var(--leaf-motion-duration) * 1.5);
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
   }
   .leaf-modal {
     @include dialog-sections.sections(modal);
@@ -67,14 +71,19 @@
       var(--leaf-surface-shadow, var(--leaf-shadow-md))
     );
     outline: none;
-    transform: translateY(0) scale(1);
+    will-change: transform, opacity, filter;
+    transform: scale(1);
     opacity: 1;
+    filter: blur(0px);
+    // 原地缩放叠加轻柔失焦对焦，与 Drawer 共用无过冲长减速曲线。
     transition:
-      transform var(--leaf-motion-slow) var(--leaf-motion-easing),
-      opacity var(--leaf-motion-slow) var(--leaf-motion-easing);
+      transform calc(var(--leaf-motion-duration) * 1.5) cubic-bezier(0.32, 0.72, 0, 1),
+      opacity calc(var(--leaf-motion-duration) * 1.5) cubic-bezier(0.32, 0.72, 0, 1),
+      filter calc(var(--leaf-motion-duration) * 1.5) cubic-bezier(0.32, 0.72, 0, 1);
     @starting-style {
       opacity: 0;
-      transform: translateY(18px) scale(0.96);
+      transform: scale(0.9);
+      filter: blur(4px);
     }
     > .leaf-modal__header {
       > .leaf-modal__icon {
@@ -143,7 +152,7 @@
           :has(> .leaf-modal__heading > .leaf-modal__description)
         )
         + .leaf-modal__body {
-        margin-block-start: calc(var(--leaf-spacing-sm) - var(--leaf-dialog-gap));
+        margin-block-start: calc(var(--leaf-spacing-xs) - var(--leaf-dialog-gap));
       }
       &.leaf-modal--closable:not(.leaf-modal--headed):not([data-body-padding])
         > .leaf-modal__body
@@ -186,11 +195,22 @@
       }
     }
   }
+  .leaf-modal-mask[data-state='closing'] .leaf-modal-backdrop {
+    transition-duration: calc(var(--leaf-motion-duration) * 1.2);
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
   .leaf-modal-mask[data-state='closing'] .leaf-modal {
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
-    transition-duration: var(--leaf-motion-duration);
-    transition-timing-function: var(--leaf-motion-easing);
+    transform: scale(0.9);
+    filter: blur(4px);
+    transition-duration: calc(var(--leaf-motion-duration) * 1.2);
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-modal-mask[data-state='closing'] .leaf-modal {
+      transform: none;
+      filter: none;
+    }
   }
 
   .leaf-modal-mask[hidden] {

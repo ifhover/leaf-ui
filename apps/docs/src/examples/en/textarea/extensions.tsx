@@ -1,7 +1,7 @@
-import { Space, Textarea } from '@ifhover/leaf-ui';
+import { Flex, Textarea } from '@ifhover/leaf-ui';
 export function ExtensionDemo() {
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <label htmlFor="textarea-extension-1">
         Auto height
         <Textarea
@@ -19,6 +19,6 @@ export function ExtensionDemo() {
           defaultValue="Start your plan here."
         />
       </label>
-    </Space>
+    </Flex>
   );
 }

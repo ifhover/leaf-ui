@@ -1,4 +1,4 @@
-import { Button, Drawer, Paragraph } from '@ifhover/leaf-ui';
+import { Button, Drawer } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DrawerBasic() {
@@ -12,7 +12,7 @@ export function DrawerBasic() {
         description="由设计团队维护，包含版本与权限说明。"
         onClose={() => setOpen(false)}
       >
-        <Paragraph>此文档由设计团队维护，最近更新于本周。</Paragraph>
+        <p>此文档由设计团队维护，最近更新于本周。</p>
       </Drawer>
     </>
   );

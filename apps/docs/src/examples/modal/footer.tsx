@@ -1,4 +1,4 @@
-import { Button, Modal, Paragraph } from '@ifhover/leaf-ui';
+import { Button, Modal } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function ModalFooter() {
@@ -21,8 +21,8 @@ export function ModalFooter() {
           </>
         )}
       >
-        <Paragraph>新文档会保存为草稿，之后仍可修改内容。</Paragraph>
-        {details && <Paragraph>草稿只对你可见，发布后才会与其他人共享。</Paragraph>}
+        <p>新文档会保存为草稿，之后仍可修改内容。</p>
+        {details && <p>草稿只对你可见，发布后才会与其他人共享。</p>}
       </Modal>
     </>
   );

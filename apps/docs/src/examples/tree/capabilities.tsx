@@ -1,4 +1,4 @@
-import { Button, Space, Text, Tree, type TreeNode } from '@ifhover/leaf-ui';
+import { Button, Flex, Tree, type TreeNode } from '@ifhover/leaf-ui';
 import { useCallback, useMemo, useState } from 'react';
 
 export function TreeCacheRefresh({ english = false }: { english?: boolean }) {
@@ -32,7 +32,7 @@ export function TreeCacheRefresh({ english = false }: { english?: boolean }) {
     [english, version],
   );
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <div>
         <Button variant="outline" onClick={() => setVersion((value) => value + 1)}>
           {english ? 'Refresh data' : '刷新数据'}
@@ -45,11 +45,11 @@ export function TreeCacheRefresh({ english = false }: { english?: boolean }) {
         cacheKey={version}
         defaultExpandedKeys={['root']}
       />
-      <Text tone="muted">
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>
         {english
           ? 'The root key stays stable. A new cache version discards old children and cancels pending requests.'
           : '根节点 key 保持不变，数据版本变化后会清除旧子节点并取消未完成的请求。'}
-      </Text>
-    </Space>
+      </span>
+    </Flex>
   );
 }

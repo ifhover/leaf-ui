@@ -1,7 +1,7 @@
-import { DatePicker, Flex, Space } from '@ifhover/leaf-ui';
+import { DatePicker, Flex } from '@ifhover/leaf-ui';
 export function Capabilities({ english = false }) {
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <Flex direction="column" gap="sm" align="center">
         {english
           ? 'Business hours; disabled choices cannot be submitted'
@@ -14,6 +14,6 @@ export function Capabilities({ english = false }) {
           minuteStep={15}
         />
       </Flex>
-    </Space>
+    </Flex>
   );
 }

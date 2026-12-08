@@ -3,7 +3,6 @@ import { createRef, StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConfigProvider } from '../config-provider';
-import { ScrollArea } from '../scrollarea';
 import { Scrollbar, ScrollbarControl } from './scrollbar';
 
 let width = 300;
@@ -194,16 +193,16 @@ describe('Scrollbar', () => {
     expect(ref.current).toHaveStyle({ overflowY: 'auto' });
   });
 
-  it('keeps ScrollArea compatible, cleans observers in StrictMode and supports SSR', () => {
+  it('cleans observers in StrictMode and supports SSR', () => {
     const ref = createRef<HTMLDivElement>();
     const { unmount } = render(
       <StrictMode>
-        <ScrollArea ref={ref} maxHeight={160} aria-label="Items">
+        <Scrollbar ref={ref} orientation="vertical" maxHeight={160} aria-label="Items">
           Content
-        </ScrollArea>
+        </Scrollbar>
       </StrictMode>,
     );
-    expect(ref.current?.parentElement).toHaveClass('leaf-scroll-area', 'leaf-scrollbar');
+    expect(ref.current?.parentElement).toHaveClass('leaf-scrollbar');
     expect(ref.current?.parentElement).toHaveStyle({ maxHeight: '160px' });
     expect(ref.current).toHaveStyle({ overflowX: 'hidden' });
     expect(screen.getAllByRole('scrollbar')).toHaveLength(1);

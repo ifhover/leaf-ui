@@ -1,11 +1,11 @@
-import { Alert, Flex, Text } from '@ifhover/leaf-ui';
+import { Alert, Flex } from '@ifhover/leaf-ui';
 import { ShieldCheck } from 'lucide-react';
 
 export function AlertIcons() {
   return (
     <Flex direction="column" gap="lg">
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Custom icon</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Custom icon</span>
         <Alert
           type="success"
           title="Access permissions updated"
@@ -14,7 +14,7 @@ export function AlertIcons() {
         />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Hidden icon</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Hidden icon</span>
         <Alert
           type="success"
           title="Access permissions updated"

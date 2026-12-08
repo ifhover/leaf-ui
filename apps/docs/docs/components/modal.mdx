@@ -59,7 +59,7 @@ export const leafDoc = { component: 'Modal', primaryApi: 'ModalProps' };
 
 ### 自定义底部
 
-页脚已内置操作按钮间距，函数形式的 `footer` 可直接返回按钮节点（无需额外包一层 `Space`）并保留默认确认与取消逻辑；`footer={null}` 隐藏底部。
+页脚已内置操作按钮间距，函数形式的 `footer` 可直接返回按钮节点（无需额外包裹间距容器）并保留默认确认与取消逻辑；`footer={null}` 隐藏底部。
 
 <ComponentExample exampleId="footer" preview={<ModalFooter />} fileName="footer.tsx" width="fit-content">
 

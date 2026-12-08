@@ -1,18 +1,25 @@
-import { Checkbox, Flex, Grid, Text } from '@ifhover/leaf-ui';
+import { Checkbox, Flex } from '@ifhover/leaf-ui';
 
 export function CheckboxDisabled() {
   return (
-    <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
-      <Text tone="muted">Unchecked</Text>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+        gap: 16,
+        alignItems: 'center',
+      }}
+    >
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>Unchecked</span>
       <Flex align="center" wrap>
         <Checkbox disabled>Receive project news</Checkbox>
       </Flex>
-      <Text tone="muted">Checked</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>Checked</span>
       <Flex align="center" wrap>
         <Checkbox disabled defaultChecked>
           Receive project news
         </Checkbox>
       </Flex>
-    </Grid>
+    </div>
   );
 }

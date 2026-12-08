@@ -1,18 +1,25 @@
-import { ConfigProvider, Flex, Grid, Loading, Text } from '@ifhover/leaf-ui';
+import { ConfigProvider, Flex, Loading } from '@ifhover/leaf-ui';
 
 export function LoadingDefaultVariant() {
   return (
     <ConfigProvider components={{ Loading: { variant: 'dots' } }}>
-      <Grid columns={2} gap={32} align="center">
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+          gap: 32,
+          alignItems: 'center',
+        }}
+      >
         <Flex direction="column" align="center" justify="center" gap={12}>
           <Loading />
-          <Text tone="muted">全局默认（dots）</Text>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>全局默认（dots）</span>
         </Flex>
         <Flex direction="column" align="center" justify="center" gap={12}>
           <Loading variant="ring" />
-          <Text tone="muted">单独覆盖（ring）</Text>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>单独覆盖（ring）</span>
         </Flex>
-      </Grid>
+      </div>
     </ConfigProvider>
   );
 }

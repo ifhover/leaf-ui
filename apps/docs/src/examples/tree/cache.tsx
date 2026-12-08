@@ -1,4 +1,4 @@
-import { Button, Flex, Space, Text, Tree, type TreeNode } from '@ifhover/leaf-ui';
+import { Button, Flex, Tree, type TreeNode } from '@ifhover/leaf-ui';
 import { useCallback, useRef, useState } from 'react';
 
 const data: TreeNode[] = [{ key: 'root', title: '文档', isLeaf: false }];
@@ -32,7 +32,7 @@ export function TreeCache() {
     return [{ key: `${node.key}-child`, title: `已加载项 v${requestVersion}`, isLeaf: true }];
   }, []);
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <Tree
         aria-label="文档"
         data={data}
@@ -51,9 +51,9 @@ export function TreeCache() {
           刷新数据
         </Button>
       </Flex>
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         缓存版本：v{version}; 加载版本：{loadedVersion === null ? '未加载' : `v${loadedVersion}`}
-      </Text>
-    </Space>
+      </span>
+    </Flex>
   );
 }

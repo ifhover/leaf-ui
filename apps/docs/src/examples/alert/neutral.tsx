@@ -1,10 +1,10 @@
-import { Alert, Space } from '@ifhover/leaf-ui';
+import { Alert, Flex } from '@ifhover/leaf-ui';
 import { ShieldCheck } from 'lucide-react';
 
 export function NeutralAlerts({ english = false }: { english?: boolean }) {
   const t = (zh: string, en: string) => (english ? en : zh);
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <Alert
         type="success"
         icon={<ShieldCheck size={16} />}
@@ -33,6 +33,6 @@ export function NeutralAlerts({ english = false }: { english?: boolean }) {
         title={t('连接失败', 'Connection failed')}
         description={t('请检查连接信息后重试。', 'Check the connection settings and retry.')}
       />
-    </Space>
+    </Flex>
   );
 }

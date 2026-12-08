@@ -1,4 +1,4 @@
-import { Button, Modal, Paragraph } from '@ifhover/leaf-ui';
+import { Button, Modal } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function ModalFooter() {
@@ -21,8 +21,8 @@ export function ModalFooter() {
           </>
         )}
       >
-        <Paragraph>New documents are saved as drafts and can be edited later.</Paragraph>
-        {details && <Paragraph>Drafts are visible only to you until you publish them.</Paragraph>}
+        <p>New documents are saved as drafts and can be edited later.</p>
+        {details && <p>Drafts are visible only to you until you publish them.</p>}
       </Modal>
     </>
   );

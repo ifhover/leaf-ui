@@ -1,10 +1,10 @@
-import { Button, Space, useConfirm } from '@ifhover/leaf-ui';
+import { Button, Flex, useConfirm } from '@ifhover/leaf-ui';
 import { CircleX } from 'lucide-react';
 
 export function ConfirmStatus() {
   const { confirm } = useConfirm();
   return (
-    <Space wrap>
+    <Flex wrap align="center" gap="md">
       <Button
         onClick={() =>
           confirm({
@@ -62,6 +62,6 @@ export function ConfirmStatus() {
       >
         Failure notice
       </Button>
-    </Space>
+    </Flex>
   );
 }

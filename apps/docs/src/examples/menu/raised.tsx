@@ -1,11 +1,11 @@
-import { Menu, Space, Switch } from '@ifhover/leaf-ui';
+import { Flex, Menu, Switch } from '@ifhover/leaf-ui';
 import { FolderKanban, House, Settings } from 'lucide-react';
 import { useState } from 'react';
 
 export function MenuRaised() {
   const [collapsed, setCollapsed] = useState(false);
   return (
-    <Space direction="vertical" align="start">
+    <Flex direction="column" align="start" gap="md">
       <Switch checked={collapsed} onChange={(event) => setCollapsed(event.currentTarget.checked)}>
         折叠菜单
       </Switch>
@@ -28,6 +28,6 @@ export function MenuRaised() {
           { key: 'settings', label: '设置', icon: <Settings /> },
         ]}
       />
-    </Space>
+    </Flex>
   );
 }

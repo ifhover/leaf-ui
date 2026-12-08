@@ -1,4 +1,4 @@
-import { Flex, LinkButton, Text } from '@ifhover/leaf-ui';
+import { Flex, LinkButton } from '@ifhover/leaf-ui';
 import { ExternalLink } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
@@ -27,9 +27,9 @@ export function LinkButtonStates() {
         </LinkButton>
       </Flex>
       {loading && (
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           Loading locks repeated clicks and prevents navigation.
-        </Text>
+        </span>
       )}
     </Flex>
   );

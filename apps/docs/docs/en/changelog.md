@@ -7,6 +7,25 @@ footer: false
 
 Features, improvements and fixes included in each npm release.
 
+## 0.26.0 - 2026-12-09
+
+### Features
+
+- **`Button` `loadingMode` layout option**: Added `ButtonLoadingMode` (`'overlay' | 'inline'`) and `loadingMode` to `Button`; `'overlay'` (now the default) centers the spinner over the button while preserving its width, and `'inline'` places the spinner before the label with smooth width transition (icon-only sizes always stay in `'overlay'`).
+
+### Improvements and fixes
+
+- **`Modal`, `Drawer`, and `Confirm` motion and scroll-lock refinements**: Updated dialog entrance/exit transitions to an in-place scale and soft focus blur using the overshoot-free `cubic-bezier(0.32, 0.72, 0, 1)` curve (omitting scale/blur under reduced motion) alongside tighter header spacing; compensated scrollbar width during dialog scroll locking to avoid layout width shifts; derived close button radii concentrically from the dialog frame.
+- **`Select` popup option height and multi-select tag geometry**: Decoupled default dropdown option height to `--leaf-density-option-height` instead of matching the outer field control height; aligned multiple-selection tag sizing, start padding, and single-row overflow presentation.
+- **Documentation reading experience and gallery refresh**: Refined the floating sidebar surface with `24px` corners, crisp inner highlight border, and subtle elevation alongside a unified sidebar search pill; lowered heading font weights, tightened article width, streamlined the desktop reading top bar with elevated utility buttons, and upgraded example stages with `24px` radii, taller showcase padding, and clean surface code views.
+
+### Breaking changes and migration
+
+- **Removed 19 low-utility components and the `ResizablePanels` alias**: Removed `Anchor` / `Affix`, `BackTop`, `Carousel`, `Empty`, `ErrorBoundary`, `FloatButton` / `FloatButtonGroup` / `FAB`, `Grid` / `Row` / `Col` / `GridBreakpoint`, `InfiniteScroll`, `InputMask`, `Layout` / `LayoutHeader` / `LayoutSider` / `LayoutContent` / `LayoutFooter`, `Masonry`, `Mentions`, `QRCode`, `ScrollArea`, `Space`, `Statistic` / `Countdown`, `Timeline`, `Tour`, `Typography` / `Text` / `Title` / `Paragraph`, and the `ResizablePanels` alias (including their subpath exports, `LeafComponentDefaults` keys, and locale groups `backTop`, `carousel`, `errorBoundary`, `floatButton`, `infiniteScroll`, `layout`, `qrCode`, `tour`, `typography`), along with runtime dependencies `qrcode.react` and `react-imask`. Migrate to the retained equivalents: `Flex` instead of `Space`, `Scrollbar` instead of `ScrollArea`, `Result` (default `status="empty"`) instead of `Empty`, `Splitter` instead of `ResizablePanels`, and `Flex` or native HTML/CSS instead of `Grid`, `Layout`, and `Typography`; `Rate` and all core components remain available.
+- **`Select` multiple mode stays single-line by default**: Changed `Select` `tagWrap` default from `true` to `false` (collapsing overflowing tags into `+N` on a single row); pass `tagWrap` explicitly to wrap selected tags across lines.
+- **`Button` preserves width while loading by default**: Changed default `Button` loading behavior to centered overlay (`loadingMode="overlay"`) so loading does not shift surrounding layout width; pass `loadingMode="inline"` (or configure `components={{ Button: { loadingMode: 'inline' } }}` on `ConfigProvider`) to restore inline leading spinners with smooth width transition.
+- **Concentric close button radius in dialogs**: Derived close button corners in `Modal`, `Drawer`, and `Confirm` concentrically from the dialog frame radius, inset, and border width instead of a fixed `--leaf-radius`.
+
 ## 0.25.0 - 2026-12-07
 
 ### Features

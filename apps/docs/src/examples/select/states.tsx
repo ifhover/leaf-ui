@@ -1,4 +1,4 @@
-import { Flex, Select, Text } from '@ifhover/leaf-ui';
+import { Flex, Select } from '@ifhover/leaf-ui';
 
 const options = [
   { value: 'design', label: '设计工作室' },
@@ -11,15 +11,15 @@ export function SelectStates() {
   return (
     <Flex direction="column" gap="md">
       <Flex direction="column" gap="sm">
-        <Text tone="muted">禁用</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>禁用</span>
         <Select aria-label="禁用的团队选择" options={options} defaultValue="design" disabled />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">加载中</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>加载中</span>
         <Select aria-label="正在加载的团队" options={[]} loading placeholder="加载中" />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">空选项</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>空选项</span>
         <Select
           aria-label="暂无可选团队"
           options={[]}

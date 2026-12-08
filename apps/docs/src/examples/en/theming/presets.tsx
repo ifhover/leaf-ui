@@ -7,7 +7,6 @@ import {
   Input,
   type LeafTheme,
   Select,
-  Space,
   Tabs,
 } from '@ifhover/leaf-ui';
 import { useState } from 'react';
@@ -140,10 +139,10 @@ export function ThemePresets() {
                 { value: 'development', label: 'Development' },
               ]}
             />
-            <Space wrap>
+            <Flex wrap align="center" gap="md">
               <Button>Create project</Button>
               <Button variant="outline">Maybe later</Button>
-            </Space>
+            </Flex>
           </Flex>
         </Card>
       </Flex>

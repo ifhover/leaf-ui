@@ -1,11 +1,11 @@
-import { Divider, Flex, Text } from '@ifhover/leaf-ui';
+import { Divider, Flex } from '@ifhover/leaf-ui';
 
 export function DividerBasic() {
   return (
     <Flex direction="column" gap="sm">
-      <Text>Project details</Text>
+      <span>Project details</span>
       <Divider />
-      <Text>Team members</Text>
+      <span>Team members</span>
     </Flex>
   );
 }

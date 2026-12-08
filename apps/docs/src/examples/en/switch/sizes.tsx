@@ -1,4 +1,4 @@
-import { Flex, Grid, Switch, Text } from '@ifhover/leaf-ui';
+import { Flex, Switch } from '@ifhover/leaf-ui';
 import { Fragment } from 'react';
 
 const options = [
@@ -9,15 +9,22 @@ const options = [
 
 export function SwitchSizes() {
   return (
-    <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+        gap: 16,
+        alignItems: 'center',
+      }}
+    >
       {options.map(({ value, label }) => (
         <Fragment key={value}>
-          <Text tone="muted">{label}</Text>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{label}</span>
           <Flex align="center" wrap>
             <Switch size={value}>Enable notifications</Switch>
           </Flex>
         </Fragment>
       ))}
-    </Grid>
+    </div>
   );
 }

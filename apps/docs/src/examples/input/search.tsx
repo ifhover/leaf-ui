@@ -1,4 +1,4 @@
-import { Form, FormField, InputSearch, Text } from '@ifhover/leaf-ui';
+import { Form, FormField, InputSearch } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function InputSearchDemo() {
@@ -9,9 +9,9 @@ export function InputSearchDemo() {
       <FormField label="搜索项目">
         <InputSearch placeholder="输入关键词" enterButton="搜索" onSearch={setQuery} />
       </FormField>
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         搜索内容：{query || '未搜索'}
-      </Text>
+      </span>
     </Form>
   );
 }

@@ -7,7 +7,7 @@
 - 同一种角色使用同一份默认配方；不因新增组件而新增一组全局颜色。
 - 不按 HEX 相同或接近判断合并。品牌与成功、边框与分隔线等不同语义保留独立入口，默认值允许共享。
 - 调色入口是 ConfigProvider 的 `theme`、`theme.tokens` 和 `theme.components`；业务 CSS 读取结果，不能承诺直接改基础 CSS 变量会重新运行派生算法。
-- 本规范不授权改变既定交互：输入和选择类字段（含 Textarea、Mentions、InputNumber）聚焦或展开统一使用主题色边框；普通选项使用中性反馈，Button 实底仅按下变色，链接文字悬停变亮、按下变深，描边为无阴影纯边框并在悬停时展示浅灰背景、边框不变、按下不做额外变化（点击时的微缩反馈属于交互几何，不改变颜色角色）。
+- 本规范不授权改变既定交互：输入和选择类字段（含 Textarea、InputNumber）聚焦或展开统一使用主题色边框；普通选项使用中性反馈，Button 实底仅按下变色，链接文字悬停变亮、按下变深，描边为无阴影纯边框并在悬停时展示浅灰背景、边框不变、按下不做额外变化（点击时的微缩反馈属于交互几何，不改变颜色角色）。
 
 ## 三层颜色架构
 
@@ -62,11 +62,11 @@ Input、Select、AutoComplete、Textarea、InputNumber、TreeSelect、Cascader�
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 普通        | 共用正文、内容表面、边框；组件未显式覆盖时，Input 与 Select 最终边框一致                                                                                                   |
 | 悬停 / 按下 | 默认与按下（未聚焦时）将外框切至 `primary-hover`（显式 `$focus: neutral` 字段为 `border-hover`）；保持背景、文字与阴影不变，显式状态覆盖与校验状态边框仍优先               |
-| 聚焦 / 展开 | 默认采用清晰的 `--leaf-color-primary` 主题色边框配 2px 10% 淡主题色外环（`field-ring-variables`，仅显式传入 `$focus: neutral` 的字段使用中性边框与外环）；Mentions 通过内部 Textarea 继承 |
+| 聚焦 / 展开 | 默认采用清晰的 `--leaf-color-primary` 主题色边框配 2px 10% 淡主题色外环（`field-ring-variables`，仅显式传入 `$focus: neutral` 的字段使用中性边框与外环） |
 | 校验        | error 使用 danger，warning 使用 warning；校验语义不被普通聚焦覆盖                                                                                                          |
 | 禁用        | 共用禁用背景、静止边框和不可交互规则；保留既有透明度行为                                                                                                                   |
 
-字段的主题色聚焦由共享 `field($component, $focus: primary)` 配方默认提供，各字段只传入组件名称，除非确需中性弱化才显式选择 `neutral`，且不能各自重写颜色公式。Mentions、InputSearch、InputMask 与日期 / 时间组合字段通过内部 Textarea、Input 或 DateInput 继承。日期 / 时间分段的原生选区复用 info 蓝色与 on-info 前景，不新增全局变量。其他家族差异也必须先进入公共配方，再由组件选择。
+字段的主题色聚焦由共享 `field($component, $focus: primary)` 配方默认提供，各字段只传入组件名称，除非确需中性弱化才显式选择 `neutral`，且不能各自重写颜色公式。InputSearch 与日期 / 时间组合字段通过内部 Input 或 DateInput 继承。日期 / 时间分段的原生选区复用 info 蓝色与 on-info 前景，不新增全局变量。其他家族差异也必须先进入公共配方，再由组件选择。
 
 字段文件里的内层原生控件 `border: 0`、分栏线、步进按钮分隔线、色板对比边框和浮层移动层透明边框，不等于字段外壳重复配色。审计按实际绘制职责登记；不能为了降低债务数字删除必要的内部边界或把它们都改成外框色。
 
@@ -76,7 +76,7 @@ Input、Select、AutoComplete、Textarea、InputNumber、TreeSelect、Cascader�
 
 普通选项的候选、悬停和按下使用 `--leaf-color-option-hover`。使用独立候选背景的其他列表共用这一角色；有移动背景时只能由移动层绘制一次。下列 Select 风格选项使用共享的浅色逐行配方。危险操作、日历、分页等明确设计例外不能被机械替换成普通选项。
 
-Select、Cascader、TreeSelect 与时间列的选项行消费 `choice-option(false, true)` 配方：未选中项悬停和键盘高亮使用 32% `option-hover` 的透明中性反馈（`choice-option-background()`）与完整继承正文文字色；已选中项使用 `--leaf-color-primary-soft` 浅主题色底与 `--leaf-font-weight` 字重、不再在右侧显示对号图标，且悬停/聚焦/按下/高亮不覆盖已选中样式。AutoComplete、Mentions、独立 Tree 与 Dropdown 继续使用中性 `choice-option` 配方（独立 Tree 保留对号，AutoComplete / Mentions 的 ARIA 选中表示当前候选并保留中性背景）。Menu 默认 `variant="neutral"` 悬停采用共享 32% `option-hover` 中性浅底，按下与选中独立使用 `--leaf-color-surface-muted` 与 80%/100% 继承文字色，具体填充见[Menu 状态契约](DESIGN-STANDARDS.md#menu)；三种皮肤不受 choice-option 配方改动影响。危险操作、禁用文字、搜索命中、日历 / 范围选中态保留各自语义，不扩大字段聚焦变体。
+Select、Cascader、TreeSelect 与时间列的选项行消费 `choice-option(false, true)` 配方：未选中项悬停和键盘高亮使用 32% `option-hover` 的透明中性反馈（`choice-option-background()`）与完整继承正文文字色；已选中项使用 `--leaf-color-primary-soft` 浅主题色底与 `--leaf-font-weight` 字重、不再在右侧显示对号图标，且悬停/聚焦/按下/高亮不覆盖已选中样式。AutoComplete、独立 Tree 与 Dropdown 继续使用中性 `choice-option` 配方（独立 Tree 保留对号，AutoComplete 的 ARIA 选中表示当前候选并保留中性背景）。Menu 默认 `variant="neutral"` 悬停采用共享 32% `option-hover` 中性浅底，按下与选中独立使用 `--leaf-color-surface-muted` 与 80%/100% 继承文字色，具体填充见[Menu 状态契约](DESIGN-STANDARDS.md#menu)；三种皮肤不受 choice-option 配方改动影响。危险操作、禁用文字、搜索命中、日历 / 范围选中态保留各自语义，不扩大字段聚焦变体。
 
 ### 内容表面与动作
 
@@ -95,10 +95,10 @@ Table 的表面、表头浅灰、排序、条纹、悬停、选中、柔化框�
 | 配方                                        | 责任与实际消费者                                                                                                                                                                                                                                                                                     |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `danger-soft-feedback-family`               | 危险浅底反馈，供 Dropdown / Menu 危险操作及 Form 错误摘要复用（悬停 / 按下共用 `--leaf-color-danger-soft-hover`） |
-| `status-ink-family` / `status-label-family` | 五种语义的文字、浅底标签和实底前景（其中 `primary` 展示文字直接使用 `--leaf-color-primary`，其余四种语义小字继续消费 `*-ink`，Modal `danger`、Confirm 与 Result 语义状态图标底座消费未加深基色 `--leaf-status-label-base` 配 `*-soft` 减淡底色）；Typography / FileList / Tag 不再自行选择 `text-80` |
+| `status-ink-family` / `status-label-family` | 五种语义的文字、浅底标签和实底前景（其中 `primary` 展示文字直接使用 `--leaf-color-primary`，其余四种语义小字继续消费 `*-ink`，Modal `danger`、Confirm 与 Result 语义状态图标底座消费未加深基色 `--leaf-status-label-base` 配 `*-soft` 减淡底色）；FileList / Tag 不再自行选择 `text-80` |
 | `panel-canvas-family`                       | 显式 card 型日期面板的柔和画布；Modal 与 Drawer 直接使用 surface                                                                                                                                                                                                                                     |
 | `segmented-surface-family`                  | 分段 `Tabs` 与 `Calendar` 视图切换共用 `surface-muted` 轨道、透明外框、`surface` 选中滑块与 `--leaf-color-text` / `--leaf-color-text-muted` 文字                                                                                                                                                     |
-| `overlay-family(dialog / spotlight)`        | Modal / Drawer 默认共用无模糊半透明灰色遮罩（浅 28% / 深 55% 黑），可显式开启模糊；Tour 保留更强的无模糊聚光遮罩                                                                                                                                                                                     |
+| `overlay-family(dialog / spotlight)`        | Modal / Drawer 默认共用无模糊半透明灰色遮罩（浅 28% / 深 55% 黑），可显式开启模糊 |
 | `calendar-selection-family`                 | Calendar 与日期选择共用基于 `primary-soft` 的 opaque 范围底、整格选中底和 soft-hover 反馈；不等于普通选项反馈                                                                                                                                                                                        |
 | `accent-halo-family`                        | Slider 滑块 `:focus-visible` 使用的 `--leaf-color-primary-alpha-20` 强调光晕；字段家族聚焦外环改由各自的 `field-ring-variables`（2px 10% 透明）承担                                                                                                                                                  |
 
@@ -208,7 +208,7 @@ Menu 的三种完整外观、Rate 的评分色、媒体对比、加载光泽和�
 静态扫描入口为 `pnpm check:colors`，分类颜色与编译样式测试位于 `packages/react/scripts/*color*.test.mjs`（聚合入口为 `pnpm test:colors`）。日常单组件修改只运行 `pnpm check:colors` 与对应类别的单个测试文件，不运行整组 `pnpm test:colors`；已有 `pnpm check` / `pnpm test` 聚合结果时不重复运行。浏览器排障与人工确认的边界统一见 [质量规则](packages/react/QUALITY.md#当前验收规则)，不另设颜色浏览器门禁。
 
 - 用色检查必须覆盖全局派生定义和组件消费；新文件也必须扫描，不能只核对已有文件数量。
-- 组件不得绕过配方新增默认 HEX / RGB / HSL、颜色混合公式或百分比 token 消费。业务传入色、ColorPicker 色板、QR 前景背景、媒体和强制颜色模式属于可说明的例外，不能全仓库一刀切。
+- 组件不得绕过配方新增默认 HEX / RGB / HSL、颜色混合公式或百分比 token 消费。业务传入色、ColorPicker 色板、媒体和强制颜色模式属于可说明的例外，不能全仓库一刀切。
 - 未审查的存量用法登记为迁移债务，不代表符合目标规范；有独立视觉责任的局部例外需要逐项给出理由。两者都精确到文件、表达式和次数，不通过自动重建基线悄悄放行。
 - 公共 `_mixins.scss` 不是免检区：其中的混色、固定色和比例变量消费使用独立的已审查配方登记，新增表达式或复制消费也要复核。配方登记不算组件债务，也不能证明状态优先级的实际绘制正确。
 - `styles/tokens.scss` 的固定色阴影也按精确例外预算检查，不能通过把表达式搬到全局文件规避检查。修改公式、文件或次数时重新说明职责，不直接重建基线放行。

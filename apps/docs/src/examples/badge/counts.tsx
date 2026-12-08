@@ -1,10 +1,17 @@
-import { Badge, Button, Flex, Grid, Text } from '@ifhover/leaf-ui';
+import { Badge, Button, Flex } from '@ifhover/leaf-ui';
 import { Bell } from 'lucide-react';
 
 export function BadgeCounts() {
   return (
-    <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
-      <Text tone="muted">数量上限</Text>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+        gap: 16,
+        alignItems: 'center',
+      }}
+    >
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>数量上限</span>
       <Flex align="center" wrap>
         <Badge count={120} aria-label="120 条未读通知">
           <Button size="icon" aria-label="通知">
@@ -12,7 +19,7 @@ export function BadgeCounts() {
           </Button>
         </Badge>
       </Flex>
-      <Text tone="muted">显示零值</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>显示零值</span>
       <Flex align="center" wrap>
         <Badge count={0} showZero aria-label="0 条未读通知">
           <Button size="icon" aria-label="通知">
@@ -20,6 +27,6 @@ export function BadgeCounts() {
           </Button>
         </Badge>
       </Flex>
-    </Grid>
+    </div>
   );
 }

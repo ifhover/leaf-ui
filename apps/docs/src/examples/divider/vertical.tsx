@@ -1,11 +1,13 @@
-import { Divider, Space, Text } from '@ifhover/leaf-ui';
+import { Divider, Flex } from '@ifhover/leaf-ui';
 
 export function DividerVertical() {
   return (
-    <Space size={0} split={<Divider type="vertical" />}>
-      <Text>项目资料</Text>
-      <Text>团队可见</Text>
-      <Text>今日更新</Text>
-    </Space>
+    <Flex align="center">
+      <span>项目资料</span>
+      <Divider type="vertical" />
+      <span>团队可见</span>
+      <Divider type="vertical" />
+      <span>今日更新</span>
+    </Flex>
   );
 }

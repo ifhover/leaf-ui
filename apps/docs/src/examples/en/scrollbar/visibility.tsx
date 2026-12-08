@@ -1,4 +1,4 @@
-import { Flex, Scrollbar, Text } from '@ifhover/leaf-ui';
+import { Flex, Scrollbar } from '@ifhover/leaf-ui';
 
 const modes = [
   { value: 'auto', label: 'Automatic', name: 'Auto visibility list' },
@@ -12,7 +12,7 @@ export function ScrollbarVisibility() {
     <Flex direction="column" gap="lg">
       {modes.map((mode) => (
         <Flex key={mode.value} direction="column" gap="sm">
-          <Text tone="muted">{mode.label}</Text>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{mode.label}</span>
           <Scrollbar
             orientation="vertical"
             scrollbar={mode.value}
@@ -21,7 +21,7 @@ export function ScrollbarVisibility() {
           >
             <Flex direction="column" gap="sm">
               {options.map((option) => (
-                <Text key={option}>Option {option}</Text>
+                <span key={option}>Option {option}</span>
               ))}
             </Flex>
           </Scrollbar>

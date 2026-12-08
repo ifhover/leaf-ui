@@ -1,11 +1,11 @@
 import type { ControlSize } from '@ifhover/leaf-ui';
-import { Button, Flex, Input, Select, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, Input, Select } from '@ifhover/leaf-ui';
 export function ControlSizes() {
   return (
     <Flex direction="column" gap="md">
       {(['sm', 'md', 'lg'] as const).map((size: ControlSize) => (
         <Flex key={size} align="center" gap="sm" wrap>
-          <Text tone="muted">{size}</Text>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{size}</span>
           <Input
             style={{ flex: '1 1 120px', width: 0 }}
             size={size}

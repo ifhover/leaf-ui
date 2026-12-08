@@ -1,4 +1,4 @@
-import { DatePicker, Form, FormField, Text } from '@ifhover/leaf-ui';
+import { DatePicker, Form, FormField } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function TimePickerControlled() {
@@ -14,7 +14,9 @@ export function TimePickerControlled() {
           minuteStep={15}
         />
       </FormField>
-      <Text tone="muted">15-minute steps. Current:{time || 'Not selected'}</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>
+        15-minute steps. Current:{time || 'Not selected'}
+      </span>
       <FormField label="Preserved time">
         <DatePicker
           picker="time"

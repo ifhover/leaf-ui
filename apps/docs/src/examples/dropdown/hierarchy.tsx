@@ -1,4 +1,4 @@
-import { Button, Dropdown, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, Dropdown, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DropdownHierarchy() {
@@ -31,7 +31,7 @@ export function DropdownHierarchy() {
       >
         <Button variant="outline">项目操作</Button>
       </Dropdown>
-      {action && <Text role="status">已选择: {action}</Text>}
+      {action && <span role="status">已选择: {action}</span>}
     </Flex>
   );
 }

@@ -8,7 +8,6 @@ import {
   Checkbox,
   CheckboxGroup,
   ConfigProvider,
-  ErrorBoundary,
   Form,
   Input,
   InputNumber,
@@ -191,36 +190,6 @@ describe('component defaults rollout', () => {
     fireEvent.click(screen.getByText('Reset scoped bar'));
     fireEvent.click(screen.getByText('Start scoped bar'));
     expect(screen.getByRole('progressbar')).toHaveStyle({ height: '9px' });
-  });
-
-  it('retains the ErrorBoundary class ref and reacts to effective reset keys', () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-    const ref = createRef<ErrorBoundary>();
-    const reset = vi.fn();
-    let broken = true;
-    function Content() {
-      if (broken) throw new Error('Test boundary');
-      return <span>Recovered</span>;
-    }
-    const view = (key: number) => (
-      <ConfigProvider
-        components={{
-          ErrorBoundary: { fallback: 'Configured fallback', resetKeys: [key], onReset: reset },
-        }}
-      >
-        <ErrorBoundary ref={ref}>
-          <Content />
-        </ErrorBoundary>
-      </ConfigProvider>
-    );
-    const { rerender } = render(view(1));
-    const instance = ref.current;
-    expect(screen.getByText('Configured fallback')).toBeVisible();
-    broken = false;
-    rerender(view(2));
-    expect(ref.current).toBe(instance);
-    expect(screen.getByText('Recovered')).toBeVisible();
-    expect(reset).toHaveBeenCalledOnce();
   });
   it('keeps group values and field identities independent from individual control defaults', () => {
     const changed = vi.fn();

@@ -1,4 +1,4 @@
-import { Button, Dropdown, Space } from '@ifhover/leaf-ui';
+import { Button, Dropdown, Flex } from '@ifhover/leaf-ui';
 
 const items = (english: boolean) => [
   { key: 'edit', label: english ? 'Edit' : '编辑' },
@@ -11,13 +11,13 @@ const items = (english: boolean) => [
 
 export function Capabilities({ english = false }) {
   return (
-    <Space>
+    <Flex align="center" gap="md">
       <Dropdown items={items(english)} trigger="hover">
         <Button variant="outline">{english ? 'Hover to open' : '悬停展开'}</Button>
       </Dropdown>
       <Dropdown items={items(english)} trigger="contextMenu">
         <Button variant="outline">{english ? 'Right-click here' : '在此右键点击'}</Button>
       </Dropdown>
-    </Space>
+    </Flex>
   );
 }

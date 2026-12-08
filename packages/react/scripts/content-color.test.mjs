@@ -7,13 +7,11 @@ import { compiledStyles } from './compiled-styles.mjs';
 const PACKAGE_ROOT = path.resolve(import.meta.dirname, '..');
 const TARGET_FILES = [
   'filelist/filelist.scss',
-  'typography/typography.scss',
   'rate/rate.scss',
   'avatar/avatar.scss',
   'badge/badge.scss',
   'progress/progress.scss',
   'loadingbar/loadingbar.scss',
-  'anchor/anchor.scss',
   'breadcrumb/breadcrumb.scss',
 ];
 

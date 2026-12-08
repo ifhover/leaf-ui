@@ -1,14 +1,14 @@
-import { DatePicker, Flex, Text } from '@ifhover/leaf-ui';
+import { DatePicker, Flex } from '@ifhover/leaf-ui';
 
 export function DatePickerTwelveHours() {
   return (
     <Flex direction="column" gap="md">
       <Flex direction="column" gap="sm" align="start">
-        <Text tone="muted">12-hour clock</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>12-hour clock</span>
         <DatePicker aria-label="12-hour clock" picker="time" use12Hours defaultValue="14:30" />
       </Flex>
       <Flex direction="column" gap="sm" align="start">
-        <Text tone="muted">Include seconds</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Include seconds</span>
         <DatePicker
           aria-label="Include seconds"
           picker="time"

@@ -1,4 +1,4 @@
-import { Space, Text, Tree, type TreeNode } from '@ifhover/leaf-ui';
+import { Flex, Tree, type TreeNode } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const treeData: TreeNode[] = [
@@ -25,7 +25,7 @@ export function TreeCheckable() {
   const [checked, setChecked] = useState<string[]>(['components']);
   const [halfChecked, setHalfChecked] = useState<readonly string[]>(['design']);
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <Tree
         aria-label="Design resources"
         data={treeData}
@@ -38,12 +38,12 @@ export function TreeCheckable() {
           setHalfChecked(info.halfCheckedKeys);
         }}
       />
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Checked keys: {checked.join(', ') || 'None'}
-      </Text>
-      <Text role="status" tone="muted">
+      </span>
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Mixed keys: {halfChecked.join(', ') || 'None'}
-      </Text>
-    </Space>
+      </span>
+    </Flex>
   );
 }

@@ -154,7 +154,7 @@ export const leafDoc = { component: 'ConfigProvider', primaryApi: 'ConfigProvide
 
 </ComponentExample>
 
-使用 `LeafComponentDefaults` 检查可复用配置。键名与公开组件名一致，别名使用规范名称，例如 `FAB` 对应 `FloatButton`。完整参数见[组件默认值参考](/api/component-defaults#leafcomponentdefaults)。
+使用 `LeafComponentDefaults` 检查可复用配置。键名与公开组件名一致，完整参数见[组件默认值参考](/api/component-defaults#leafcomponentdefaults)。
 
 每个实例的数据、受控状态和事件仍传给组件。更新配置时传入新对象；内部控件通过所属组件配置，例如 `Modal.confirmButtonProps`，不会跟随全局 `Button` 默认值。
 
@@ -193,7 +193,7 @@ export const leafDoc = { component: 'ConfigProvider', primaryApi: 'ConfigProvide
 | `motion` | `boolean` | `true` | 启用当前区域的交互动效；系统减少动态效果优先，浮层继承此设置。 |
 | `spacing` | `number` | — | 基础间距，其他间距按比例派生。 |
 | `lineHeight` | `number \| string` | `20` | 正文行高。数字默认为 px；大于 0 且不超过 4 的数字保留旧倍率语义，字符串按 CSS 长度处理。 |
-| `headingWeight` | `400 \| 500 \| 700` | `700` | Card 与 Typography 标题字重，默认 700；其他组件标签使用 `tokens.fontWeight`，默认 500。 |
+| `headingWeight` | `400 \| 500 \| 700` | `700` | Card 标题字重，默认 700；其他组件标签使用 `tokens.fontWeight`，默认 500。 |
 | `elevation` | `'none' \| 'soft' \| 'medium'` | — | 整体阴影强度。 |
 | `breakpoints` | `Partial<Record<'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl', number>>` | — | useBreakpoint 使用的响应式断点。 |
 | `tokens` | [`LeafThemeTokens`](../api/theme-tokens#leafthemetokens) | — | 可选的高级覆盖，不必配置全部字段 |

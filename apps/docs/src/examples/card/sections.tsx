@@ -1,8 +1,8 @@
-import { Button, Card, Flex, Space, Tag } from '@ifhover/leaf-ui';
+import { Button, Card, Flex, Tag } from '@ifhover/leaf-ui';
 export function CardSections({ english = false }: { english?: boolean }) {
   const t = (zh: string, en: string) => (english ? en : zh);
   return (
-    <Space direction="vertical" align="stretch" size="lg">
+    <Flex direction="column" align="stretch" gap="lg">
       <Card
         title={t('项目概览', 'Project overview')}
         description={t('默认通过留白组织内容', 'Group content with spacing')}
@@ -27,6 +27,6 @@ export function CardSections({ english = false }: { english?: boolean }) {
           'The heading, body and footer actions are grouped with spacing.',
         )}
       </Card>
-    </Space>
+    </Flex>
   );
 }

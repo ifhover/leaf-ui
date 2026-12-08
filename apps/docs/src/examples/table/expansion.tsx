@@ -1,4 +1,4 @@
-import { Table, Text } from '@ifhover/leaf-ui';
+import { Table } from '@ifhover/leaf-ui';
 
 const orders = [
   {
@@ -35,7 +35,9 @@ export function TableExpansion() {
       pagination={false}
       expandable={{
         rowExpandable: (record) => Boolean(record.note),
-        expandedRowRender: (record) => <Text tone="muted">备注：{record.note}</Text>,
+        expandedRowRender: (record) => (
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>备注：{record.note}</span>
+        ),
       }}
     />
   );

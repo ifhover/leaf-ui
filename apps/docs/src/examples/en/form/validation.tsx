@@ -1,4 +1,4 @@
-import { Button, Flex, Form, FormField, Input, Text, useFormValidation } from '@ifhover/leaf-ui';
+import { Button, Flex, Form, FormField, Input, useFormValidation } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function FormValidation() {
@@ -41,9 +41,9 @@ export function FormValidation() {
       </FormField>
       {saved && (
         <FormField>
-          <Text role="status" tone="muted">
+          <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
             Saved: {saved}
-          </Text>
+          </span>
         </FormField>
       )}
     </Form>

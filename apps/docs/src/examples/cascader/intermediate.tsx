@@ -1,4 +1,4 @@
-import { Cascader, type CascaderOption, Form, FormField, Text } from '@ifhover/leaf-ui';
+import { Cascader, type CascaderOption, Form, FormField } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const regions: CascaderOption[] = [
@@ -27,9 +27,9 @@ export function CascaderIntermediate() {
       <FormField label="地区">
         <Cascader changeOnSelect options={regions} value={value} onChange={setValue} />
       </FormField>
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         选中路径：{JSON.stringify(value)}
-      </Text>
+      </span>
     </Form>
   );
 }

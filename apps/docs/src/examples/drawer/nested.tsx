@@ -1,4 +1,4 @@
-import { Button, Drawer, Paragraph } from '@ifhover/leaf-ui';
+import { Button, Drawer } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DrawerNested() {
@@ -20,7 +20,7 @@ export function DrawerNested() {
           push
           onClose={() => setChildOpen(false)}
         >
-          <Paragraph>这里是第二层抽屉的内容。</Paragraph>
+          <p>这里是第二层抽屉的内容。</p>
         </Drawer>
       </Drawer>
     </>

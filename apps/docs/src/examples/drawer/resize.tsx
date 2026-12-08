@@ -1,4 +1,4 @@
-import { Button, Drawer, Text } from '@ifhover/leaf-ui';
+import { Button, Drawer } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DrawerResize() {
@@ -16,9 +16,9 @@ export function DrawerResize() {
         maxSize={640}
         onResize={setSize}
       >
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           {size == null ? '尚未调整尺寸' : `调整值：${size}px`}
-        </Text>
+        </span>
       </Drawer>
     </>
   );

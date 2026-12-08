@@ -1,4 +1,4 @@
-import { Button, Flex, type TabItem, Tabs, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, type TabItem, Tabs } from '@ifhover/leaf-ui';
 import { useRef, useState } from 'react';
 
 const initialItems: TabItem[] = [
@@ -26,9 +26,9 @@ export function TabsClosable() {
         onClose={(key) => setItems((list) => list.filter((item) => item.key !== key))}
       />
       {items.length === 0 && (
-        <Text role="status" tone="muted">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           No tabs. Restore them to add more.
-        </Text>
+        </span>
       )}
       <Flex gap="sm" wrap>
         <Button variant="outline" disabled={items.length === 0} onClick={() => setItems([])}>

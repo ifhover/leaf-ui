@@ -1,4 +1,4 @@
-import { Button, Form, FormField, Input, Modal, Paragraph } from '@ifhover/leaf-ui';
+import { Button, Form, FormField, Input, Modal } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function ModalTabs() {
@@ -32,7 +32,7 @@ export function ModalTabs() {
             {
               key: 'notes',
               label: '变更说明',
-              children: <Paragraph>切换标签页时会保留基本信息中的输入内容。</Paragraph>,
+              children: <p>切换标签页时会保留基本信息中的输入内容。</p>,
             },
           ],
         }}

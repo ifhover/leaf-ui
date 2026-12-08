@@ -1,4 +1,4 @@
-import { Flex, Text, TreeSelect } from '@ifhover/leaf-ui';
+import { Flex, TreeSelect } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const options = [
@@ -24,9 +24,9 @@ export function Expanded() {
         onExpand={setExpanded}
         placeholder="Select a member"
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Expanded nodes: {expanded.join(', ') || 'None'}
-      </Text>
+      </span>
     </Flex>
   );
 }

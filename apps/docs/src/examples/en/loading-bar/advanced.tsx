@@ -1,4 +1,4 @@
-import { Button, Flex, LoadingBar, Space, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, LoadingBar } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function LoadingBarProgress() {
@@ -7,7 +7,7 @@ export function LoadingBarProgress() {
   return (
     <Flex direction="column" gap="md" align="start">
       <LoadingBar active={progress !== undefined} progress={progress} />
-      <Space wrap>
+      <Flex wrap align="center" gap="md">
         <Button variant="outline" onClick={() => setProgress(40)}>
           Set to 40%
         </Button>
@@ -17,10 +17,10 @@ export function LoadingBarProgress() {
         <Button disabled={progress === undefined} onClick={() => setProgress(undefined)}>
           Finish
         </Button>
-      </Space>
-      <Text role="status">
+      </Flex>
+      <span role="status">
         {progress === undefined ? 'Loading bar is hidden' : `Current progress: ${progress}%`}
-      </Text>
+      </span>
     </Flex>
   );
 }

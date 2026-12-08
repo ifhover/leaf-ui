@@ -1,4 +1,4 @@
-import { Flex, Switch, Text } from '@ifhover/leaf-ui';
+import { Flex, Switch } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function SwitchControlled() {
@@ -8,9 +8,9 @@ export function SwitchControlled() {
       <Switch checked={checked} onChange={(event) => setChecked(event.target.checked)}>
         Receive email
       </Switch>
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         {checked ? 'Email notifications enabled' : 'Email notifications disabled'}
-      </Text>
+      </span>
     </Flex>
   );
 }

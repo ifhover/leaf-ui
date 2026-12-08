@@ -697,6 +697,7 @@ const specificDefaults = {
   'LeafThemeTokens.onWarningColor': '`#ffffff`',
   'LeafThemeTokens.onInfoColor': '`#ffffff`',
   'LeafThemeTokens.dangerHoverColor': ['由危险色自动生成', 'Derived from danger color'],
+  'ButtonProps.loadingMode': "`'overlay'`",
   'ButtonGroupProps.size': "`'md'`",
   'ButtonGroupProps.attached': '`true`',
   'ButtonGroupProps.multiple': '`false`',
@@ -818,18 +819,11 @@ const apiSectionOrder = {
   'components/button': ['ButtonProps'],
   'components/button-group': ['ButtonGroupProps', 'ButtonGroupItemProps'],
   'components/link-button': ['LinkButtonProps'],
-  'components/typography': ['TypographyProps', 'TextProps', 'ParagraphProps', 'TitleProps'],
   'components/avatar': ['AvatarProps', 'AvatarGroupProps'],
   'components/config-provider': ['ConfigProviderProps', 'LeafTheme'],
-  'components/scroll-area': ['ScrollAreaProps'],
   'components/scrollbar': ['ScrollbarProps'],
   'components/virtual-list': ['VirtualListProps', 'VirtualListHandle'],
-  'components/infinite-scroll': ['InfiniteScrollProps'],
-  'components/masonry': ['MasonryProps'],
   'components/splitter': ['SplitterProps', 'SplitterPanel'],
-  'components/layout': ['LayoutProps', 'LayoutSiderProps'],
-  'components/back-top': ['BackTopProps'],
-  'components/float-button': ['FloatButtonProps', 'FloatButtonGroupProps', 'FloatButtonAction'],
   'components/message': ['MessageApi', 'MessageOptions', 'MessageProps', 'MessageProviderProps'],
   'components/notification': [
     'NotificationApi',
@@ -837,12 +831,7 @@ const apiSectionOrder = {
     'NotificationProps',
     'NotificationProviderProps',
   ],
-  'components/tour': ['TourProps', 'TourStep'],
-  'components/carousel': ['CarouselProps', 'CarouselHandle'],
   'components/collapse': ['CollapseProps', 'CollapseItem'],
-  'components/timeline': ['TimelineProps', 'TimelineItem'],
-  'components/qr-code': ['QRCodeProps'],
-  'components/error-boundary': ['ErrorBoundaryProps', 'ErrorBoundaryFallbackProps'],
   'components/image': [
     'ImagePreviewApi',
     'ImagePreviewOptions',
@@ -884,9 +873,7 @@ const apiSectionOrder = {
   'components/modal': ['ModalProps', 'ModalTabsProps', 'ModalFooterActions', 'DialogFocusOptions'],
   'components/drawer': ['DrawerProps', 'DrawerTabsProps'],
   'components/confirm': ['ConfirmApi', 'ConfirmOptions', 'ConfirmProviderProps'],
-  'components/grid': ['GridProps', 'RowProps', 'ColProps'],
   'components/descriptions': ['DescriptionsProps', 'DescriptionItem'],
-  'components/anchor': ['AnchorProps', 'AnchorItem', 'AffixProps'],
   'components/breadcrumb': ['BreadcrumbProps', 'BreadcrumbItem'],
   'components/steps': ['StepsProps', 'StepItem'],
   'components/skeleton': [
@@ -904,7 +891,6 @@ const apiSectionOrder = {
     'SelectOptionGroup',
     'SelectOptionRenderContext',
   ],
-  'components/mentions': ['MentionsProps', 'MentionOption'],
   'components/tree-select': ['TreeSelectProps', 'TreeSelectOption'],
   'components/auto-complete': [
     'AutoCompleteProps',
@@ -1074,7 +1060,7 @@ const apiPropertyOrder = {
   SkeletonInputProps: ['size', 'block', 'active'],
   SkeletonImageProps: ['size', 'active'],
   FloatButtonAction: ['key', 'label', 'icon', 'onClick', 'disabled'],
-  ButtonProps: ['variant', 'size', 'danger', 'loading', 'disabled', 'fullWidth'],
+  ButtonProps: ['variant', 'size', 'danger', 'loading', 'loadingMode', 'disabled', 'fullWidth'],
   ButtonGroupProps: [
     'size',
     'variant',
@@ -1831,8 +1817,8 @@ const specific = {
     'Selection appearance: neutral (default), raised or primary.',
   ],
   'MenuProps.embedded': [
-    '嵌入 Layout.Sider 等外层容器时使用，隐藏外框背景与内边距并自动居中折叠图标。',
-    'Blend into an outer container such as Layout.Sider with transparent background, zero padding, and centered collapsed icons.',
+    '嵌入侧边栏等外层容器时使用，隐藏外框背景与内边距并自动居中折叠图标。',
+    'Blend into an outer sidebar container with transparent background, zero padding, and centered collapsed icons.',
   ],
   'BadgeProps.children': [
     '角标附着的目标内容；省略时在当前文档流中独立渲染角标，传入 false 可隐藏整个徽标。',
@@ -3864,6 +3850,10 @@ const specific = {
   'LinkButtonProps.loading': [
     '显示加载指示器并阻止点击或跳转。',
     'Shows a loading spinner and prevents clicks or navigation.',
+  ],
+  'ButtonProps.loadingMode': [
+    '加载态布局：overlay（默认）居中覆盖展示并保持原宽度不变；inline 在行内显示加载图标并允许宽度平滑变化。',
+    'Loading layout: overlay (default) centers the spinner while preserving button width; inline places the spinner before the label and transitions width smoothly.',
   ],
 };
 // These types are explained beside their consuming props instead of duplicating their tables.

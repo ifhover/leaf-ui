@@ -622,16 +622,6 @@
         }
       }
     },
-    "backTop": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "backToTop": {
-          "type": "string",
-          "description": "English: Back to top"
-        }
-      }
-    },
     "button": {
       "type": "object",
       "additionalProperties": false,
@@ -639,50 +629,6 @@
         "moreActions": {
           "type": "string",
           "description": "English: More actions"
-        }
-      }
-    },
-    "carousel": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "carousel": {
-          "type": "string",
-          "description": "English: Carousel"
-        },
-        "previousSlide": {
-          "type": "string",
-          "description": "English: Previous slide"
-        },
-        "nextSlide": {
-          "type": "string",
-          "description": "English: Next slide"
-        },
-        "goTo": {
-          "type": "string",
-          "description": "English: Go to {index}"
-        },
-        "slide": {
-          "type": "string",
-          "description": "English: slide"
-        },
-        "role": {
-          "type": "string",
-          "description": "English: carousel"
-        }
-      }
-    },
-    "errorBoundary": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "title": {
-          "type": "string",
-          "description": "English: This content could not be displayed"
-        },
-        "description": {
-          "type": "string",
-          "description": "English: Please retry or come back later."
         }
       }
     },
@@ -733,16 +679,6 @@
         "remove": {
           "type": "string",
           "description": "English: Remove {name}"
-        }
-      }
-    },
-    "floatButton": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "quickActions": {
-          "type": "string",
-          "description": "English: Quick actions"
         }
       }
     },
@@ -872,24 +808,6 @@
         }
       }
     },
-    "infiniteScroll": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "loadingFailedRetry": {
-          "type": "string",
-          "description": "English: Loading failed. Retry"
-        },
-        "allItemsLoaded": {
-          "type": "string",
-          "description": "English: All items loaded"
-        },
-        "loadMore": {
-          "type": "string",
-          "description": "English: Load more"
-        }
-      }
-    },
     "inputOTP": {
       "type": "object",
       "additionalProperties": false,
@@ -897,20 +815,6 @@
         "verificationCode": {
           "type": "string",
           "description": "English: Verification code"
-        }
-      }
-    },
-    "layout": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "expandSidebar": {
-          "type": "string",
-          "description": "English: Expand sidebar"
-        },
-        "collapseSidebar": {
-          "type": "string",
-          "description": "English: Collapse sidebar"
         }
       }
     },
@@ -941,24 +845,6 @@
         "actionFailedPleaseRetry": {
           "type": "string",
           "description": "English: Action failed. Please retry."
-        }
-      }
-    },
-    "qrCode": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "qrCode": {
-          "type": "string",
-          "description": "English: QR code"
-        },
-        "refreshCode": {
-          "type": "string",
-          "description": "English: Refresh code"
-        },
-        "expired": {
-          "type": "string",
-          "description": "English: QR code expired"
         }
       }
     },
@@ -1066,24 +952,6 @@
         }
       }
     },
-    "tour": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "previous": {
-          "type": "string",
-          "description": "English: Previous"
-        },
-        "finish": {
-          "type": "string",
-          "description": "English: Finish"
-        },
-        "next": {
-          "type": "string",
-          "description": "English: Next"
-        }
-      }
-    },
     "transfer": {
       "type": "object",
       "additionalProperties": false,
@@ -1119,28 +987,6 @@
         "moveToAvailable": {
           "type": "string",
           "description": "English: Move to available"
-        }
-      }
-    },
-    "typography": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "editText": {
-          "type": "string",
-          "description": "English: Edit text"
-        },
-        "collapse": {
-          "type": "string",
-          "description": "English: Collapse"
-        },
-        "expand": {
-          "type": "string",
-          "description": "English: Expand"
-        },
-        "copyText": {
-          "type": "string",
-          "description": "English: Copy text"
         }
       }
     },

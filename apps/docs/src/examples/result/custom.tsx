@@ -1,4 +1,4 @@
-import { Result, Text } from '@ifhover/leaf-ui';
+import { Result } from '@ifhover/leaf-ui';
 import { Archive } from 'lucide-react';
 
 export function ResultCustom() {
@@ -9,7 +9,7 @@ export function ResultCustom() {
       description="归档内容可在文件列表中查看。"
       icon={<Archive />}
     >
-      <Text>归档文件：季度报告.pdf</Text>
+      <span>归档文件：季度报告.pdf</span>
     </Result>
   );
 }

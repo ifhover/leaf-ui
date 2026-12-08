@@ -7,6 +7,25 @@ footer: false
 
 记录每个 npm 版本的新增功能、体验改进与问题修复。
 
+## 0.26.0 - 2026-12-09
+
+### 新增功能
+
+- **`Button` 新增 `loadingMode` 加载布局模式**：新增 `ButtonLoadingMode`（`'overlay' | 'inline'`）类型与 `loadingMode` 属性；默认 `'overlay'` 居中覆盖展示加载动画并保持按钮原有宽度不变，传入 `'inline'` 可在文案前置展示加载图标并平滑过渡宽度变化（纯图标尺寸始终保持 `'overlay'`）。
+
+### 改进与修复
+
+- **`Modal`、`Drawer` 与 `Confirm` 动效与滚动锁定优化**：弹窗改用原地轻柔缩放与模糊对焦动效（搭配无过冲长减速曲线 `cubic-bezier(0.32, 0.72, 0, 1)`，并在减少动态效果偏好下自动退化）并细化内边距节奏；打开对话框锁定页面滚动时同步补偿滚动条宽度，防止页面宽度闪烁；关闭按钮圆角改为按外框同心圆角公式自动派生。
+- **`Select` 选项浮层与多选标签细节调整**：下拉选项默认采用独立浮层选项高度 `--leaf-density-option-height`（不随选择器输入框高度拉伸）；统一多选标签紧凑尺寸、调整容器起始内边距与折行表现，使多选外观更协调紧凑。
+- **文档站阅读视觉与示例展台升级**：悬浮侧栏升级为 `24px` 大圆角搭配白内边及轻微轮廓阴影并统一侧栏全局搜索胶囊；降低文档正文标题字重、收窄阅读版心与精简阅读顶栏微投影工具按钮；示例展台采用 `24px` 圆角与更高留白高度并统一纯色代码视图。
+
+### 破坏性变更与迁移说明
+
+- **移除 19 组低频与冗余组件及 `ResizablePanels` 别名**：移除 `Anchor` / `Affix`、`BackTop`、`Carousel`、`Empty`、`ErrorBoundary`、`FloatButton` / `FloatButtonGroup` / `FAB`、`Grid` / `Row` / `Col` / `GridBreakpoint`、`InfiniteScroll`、`InputMask`、`Layout` / `LayoutHeader` / `LayoutSider` / `LayoutContent` / `LayoutFooter`、`Masonry`、`Mentions`、`QRCode`、`ScrollArea`、`Space`、`Statistic` / `Countdown`、`Timeline`、`Tour`、`Typography` / `Text` / `Title` / `Paragraph` 以及 `ResizablePanels` 别名（含对应子路径入口、`LeafComponentDefaults` 键名与多语言分组 `backTop`、`carousel`、`errorBoundary`、`floatButton`、`infiniteScroll`、`layout`、`qrCode`、`tour`、`typography`），同步移除运行时依赖 `qrcode.react` 与 `react-imask`。请按对应方案迁移：`Space` 改用 `Flex`、`ScrollArea` 改用 `Scrollbar`、`Empty` 改用 `Result`（默认 `status="empty"`）、`ResizablePanels` 改用 `Splitter`、`Grid` / `Layout` / `Typography` 改用 `Flex` 或原生 HTML/CSS；`Rate` 与所有核心组件均保留。
+- **`Select` 多选默认不换行**：`Select` 多选模式 `tagWrap` 默认值由 `true` 调整为 `false`（默认单行展示并将溢出标签折叠为 `+N`）；需要自动折行展示时请显式传入 `tagWrap`。
+- **`Button` 加载态默认保持宽度**：`Button` 的 `loading` 状态默认改为居中覆盖展示并保持按钮原宽度不变（`loadingMode="overlay"`）；如需沿用原先的行内前置图标并允许按钮平滑变宽，请显式传入 `loadingMode="inline"`，或通过 `ConfigProvider` 配置 `components={{ Button: { loadingMode: 'inline' } }}`。
+- **对话框关闭按钮同心圆角**：`Modal`、`Drawer` 与 `Confirm` 的关闭按钮圆角由固定 `--leaf-radius` 调整为按同心圆角公式（外框圆角减去最小边内缩与边框宽度）自动派生。
+
 ## 0.25.0 - 2026-12-07
 
 ### 新增功能

@@ -1,3 +1,4 @@
+@use '../styles/geometry';
 @use '../styles/mixins' as mixins;
 
 @mixin alert-semantic($tone) {
@@ -131,6 +132,17 @@
       --leaf-component-confirm-radius,
       var(--leaf-component-modal-radius, var(--leaf-radius-xl))
     );
+    --leaf-dialog-close-radius: #{geometry.inner-radius(
+        var(
+          --leaf-component-confirm-radius,
+          var(--leaf-component-modal-radius, var(--leaf-radius-xl))
+        ),
+        min(var(--leaf-dialog-close-top), var(--leaf-dialog-close-end)),
+        var(
+          --leaf-component-confirm-border-width,
+          var(--leaf-component-modal-border-width, var(--leaf-border-width, 1px))
+        )
+      )};
     background: var(
       --leaf-component-confirm-background,
       var(--leaf-component-modal-background, var(--leaf-color-surface))
@@ -147,6 +159,9 @@
       --leaf-component-confirm-shadow,
       var(--leaf-component-modal-shadow, var(--leaf-surface-shadow, var(--leaf-shadow-md)))
     );
+    > .leaf-modal__close {
+      border-radius: var(--leaf-dialog-close-radius);
+    }
     &--success > .leaf-modal__header > .leaf-modal__icon,
     &--warning > .leaf-modal__header > .leaf-modal__icon,
     &--danger > .leaf-modal__header > .leaf-modal__icon {

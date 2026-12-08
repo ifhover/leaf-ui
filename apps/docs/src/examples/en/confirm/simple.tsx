@@ -1,11 +1,11 @@
-import { Button, Space, Text, useConfirm } from '@ifhover/leaf-ui';
+import { Button, Flex, useConfirm } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function ConfirmSimple() {
   const { confirm } = useConfirm();
   const [result, setResult] = useState('');
   return (
-    <Space direction="vertical" align="start">
+    <Flex direction="column" align="start" gap="md">
       <Button
         onClick={async () => {
           const accepted = await confirm({
@@ -20,10 +20,10 @@ export function ConfirmSimple() {
         Save changes
       </Button>
       {result && (
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           {result}
-        </Text>
+        </span>
       )}
-    </Space>
+    </Flex>
   );
 }

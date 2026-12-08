@@ -1,4 +1,4 @@
-import { Flex, Menu, Text } from '@ifhover/leaf-ui';
+import { Flex, Menu } from '@ifhover/leaf-ui';
 
 const items = [
   { key: 'home', label: '首页' },
@@ -17,7 +17,7 @@ export function MenuAppearance() {
     <Flex direction="column" gap="lg">
       {variants.map(({ value, label }) => (
         <Flex key={value} direction="column" gap="sm">
-          <Text tone="muted">{label}</Text>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{label}</span>
           <Menu
             aria-label={`${label}外观`}
             variant={value}

@@ -1,4 +1,4 @@
-import { Button, Flex, Text, VirtualList, type VirtualListHandle } from '@ifhover/leaf-ui';
+import { Button, Flex, VirtualList, type VirtualListHandle } from '@ifhover/leaf-ui';
 import { useRef } from 'react';
 
 const items = Array.from({ length: 1000 }, (_, index) => ({
@@ -20,7 +20,7 @@ export function VirtualListScrollControl() {
         aria-label="可跳转的项目列表"
         renderItem={(item) => (
           <Flex align="center" style={{ height: 44 }}>
-            <Text>{item.name}</Text>
+            <span>{item.name}</span>
           </Flex>
         )}
       />

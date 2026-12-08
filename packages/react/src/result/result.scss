@@ -61,12 +61,6 @@
         leaf-result-icon-enter var(--leaf-motion-slow) var(--leaf-motion-easing)
       );
     }
-    &.leaf-empty &__title {
-      color: var(--leaf-color-text-muted);
-      font-size: var(--leaf-font-size);
-      line-height: var(--leaf-line-height);
-      font-weight: 400;
-    }
     &__title {
       font-size: var(--leaf-font-size-lg);
       line-height: var(--leaf-line-height-lg);

@@ -1,4 +1,4 @@
-import { Card, Text } from '@ifhover/leaf-ui';
+import { Card } from '@ifhover/leaf-ui';
 
 export function CardTabs() {
   return (
@@ -9,12 +9,12 @@ export function CardTabs() {
           {
             key: 'overview',
             label: 'Overview',
-            children: <Text>Keep design and development working from the same plan.</Text>,
+            children: <span>Keep design and development working from the same plan.</span>,
           },
           {
             key: 'activity',
             label: 'Activity',
-            children: <Text>The component guidelines were updated today.</Text>,
+            children: <span>The component guidelines were updated today.</span>,
           },
         ],
       }}

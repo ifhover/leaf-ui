@@ -1,4 +1,4 @@
-import { Flex, Space, Text, Transfer, type TransferItem } from '@ifhover/leaf-ui';
+import { Flex, Transfer, type TransferItem } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const items: TransferItem[] = [
@@ -15,7 +15,7 @@ export function TransferControlled() {
   const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
   return (
     <Flex justify="center">
-      <Space direction="vertical" align="stretch">
+      <Flex direction="column" align="stretch" gap="md">
         <Transfer
           items={items}
           value={value}
@@ -23,13 +23,13 @@ export function TransferControlled() {
           selectedKeys={selectedKeys}
           onSelectionChange={setSelectedKeys}
         />
-        <Text role="status" tone="muted">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           右侧项目：{value.join(', ') || '暂无'}
-        </Text>
-        <Text role="status" tone="muted">
+        </span>
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           待移动项目：{selectedKeys.join(', ') || '暂无'}
-        </Text>
-      </Space>
+        </span>
+      </Flex>
     </Flex>
   );
 }

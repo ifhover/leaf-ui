@@ -1,4 +1,4 @@
-import { Flex, Grid, Loading, Text } from '@ifhover/leaf-ui';
+import { Flex, Loading } from '@ifhover/leaf-ui';
 
 const variants = [
   'spinner',
@@ -17,13 +17,21 @@ const variants = [
 
 export function LoadingVariants() {
   return (
-    <Grid columns={{ xs: 2, sm: 3, md: 4 }} gap={[36, 32]} align="center">
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
+        rowGap: 32,
+        columnGap: 36,
+        alignItems: 'center',
+      }}
+    >
       {variants.map((variant) => (
         <Flex key={variant} direction="column" align="center" justify="center" gap={12}>
           <Loading variant={variant} />
-          <Text tone="muted">{variant}</Text>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{variant}</span>
         </Flex>
       ))}
-    </Grid>
+    </div>
   );
 }

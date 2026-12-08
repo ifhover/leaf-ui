@@ -1,4 +1,4 @@
-import { Button, DatePicker, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, DatePicker, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const initialDate = new Date(2026, 9, 15);
@@ -17,9 +17,9 @@ export function DatePickerControlled() {
           setDateString(text);
         }}
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Callback text: {dateString || 'Empty string'}
-      </Text>
+      </span>
       <Button
         onClick={() => {
           setValue(initialDate);

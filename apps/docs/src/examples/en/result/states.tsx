@@ -1,4 +1,4 @@
-import { Button, Flex, Result, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, Result } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function ResultStates() {
@@ -8,7 +8,7 @@ export function ResultStates() {
   return (
     <Flex direction="column" gap="lg">
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Empty</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Empty</span>
         <Result
           status="empty"
           title="No projects yet"
@@ -19,10 +19,10 @@ export function ResultStates() {
             </Button>
           }
         />
-        {created && <Text role="status">Project created</Text>}
+        {created && <span role="status">Project created</span>}
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Success</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Success</span>
         <Result
           status="success"
           title="Project created"
@@ -30,7 +30,7 @@ export function ResultStates() {
         />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Warning</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Warning</span>
         <Result
           status="warning"
           title="Storage is almost full"
@@ -38,14 +38,14 @@ export function ResultStates() {
         />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Danger</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Danger</span>
         <Result
           status="danger"
           title="Publishing failed"
           description="Check your connection and try again."
           extra={<Button onClick={() => setRetried(true)}>Retry</Button>}
         />
-        {retried && <Text role="status">Retry completed</Text>}
+        {retried && <span role="status">Retry completed</span>}
       </Flex>
     </Flex>
   );

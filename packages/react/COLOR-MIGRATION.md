@@ -11,7 +11,7 @@
 
 Source-level review updated for the `0.18.0` monochrome redesign.
 
-- Source: 80 public component directories / component inventories (including split `button-group` and `link-button`).
+- Source: 59 public component directories / component inventories (including split `button-group` and `link-button`).
 - Every public export has an assigned color responsibility. The four source outcomes are shared family, inherited responsibility, no color responsibility, and explicit local exception.
 - "Reviewed" means the source ownership and token path were inspected. It does not mean that all exports received a separate browser visual check.
 
@@ -24,7 +24,7 @@ Source-level review updated for the `0.18.0` monochrome redesign.
 - `accent-halo-family`: shared `--leaf-color-primary-alpha-20` focus halo for `slider` thumb `:focus-visible`. It does not replace a solid keyboard focus ring.
 - `segmented-surface-family`: shared `surface-muted` track, transparent border, `surface` selected pill, and `text-muted` label roles for `tabs` and `calendar` segmented view toggles.
 - `calendar-selection-family`: shared calendar range and selected-day paint uses `primary-soft`, with `primary-soft-hover` for selection feedback.
-- `overlay-family`: dialog (light `rgb(0 0 0 / 28%)`, dark `[data-leaf-theme='dark']` `rgb(0 0 0 / 55%)`) and spotlight (light `rgb(0 0 0 / 45%)`, dark `[data-leaf-theme='dark']` `rgb(0 0 0 / 68%)`) overlay roles for `modal`, `drawer`, and `tour`.
+- `overlay-family`: dialog (light `rgb(0 0 0 / 28%)`, dark `[data-leaf-theme='dark']` `rgb(0 0 0 / 55%)`) and spotlight (light `rgb(0 0 0 / 45%)`, dark `[data-leaf-theme='dark']` `rgb(0 0 0 / 68%)`) overlay roles for `modal` and `drawer`.
 - `panel-canvas-family`: muted panel canvas for inset calendar-picker panels.
 - `status-ink-family` / `status-label-family`: readable status ink and soft status-label foreground/background roles (`primary` uses base `primary` directly; other semantic families use contrast-aware `*-ink`).
 - `table-family` + `softened-frame-color`: tinted `subtle-action-background` headers paired with full `--leaf-table-text` (preserving `--leaf-component-table-color` override), `surface-muted` hovered/sorted headers, softened `70% divider` frames/dividers/header splits, `2%` text row hover & zebra stripes, hover-matched selected rows (unchanged on hover), and `--leaf-color-primary` active sort/resize highlights, while the loading scrim retains the table's surface formula and floating pinned columns cast an inset edge shadow (`--leaf-table-pin-shadow`, light `6%` / dark `55%` black). Table is frameless by default (full cell grid with `bordered`).
@@ -36,83 +36,64 @@ Single-consumer paint stays on direct semantic tokens or remains a documented lo
 | # | Export | Source | Assigned responsibility | Source result |
 | ---: | --- | --- | --- | --- |
 | 1 | `alert` | `alert` | Status base/ink roles on a softened neutral surface via `subtle-action-background`; `option-hover` for close feedback | Reviewed |
-| 2 | `anchor` | `anchor` | Direct text, muted, and border roles; `choice-option-background()` hover and neutral indicator bar | Reviewed |
-| 4 | `auto-complete` | `autocomplete` | Primary `field` focus; `floating-paint`; shared `choice-option` feedback | Inherited |
-| 5 | `avatar` | `avatar` | Direct surface, text, and border roles; grouped text fallbacks cycle through `primary-soft` / `primary`, `info` / `warning` / `danger` `*-soft` / `*-ink` pairs, and neutral muted roles for identity, not status; explicit Avatar paint overrides win | Reviewed |
-| 6 | `back-top` | `backtop` | Inherits shared Button action paint | Inherited |
-| 7 | `badge` | `badge` | Status base and on-status foreground roles; inside placement has an explicitly fixed white separator ring, independent of theme surface and foreground | Reviewed |
-| 8 | `breadcrumb` | `breadcrumb` | Direct text and muted roles | Reviewed |
-| 9 | `button` | `button` | Local action stack (`--leaf-shadow-control` on `outline`/`solid`/`danger`; `outline` uses `primary-hover`/`primary-link-active` border & text; `solid` uses `primary-hover` hover & `primary-active` press; `danger` uses solid `danger` / `on-danger` / `danger-hover` / `danger-active`; `ghost` uses soft `primary-soft` / `primary` / `primary-soft-hover`; supports adaptive `primaryColor: 'neutral'`); composite actions retain `text-action-family` | Reviewed + exception |
-| 10 | `button-group` | `buttongroup` | Neutral `surface` / `border` / `surface-muted` / `option-hover` outer frame with `text` foreground and `data-selected` neutral fill; `--filled` splits follow `on-color` / `primary-border` | Reviewed + exception |
-| 10 | `calendar` | `calendar` | `calendar-selection-family` and `segmented-surface-family`; `divider` hairline grid on `surface`; selected numeral uses `primary`, `on-primary`, and a `primary` boundary; today uses `primary` only; hover / press use the shared choice-option and `option-hover` backgrounds without overriding selected state | Reviewed |
-| 11 | `card` | `card` | Direct border and surface roles with `softened-frame-color` tab divider; `resting-surface-shadow`; `selected` primary frame; transparent undivided footer | Reviewed |
-| 12 | `carousel` | `carousel` | Local media-navigation controls over changing imagery | Exception |
-| 13 | `cascader` | `cascader` | Primary `field` focus; `floating-paint`; `choice-option(false, true)` (`primary-soft` selection without trailing checks, immune to hover); controlled structural borders | Inherited |
-| 14 | `checkbox` | `checkbox` | `choice` (`border-hover` resting border, `text-muted` unchecked hover); checked fill and border use `primary`, and content uses `on-primary` | Reviewed |
-| 15 | `collapse` | `collapse` | `control-size`; direct surface, divider, and text roles | Reviewed |
-| 16 | `color-picker` | `colorpicker` | Primary `field` focus; shared Input for color text and segmented Tabs for formats; intrinsic hue/alpha/checker/preset paint | Reviewed + exception |
-| 18 | `config-provider` | `config-provider` | Contrast-calculation canvas only; no component paint | Exception |
-| 19 | `confirm` | `confirm` | Inherits dialog/modal and button actions; danger-soft error detail | Inherited |
-| 20 | `date-picker` | `datepicker`, private `timepicker` | Primary `field` focus; info/on-info native selection; `floating-paint`; shared calendar selection and `choice-option` time columns; persistent scrollbar | Reviewed |
-| 21 | `date-range-picker` | `daterangepicker`, private `timerangepicker` | Shared DateInput field/selection, calendar range and TimePanel option paint; persistent scrollbar | Reviewed |
-| 22 | `descriptions` | `descriptions` | Direct surface, divider, border, and muted roles | Reviewed |
-| 23 | `divider` | `divider` | Dedicated divider role | Reviewed |
-| 24 | `drawer` | `drawer` | `overlay-family`; shared dialog sections; direct panel surface and border | Reviewed |
-| 25 | `dropdown` | `dropdown` | `floating-paint`; `choice-option`; `danger-soft-feedback-family` | Reviewed |
-| 26 | `empty` | `empty` | Direct muted text, surface-muted icon tray, and border roles | Reviewed |
-| 27 | `error-boundary` | `errorboundary` | Direct danger, surface, and text roles | Reviewed |
-| 28 | `file-list` | `filelist` | Direct border and divider roles; `choice-option`; `status-label-family`; `status-ink-family`; `text-action`; local video letterbox | Reviewed + exception |
-| 29 | `flex` | `flex` | No color responsibility | No color |
-| 30 | `float-button` | `floatbutton` | Inherits shared Button action paint | Inherited |
-| 31 | `form` | `form` | `danger-soft-feedback-family` for validation feedback | Reviewed |
-| 32 | `grid` | `grid` | No color responsibility | No color |
-| 33 | `image` | `image` | Fixed media-viewer overlays and exposed viewer variables | Exception |
-| 34 | `infinite-scroll` | `infinitescroll` | Direct muted, text, and surface roles | Reviewed |
-| 35 | `input` | `input` | `field('input')` (shared primary focus default); controlled native reset | Inherited |
-| 36 | `input-mask` | `inputmask` | Inherits the input field shell and native reset | Inherited |
-| 37 | `input-number` | `inputnumber` | Primary `field` focus; `option-hover` for stepper backgrounds | Reviewed |
-| 38 | `input-otp` | `inputotp` | Unified hover (`primary-hover`, excluding selected slots), `primary-soft` selected slots, active slot `primary` / validation borders, and shared 2px 10% `field-ring-variables` halo; field/base roles | Reviewed |
-| 39 | `layout` | `layout` | Direct surface, muted, and divider roles | Reviewed |
-| 40 | `link-button` | `linkbutton` | Standalone link roles (`primary` / `primary-link-hover` / `primary-link-active`, secondary `text-muted` / `text`) | Reviewed |
-| 41 | `loading` | `loading` | Primary/border roles for all 12 animation variants and local translucent surface scrim | Exception |
-| 41 | `loading-bar` | `loadingbar` | Direct primary role | Reviewed |
-| 42 | `masonry` | `masonry` | No color responsibility | No color |
-| 43 | `mentions` | `mentions` | `floating-paint`; `choice-option`; Textarea field/base roles | Inherited |
-| 44 | `menu` | `menu` | Default `neutral` (`choice-option-background()` hover, `surface-muted` selection/press), `raised` (`shadow-xs`), and optional `primary` (`primary-alpha-4` / 5% `primary`); `danger-soft-feedback-family` | Reviewed + exception |
-| 45 | `message` | `message` | Status roles; direct surface and elevation roles | Reviewed |
-| 46 | `modal` | `modal` | `overlay-family`; shared dialog sections; direct panel surface, `border`, and header (non-mini) / footer `divider` | Reviewed |
-| 47 | `notification` | `notification` | Status roles; direct surface and elevation roles | Reviewed |
-| 48 | `pagination` | `pagination` | Active page uses Button `solid` (`primary` / `on-primary`) with static `default` hover cursor and disabled click; inactive controls inherit `text` / `outline` neutral roles | Reviewed |
-| 49 | `popconfirm` | `popconfirm` | Inherits popover/modal and button action roles | Inherited |
-| 50 | `popover` | `popover` | `floating-paint` with divider border | Inherited |
-| 51 | `progress` | `progress` | Primary track/fill plus local shimmer effect | Exception |
-| 52 | `qr-code` | `qrcode` | Exposed foreground/background roles and local canvas scrim | Exception |
-| 53 | `radio` | `radio` | `choice` (`border-hover` resting border, `text-muted` unchecked hover); checked fill and border use `primary`, and content uses `on-primary` | Reviewed |
-| 54 | `rate` | `rate` | Independent rating red/orange/gold scale | Exception |
-| 55 | `result` | `result` | Status, surface, and text roles | Reviewed |
-| 56 | `scroll-area` | `scrollarea` | Inherits scrollbar paint | Inherited |
-| 57 | `scrollbar` | `scrollbar` | `focus-ring`; direct muted/text/surface roles | Reviewed |
-| 58 | `select` | `select` | `field('select')` (shared primary focus default); `floating-paint`; `choice-option(false, true)` (`primary-soft` selection without trailing checks, immune to hover); `section-label` | Inherited |
-| 59 | `skeleton` | `skeleton` | Local text-subtle shimmer | Exception |
-| 60 | `slider` | `slider` | `accent-halo-family`; fill and thumb use `primary` | Reviewed |
-| 61 | `space` | `space` | No color responsibility | No color |
-| 62 | `splitter` | `splitter` | `surface-muted` handle with `border-hover` active state; `focus-ring` | Reviewed |
-| 63 | `statistic` | `statistic` | Direct text, muted, and status roles | Reviewed |
-| 64 | `steps` | `steps` | `control-size`; `focus-ring`; active and finished icons/connectors use neutral `surface` / `text` roles | Reviewed |
-| 65 | `switch` | `switch` | `choice`; unchecked `option-hover` track; checked `primary` track and `primary` border; `on-primary` thumb with `primary` spinner | Reviewed |
-| 66 | `table` | `table` | `softened-frame-color` & `table-family`: `subtle-action-background` headers (`--leaf-table-text`), softened `70% divider` frames & rules, `2%` hover & stripes, hover-matched selection (unchanged on hover), `primary` active sort/resize indicators; scrollbar | Reviewed |
-| 67 | `tabs` | `tabs` | `segmented-surface-family` (`surface-muted` track, `surface` active slider with `shadow-sm`); `control-size`; `line` tabs (`text` rest, `primary-hover` / `primary-link-active` / `primary` interactive & selected + `primary` indicator, `divider` bottom hairline) and monochrome `card` / `segmented` states | Reviewed |
-| 68 | `tag` | `tag` | `status-label-family`; soft backgrounds and foregrounds come from matching semantic roles (`primary` uses base `primary` directly); close feedback keeps `currentColor` translucency | Reviewed + exception |
-| 69 | `textarea` | `textarea` | `field`; native resize remains component-owned | Inherited |
-| 70 | `timeline` | `timeline` | Direct divider, primary, and status roles | Reviewed |
-| 71 | `tooltip` | `tooltip` | Local inverse-content contrast | Exception |
-| 72 | `tour` | `tour` | `overlay-family(spotlight)`; local target isolation | Reviewed |
-| 73 | `transfer` | `transfer` | Direct `surface` and `border` panels (`--leaf-shadow-xs`); `surface-muted` selected rows with `text` label | Reviewed |
-| 74 | `tree` | `tree` | `choice-option` row feedback; `surface-muted` drop-inside and `text` insertion bar; `shadow-md` drag preview | Reviewed |
-| 75 | `tree-select` | `treeselect` | Primary `field` focus; `floating-paint`; `choice-option(false, true)` (`primary-soft` selection without trailing checks, immune to hover; checkboxes retained for `treeCheckable`) | Inherited |
-| 76 | `typography` | `typography` | `surface-muted` action hover; `status-ink-family`; inline warning mark keeps its translucent content-highlight role | Reviewed + exception |
-| 77 | `upload` | `upload` | Neutral `border-hover` / `surface-muted` hover and dragover feedback; `focus-ring` | Reviewed |
-| 78 | `virtual-list` | `virtuallist` | `focus-ring`; direct surface/text roles | Reviewed |
+| 2 | `auto-complete` | `autocomplete` | Primary `field` focus; `floating-paint`; shared `choice-option` feedback | Inherited |
+| 3 | `avatar` | `avatar` | Direct surface, text, and border roles; grouped text fallbacks cycle through `primary-soft` / `primary`, `info` / `warning` / `danger` `*-soft` / `*-ink` pairs, and neutral muted roles for identity, not status; explicit Avatar paint overrides win | Reviewed |
+| 4 | `badge` | `badge` | Status base and on-status foreground roles; inside placement has an explicitly fixed white separator ring, independent of theme surface and foreground | Reviewed |
+| 5 | `breadcrumb` | `breadcrumb` | Direct text and muted roles | Reviewed |
+| 6 | `button` | `button` | Local action stack (`--leaf-shadow-control` on `outline`/`solid`/`danger`; `outline` uses `primary-hover`/`primary-link-active` border & text; `solid` uses `primary-hover` hover & `primary-active` press; `danger` uses solid `danger` / `on-danger` / `danger-hover` / `danger-active`; `ghost` uses soft `primary-soft` / `primary` / `primary-soft-hover`; supports adaptive `primaryColor: 'neutral'`); composite actions retain `text-action-family` | Reviewed + exception |
+| 7 | `button-group` | `buttongroup` | Neutral `surface` / `border` / `surface-muted` / `option-hover` outer frame with `text` foreground and `data-selected` neutral fill; `--filled` splits follow `on-color` / `primary-border` | Reviewed + exception |
+| 8 | `calendar` | `calendar` | `calendar-selection-family` and `segmented-surface-family`; `divider` hairline grid on `surface`; selected numeral uses `primary`, `on-primary`, and a `primary` boundary; today uses `primary` only; hover / press use the shared choice-option and `option-hover` backgrounds without overriding selected state | Reviewed |
+| 9 | `card` | `card` | Direct border and surface roles with `softened-frame-color` tab divider; `resting-surface-shadow`; `selected` primary frame; transparent undivided footer | Reviewed |
+| 10 | `cascader` | `cascader` | Primary `field` focus; `floating-paint`; `choice-option(false, true)` (`primary-soft` selection without trailing checks, immune to hover); controlled structural borders | Inherited |
+| 11 | `checkbox` | `checkbox` | `choice` (`border-hover` resting border, `text-muted` unchecked hover); checked fill and border use `primary`, and content uses `on-primary` | Reviewed |
+| 12 | `collapse` | `collapse` | `control-size`; direct surface, divider, and text roles | Reviewed |
+| 13 | `color-picker` | `colorpicker` | Primary `field` focus; shared Input for color text and segmented Tabs for formats; intrinsic hue/alpha/checker/preset paint | Reviewed + exception |
+| 14 | `config-provider` | `config-provider` | Contrast-calculation canvas only; no component paint | Exception |
+| 15 | `confirm` | `confirm` | Inherits dialog/modal and button actions; danger-soft error detail | Inherited |
+| 16 | `date-picker` | `datepicker`, private `timepicker` | Primary `field` focus; info/on-info native selection; `floating-paint`; shared calendar selection and `choice-option` time columns; persistent scrollbar | Reviewed |
+| 17 | `date-range-picker` | `daterangepicker`, private `timerangepicker` | Shared DateInput field/selection, calendar range and TimePanel option paint; persistent scrollbar | Reviewed |
+| 18 | `descriptions` | `descriptions` | Direct surface, divider, border, and muted roles | Reviewed |
+| 19 | `divider` | `divider` | Dedicated divider role | Reviewed |
+| 20 | `drawer` | `drawer` | `overlay-family`; shared dialog sections; direct panel surface and border | Reviewed |
+| 21 | `dropdown` | `dropdown` | `floating-paint`; `choice-option`; `danger-soft-feedback-family` | Reviewed |
+| 22 | `file-list` | `filelist` | Direct border and divider roles; `choice-option`; `status-label-family`; `status-ink-family`; `text-action`; local video letterbox | Reviewed + exception |
+| 23 | `flex` | `flex` | No color responsibility | No color |
+| 24 | `form` | `form` | `danger-soft-feedback-family` for validation feedback | Reviewed |
+| 25 | `image` | `image` | Fixed media-viewer overlays and exposed viewer variables | Exception |
+| 26 | `input` | `input` | `field('input')` (shared primary focus default); controlled native reset | Inherited |
+| 27 | `input-number` | `inputnumber` | Primary `field` focus; `option-hover` for stepper backgrounds | Reviewed |
+| 28 | `input-otp` | `inputotp` | Unified hover (`primary-hover`, excluding selected slots), `primary-soft` selected slots, active slot `primary` / validation borders, and shared 2px 10% `field-ring-variables` halo; field/base roles | Reviewed |
+| 29 | `link-button` | `linkbutton` | Standalone link roles (`primary` / `primary-link-hover` / `primary-link-active`, secondary `text-muted` / `text`) | Reviewed |
+| 30 | `loading` | `loading` | Primary/border roles for all 12 animation variants and local translucent surface scrim | Exception |
+| 31 | `loading-bar` | `loadingbar` | Direct primary role | Reviewed |
+| 32 | `menu` | `menu` | Default `neutral` (`choice-option-background()` hover, `surface-muted` selection/press), `raised` (`shadow-xs`), and optional `primary` (`primary-alpha-4` / 5% `primary`); `danger-soft-feedback-family` | Reviewed + exception |
+| 33 | `message` | `message` | Status roles; direct surface and elevation roles | Reviewed |
+| 34 | `modal` | `modal` | `overlay-family`; shared dialog sections; direct panel surface, `border`, and header (non-mini) / footer `divider` | Reviewed |
+| 35 | `notification` | `notification` | Status roles; direct surface and elevation roles | Reviewed |
+| 36 | `pagination` | `pagination` | Active page uses Button `solid` (`primary` / `on-primary`) with static `default` hover cursor and disabled click; inactive controls inherit `text` / `outline` neutral roles | Reviewed |
+| 37 | `popconfirm` | `popconfirm` | Inherits popover/modal and button action roles | Inherited |
+| 38 | `popover` | `popover` | `floating-paint` with divider border | Inherited |
+| 39 | `progress` | `progress` | Primary track/fill plus local shimmer effect | Exception |
+| 40 | `radio` | `radio` | `choice` (`border-hover` resting border, `text-muted` unchecked hover); checked fill and border use `primary`, and content uses `on-primary` | Reviewed |
+| 41 | `rate` | `rate` | Independent rating red/orange/gold scale | Exception |
+| 42 | `result` | `result` | Status, surface, and text roles | Reviewed |
+| 43 | `scrollbar` | `scrollbar` | `focus-ring`; direct muted/text/surface roles | Reviewed |
+| 44 | `select` | `select` | `field('select')` (shared primary focus default); `floating-paint`; `choice-option(false, true)` (`primary-soft` selection without trailing checks, immune to hover); `section-label` | Inherited |
+| 45 | `skeleton` | `skeleton` | Local text-subtle shimmer | Exception |
+| 46 | `slider` | `slider` | `accent-halo-family`; fill and thumb use `primary` | Reviewed |
+| 47 | `splitter` | `splitter` | `surface-muted` handle with `border-hover` active state; `focus-ring` | Reviewed |
+| 48 | `steps` | `steps` | `control-size`; `focus-ring`; active and finished icons/connectors use neutral `surface` / `text` roles | Reviewed |
+| 49 | `switch` | `switch` | `choice`; unchecked `option-hover` track; checked `primary` track and `primary` border; `on-primary` thumb with `primary` spinner | Reviewed |
+| 50 | `table` | `table` | `softened-frame-color` & `table-family`: `subtle-action-background` headers (`--leaf-table-text`), softened `70% divider` frames & rules, `2%` hover & stripes, hover-matched selection (unchanged on hover), `primary` active sort/resize indicators; scrollbar | Reviewed |
+| 51 | `tabs` | `tabs` | `segmented-surface-family` (`surface-muted` track, `surface` active slider with `shadow-sm`); `control-size`; `line` tabs (`text` rest, `primary-hover` / `primary-link-active` / `primary` interactive & selected + `primary` indicator, `divider` bottom hairline) and monochrome `card` / `segmented` states | Reviewed |
+| 52 | `tag` | `tag` | `status-label-family`; soft backgrounds and foregrounds come from matching semantic roles (`primary` uses base `primary` directly); close feedback keeps `currentColor` translucency | Reviewed + exception |
+| 53 | `textarea` | `textarea` | `field`; native resize remains component-owned | Inherited |
+| 54 | `tooltip` | `tooltip` | Local inverse-content contrast | Exception |
+| 55 | `transfer` | `transfer` | Direct `surface` and `border` panels (`--leaf-shadow-xs`); `surface-muted` selected rows with `text` label | Reviewed |
+| 56 | `tree` | `tree` | `choice-option` row feedback; `surface-muted` drop-inside and `text` insertion bar; `shadow-md` drag preview | Reviewed |
+| 57 | `tree-select` | `treeselect` | Primary `field` focus; `floating-paint`; `choice-option(false, true)` (`primary-soft` selection without trailing checks, immune to hover; checkboxes retained for `treeCheckable`) | Inherited |
+| 58 | `upload` | `upload` | Neutral `border-hover` / `surface-muted` hover and dragover feedback; `focus-ring` | Reviewed |
+| 59 | `virtual-list` | `virtuallist` | `focus-ring`; direct surface/text roles | Reviewed |
 
 ## Numeric scale and role boundary
 
@@ -141,19 +122,18 @@ Table stripes and hover/selected rows (`2% --leaf-table-text`, with selected row
 
 These roles stay with their component because the visual responsibility is not a general semantic color family:
 
-- Menu keeps its three selectable appearances: default `neutral` uses `surface-muted` with 80% inherited ink, while `raised` and optional `primary` retain their separate palettes. Select, Cascader, TreeSelect and TimePicker use `choice-option(false, true)` with `primary-soft` selected rows (no trailing checkmarks, immune to hover/highlight) and neutral hover with inherited ink on unselected rows. AutoComplete, Mentions, standalone Tree and Dropdown reuse the neutral `choice-option` recipe (standalone Tree retains its checkmark; candidate-only ARIA selections remain neutral). Calendar/range/time selection semantics and explicit primary field focus variants remain available where configured.
-- ColorPicker keeps hue, alpha, checkerboard, preset, and contrast-outline paint. Its value field delegates geometry, validation and focus paint to the shared Input control.
-- Rate keeps its independent rating scale; it is not the warning status family.
-- Image preview, Carousel controls, and the FileList video letterbox keep media-owned overlays and contrast handling.
-- Typography's inline warning mark keeps its translucent content-highlight layer rather than adopting an opaque status surface.
-- Loading keeps its surface scrim, Progress and Skeleton their local shimmer/effect paint, and QRCode its exposed canvas foreground/background roles.
-- Tooltip keeps inverse-content contrast and Tour keeps spotlight contrast.
+- `Menu` keeps its three selectable appearances: default `neutral` uses `surface-muted` with 80% inherited ink, while `raised` and optional `primary` retain their separate palettes. `Select`, `Cascader`, `TreeSelect` and `TimePicker` use `choice-option(false, true)` with `primary-soft` selected rows (no trailing checkmarks, immune to hover/highlight) and neutral hover with inherited ink on unselected rows. `AutoComplete`, standalone `Tree` and `Dropdown` reuse the neutral `choice-option` recipe (standalone `Tree` retains its checkmark; candidate-only ARIA selections remain neutral). Calendar/range/time selection semantics and explicit primary field focus variants remain available where configured.
+- `ColorPicker` keeps hue, alpha, checkerboard, preset, and contrast-outline paint. Its value field delegates geometry, validation and focus paint to the shared Input control.
+- `Rate` keeps its independent rating scale; it is not the warning status family.
+- `Image` preview and the `FileList` video letterbox keep media-owned overlays and contrast handling.
+- `Loading` keeps its surface scrim, and `Progress` and `Skeleton` keep their local shimmer/effect paint.
+- `Tooltip` keeps inverse-content contrast.
 - `ButtonGroup`'s `--filled` split divider remains a local on-color separator role.
-- Tag's close feedback stays `color-mix(currentColor 10%, transparent)` so it follows the actual solid/soft label foreground and does not reduce contrast over a pale hover fill.
+- `Tag`'s close feedback stays `color-mix(currentColor 10%, transparent)` so it follows the actual solid/soft label foreground and does not reduce contrast over a pale hover fill.
 
 ## Verification boundary and commands
 
-Source coverage of 81 exports is not a claim that 81 components received visual acceptance. The current workflow uses static / unit checks and user inspection, without a permanent browser suite; see [quality rules](QUALITY.md#当前验收规则).
+Source coverage of 59 exports is not a claim that 59 components received visual acceptance. The current workflow uses static / unit checks and user inspection, without a permanent browser suite; see [quality rules](QUALITY.md#当前验收规则).
 
 Run the static and package checks from the repository root:
 

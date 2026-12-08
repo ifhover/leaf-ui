@@ -11,7 +11,6 @@ import {
   FormField,
   FormList,
   Input,
-  InputMask,
   InputOTP,
   InputSearch,
   Menu,
@@ -85,64 +84,6 @@ describe('Extended inputs and form integration', () => {
     expect(change).not.toHaveBeenCalled();
     fireEvent.compositionEnd(input, { target: { value: '19345', selectionStart: 5 } });
     expect(change).toHaveBeenCalledWith('19345');
-  });
-  it('formats mask typing, reports raw values, clears and resets to the initial raw value', async () => {
-    const change = vi.fn();
-    const { container } = render(
-      <form>
-        <InputMask
-          aria-label="Phone"
-          mask="000-000"
-          unmask
-          name="phone"
-          defaultValue="123"
-          allowClear
-          onChange={change}
-        />
-        <button type="reset">Reset</button>
-      </form>,
-    );
-    const input = screen.getByRole('textbox') as HTMLInputElement;
-    expect(input).toHaveValue('123');
-    await userEvent.type(input, '456');
-    expect(input).toHaveValue('123-456');
-    expect(change).toHaveBeenLastCalledWith('123456', '123-456');
-    expect(new FormData(container.querySelector('form') as HTMLFormElement).get('phone')).toBe(
-      '123-456',
-    );
-    await userEvent.click(screen.getByRole('button', { name: '清除输入' }));
-    expect(input).toHaveValue('');
-    expect(change).toHaveBeenLastCalledWith('', '');
-    await userEvent.click(screen.getByText('Reset'));
-    await waitFor(() => expect(input).toHaveValue('123'));
-  });
-  it('avoids resetting caret to the end when editing inside the middle of a masked value', async () => {
-    const change = vi.fn();
-    render(<InputMask aria-label="Code" mask="00-00" defaultValue="1234" onChange={change} />);
-    const input = screen.getByRole('textbox') as HTMLInputElement;
-    expect(input).toHaveValue('12-34');
-    input.focus();
-    input.setSelectionRange(1, 2);
-    await userEvent.keyboard('9');
-    expect(input).toHaveValue('19-34');
-    expect(input.selectionStart).not.toBe(input.value.length);
-  });
-  it('synchronizes a controlled mask without firing user change callbacks', () => {
-    const change = vi.fn();
-    const { rerender } = render(
-      <InputMask mask="000-000" unmask value="123456" onChange={change} />,
-    );
-    expect(screen.getByRole('textbox')).toHaveValue('123-456');
-    rerender(<InputMask mask="000-000" unmask value="654321" onChange={change} />);
-    expect(screen.getByRole('textbox')).toHaveValue('654-321');
-    expect(change).not.toHaveBeenCalled();
-  });
-  it('restores a controlled mask value when the parent declines an edit', async () => {
-    const change = vi.fn();
-    render(<InputMask mask="0000" unmask value="12" onChange={change} />);
-    await userEvent.type(screen.getByRole('textbox'), '3');
-    expect(change).toHaveBeenLastCalledWith('123', '123');
-    expect(screen.getByRole('textbox')).toHaveValue('12');
   });
   it('submits only currently checked CheckboxGroup values without limiting selections', async () => {
     const { container } = render(

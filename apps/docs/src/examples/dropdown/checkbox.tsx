@@ -1,4 +1,4 @@
-import { Button, Dropdown, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, Dropdown, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DropdownCheckbox() {
@@ -18,9 +18,9 @@ export function DropdownCheckbox() {
       >
         <Button variant="outline">显示选项</Button>
       </Dropdown>
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         {details ? '详情已显示' : '详情已隐藏'}
-      </Text>
+      </span>
     </Flex>
   );
 }

@@ -1,4 +1,4 @@
-import { DatePicker, Form, FormField, Text } from '@ifhover/leaf-ui';
+import { DatePicker, Form, FormField } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function TimePickerControlled() {
@@ -14,7 +14,9 @@ export function TimePickerControlled() {
           minuteStep={15}
         />
       </FormField>
-      <Text tone="muted">以 15 分钟为间隔，当前值：{time || '未选择'}</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>
+        以 15 分钟为间隔，当前值：{time || '未选择'}
+      </span>
       <FormField label="保留不符合间隔的已有值">
         <DatePicker
           picker="time"

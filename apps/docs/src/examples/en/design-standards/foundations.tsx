@@ -10,9 +10,7 @@ import {
   LinkButton,
   Modal,
   Select,
-  Space,
   Switch,
-  Text,
 } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
@@ -21,7 +19,7 @@ export function FoundationPreview() {
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
   return (
-    <Space direction="vertical" align="stretch" size={24}>
+    <Flex direction="column" align="stretch" gap={24}>
       <Flex align="center" justify="space-between" gap={16} wrap>
         <Select
           aria-label="Theme color"
@@ -41,7 +39,7 @@ export function FoundationPreview() {
       </Flex>
       <ConfigProvider theme={{ primaryColor, appearance: dark ? 'dark' : 'light' }}>
         <Card>
-          <Space direction="vertical" align="stretch" size={24}>
+          <Flex direction="column" align="stretch" gap={24}>
             <Form layout="vertical">
               <FormField label="Name">
                 <Input placeholder="Enter a name" />
@@ -75,11 +73,13 @@ export function FoundationPreview() {
               confirmText="Save changes"
               onClose={() => setOpen(false)}
             >
-              <Text tone="muted">Confirm to apply the current settings.</Text>
+              <span style={{ color: 'var(--leaf-color-text-muted)' }}>
+                Confirm to apply the current settings.
+              </span>
             </Modal>
-          </Space>
+          </Flex>
         </Card>
       </ConfigProvider>
-    </Space>
+    </Flex>
   );
 }

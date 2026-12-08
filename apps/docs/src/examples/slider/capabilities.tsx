@@ -1,11 +1,11 @@
-import { Flex, Slider, Space, Text } from '@ifhover/leaf-ui';
+import { Flex, Slider } from '@ifhover/leaf-ui';
 export function Capabilities({ english = false }) {
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <Flex direction="column" gap="sm" align="center">
-        <Text>
+        <span>
           {english ? 'Discrete marks with formatted tooltip' : '只选择指定刻度与自定义提示'}
-        </Text>
+        </span>
         <Slider
           defaultValue={25}
           step={null}
@@ -18,6 +18,6 @@ export function Capabilities({ english = false }) {
           tooltip={{ formatter: (value) => `${value}%` }}
         />
       </Flex>
-    </Space>
+    </Flex>
   );
 }

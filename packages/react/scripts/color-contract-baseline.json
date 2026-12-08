@@ -486,15 +486,6 @@
         }
       ]
     },
-    "qrcode/qrcode.scss": {
-      "derivedTokenUsages": [
-        {
-          "expression": "var(--leaf-color-surface-alpha-90)",
-          "count": 1,
-          "reason": "Invalid/loading QR scrim deliberately obscures machine-readable content more strongly than a generic busy overlay."
-        }
-      ]
-    },
     "rate/rate.scss": {
       "hardcodedColors": [
         {
@@ -538,15 +529,6 @@
           "expression": "rgb(0 0 0/${theme.elevation === 'soft' ? '.08':'.16'})",
           "count": 1,
           "reason": "Infrastructure generates the existing soft/strong elevation shadow inputs; this is not per-component paint."
-        }
-      ]
-    },
-    "typography/typography.scss": {
-      "derivedTokenUsages": [
-        {
-          "expression": "var(--leaf-color-warning-alpha-16)",
-          "count": 1,
-          "reason": "Inline mark highlighting annotates document content; it is distinct from warning feedback and status-label surfaces."
         }
       ]
     },

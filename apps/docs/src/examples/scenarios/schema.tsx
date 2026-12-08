@@ -1,13 +1,4 @@
-import {
-  Alert,
-  Button,
-  Form,
-  FormField,
-  Input,
-  Space,
-  Text,
-  useFormValidation,
-} from '@ifhover/leaf-ui';
+import { Alert, Button, Flex, Form, FormField, Input, useFormValidation } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 import { z } from 'zod';
 
@@ -68,19 +59,19 @@ export function SchemaForm({ english = false }: { english?: boolean }) {
       <FormField label={english ? 'Email' : '邮箱'} error={validation.errors.email}>
         <Input name="email" type="email" placeholder="name@example.com" />
       </FormField>
-      <Space>
+      <Flex align="center" gap="md">
         <Button type="submit" loading={validation.pending}>
           {english ? 'Submit' : '提交'}
         </Button>
         <Button type="reset" variant="outline">
           {english ? 'Reset' : '重置'}
         </Button>
-      </Space>
-      <Text tone="muted">
+      </Flex>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>
         {english
           ? 'An account shorter than three characters fails schema validation. Use reserved with a valid email to see a server field error.'
           : '账号不足三个字符会出现 Schema 校验错误；使用 reserved 并填写有效邮箱，可查看服务端字段错误。'}
-      </Text>
+      </span>
       {saved && <Alert type="success" title={english ? 'Saved successfully.' : '保存成功。'} />}
     </Form>
   );

@@ -1,4 +1,4 @@
-import { Button, Flex, type TabItem, Tabs, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, type TabItem, Tabs } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const initialItems: TabItem[] = [
@@ -12,9 +12,9 @@ export function ExtensionDemo() {
   return (
     <Flex direction="column" gap="md">
       <Tabs aria-label="可排序标签页" items={items} sortable onReorder={setItems} />
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         当前顺序：{items.map((item) => item.label).join('、')}
-      </Text>
+      </span>
       <Flex>
         <Button variant="outline" onClick={() => setItems(initialItems)}>
           恢复顺序

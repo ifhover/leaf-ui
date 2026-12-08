@@ -49,8 +49,8 @@ export function SelectionContent({
   const count = items?.length ?? 0;
   const limit = typeof maxTagCount === 'number' ? Math.max(0, Math.floor(maxTagCount)) : count;
   const singleLine = items !== undefined && (!tagWrap || maxTagCount === 'responsive');
-  const [layout, setLayout] = useState({ count, firstWidth: 0, inputWidth: 0 });
-  const visibleCount = Math.min(count, limit, singleLine ? layout.count : count);
+  const [layout, setLayout] = useState({ measured: false, count, firstWidth: 0, inputWidth: 0 });
+  const visibleCount = Math.min(count, limit, singleLine && layout.measured ? layout.count : count);
   const hiddenItems = items?.slice(visibleCount) ?? [];
   const widths = useRef(new Map<HTMLElement, number>());
   const tags = useRef<HTMLElement[]>([]);
@@ -146,11 +146,12 @@ export function SelectionContent({
       }
     }
     setLayout((previous) =>
+      previous.measured &&
       previous.count === nextCount &&
       previous.firstWidth === firstWidth &&
       previous.inputWidth === inputWidth
         ? previous
-        : { count: nextCount, firstWidth, inputWidth },
+        : { measured: true, count: nextCount, firstWidth, inputWidth },
     );
   };
   useBrowserLayoutEffect(() => {

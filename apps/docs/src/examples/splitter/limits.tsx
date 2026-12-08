@@ -1,4 +1,4 @@
-import { Flex, Splitter, Text } from '@ifhover/leaf-ui';
+import { Flex, Splitter } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function SplitterLimits() {
@@ -11,11 +11,13 @@ export function SplitterLimits() {
         defaultSizes={[35, 65]}
         onResize={setSizes}
         panels={[
-          { key: 'left', min: 20, max: 55, children: <Text>左侧面板</Text> },
-          { key: 'right', min: 30, children: <Text>右侧面板</Text> },
+          { key: 'left', min: 20, max: 55, children: <span>左侧面板</span> },
+          { key: 'right', min: 30, children: <span>右侧面板</span> },
         ]}
       />
-      <Text tone="muted">左侧比例：{Math.round(sizes[0] ?? 0)}%</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>
+        左侧比例：{Math.round(sizes[0] ?? 0)}%
+      </span>
     </Flex>
   );
 }

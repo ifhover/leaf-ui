@@ -1,4 +1,4 @@
-import { Form, FormField, InputNumber, Text } from '@ifhover/leaf-ui';
+import { Form, FormField, InputNumber } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function InputNumberExact() {
@@ -16,9 +16,9 @@ export function InputNumberExact() {
           precision={2}
         />
       </FormField>
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         当前值：{value ?? '未填写'}
-      </Text>
+      </span>
     </Form>
   );
 }

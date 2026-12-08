@@ -1,4 +1,4 @@
-import { Button, Dropdown, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, Dropdown, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DropdownRadio() {
@@ -27,9 +27,9 @@ export function DropdownRadio() {
       >
         <Button variant="outline">切换视图</Button>
       </Dropdown>
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         当前视图: {view === 'list' ? '列表' : '网格'}
-      </Text>
+      </span>
     </Flex>
   );
 }

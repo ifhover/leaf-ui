@@ -1,4 +1,4 @@
-import { Flex, Select, Text } from '@ifhover/leaf-ui';
+import { Flex, Select } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const options = [
@@ -21,9 +21,9 @@ export function SelectMultiple() {
         onChange={setValue}
         placeholder="Select teams"
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Current values: {value.join(', ') || 'None'}
-      </Text>
+      </span>
     </Flex>
   );
 }

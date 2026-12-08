@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { Avatar, Card, ConfigProvider, Divider, Empty, Skeleton } from '../index';
+import { Avatar, Card, ConfigProvider, Divider, Result, Skeleton } from '../index';
 
 describe('Content components', () => {
   it('falls back from a failed avatar image and retries when its source changes', () => {
@@ -23,7 +23,7 @@ describe('Content components', () => {
   it('renders localized empty and loading states then displays card content', () => {
     const { rerender } = render(
       <ConfigProvider locale="en-US">
-        <Empty />
+        <Result />
         <Card title="Project" loading>
           Content
         </Card>

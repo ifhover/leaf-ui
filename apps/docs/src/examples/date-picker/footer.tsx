@@ -1,4 +1,4 @@
-import { Button, DatePicker, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, DatePicker, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 export function DatePickerFooter() {
   const [value, setValue] = useState<Date | null>(null);
@@ -10,7 +10,7 @@ export function DatePickerFooter() {
   };
   return (
     <Flex direction="column" gap="sm" align="start">
-      <Text>自定义快捷日期</Text>
+      <span>自定义快捷日期</span>
       <DatePicker
         aria-label="自定义快捷日期"
         value={value}

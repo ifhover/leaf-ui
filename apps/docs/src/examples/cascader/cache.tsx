@@ -1,12 +1,4 @@
-import {
-  Button,
-  Cascader,
-  type CascaderOption,
-  Flex,
-  Form,
-  FormField,
-  Text,
-} from '@ifhover/leaf-ui';
+import { Button, Cascader, type CascaderOption, Flex, Form, FormField } from '@ifhover/leaf-ui';
 import { useCallback, useRef, useState } from 'react';
 
 const options: CascaderOption[] = [{ value: 'remote', label: '远程分类', isLeaf: false }];
@@ -56,9 +48,9 @@ export function CascaderCache() {
           刷新数据
         </Button>
       </Flex>
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         缓存版本：v{version}; 加载版本：{loadedVersion === null ? '未加载' : `v${loadedVersion}`}
-      </Text>
+      </span>
     </Form>
   );
 }

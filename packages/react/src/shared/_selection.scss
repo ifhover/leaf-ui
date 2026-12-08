@@ -5,7 +5,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 6px;
+    gap: 4px;
     width: 100%;
     min-width: 0;
     &__input {
@@ -18,7 +18,7 @@
       display: inline-flex;
       flex: 0 1 auto;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       min-width: 0;
       max-width: 100%;
       height: var(
@@ -26,21 +26,44 @@
         max(
           1px,
           min(
-            20px,
+            28px,
+            max(
+              20px,
+              calc(
+                var(--leaf-current-control-height) - 8px - 2 *
+                  var(--leaf-field-border-width, var(--leaf-border-width, 1px))
+              )
+            ),
             calc(
-              var(--leaf-current-control-height) - 6px - 2 *
+              var(--leaf-current-control-height) - 4px - 2 *
                 var(--leaf-field-border-width, var(--leaf-border-width, 1px))
             )
           )
         )
       );
-      padding: 0 7px;
-      border-radius: max(0px, calc(var(--leaf-radius) - 6px));
+      padding: 0 8px;
+      border-radius: var(--leaf-selection-tag-radius, max(0px, calc(var(--leaf-radius) - 5px)));
+      color: var(--leaf-color-text);
       background: var(--leaf-color-surface-muted);
-      box-shadow: inset 0 0 0 1px var(--leaf-color-divider);
-      font-size: max(12px, calc(var(--leaf-font-size) - 2px));
-      line-height: var(--leaf-line-height-sm);
+      font-size: min(
+        var(--leaf-font-size-sm),
+        max(12px, calc(var(--leaf-current-font-size, var(--leaf-font-size)) - 1px))
+      );
+      font-weight: 400;
+      line-height: 1;
       white-space: nowrap;
+      &:not([data-custom]):has(> button) {
+        padding-inline-end: 4px;
+      }
+      &[data-selection-overflow] {
+        padding: 0 7px;
+        color: var(--leaf-color-text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+      @media (forced-colors: active) {
+        outline: 1px solid ButtonBorder;
+        outline-offset: -1px;
+      }
       &[hidden] {
         display: none;
       }
@@ -56,7 +79,6 @@
         flex: none;
         width: 16px;
         height: 16px;
-        margin-inline-end: -2px;
         padding: 0;
         border: 0;
         border-radius: 50%;
@@ -66,7 +88,7 @@
         transition: var(--leaf-action-transition);
         &:hover {
           color: var(--leaf-color-text);
-          background: var(--leaf-color-border);
+          background: var(--leaf-color-option-hover);
         }
       }
       &[data-custom] {

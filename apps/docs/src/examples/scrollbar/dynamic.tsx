@@ -1,4 +1,4 @@
-import { Button, Flex, Scrollbar, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, Scrollbar } from '@ifhover/leaf-ui';
 import { useRef, useState } from 'react';
 
 export function ScrollbarDynamic() {
@@ -10,7 +10,7 @@ export function ScrollbarDynamic() {
       <Scrollbar ref={viewport} maxHeight={200} aria-label="动态列表">
         <Flex direction="column" gap="md">
           {items.map((item) => (
-            <Text key={item}>条目 {item}</Text>
+            <span key={item}>条目 {item}</span>
           ))}
         </Flex>
       </Scrollbar>

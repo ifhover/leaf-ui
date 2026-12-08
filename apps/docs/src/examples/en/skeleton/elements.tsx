@@ -1,12 +1,12 @@
-import { Skeleton, Space } from '@ifhover/leaf-ui';
+import { Flex, Skeleton } from '@ifhover/leaf-ui';
 
 export function SkeletonElements() {
   return (
-    <Space wrap align="center" size="md">
+    <Flex wrap align="center" gap="md">
       <Skeleton.Avatar />
       <Skeleton.Button />
       <Skeleton.Input size="sm" />
       <Skeleton.Image size={72} />
-    </Space>
+    </Flex>
   );
 }

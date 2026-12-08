@@ -1,4 +1,4 @@
-import { Button, Flex, Form, FormField, Input, Text, useFormValidation } from '@ifhover/leaf-ui';
+import { Button, Flex, Form, FormField, Input, useFormValidation } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function AsyncValidation({ english = false }: { english?: boolean }) {
@@ -48,10 +48,10 @@ export function AsyncValidation({ english = false }: { english?: boolean }) {
         </Button>
       </Flex>
       {summary && (
-        <Text role="status">
+        <span role="status">
           {english ? 'Saved: ' : '已保存：'}
           {summary}
-        </Text>
+        </span>
       )}
     </Form>
   );

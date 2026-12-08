@@ -1,4 +1,4 @@
-import { Checkbox, Flex, Text } from '@ifhover/leaf-ui';
+import { Checkbox, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const options = ['设计更新', '产品动态', '每周摘要'];
@@ -32,9 +32,9 @@ export function CheckboxCheckAll() {
           </Checkbox>
         ))}
       </Flex>
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         已选择 {selected.length} 项
-      </Text>
+      </span>
     </Flex>
   );
 }

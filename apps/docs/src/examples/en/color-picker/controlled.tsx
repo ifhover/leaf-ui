@@ -1,4 +1,4 @@
-import { ColorPicker, Flex, Text } from '@ifhover/leaf-ui';
+import { ColorPicker, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function ColorPickerControlled() {
@@ -13,9 +13,9 @@ export function ColorPickerControlled() {
         showText
         aria-label="Clearable color"
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Current color: {color || 'Empty'}
-      </Text>
+      </span>
     </Flex>
   );
 }

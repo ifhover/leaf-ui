@@ -1,4 +1,4 @@
-import { Button, Grid, Tooltip, type TooltipProps } from '@ifhover/leaf-ui';
+import { Button, Tooltip, type TooltipProps } from '@ifhover/leaf-ui';
 
 type Placement = NonNullable<TooltipProps['placement']>;
 
@@ -32,7 +32,7 @@ const slots: ReadonlyArray<{ placement: Placement; label: string } | string> = [
 
 export function TooltipPlacements() {
   return (
-    <Grid columns={5} gap={8}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 8 }}>
       {slots.map((slot) =>
         typeof slot === 'string' ? (
           <span key={slot} aria-hidden="true" />
@@ -46,6 +46,6 @@ export function TooltipPlacements() {
           </Tooltip>
         ),
       )}
-    </Grid>
+    </div>
   );
 }

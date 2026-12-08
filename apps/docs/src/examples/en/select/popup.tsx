@@ -1,4 +1,4 @@
-import { Flex, Select, Text } from '@ifhover/leaf-ui';
+import { Flex, Select } from '@ifhover/leaf-ui';
 
 const options = [
   { value: 'garden', label: 'Leaf Garden Design System' },
@@ -10,11 +10,11 @@ export function SelectPopup() {
   return (
     <Flex direction="column" gap="md">
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Match the field</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Match the field</span>
         <Select aria-label="Match the field" options={options} placeholder="Select a project" />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Fit content, up to 320px</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Fit content, up to 320px</span>
         <Select
           aria-label="Fit content, up to 320px"
           popupWidth="auto"
@@ -24,7 +24,7 @@ export function SelectPopup() {
         />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Fixed 300px</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Fixed 300px</span>
         <Select
           aria-label="Fixed 300px"
           popupWidth={300}

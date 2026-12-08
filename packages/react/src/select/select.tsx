@@ -287,7 +287,7 @@ export const SelectControl = forwardRef<HTMLInputElement, SelectProps>(function 
     optionRender,
     maxCount,
     maxTagCount,
-    tagWrap = true,
+    tagWrap = false,
     allowCreate = false,
     onCreate,
     virtual: virtualProp,
@@ -328,7 +328,7 @@ export const SelectControl = forwardRef<HTMLInputElement, SelectProps>(function 
   );
   const virtual = virtualProp ?? options.length > 100;
   const { messages, theme, density, direction: configuredDirection } = useLeafConfig();
-  const optionHeight = optionHeightProp ?? Math.max(24, estimateControlHeight(theme, density));
+  const optionHeight = optionHeightProp ?? Math.max(24, estimateControlHeight(theme, density) - 4);
   const field = useFormField();
   const disabled = disabledProp || field?.disabled;
   const required = requiredProp ?? field?.required;
@@ -548,9 +548,7 @@ export const SelectControl = forwardRef<HTMLInputElement, SelectProps>(function 
   const inputValue = multiple ? searchQuery : showSearch && open ? (query ?? textLabel) : textLabel;
   const clearable = allowClear && values.length > 0 && !disabled && !inputProps.readOnly;
   const controlOptionHeight =
-    optionHeightProp === undefined
-      ? 'var(--leaf-current-control-height, 36px)'
-      : `${Math.max(24, optionHeightProp)}px`;
+    optionHeightProp === undefined ? undefined : `${Math.max(24, optionHeightProp)}px`;
   const automaticPopupWidth = popupWidth === 'trigger' || popupWidth === 'auto';
   const popupMinWidth =
     popupStyle?.minWidth ??
@@ -816,7 +814,7 @@ export const SelectControl = forwardRef<HTMLInputElement, SelectProps>(function 
         style={
           {
             maxHeight: listHeight,
-            '--leaf-select-option-height': controlOptionHeight,
+            ...(controlOptionHeight ? { '--leaf-select-option-height': controlOptionHeight } : {}),
             ...popupStyle,
           } as CSSProperties
         }

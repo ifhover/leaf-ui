@@ -1,4 +1,4 @@
-import { Button, Dropdown, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, Dropdown, Flex } from '@ifhover/leaf-ui';
 import { Archive, ChevronDown, Copy, Pencil } from 'lucide-react';
 import { useState } from 'react';
 
@@ -19,7 +19,7 @@ export function DropdownBasic() {
           <ChevronDown />
         </Button>
       </Dropdown>
-      {action && <Text role="status">Selected: {action}</Text>}
+      {action && <span role="status">Selected: {action}</span>}
     </Flex>
   );
 }

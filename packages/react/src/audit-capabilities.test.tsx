@@ -1,11 +1,9 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
-import { createRef, StrictMode } from 'react';
-import { renderToString } from 'react-dom/server';
+import { act, createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AutoComplete } from './autocomplete';
-import { Carousel, type CarouselHandle } from './carousel';
 import { Cascader, mapCascaderOptions } from './cascader';
 import { CheckboxGroup } from './checkbox';
 import { ColorPicker } from './colorpicker';
@@ -17,13 +15,8 @@ import { Form, FormField } from './form';
 import { useFormValidation } from './form/validation';
 import { Input } from './input';
 import { InputNumber } from './inputnumber';
-import { Mentions } from './mentions';
 import { formatPickerDate, parsePickerDate } from './shared/date-format';
 import { Splitter } from './splitter';
-import { Countdown } from './statistic';
-
-import { Tour } from './tour';
-import { Text } from './typography';
 import { Upload, type UploadHandle } from './upload';
 
 afterEach(() => {
@@ -120,15 +113,6 @@ describe('audit selection, date and native form capabilities', () => {
     await waitFor(() => expect(screen.getAllByRole('dialog')).toHaveLength(1));
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-  });
-  it('keeps a server-supplied countdown stable across server/client clock differences', () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-10-06T00:00:00Z'));
-    const value = Date.now() + 3600000;
-    const server = renderToString(<Countdown value={value} initialRemaining={3600000} />);
-    vi.advanceTimersByTime(2345);
-    expect(renderToString(<Countdown value={value} initialRemaining={3600000} />)).toBe(server);
-    expect(server).toContain('01:00:00');
   });
   it('searches and selects several Cascader paths without closing the panel', async () => {
     const change = vi.fn();
@@ -314,39 +298,6 @@ describe('audit selection, date and native form capabilities', () => {
 });
 
 describe('new content and interaction families', () => {
-  it('commits an edit once and cancels with Escape', async () => {
-    const change = vi.fn();
-    render(<Text editable={{ onChange: change }}>Initial</Text>);
-    await userEvent.click(screen.getByRole('button', { name: '编辑文本' }));
-    await userEvent.clear(screen.getByRole('textbox'));
-    await userEvent.type(screen.getByRole('textbox'), 'Edited{Enter}');
-    expect(change).toHaveBeenCalledExactlyOnceWith('Edited');
-    await userEvent.click(screen.getByRole('button', { name: '编辑文本' }));
-    await userEvent.type(screen.getByRole('textbox'), 'Cancelled{Escape}');
-    expect(change).toHaveBeenCalledTimes(1);
-  });
-  it('keeps inactive carousel controls out of the tab order and handles RTL arrows', async () => {
-    const ref = createRef<CarouselHandle>();
-    render(
-      <ConfigProvider direction="rtl">
-        <Carousel ref={ref}>
-          <button type="button">First</button>
-          <button type="button">Second</button>
-          <button type="button">Third</button>
-        </Carousel>
-      </ConfigProvider>,
-    );
-    act(() => ref.current?.goTo(1));
-    expect(screen.getByRole('button', { name: 'Second' }).closest('fieldset')).not.toHaveAttribute(
-      'inert',
-    );
-    expect(
-      screen.getByRole('button', { name: 'First', hidden: true }).closest('fieldset'),
-    ).toHaveAttribute('inert');
-    screen.getByRole('region').focus();
-    await userEvent.keyboard('{ArrowLeft}');
-    expect(screen.getByRole('button', { name: 'Third' })).toBeInTheDocument();
-  });
   it('clamps keyboard resizing and restores a collapsed panel', async () => {
     const resize = vi.fn();
     render(
@@ -368,41 +319,17 @@ describe('new content and interaction families', () => {
     await userEvent.keyboard('{Enter}');
     expect(resize).toHaveBeenLastCalledWith([44, 56]);
   });
-  it('inserts mentions at the caret and preserves text that follows it', async () => {
-    render(
-      <Mentions
-        aria-label="Comment"
-        defaultValue="Hello @ad suffix"
-        options={[{ value: 'ada', label: 'Ada' }]}
-      />,
-    );
-    const input = screen.getByRole('combobox') as HTMLTextAreaElement;
-    input.focus();
-    input.setSelectionRange(9, 9);
-    fireEvent.select(input);
-    fireEvent.click(input);
-    await userEvent.keyboard('{ArrowDown}{Enter}');
-    expect(input.value).toBe('Hello @ada  suffix');
-  });
-  it('collapses trailing collapsible Splitter panels, normalizes aria-valuenow, and triggers Mentions cleanly after CJK text without duplicate onSearch', async () => {
+  it('collapses trailing collapsible Splitter panels and normalizes aria-valuenow', async () => {
     const resize = vi.fn();
-    const search = vi.fn();
     render(
-      <>
-        <Splitter
-          defaultSizes={[1, 2]}
-          onResizeEnd={resize}
-          panels={[
-            { key: 'main', children: 'Main' },
-            { key: 'aside', collapsible: true, children: 'Aside' },
-          ]}
-        />
-        <Mentions
-          aria-label="中文提及"
-          onSearch={search}
-          options={[{ value: 'ada', label: 'Ada' }]}
-        />
-      </>,
+      <Splitter
+        defaultSizes={[1, 2]}
+        onResizeEnd={resize}
+        panels={[
+          { key: 'main', children: 'Main' },
+          { key: 'aside', collapsible: true, children: 'Aside' },
+        ]}
+      />,
     );
     const handle = screen.getByRole('separator');
     expect(handle).toHaveAttribute('aria-valuenow', '33');
@@ -410,53 +337,6 @@ describe('new content and interaction families', () => {
     expect(resize).toHaveBeenLastCalledWith([100, 0]);
     await userEvent.click(screen.getByRole('button', { name: '折叠或展开面板' }));
     expect(Math.round(resize.mock.lastCall?.[0]?.[0] ?? 0)).toBe(33);
-
-    const textarea = screen.getByRole('combobox', { name: '中文提及' }) as HTMLTextAreaElement;
-    fireEvent.change(textarea, { target: { value: '请@ad', selectionStart: 4 } });
-    fireEvent.select(textarea);
-    expect(search).toHaveBeenCalledTimes(1);
-    expect(search).toHaveBeenLastCalledWith('ad', '@');
-    expect(screen.getByRole('option', { name: /Ada/ })).toBeInTheDocument();
-  });
-  it('finishes a countdown once even under StrictMode and stops its timer', () => {
-    vi.useFakeTimers();
-    const finish = vi.fn();
-    render(
-      <StrictMode>
-        <Countdown value={Date.now() + 1000} onFinish={finish} />
-      </StrictMode>,
-    );
-    act(() => vi.advanceTimersByTime(4000));
-    expect(finish).toHaveBeenCalledTimes(1);
-    expect(screen.getByText('00:00:00')).toBeInTheDocument();
-    expect(vi.getTimerCount()).toBe(0);
-  });
-  it('focuses a centered tour and restores focus after Escape', async () => {
-    const close = vi.fn();
-    const { rerender } = render(
-      <>
-        <button type="button">Launch</button>
-        <Tour open={false} steps={[{ title: 'Welcome', description: 'A tour' }]} onClose={close} />
-      </>,
-    );
-    screen.getByText('Launch').focus();
-    rerender(
-      <>
-        <button type="button">Launch</button>
-        <Tour open steps={[{ title: 'Welcome', description: 'A tour' }]} onClose={close} />
-      </>,
-    );
-    const dialog = await screen.findByRole('dialog');
-    await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
-    await userEvent.keyboard('{Escape}');
-    expect(close).toHaveBeenCalledOnce();
-    rerender(
-      <>
-        <button type="button">Launch</button>
-        <Tour open={false} steps={[{ title: 'Welcome' }]} onClose={close} />
-      </>,
-    );
-    expect(screen.getByText('Launch')).toHaveFocus();
   });
   it('provides complete traditional Chinese and alpha-aware contrast ratios', () => {
     render(

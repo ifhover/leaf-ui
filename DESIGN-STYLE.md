@@ -58,4 +58,4 @@ Leaf UI 是面向桌面工具、管理后台和数据密集界面的组件库。
 
 ## 待收敛清单
 
-截至本轮收敛，2026-10-25 登记的偏离项（`Slider`、`Rate`、`AvatarGroup`、`InputOTP`、`LoadingBar`、`Progress`、`FloatButton`、`BackTop`、`Mentions`、`CheckableTag` / `Tag`、以及非滑块组件的 `--leaf-motion-spring`）均已按上述原则与 [样式与交互标准](DESIGN-STANDARDS.md) 完成收口；当前无未决遗留项。后续新增或发现新的偏离项时再行登记，并在改动前与用户确认。
+截至本轮收敛，2026-10-25 登记的保留组件偏离项（`Slider`、`Rate`、`AvatarGroup`、`InputOTP`、`LoadingBar`、`Progress`、`CheckableTag` / `Tag`、以及非滑块组件的 `--leaf-motion-spring`；同批记录的 `FloatButton`、`BackTop`、`Mentions` 随后已移除）均已按上述原则与 [样式与交互标准](DESIGN-STANDARDS.md) 完成收口；当前无未决遗留项。后续新增或发现新的偏离项时再行登记，并在改动前与用户确认。

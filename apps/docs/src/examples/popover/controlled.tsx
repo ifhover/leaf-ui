@@ -1,4 +1,4 @@
-import { Button, Flex, Form, FormField, Input, Popover, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, Form, FormField, Input, Popover } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function PopoverControlled() {
@@ -40,9 +40,9 @@ export function PopoverControlled() {
       >
         <Button variant="outline">编辑项目</Button>
       </Popover>
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         项目名称: {name}
-      </Text>
+      </span>
     </Flex>
   );
 }

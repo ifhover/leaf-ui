@@ -7,7 +7,6 @@ import {
   Input,
   type LeafTheme,
   Select,
-  Space,
   Tabs,
 } from '@ifhover/leaf-ui';
 import { useState } from 'react';
@@ -140,10 +139,10 @@ export function ThemePresets() {
                 { value: 'development', label: '开发' },
               ]}
             />
-            <Space wrap>
+            <Flex wrap align="center" gap="md">
               <Button>创建项目</Button>
               <Button variant="outline">稍后再说</Button>
-            </Space>
+            </Flex>
           </Flex>
         </Card>
       </Flex>

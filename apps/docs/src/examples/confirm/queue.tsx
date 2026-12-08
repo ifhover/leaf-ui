@@ -1,11 +1,11 @@
-import { Button, Space, Text, useConfirm } from '@ifhover/leaf-ui';
+import { Button, Flex, useConfirm } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function ConfirmQueue() {
   const { confirm } = useConfirm();
   const [summary, setSummary] = useState('');
   return (
-    <Space direction="vertical" align="start">
+    <Flex direction="column" align="start" gap="md">
       <Button
         onClick={async () => {
           setSummary('');
@@ -29,10 +29,10 @@ export function ConfirmQueue() {
         连续确认两次
       </Button>
       {summary && (
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           {summary}
-        </Text>
+        </span>
       )}
-    </Space>
+    </Flex>
   );
 }

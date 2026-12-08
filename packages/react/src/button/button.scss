@@ -65,33 +65,90 @@
       cursor: not-allowed;
       opacity: 0.45;
     }
-    // 参考 shadcn：存在图标时仅缩窄图标所在一侧的内边距（支持显式 data-icon 与直接子级 svg）。
+    // 参考 shadcn：存在图标时仅缩窄图标所在一侧的内边距（支持显式 data-icon 与直接子级或内容容器首尾 svg）。
     &:is(
       :has([data-icon='inline-start']),
-      :not([data-loading]):not([data-leading-text]):has(
-          > svg:not(.leaf-button__spinner):not([data-icon]):first-child
+      :not([data-loading-mode='inline']):not([data-leading-text]):has(
+          > svg:not(.leaf-button__spinner):not([data-icon]):first-child,
+          > .leaf-button__content > svg:not([data-icon]):first-child
         )
     ) {
       --leaf-button-padding-inline-start: var(--leaf-button-icon-padding-x);
     }
     &:is(
-      :not([data-loading]):has([data-icon='inline-end']),
-      :has(> :not(svg)[data-icon='inline-end'], > :not(svg) [data-icon='inline-end']),
-      :not([data-loading]):not([data-trailing-text]):has(
-          > svg:not(.leaf-button__spinner):not([data-icon]):last-child
+      :not([data-loading-mode='inline']):has([data-icon='inline-end']),
+      :has(
+        > :not(svg):not(.leaf-button__content)[data-icon='inline-end'],
+        > :not(svg) [data-icon='inline-end']:not(svg)
+      ),
+      :not([data-loading-mode='inline']):not([data-trailing-text]):has(
+          > svg:not(.leaf-button__spinner):not([data-icon]):last-child,
+          > .leaf-button__content > svg:not([data-icon]):last-child
         )
     ) {
       --leaf-button-padding-inline-end: var(--leaf-button-icon-padding-x);
     }
+    &__content {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--leaf-component-button-gap, var(--leaf-button-gap));
+      pointer-events: none;
+      transition: opacity var(--leaf-motion-fast) var(--leaf-motion-easing);
+      > svg {
+        flex-shrink: 0;
+        pointer-events: none;
+        &:not([class*='size-']) {
+          width: var(--leaf-button-icon-size);
+          height: var(--leaf-button-icon-size);
+        }
+      }
+    }
+    &__spinner-overlay {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 1;
+      transform: scale(1);
+      transition:
+        opacity var(--leaf-motion-duration) var(--leaf-motion-easing),
+        transform var(--leaf-motion-duration) var(--leaf-motion-easing);
+      @starting-style {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      > svg {
+        flex-shrink: 0;
+        width: var(--leaf-button-icon-size);
+        height: var(--leaf-button-icon-size);
+      }
+    }
     &[data-loading] {
       cursor: default;
       opacity: 1;
-      > svg:not(.leaf-button__spinner) {
+    }
+    &[data-loading][data-loading-mode='overlay'] > .leaf-button__content {
+      opacity: 0;
+    }
+    &[data-loading][data-loading-mode='inline'] {
+      > svg:not(.leaf-button__spinner),
+      > .leaf-button__content > svg {
         display: none;
       }
-    }
-    &:is(&--icon, &--icon-xs, &--icon-sm, &--icon-lg)[data-loading] > :not(.leaf-button__spinner) {
-      display: none;
+      > .leaf-button__spinner {
+        opacity: 1;
+        transform: scale(1);
+        transition:
+          opacity var(--leaf-motion-duration) var(--leaf-motion-easing),
+          transform var(--leaf-motion-duration) var(--leaf-motion-easing);
+        @starting-style {
+          opacity: 0;
+          transform: scale(0.75);
+        }
+      }
     }
     > svg {
       flex-shrink: 0;

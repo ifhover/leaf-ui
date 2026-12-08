@@ -1,4 +1,4 @@
-import { Button, DateRangePicker, Form, FormField, Space, Text } from '@ifhover/leaf-ui';
+import { Button, DateRangePicker, Flex, Form, FormField } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DateRangePickerForm() {
@@ -20,13 +20,13 @@ export function DateRangePickerForm() {
           defaultValue={[new Date(2026, 9, 5), new Date(2026, 9, 9)]}
         />
       </FormField>
-      <Space>
+      <Flex align="center" gap="md">
         <Button type="submit">Submit</Button>
         <Button type="reset">Reset</Button>
-      </Space>
-      <Text tone="muted" role="status">
+      </Flex>
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         FormData: {submitted === null ? 'Not submitted' : JSON.stringify(submitted)}
-      </Text>
+      </span>
     </Form>
   );
 }

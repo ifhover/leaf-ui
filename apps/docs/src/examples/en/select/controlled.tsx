@@ -1,4 +1,4 @@
-import { Button, Form, FormField, Select, Text } from '@ifhover/leaf-ui';
+import { Button, Form, FormField, Select } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 export function SelectControlled() {
   const [value, setValue] = useState('');
@@ -29,7 +29,7 @@ export function SelectControlled() {
         />
       </FormField>
       <Button type="submit">Submit</Button>
-      {submitted && value && <Text role="status">Submitted: {value}</Text>}
+      {submitted && value && <span role="status">Submitted: {value}</span>}
     </Form>
   );
 }

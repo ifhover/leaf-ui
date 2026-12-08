@@ -1,4 +1,4 @@
-import { Flex, Tabs, Text } from '@ifhover/leaf-ui';
+import { Flex, Tabs } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function TabsViewSwitcher() {
@@ -17,7 +17,7 @@ export function TabsViewSwitcher() {
           { key: 'year', label: '全年', disabled: true },
         ]}
       />
-      <Text role="status">{view === 'week' ? '显示本周内容。' : '显示本月内容。'}</Text>
+      <span role="status">{view === 'week' ? '显示本周内容。' : '显示本月内容。'}</span>
     </Flex>
   );
 }

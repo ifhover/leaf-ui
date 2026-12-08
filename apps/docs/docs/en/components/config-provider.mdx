@@ -154,7 +154,7 @@ Set a component entry to `null` to restore its built-in defaults in that region.
 
 </ComponentExample>
 
-Use `LeafComponentDefaults` to check reusable configuration. Keys match public component names, and aliases use their canonical key, such as `FloatButton` for `FAB`. See the [complete defaults reference](/en/api/component-defaults#leafcomponentdefaults).
+Use `LeafComponentDefaults` to check reusable configuration. Keys match public component names; see the [complete defaults reference](/en/api/component-defaults#leafcomponentdefaults).
 
 Keep instance data, controlled state and events on each component. Pass a new configuration object when updating it. Internal controls are configured through their owner, such as `Modal.confirmButtonProps`; global `Button` defaults do not apply to them.
 
@@ -193,7 +193,7 @@ Common theme options. Unspecified fields inherit from the outer region.
 | `motion` | `boolean` | `true` | Enable interaction motion in this region; reduced-motion preferences take precedence and portals inherit it. |
 | `spacing` | `number` | — | Base spacing; other spacing values are derived. |
 | `lineHeight` | `number \| string` | `20` | Body line height. Numbers are pixels, except numbers greater than 0 and up to 4 which keep the legacy multiplier meaning; strings are CSS lengths. |
-| `headingWeight` | `400 \| 500 \| 700` | `700` | Card and Typography heading weight, default 700; other component labels use `tokens.fontWeight`, default 500. |
+| `headingWeight` | `400 \| 500 \| 700` | `700` | Card heading weight, default 700; other component labels use `tokens.fontWeight`, default 500. |
 | `elevation` | `'none' \| 'soft' \| 'medium'` | — | Overall shadow strength. |
 | `breakpoints` | `Partial<Record<'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl', number>>` | — | Responsive thresholds used by useBreakpoint. |
 | `tokens` | [`LeafThemeTokens`](../api/theme-tokens#leafthemetokens) | — | Optional advanced overrides |

@@ -1,4 +1,4 @@
-import { Space, Text, Tree, type TreeNode } from '@ifhover/leaf-ui';
+import { Flex, Tree, type TreeNode } from '@ifhover/leaf-ui';
 import { useCallback, useRef, useState } from 'react';
 
 const data: TreeNode[] = [{ key: 'root', title: 'Documents', isLeaf: false }];
@@ -37,7 +37,7 @@ export function TreeLazy() {
     ];
   }, []);
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <Tree
         aria-label="Documents"
         data={data}
@@ -45,9 +45,9 @@ export function TreeLazy() {
         onLoad={() => setStatus('Loaded successfully')}
         onLoadError={(error) => setStatus(error instanceof Error ? error.message : String(error))}
       />
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         {status}
-      </Text>
-    </Space>
+      </span>
+    </Flex>
   );
 }

@@ -1,4 +1,4 @@
-import { Button, Flex, Space, Text, Tree, type TreeNode } from '@ifhover/leaf-ui';
+import { Button, Flex, Tree, type TreeNode } from '@ifhover/leaf-ui';
 import { useCallback, useRef, useState } from 'react';
 
 const data: TreeNode[] = [{ key: 'root', title: 'Documents', isLeaf: false }];
@@ -32,7 +32,7 @@ export function TreeCache() {
     return [{ key: `${node.key}-child`, title: `Loaded item v${requestVersion}`, isLeaf: true }];
   }, []);
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <Tree
         aria-label="Documents"
         data={data}
@@ -51,10 +51,10 @@ export function TreeCache() {
           Refresh data
         </Button>
       </Flex>
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Cache version: v{version}; Loaded version:{' '}
         {loadedVersion === null ? 'Not loaded' : `v${loadedVersion}`}
-      </Text>
-    </Space>
+      </span>
+    </Flex>
   );
 }

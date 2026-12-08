@@ -1,6 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { useComponentProps } from '../config-provider/component-defaults';
-import type { GridBreakpoint } from '../grid/grid';
 import { classes } from '../shared/classes';
 import type { LeafThemeStyle } from '../theme';
 export interface DescriptionItem {
@@ -13,7 +12,7 @@ export interface DescriptionsProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   items: readonly DescriptionItem[];
   title?: ReactNode;
   extra?: ReactNode;
-  columns?: number | Partial<Record<GridBreakpoint, number>>;
+  columns?: number | Partial<Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', number>>;
   layout?: 'horizontal' | 'vertical';
   bordered?: boolean;
   size?: 'sm' | 'md' | 'lg';

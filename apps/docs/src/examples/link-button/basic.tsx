@@ -1,4 +1,4 @@
-import { Flex, LinkButton, Text } from '@ifhover/leaf-ui';
+import { Flex, LinkButton } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function LinkButtonBasic() {
@@ -11,9 +11,9 @@ export function LinkButtonBasic() {
         <LinkButton onClick={() => setCount((current) => current + 1)}>执行行内操作</LinkButton>
       </Flex>
       {count > 0 && (
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           已触发 {count} 次操作
-        </Text>
+        </span>
       )}
     </Flex>
   );

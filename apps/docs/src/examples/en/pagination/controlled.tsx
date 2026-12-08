@@ -1,4 +1,4 @@
-import { Flex, Pagination, Text } from '@ifhover/leaf-ui';
+import { Flex, Pagination } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function PaginationControlled() {
@@ -14,9 +14,9 @@ export function PaginationControlled() {
         showQuickJumper
         onChange={(current, pageSize) => setPagination({ current, pageSize })}
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Page {pagination.current}, {pagination.pageSize} items per page
-      </Text>
+      </span>
     </Flex>
   );
 }

@@ -6,13 +6,21 @@ import {
   isValidElement,
   type ReactElement,
   type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
 } from 'react';
 import { useComponentDefaults, useComponentProps } from '../config-provider/component-defaults';
 import { useButtonGroup } from '../shared/button-group-context';
 import { classes } from '../shared/classes';
+import { animateMotion, useMotionEnabled } from '../shared/motion';
+
 export type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'danger';
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'icon-xs' | 'icon-sm' | 'icon';
+export type ButtonLoadingMode = 'overlay' | 'inline';
 type ButtonControlSize = ButtonSize | 'lg' | 'icon-lg';
+
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Visual style. @default 'outline' */
@@ -23,6 +31,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   danger?: boolean;
   /** Displays a spinner and prevents repeated interactions. */
   loading?: boolean;
+  /** 加载态布局：`overlay`（默认）居中覆盖展示并保持原宽度不变；`inline` 在行内展示加载图标并允许宽度平滑变化。 @default 'overlay' */
+  loadingMode?: ButtonLoadingMode;
   /** Expands the button to the width of its container. */
   fullWidth?: boolean;
 }
@@ -100,6 +110,7 @@ export const ButtonControl = forwardRef<HTMLButtonElement, ButtonControlProps>(
       size = 'md',
       danger = false,
       loading = false,
+      loadingMode = 'overlay',
       fullWidth = false,
       disabled = false,
       type = 'button',
@@ -113,6 +124,62 @@ export const ButtonControl = forwardRef<HTMLButtonElement, ButtonControlProps>(
     const resolvedVariant: ButtonControlVariant = danger ? 'danger' : variant;
     const isIconSize =
       size === 'icon' || size === 'icon-xs' || size === 'icon-sm' || size === 'icon-lg';
+    const resolvedLoadingMode: ButtonLoadingMode = isIconSize ? 'overlay' : loadingMode;
+    const isInlineTransition = !isIconSize && !fullWidth && resolvedLoadingMode === 'inline';
+    const enabled = useMotionEnabled();
+    const buttonRef = useRef<HTMLButtonElement | null>(null);
+    const widthAnimation = useRef<Animation | undefined>(undefined);
+    const lastWidth = useRef(0);
+    const lastLoading = useRef(loading);
+    const setButtonRef = (node: HTMLButtonElement | null) => {
+      buttonRef.current = node;
+      if (typeof ref === 'function') ref(node);
+      else if (ref) ref.current = node;
+    };
+
+    useBrowserLayoutEffect(() => {
+      const node = buttonRef.current;
+      const loadingChanged = lastLoading.current !== loading;
+      lastLoading.current = loading;
+      if (!node || !isInlineTransition) {
+        widthAnimation.current?.cancel();
+        widthAnimation.current = undefined;
+        lastWidth.current = node ? node.getBoundingClientRect().width : 0;
+        return;
+      }
+      const liveWidth =
+        widthAnimation.current?.playState === 'running'
+          ? node.getBoundingClientRect().width
+          : lastWidth.current;
+      widthAnimation.current?.cancel();
+      widthAnimation.current = undefined;
+      const nextWidth = node.getBoundingClientRect().width;
+      lastWidth.current = nextWidth;
+      if (
+        !enabled ||
+        !loadingChanged ||
+        !liveWidth ||
+        !nextWidth ||
+        Math.abs(nextWidth - liveWidth) < 0.5
+      )
+        return;
+      widthAnimation.current = animateMotion(
+        node,
+        [
+          { width: `${liveWidth}px`, overflow: 'clip' },
+          { width: `${nextWidth}px`, overflow: 'clip' },
+        ],
+        { durationMultiplier: 1.15 },
+      );
+    }, [loading, isInlineTransition, enabled, children, size]);
+
+    useBrowserLayoutEffect(
+      () => () => {
+        widthAnimation.current?.cancel();
+      },
+      [],
+    );
+
     const { leadingText, trailingText } = !isIconSize
       ? resolveTextBoundaries(children)
       : { leadingText: false, trailingText: false };
@@ -120,7 +187,7 @@ export const ButtonControl = forwardRef<HTMLButtonElement, ButtonControlProps>(
     return (
       <button
         {...props}
-        ref={ref}
+        ref={setButtonRef}
         type={type}
         className={classes(
           'leaf-button',
@@ -132,18 +199,24 @@ export const ButtonControl = forwardRef<HTMLButtonElement, ButtonControlProps>(
         disabled={disabled || loading}
         aria-busy={loading || ariaBusy}
         data-loading={loading ? '' : undefined}
+        data-loading-mode={loading ? resolvedLoadingMode : undefined}
         data-leading-text={leadingText ? '' : undefined}
         data-trailing-text={trailingText ? '' : undefined}
         onClick={onClick}
       >
-        {loading && (
+        {loading && resolvedLoadingMode === 'inline' && (
           <LoaderCircle
             className="leaf-button__spinner"
             data-icon="inline-start"
             aria-hidden="true"
           />
         )}
-        {children}
+        <span className="leaf-button__content">{children}</span>
+        {loading && resolvedLoadingMode === 'overlay' && (
+          <span className="leaf-button__spinner-overlay" aria-hidden="true">
+            <LoaderCircle className="leaf-button__spinner" aria-hidden="true" />
+          </span>
+        )}
       </button>
     );
   },

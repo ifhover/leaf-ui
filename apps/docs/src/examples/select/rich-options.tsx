@@ -1,4 +1,4 @@
-import { Select, Space, Text } from '@ifhover/leaf-ui';
+import { Flex, Select } from '@ifhover/leaf-ui';
 
 const options = [
   { value: 'garden', label: 'Leaf Garden Design System' },
@@ -13,10 +13,10 @@ export function SelectRichOptions() {
       options={options}
       placeholder="选择项目"
       optionRender={(option) => (
-        <Space direction="vertical" align="stretch" size={0}>
-          <Text strong>{option.label}</Text>
-          <Text tone="muted">{option.value}</Text>
-        </Space>
+        <Flex direction="column" align="stretch">
+          <span style={{ fontWeight: 700 }}>{option.label}</span>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{option.value}</span>
+        </Flex>
       )}
     />
   );

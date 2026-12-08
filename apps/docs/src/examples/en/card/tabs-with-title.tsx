@@ -1,4 +1,4 @@
-import { Button, Card, Flex, Form, FormField, Input, Text } from '@ifhover/leaf-ui';
+import { Button, Card, Flex, Form, FormField, Input } from '@ifhover/leaf-ui';
 import { useId, useState } from 'react';
 
 export function CardTabsWithTitle() {
@@ -34,15 +34,15 @@ export function CardTabsWithTitle() {
           {
             key: 'notes',
             label: 'Notes',
-            children: <Text>Save the project name from the Details tab after editing it.</Text>,
+            children: <span>Save the project name from the Details tab after editing it.</span>,
           },
         ],
       }}
       footer={
         <Flex align="center" gap="sm" justify="space-between" wrap>
-          <Text role="status" tone="muted">
+          <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
             {saved ? 'Saved' : 'Not saved'}
-          </Text>
+          </span>
           <Button type="submit" form={formId} disabled={activeKey !== 'settings'}>
             Save changes
           </Button>

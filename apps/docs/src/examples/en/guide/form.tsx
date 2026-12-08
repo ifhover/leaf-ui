@@ -1,4 +1,4 @@
-import { Button, Form, FormField, Input, Select, Text } from '@ifhover/leaf-ui';
+import { Button, Form, FormField, Input, Select } from '@ifhover/leaf-ui';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 export function GettingStartedForm() {
@@ -30,9 +30,9 @@ export function GettingStartedForm() {
         Create project
       </Button>
       {result && (
-        <Text role="status" tone="muted">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           {result}
-        </Text>
+        </span>
       )}
     </Form>
   );

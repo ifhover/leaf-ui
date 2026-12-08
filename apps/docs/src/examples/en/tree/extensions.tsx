@@ -1,5 +1,5 @@
 import type { TreeNode } from '@ifhover/leaf-ui';
-import { Space, Tree } from '@ifhover/leaf-ui';
+import { Flex, Tree } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const initial: TreeNode[] = [
@@ -9,7 +9,7 @@ const initial: TreeNode[] = [
 export function ExtensionDemo() {
   const [data, setData] = useState(initial);
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <p>Expand Projects to load children. Move nodes using their handles.</p>
       <Tree
         data={data}
@@ -42,6 +42,6 @@ export function ExtensionDemo() {
           title: `Node ${i + 1}`,
         }))}
       />
-    </Space>
+    </Flex>
   );
 }

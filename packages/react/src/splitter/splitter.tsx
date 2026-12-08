@@ -223,4 +223,3 @@ export function Splitter(rawProps: SplitterProps) {
     </div>
   );
 }
-export const ResizablePanels = Splitter;

@@ -17,7 +17,7 @@
     flex: 0 0 auto;
     flex-direction: column;
     gap: 10px;
-    padding: 16px 16px 8px;
+    padding: 14px 14px 8px;
   }
 
   &__brand {
@@ -61,22 +61,52 @@
 
   &__wordmark {
     display: inline-block;
-    font-size: 15.5px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
     white-space: nowrap;
   }
 
-  &__filter {
+  &__search {
     flex: 0 0 auto;
-    padding: 2px 16px 8px;
+    padding: 2px 14px 10px;
 
-    .leaf-input {
-      border-color: var(--leaf-site-border);
-      border-radius: 9px;
-      background: var(--leaf-site-panel);
+    .leaf-docs-search-button.leaf-button {
+      display: inline-flex;
+      width: 100%;
+      height: 36px;
+      min-height: 36px;
+      padding-inline: 12px 8px;
+      border: 0;
+      border-radius: 9999px;
+      background: var(--leaf-sidebar-active);
       box-shadow: none;
+      color: var(--leaf-site-muted);
+      font-size: 13.5px;
+      font-weight: 450;
+
+      &:hover:not(:disabled),
+      &:active:not(:disabled) {
+        border: 0;
+        background: color-mix(in srgb, var(--leaf-site-text) 10%, transparent);
+        color: var(--leaf-site-text);
+      }
+
+      kbd {
+        padding: 1px 7px;
+        min-width: auto;
+        border: 0;
+        border-radius: 9999px;
+        background: color-mix(in srgb, var(--leaf-site-text) 10%, transparent);
+        color: var(--leaf-site-muted);
+        font-size: 11px;
+        font-weight: 600;
+      }
+    }
+
+    .leaf-docs-search-mobile.leaf-button {
+      display: none;
     }
   }
 
@@ -94,27 +124,17 @@
       transparent 100%
     );
   }
-
-  &__empty {
-    margin-block: var(--rp-sidebar-padding);
-    padding-inline: 6px;
-    color: var(--leaf-site-muted);
-    font-size: 13px;
-  }
 }
 
 @media (width <= 768px) {
   .leaf-doc-sidebar {
-    &__header {
+    &__header,
+    &__search {
       display: none;
     }
 
-    &__filter {
-      padding: 14px 14px 8px;
-    }
-
     &__body {
-      padding: 4px 14px 100px;
+      padding: 10px 14px 100px;
       mask-image: none;
     }
   }

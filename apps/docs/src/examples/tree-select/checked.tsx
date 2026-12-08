@@ -1,4 +1,4 @@
-import { Flex, Text, TreeSelect } from '@ifhover/leaf-ui';
+import { Flex, TreeSelect } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const options = [
@@ -26,7 +26,7 @@ export function TreeSelectChecks() {
   return (
     <Flex direction="column" gap="md">
       <Flex direction="column" gap="sm">
-        <Text tone="muted">输出子节点</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>输出子节点</span>
         <TreeSelect
           aria-label="输出子节点"
           treeCheckable
@@ -35,12 +35,12 @@ export function TreeSelectChecks() {
           onChange={setChildren}
           defaultExpandAll
         />
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           回调值：{children.join(', ') || '未选择'}
-        </Text>
+        </span>
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">合并为父节点</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>合并为父节点</span>
         <TreeSelect
           aria-label="合并为父节点"
           treeCheckable
@@ -50,9 +50,9 @@ export function TreeSelectChecks() {
           onChange={setParents}
           defaultExpandAll
         />
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           回调值：{parents.join(', ') || '未选择'}
-        </Text>
+        </span>
       </Flex>
     </Flex>
   );

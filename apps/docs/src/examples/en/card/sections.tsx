@@ -1,7 +1,7 @@
-import { Button, Card, Flex, Space, Tag } from '@ifhover/leaf-ui';
+import { Button, Card, Flex, Tag } from '@ifhover/leaf-ui';
 export function CardSections() {
   return (
-    <Space direction="vertical" align="stretch" size="lg">
+    <Flex direction="column" align="stretch" gap="lg">
       <Card
         title="Project overview"
         description="Group content with spacing"
@@ -20,6 +20,6 @@ export function CardSections() {
       >
         The heading, body and footer actions are grouped with spacing.
       </Card>
-    </Space>
+    </Flex>
   );
 }

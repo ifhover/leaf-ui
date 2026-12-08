@@ -1,4 +1,4 @@
-import { Form, FormField, InputNumber, Text } from '@ifhover/leaf-ui';
+import { Form, FormField, InputNumber } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function InputNumberBasic() {
@@ -9,9 +9,9 @@ export function InputNumberBasic() {
       <FormField label="Quantity">
         <InputNumber name="quantity" min={0} max={20} value={value} onChange={setValue} />
       </FormField>
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Quantity: {value ?? 'Empty'}
-      </Text>
+      </span>
     </Form>
   );
 }

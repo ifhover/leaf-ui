@@ -1,4 +1,4 @@
-import { Button, Space, Text, useNotification } from '@ifhover/leaf-ui';
+import { Button, Flex, useNotification } from '@ifhover/leaf-ui';
 import { useId, useState } from 'react';
 
 export function NotificationActions() {
@@ -6,7 +6,7 @@ export function NotificationActions() {
   const key = useId();
   const [read, setRead] = useState(false);
   return (
-    <Space direction="vertical" align="start">
+    <Flex direction="column" align="start" gap="md">
       <Button
         onClick={() => {
           setRead(false);
@@ -32,10 +32,10 @@ export function NotificationActions() {
         Show notification with action
       </Button>
       {read && (
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           Marked as read
-        </Text>
+        </span>
       )}
-    </Space>
+    </Flex>
   );
 }

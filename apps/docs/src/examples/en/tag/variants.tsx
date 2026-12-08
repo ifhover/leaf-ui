@@ -1,10 +1,10 @@
-import { Flex, Tag, Text } from '@ifhover/leaf-ui';
+import { Flex, Tag } from '@ifhover/leaf-ui';
 
 export function TagVariants() {
   return (
     <Flex direction="column" gap="sm" align="start">
       <Flex gap="sm" align="center" wrap>
-        <Text tone="muted">soft</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>soft</span>
         <Tag>Default</Tag>
         <Tag color="success">Success</Tag>
         <Tag color="info">Info</Tag>
@@ -13,7 +13,7 @@ export function TagVariants() {
         <Tag color="#722ed1">Custom</Tag>
       </Flex>
       <Flex gap="sm" align="center" wrap>
-        <Text tone="muted">solid</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>solid</span>
         <Tag variant="solid">Default</Tag>
         <Tag color="success" variant="solid">
           Success

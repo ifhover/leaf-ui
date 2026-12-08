@@ -1,16 +1,23 @@
-import { Flex, Grid, Rate, Text } from '@ifhover/leaf-ui';
+import { Flex, Rate } from '@ifhover/leaf-ui';
 
 export function RateStates() {
   return (
-    <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
-      <Text tone="muted">Read only</Text>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+        gap: 16,
+        alignItems: 'center',
+      }}
+    >
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>Read only</span>
       <Flex align="center" wrap>
         <Rate aria-label="Read-only rating" defaultValue={3} readOnly />
       </Flex>
-      <Text tone="muted">Disabled</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>Disabled</span>
       <Flex align="center" wrap>
         <Rate aria-label="Disabled rating" defaultValue={3} disabled />
       </Flex>
-    </Grid>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Flex, FormField, InputOTP, Text } from '@ifhover/leaf-ui';
+import { Flex, FormField, InputOTP } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function InputOTPBasic() {
@@ -18,9 +18,9 @@ export function InputOTPBasic() {
           onComplete={() => setComplete(true)}
         />
       </FormField>
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         {complete ? '输入已完成' : '尚未填满'}
-      </Text>
+      </span>
     </Flex>
   );
 }

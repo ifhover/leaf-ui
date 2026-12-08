@@ -1,4 +1,4 @@
-import { Button, Drawer, Input, Space } from '@ifhover/leaf-ui';
+import { Button, Drawer, Flex, Input } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 export function Capabilities({ english = false }) {
   const [open, setOpen] = useState(false),
@@ -16,10 +16,10 @@ export function Capabilities({ english = false }) {
         minSize={260}
         maxSize={640}
       >
-        <Space direction="vertical">
+        <Flex direction="column" align="start" gap="md">
           <Input aria-label="Project" />
           <Button onClick={() => setChild(true)}>{english ? 'Open details' : '查看详情'}</Button>
-        </Space>
+        </Flex>
         <Drawer
           open={child}
           onClose={() => setChild(false)}

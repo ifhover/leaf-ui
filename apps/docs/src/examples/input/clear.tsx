@@ -1,4 +1,4 @@
-import { Form, FormField, Input, Text } from '@ifhover/leaf-ui';
+import { Form, FormField, Input } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function InputClear() {
@@ -9,9 +9,9 @@ export function InputClear() {
       <FormField label="项目名称">
         <Input value={value} onChange={(event) => setValue(event.target.value)} allowClear />
       </FormField>
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         当前内容：{value || '未填写'}
-      </Text>
+      </span>
     </Form>
   );
 }

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { ArrowRight, Plus, Trash2 } from 'lucide-react';
 import { type CSSProperties, createRef, Fragment } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { ConfigProvider } from '../config-provider';
 import { Popconfirm } from '../popconfirm/popconfirm';
 import { Button } from './button';
 
@@ -285,12 +286,122 @@ describe('Button', () => {
     expect(button).not.toHaveAttribute('data-trailing-text');
 
     rerender(<Button loading>保存更改</Button>);
+    expect(button).toHaveAttribute('data-loading-mode', 'overlay');
+    expect(
+      button.querySelector('.leaf-button__spinner-overlay > .leaf-button__spinner'),
+    ).not.toBeNull();
+    expect(button.querySelector('.leaf-button__spinner')).not.toHaveAttribute('data-icon');
+    expect(button).not.toHaveAttribute('data-leading-text');
+    expect(button).not.toHaveAttribute('data-trailing-text');
+
+    rerender(
+      <Button loading loadingMode="inline">
+        保存更改
+      </Button>,
+    );
+    expect(button).toHaveAttribute('data-loading-mode', 'inline');
     expect(button.querySelector('.leaf-button__spinner')).toHaveAttribute(
       'data-icon',
       'inline-start',
     );
-    expect(button).not.toHaveAttribute('data-leading-text');
-    expect(button).not.toHaveAttribute('data-trailing-text');
+    expect(button.querySelector('.leaf-button__spinner-overlay')).toBeNull();
+  });
+
+  it('keeps content slot and accessible name in default overlay loading mode without width animation', () => {
+    const animate = vi.fn(
+      () => ({ playState: 'running', cancel: vi.fn() }) as unknown as Animation,
+    );
+    const originalAnimate = HTMLElement.prototype.animate;
+    HTMLElement.prototype.animate = animate;
+    const widthSpy = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockReturnValue(new DOMRect(0, 0, 84, 36));
+    try {
+      const { rerender } = render(<Button>保存更改</Button>);
+      const button = screen.getByRole('button', { name: '保存更改' });
+      expect(button.querySelector('.leaf-button__content')).toHaveTextContent('保存更改');
+
+      rerender(<Button loading>保存更改</Button>);
+      expect(screen.getByRole('button', { name: '保存更改' })).toBe(button);
+      expect(button.querySelector('.leaf-button__content')).toHaveTextContent('保存更改');
+      expect(button).toHaveAttribute('data-loading-mode', 'overlay');
+      expect(animate).not.toHaveBeenCalled();
+    } finally {
+      widthSpy.mockRestore();
+      HTMLElement.prototype.animate = originalAnimate;
+    }
+  });
+
+  it('transitions width smoothly on inline loading changes and skips animation when motion is disabled', () => {
+    let isLoading = false;
+    const cancel = vi.fn();
+    const animate = vi.fn(() => ({ playState: 'finished', cancel }) as unknown as Animation);
+    const originalAnimate = HTMLElement.prototype.animate;
+    HTMLElement.prototype.animate = animate;
+    const widthSpy = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(() => new DOMRect(0, 0, isLoading ? 106 : 84, 36));
+    try {
+      const { rerender } = render(<Button loadingMode="inline">保存更改</Button>);
+      isLoading = true;
+      rerender(
+        <Button loading loadingMode="inline">
+          保存更改
+        </Button>,
+      );
+      expect(animate).toHaveBeenCalledTimes(1);
+      expect(animate).toHaveBeenLastCalledWith(
+        [
+          { width: '84px', overflow: 'clip' },
+          { width: '106px', overflow: 'clip' },
+        ],
+        expect.objectContaining({ duration: expect.any(Number) }),
+      );
+
+      isLoading = false;
+      rerender(<Button loadingMode="inline">保存更改</Button>);
+      expect(animate).toHaveBeenCalledTimes(2);
+      expect(animate).toHaveBeenLastCalledWith(
+        [
+          { width: '106px', overflow: 'clip' },
+          { width: '84px', overflow: 'clip' },
+        ],
+        expect.objectContaining({ duration: expect.any(Number) }),
+      );
+
+      animate.mockClear();
+      isLoading = false;
+      rerender(
+        <ConfigProvider theme={{ motion: false }}>
+          <Button loadingMode="inline">保存更改</Button>
+        </ConfigProvider>,
+      );
+      isLoading = true;
+      rerender(
+        <ConfigProvider theme={{ motion: false }}>
+          <Button loading loadingMode="inline">
+            保存更改
+          </Button>
+        </ConfigProvider>,
+      );
+      expect(animate).not.toHaveBeenCalled();
+    } finally {
+      widthSpy.mockRestore();
+      HTMLElement.prototype.animate = originalAnimate;
+    }
+  });
+
+  it('keeps icon-only buttons in overlay loading mode even when inline is requested', () => {
+    render(
+      <Button size="icon" aria-label="刷新" loading loadingMode="inline">
+        <Plus />
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: '刷新' });
+    expect(button).toHaveAttribute('data-loading-mode', 'overlay');
+    expect(
+      button.querySelector('.leaf-button__spinner-overlay > .leaf-button__spinner'),
+    ).not.toBeNull();
   });
 
   it('does not leak danger button state variables onto Popconfirm floating panels', () => {

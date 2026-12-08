@@ -1,20 +1,20 @@
-import { Flex, Progress, Space, Text } from '@ifhover/leaf-ui';
+import { Flex, Progress } from '@ifhover/leaf-ui';
 
 export function ProgressStates() {
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <Flex direction="column" gap="sm">
-        <Text tone="muted">In progress</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>In progress</span>
         <Progress percent={45} aria-label="Task in progress" />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Complete</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Complete</span>
         <Progress percent={100} aria-label="Completed task" />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Failed</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Failed</span>
         <Progress percent={70} status="error" aria-label="Failed task" />
       </Flex>
-    </Space>
+    </Flex>
   );
 }

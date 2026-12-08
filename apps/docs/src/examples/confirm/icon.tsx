@@ -1,10 +1,10 @@
-import { Button, Space, useConfirm } from '@ifhover/leaf-ui';
+import { Button, Flex, useConfirm } from '@ifhover/leaf-ui';
 import { Trash2 } from 'lucide-react';
 
 export function ConfirmIcon() {
   const { confirm } = useConfirm();
   return (
-    <Space wrap>
+    <Flex wrap align="center" gap="md">
       <Button
         onClick={() =>
           confirm({
@@ -42,6 +42,6 @@ export function ConfirmIcon() {
       >
         单按钮确认
       </Button>
-    </Space>
+    </Flex>
   );
 }

@@ -1,4 +1,4 @@
-import { Button, Dropdown, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, Dropdown, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DropdownHover() {
@@ -15,7 +15,7 @@ export function DropdownHover() {
       >
         <Button variant="outline">悬停展开</Button>
       </Dropdown>
-      {action && <Text role="status">已选择: {action}</Text>}
+      {action && <span role="status">已选择: {action}</span>}
     </Flex>
   );
 }

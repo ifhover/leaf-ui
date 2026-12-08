@@ -1,4 +1,4 @@
-import { Button, Space, useNotification } from '@ifhover/leaf-ui';
+import { Button, Flex, useNotification } from '@ifhover/leaf-ui';
 
 const placements = [
   { value: 'top-left', label: '左上' },
@@ -10,7 +10,7 @@ const placements = [
 export function NotificationPlacement() {
   const notification = useNotification();
   return (
-    <Space wrap>
+    <Flex wrap align="center" gap="md">
       {placements.map(({ value, label }) => (
         <Button
           key={value}
@@ -19,6 +19,6 @@ export function NotificationPlacement() {
           {label}
         </Button>
       ))}
-    </Space>
+    </Flex>
   );
 }

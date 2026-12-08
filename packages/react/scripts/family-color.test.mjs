@@ -116,13 +116,6 @@ test('fields default to primary focus while retaining validation and explicit ne
     'var(--leaf-color-text)',
   );
 
-  const typography = await compiledStyles('typography/typography.scss');
-  assert.equal(
-    typography('.leaf-text__editor')['--leaf-field-ring'],
-    'color-mix(in srgb,var(--leaf-color-primary)10%,transparent)',
-  );
-  assert.equal(typography('.leaf-text__editor:focus')['border-color'], 'var(--leaf-color-primary)');
-
   const otp = await compiledStyles('inputotp/inputotp.scss');
   const slot = otp('.leaf-input-otp__slot');
   assert.equal(slot['--leaf-otp-focus-color'], 'var(--leaf-color-primary)');

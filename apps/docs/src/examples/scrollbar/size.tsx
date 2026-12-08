@@ -1,4 +1,4 @@
-import { Flex, Scrollbar, Text } from '@ifhover/leaf-ui';
+import { Flex, Scrollbar } from '@ifhover/leaf-ui';
 
 const sizes = [
   { size: 'md', label: '默认', name: '选项，md' },
@@ -11,7 +11,7 @@ export function ScrollbarSize() {
     <Flex direction="column" gap="lg">
       {sizes.map(({ size, label, name }) => (
         <Flex key={size} direction="column" gap="sm">
-          <Text tone="muted">{label}</Text>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{label}</span>
           <Scrollbar
             size={size}
             height={160}
@@ -21,7 +21,7 @@ export function ScrollbarSize() {
           >
             <Flex direction="column" gap="sm">
               {options.map((option) => (
-                <Text key={option}>选项 {option}</Text>
+                <span key={option}>选项 {option}</span>
               ))}
             </Flex>
           </Scrollbar>

@@ -1,4 +1,4 @@
-import { Splitter, Text } from '@ifhover/leaf-ui';
+import { Splitter } from '@ifhover/leaf-ui';
 
 export function SplitterCollapsible() {
   return (
@@ -6,8 +6,8 @@ export function SplitterCollapsible() {
       style={{ height: 240 }}
       defaultSizes={[35, 65]}
       panels={[
-        { key: 'left', collapsible: true, children: <Text>Left panel</Text> },
-        { key: 'right', children: <Text>Right panel</Text> },
+        { key: 'left', collapsible: true, children: <span>Left panel</span> },
+        { key: 'right', children: <span>Right panel</span> },
       ]}
     />
   );

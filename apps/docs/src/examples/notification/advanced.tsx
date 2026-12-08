@@ -1,9 +1,9 @@
-import { Button, Space, useNotification } from '@ifhover/leaf-ui';
+import { Button, Flex, useNotification } from '@ifhover/leaf-ui';
 
 export function NotificationOptions() {
   const notification = useNotification();
   return (
-    <Space wrap>
+    <Flex wrap align="center" gap="md">
       <Button
         variant="outline"
         onClick={() =>
@@ -32,6 +32,6 @@ export function NotificationOptions() {
       <Button onClick={() => notification.open({ key: 'sync', title: '重新同步中', duration: 2 })}>
         更新同一通知
       </Button>
-    </Space>
+    </Flex>
   );
 }

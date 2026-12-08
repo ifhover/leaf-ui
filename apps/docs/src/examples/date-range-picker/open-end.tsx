@@ -1,4 +1,4 @@
-import { DateRangePicker, Flex, type OpenDateRange, Text } from '@ifhover/leaf-ui';
+import { DateRangePicker, Flex, type OpenDateRange } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function OpenEnd() {
@@ -16,9 +16,9 @@ export function OpenEnd() {
           setTexts(dateStrings);
         }}
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         起点：{texts[0] || '空'}；终点：{texts[1] || '空'}
-      </Text>
+      </span>
     </Flex>
   );
 }

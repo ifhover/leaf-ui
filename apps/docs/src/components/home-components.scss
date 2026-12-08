@@ -89,6 +89,24 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
+  &__stat {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  &__stat-label {
+    color: var(--leaf-color-text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  &__stat-value {
+    color: var(--leaf-color-text);
+    font-size: 24px;
+    line-height: 1.25;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
   &__progress {
     display: grid;
     gap: 8px;

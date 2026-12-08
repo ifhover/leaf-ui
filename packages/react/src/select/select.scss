@@ -104,7 +104,7 @@
     &__panel .leaf-floating__option {
       @include mixins.choice-option(false, true);
       @include mixins.choice-option-size(
-        var(--leaf-select-option-height, var(--leaf-current-control-height, 32px))
+        var(--leaf-select-option-height, var(--leaf-density-option-height))
       );
       height: auto;
       justify-content: space-between;
@@ -146,8 +146,20 @@
       @include selection.trigger-padding(
         'select',
         var(--leaf-select-end-padding),
-        calc(var(--leaf-density-field-padding) / 2)
+        var(--leaf-density-field-padding)
       );
+      &:has(.leaf-selection__tag) {
+        padding-inline-start: var(
+          --leaf-component-select-padding-left,
+          var(--leaf-selection-block-padding)
+        );
+        &:where(:dir(rtl)) {
+          padding-inline-start: var(
+            --leaf-component-select-padding-right,
+            var(--leaf-selection-block-padding)
+          );
+        }
+      }
     }
     &--multiple &__input {
       height: var(--leaf-selection-tag-height);

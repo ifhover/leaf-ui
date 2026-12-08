@@ -10,10 +10,8 @@ import {
   LinkButton,
   Menu,
   Progress,
-  Statistic,
   Tabs,
   Tag,
-  Timeline,
 } from '@ifhover/leaf-ui';
 import {
   ArrowRight,
@@ -344,31 +342,35 @@ function WorkspaceShowcase() {
             </div>
           </div>
           <div className="leaf-workspace__metrics">
-            {metrics.map((metric) => (
-              <Card key={metric.key} size="sm">
-                <div className="leaf-workspace__metric">
-                  <Statistic
-                    title={
-                      <span className="leaf-workspace__metric-label">
-                        {metric.title}
-                        {metric.icon}
+            {metrics.map((metric) => {
+              const formattedValue =
+                metric.precision != null
+                  ? metric.value.toFixed(metric.precision)
+                  : metric.value.toLocaleString();
+              return (
+                <Card key={metric.key} size="sm">
+                  <div className="leaf-workspace__metric">
+                    <div className="leaf-workspace__metric-label">
+                      <span>{metric.title}</span>
+                      {metric.icon}
+                    </div>
+                    <div className="leaf-workspace__stat-value">
+                      {formattedValue}
+                      {metric.suffix ? (
+                        <span className="leaf-workspace__stat-suffix">{metric.suffix}</span>
+                      ) : null}
+                    </div>
+                    <div className="leaf-workspace__trend">
+                      <span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                        {metric.change}
                       </span>
-                    }
-                    value={metric.value}
-                    suffix={metric.suffix}
-                    precision={metric.precision}
-                    animation={false}
-                  />
-                  <div className="leaf-workspace__trend">
-                    <span>
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                      {metric.change}
-                    </span>
-                    {t('较上周', 'vs last week')}
+                      {t('较上周', 'vs last week')}
+                    </div>
                   </div>
-                </div>
-              </Card>
-            ))}
+                </Card>
+              );
+            })}
           </div>
           <div className="leaf-workspace__panels">
             <Card
@@ -419,51 +421,50 @@ function WorkspaceShowcase() {
               title={t('今日日程', 'Today')}
               extra={<CalendarDays size={16} aria-hidden="true" />}
             >
-              <Timeline
-                items={[
+              <ol className="leaf-workspace__timeline">
+                {[
                   {
                     key: 'review',
-                    label: '09:30',
-                    children: (
-                      <div className="leaf-workspace__event">
-                        <strong>{t('设计评审', 'Design review')}</strong>
-                        <span>{t('品牌官网 · 会议室 A', 'Brand site · Room A')}</span>
-                      </div>
-                    ),
+                    time: '09:30',
+                    title: t('设计评审', 'Design review'),
+                    detail: t('品牌官网 · 会议室 A', 'Brand site · Room A'),
                   },
                   {
                     key: 'roadmap',
-                    label: '11:00',
-                    children: (
-                      <div className="leaf-workspace__event">
-                        <strong>{t('路线图同步', 'Roadmap sync')}</strong>
-                        <span>{t('产品团队 · 线上会议', 'Product team · Online')}</span>
-                      </div>
-                    ),
+                    time: '11:00',
+                    title: t('路线图同步', 'Roadmap sync'),
+                    detail: t('产品团队 · 线上会议', 'Product team · Online'),
                   },
                   {
                     key: 'release',
-                    label: '14:00',
-                    color: 'warning',
-                    children: (
-                      <div className="leaf-workspace__event">
-                        <strong>{t('发布前检查', 'Pre-release check')}</strong>
-                        <span>{t('移动端 2.0 · 清单确认', 'Mobile app 2.0 · Checklist')}</span>
-                      </div>
-                    ),
+                    time: '14:00',
+                    tone: 'warning' as const,
+                    title: t('发布前检查', 'Pre-release check'),
+                    detail: t('移动端 2.0 · 清单确认', 'Mobile app 2.0 · Checklist'),
                   },
                   {
                     key: 'catch-up',
-                    label: '16:30',
-                    children: (
-                      <div className="leaf-workspace__event">
-                        <strong>{t('一对一交流', 'One-to-one catch-up')}</strong>
-                        <span>{t('与周亦舟 · 30 分钟', 'With Yizhou · 30 minutes')}</span>
-                      </div>
-                    ),
+                    time: '16:30',
+                    title: t('一对一交流', 'One-to-one catch-up'),
+                    detail: t('与周亦舟 · 30 分钟', 'With Yizhou · 30 minutes'),
                   },
-                ]}
-              />
+                ].map((item) => (
+                  <li
+                    key={item.key}
+                    className={
+                      item.tone === 'warning'
+                        ? 'leaf-workspace__timeline-item leaf-workspace__timeline-item--warning'
+                        : 'leaf-workspace__timeline-item'
+                    }
+                  >
+                    <span className="leaf-workspace__timeline-time">{item.time}</span>
+                    <div className="leaf-workspace__event">
+                      <strong>{item.title}</strong>
+                      <span>{item.detail}</span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </Card>
           </div>
         </div>

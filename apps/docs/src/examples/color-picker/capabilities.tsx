@@ -1,21 +1,21 @@
-import { ColorPicker, Flex, Space, Text } from '@ifhover/leaf-ui';
+import { ColorPicker, Flex } from '@ifhover/leaf-ui';
 export function Capabilities({ english = false }) {
   return (
-    <Space>
+    <Flex align="center" gap="md">
       <Flex direction="column" gap="sm" align="center">
-        <Text>{english ? 'Solid color' : '纯色'}</Text>
+        <span>{english ? 'Solid color' : '纯色'}</span>
         <ColorPicker showText />
       </Flex>
       <Flex direction="column" gap="sm" align="center">
-        <Text>
+        <span>
           {english ? 'Gradient: select, add or remove stops' : '渐变：选择、添加或移除色标'}
-        </Text>
+        </span>
         <ColorPicker
           mode="gradient"
           showText
           defaultValue="linear-gradient(90deg, #1e964f 0%, #83cf9e 100%)"
         />
       </Flex>
-    </Space>
+    </Flex>
   );
 }

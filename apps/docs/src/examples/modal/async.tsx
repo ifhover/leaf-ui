@@ -1,4 +1,4 @@
-import { Button, FormField, Input, Modal, Space, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, FormField, Input, Modal } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function ModalAsync() {
@@ -7,7 +7,7 @@ export function ModalAsync() {
   const [saved, setSaved] = useState('Leaf UI');
   const [saving, setSaving] = useState(false);
   return (
-    <Space direction="vertical" align="start">
+    <Flex direction="column" align="start" gap="md">
       <Button
         onClick={() => {
           setDraft(saved);
@@ -16,9 +16,9 @@ export function ModalAsync() {
       >
         异步保存标题
       </Button>
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         已保存：{saved}
-      </Text>
+      </span>
       <Modal
         open={open}
         title="编辑标题"
@@ -43,6 +43,6 @@ export function ModalAsync() {
           />
         </FormField>
       </Modal>
-    </Space>
+    </Flex>
   );
 }

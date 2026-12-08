@@ -13,7 +13,6 @@ import {
   LinkButton,
   Progress,
   RadioGroup,
-  Statistic,
   Switch,
   Tabs,
   Tag,
@@ -273,17 +272,20 @@ export function ComponentShowcase() {
         >
           <div className="leaf-component-scene__pulse">
             <div className="leaf-component-scene__stats">
-              <Statistic
-                title={t('完成任务', 'Tasks completed')}
-                value={metricsByPeriod.completed}
-                animation={false}
-              />
-              <Statistic
-                title={t('准时率', 'On-time rate')}
-                value={metricsByPeriod.rate}
-                suffix="%"
-                animation={false}
-              />
+              <div className="leaf-component-scene__stat">
+                <span className="leaf-component-scene__stat-label">
+                  {t('完成任务', 'Tasks completed')}
+                </span>
+                <span className="leaf-component-scene__stat-value">
+                  {metricsByPeriod.completed.toLocaleString()}
+                </span>
+              </div>
+              <div className="leaf-component-scene__stat">
+                <span className="leaf-component-scene__stat-label">
+                  {t('准时率', 'On-time rate')}
+                </span>
+                <span className="leaf-component-scene__stat-value">{metricsByPeriod.rate}%</span>
+              </div>
             </div>
             <div className="leaf-component-scene__progress">
               <div className="leaf-component-scene__progress-label">

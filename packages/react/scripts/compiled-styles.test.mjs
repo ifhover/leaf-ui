@@ -90,7 +90,8 @@ test('button styles shrink padding only on the icon side with rtl mirroring and 
 
   const startRule = styles(
     '.leaf-button:is(:has([data-icon=inline-start]),\n' +
-      '  :not([data-loading]):not([data-leading-text]):has(> svg:not(.leaf-button__spinner):not([data-icon]):first-child))',
+      '  :not([data-loading-mode=inline]):not([data-leading-text]):has(> svg:not(.leaf-button__spinner):not([data-icon]):first-child,\n' +
+      '  > .leaf-button__content > svg:not([data-icon]):first-child))',
   );
   assert.equal(
     startRule['--leaf-button-padding-inline-start'],
@@ -99,12 +100,23 @@ test('button styles shrink padding only on the icon side with rtl mirroring and 
   assert.equal(startRule['--leaf-button-padding-inline-end'], undefined);
 
   const endRule = styles(
-    '.leaf-button:is(:not([data-loading]):has([data-icon=inline-end]),\n' +
-      '  :has(> :not(svg)[data-icon=inline-end], > :not(svg) [data-icon=inline-end]),\n' +
-      '  :not([data-loading]):not([data-trailing-text]):has(> svg:not(.leaf-button__spinner):not([data-icon]):last-child))',
+    '.leaf-button:is(:not([data-loading-mode=inline]):has([data-icon=inline-end]),\n' +
+      '  :has(> :not(svg):not(.leaf-button__content)[data-icon=inline-end],\n' +
+      '  > :not(svg) [data-icon=inline-end]:not(svg)),\n' +
+      '  :not([data-loading-mode=inline]):not([data-trailing-text]):has(> svg:not(.leaf-button__spinner):not([data-icon]):last-child,\n' +
+      '  > .leaf-button__content > svg:not([data-icon]):last-child))',
   );
   assert.equal(endRule['--leaf-button-padding-inline-end'], 'var(--leaf-button-icon-padding-x)');
   assert.equal(endRule['--leaf-button-padding-inline-start'], undefined);
+
+  assert.equal(styles('.leaf-button__content')['pointer-events'], 'none');
+  assert.equal(
+    styles('.leaf-button[data-loading][data-loading-mode=overlay] > .leaf-button__content').opacity,
+    '0',
+  );
+  const spinnerOverlay = styles('.leaf-button__spinner-overlay');
+  assert.equal(spinnerOverlay.position, 'absolute');
+  assert.equal(spinnerOverlay.inset, '0px');
 
   assert.throws(() => styles('.leaf-button--link'), /missing compiled rule \.leaf-button--link/);
   assert.equal(styles('.leaf-button--icon').padding, '0px');
@@ -208,6 +220,10 @@ test('select and dropdown popups reduce outer padding while dropdown tightens ro
     'var(--leaf-component-floating-padding,4px)',
   );
   assert.equal(select('.leaf-select__group').padding, '6px 10px 2px');
+  assert.equal(
+    select('.leaf-select__panel .leaf-floating__option')['min-height'],
+    'var(--leaf-select-option-height,var(--leaf-density-option-height))',
+  );
 
   const dropdown = await compiledStyles('dropdown/dropdown.scss');
   assert.equal(
@@ -347,14 +363,32 @@ test('select multiple reduces start padding and sizes internal tags as small tag
   );
   assert.equal(
     select('.leaf-select--multiple')['padding-inline'],
-    'var(--leaf-component-select-padding-left,calc(var(--leaf-density-field-padding)/ 2))var(--leaf-component-select-padding-right,var(--leaf-select-end-padding))',
+    'var(--leaf-component-select-padding-left,var(--leaf-density-field-padding))var(--leaf-component-select-padding-right,var(--leaf-select-end-padding))',
+  );
+  assert.equal(
+    select('.leaf-select--multiple:has(.leaf-selection__tag)')['padding-inline-start'],
+    'var(--leaf-component-select-padding-left,var(--leaf-selection-block-padding))',
+  );
+  assert.match(select('.leaf-select--multiple')['--leaf-selection-tag-height'], /min\(28px,/);
+  assert.match(
+    select('.leaf-select--multiple')['--leaf-selection-tag-radius'],
+    /var\(--leaf-component-select-radius,var\(--leaf-current-radius,var\(--leaf-radius\)\)\)/,
   );
   const tag = select('.leaf-selection__tag');
-  assert.match(tag.height, /min\(20px,/);
-  assert.equal(tag['border-radius'], 'max(0px,var(--leaf-radius)- 6px)');
+  assert.match(tag.height, /min\(28px,/);
+  assert.equal(
+    tag['border-radius'],
+    'var(--leaf-selection-tag-radius,max(0px,var(--leaf-radius)- 5px))',
+  );
+  assert.equal(tag['box-shadow'], undefined);
+  assert.equal(tag['line-height'], '1');
   const tagClose = select('.leaf-selection__tag > button');
   assert.equal(tagClose.width, '16px');
   assert.equal(tagClose.height, '16px');
+  assert.equal(
+    select('.leaf-selection__tag > button:hover').background,
+    'var(--leaf-color-option-hover)',
+  );
 });
 
 test('cascader popups reduce outer padding and space options cleanly inside columns and search results', async () => {
@@ -543,21 +577,7 @@ test('pagination uses icon-only nav controls and keeps solid active page static 
   assert.equal(disabledActive.cursor, 'not-allowed');
 });
 
-test('P2 compiled styles keep masonry fallback chain, restrained steps/float motion, and timeline/progress fixes', async () => {
-  const { css: masonryCss } = await compiledStyles('masonry/masonry.scss').then(async () => ({
-    css: (await import('sass-embedded')).compile(
-      path.resolve(import.meta.dirname, '../src/masonry/masonry.scss'),
-    ).css,
-  }));
-  assert.match(
-    masonryCss,
-    /@media \(min-width: 992px\)[\s\S]*--leaf-masonry-columns-lg,\s*var\(--leaf-masonry-columns-md/u,
-  );
-  assert.match(
-    masonryCss,
-    /@media \(min-width: 1200px\)[\s\S]*--leaf-masonry-columns-xl,\s*var\(--leaf-masonry-columns-lg/u,
-  );
-
+test('compiled styles keep steps/progress fixes, Popconfirm error typography, Avatar border, and virtual Tree lines', async () => {
   const steps = await compiledStyles('steps/steps.scss');
   assert.equal(steps('.leaf-steps--sm')['--leaf-steps-icon-size'], '24px');
   assert.equal(steps('.leaf-steps--lg')['--leaf-steps-icon-size'], '28px');
@@ -567,36 +587,12 @@ test('P2 compiled styles keep masonry fallback chain, restrained steps/float mot
     'var(--leaf-color-danger)',
   );
 
-  const timeline = await compiledStyles('timeline/timeline.scss');
-  assert.equal(timeline('.leaf-timeline__dot')['box-shadow'], undefined);
-  assert.equal(timeline('.leaf-timeline__item:not(:last-child)::before').top, '21px');
-  assert.equal(timeline('.leaf-timeline__dot--custom').border, '0px');
-  assert.equal(timeline('.leaf-timeline__dot:has(svg)').border, '0px');
-
   const progress = await compiledStyles('progress/progress.scss');
   assert.equal(progress('.leaf-progress__fill--success').background, 'var(--leaf-color-success)');
   assert.equal(
     progress('.leaf-progress:dir(rtl)')['--leaf-progress-travel-animation'],
     'leaf-progress-travel-rtl',
   );
-
-  const floatBtn = await compiledStyles('floatbutton/floatbutton.scss');
-  assert.equal(floatBtn('.leaf-float-button.leaf-button--sm')['--leaf-float-button-size'], '36px');
-  assert.equal(
-    floatBtn('.leaf-float-button.leaf-button--icon-sm')['--leaf-float-button-size'],
-    '36px',
-  );
-  assert.equal(floatBtn('.leaf-float-button.leaf-button--lg')['--leaf-float-button-size'], '52px');
-  assert.equal(
-    floatBtn('.leaf-float-button.leaf-button--icon-lg')['--leaf-float-button-size'],
-    '52px',
-  );
-  assert.equal(floatBtn('.leaf-float-group__action').transform, undefined);
-});
-
-test('P3 compiled styles keep restrained BackTop motion, Popconfirm error typography, Avatar border, and virtual Tree lines', async () => {
-  const backtop = await compiledStyles('backtop/backtop.scss');
-  assert.equal(backtop('.leaf-back-top').transform, 'translateY(12px)');
 
   const popconfirm = await compiledStyles('popconfirm/popconfirm.scss');
   assert.equal(popconfirm('.leaf-popconfirm__error')['font-size'], 'var(--leaf-font-size-sm)');

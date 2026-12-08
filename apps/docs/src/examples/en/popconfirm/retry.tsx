@@ -1,4 +1,4 @@
-import { Button, Flex, Popconfirm, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, Popconfirm } from '@ifhover/leaf-ui';
 import { useRef, useState } from 'react';
 
 export function PopconfirmRetry() {
@@ -24,9 +24,9 @@ export function PopconfirmRetry() {
           Submit with retry
         </Button>
       </Popconfirm>
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         {submitted ? 'Submitted for review.' : error}
-      </Text>
+      </span>
     </Flex>
   );
 }

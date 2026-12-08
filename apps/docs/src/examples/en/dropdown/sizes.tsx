@@ -1,4 +1,4 @@
-import { Button, Dropdown, Flex, Grid, Text } from '@ifhover/leaf-ui';
+import { Button, Dropdown, Flex } from '@ifhover/leaf-ui';
 import { ChevronDown, Copy, Pencil } from 'lucide-react';
 
 const sizes = [
@@ -11,28 +11,30 @@ export function DropdownSizes() {
   return (
     <Flex direction="column" gap="md">
       {sizes.map(({ size, label }) => (
-        <Grid
-          key={size}
-          role="group"
-          aria-label={label}
-          columns={{ xs: 1, sm: 2 }}
-          gap="8px"
-          align="center"
-        >
-          <Text tone="muted">{label}</Text>
-          <Dropdown
-            size={size}
-            items={[
-              { key: 'edit', label: 'Edit', icon: <Pencil /> },
-              { key: 'copy', label: 'Copy link', icon: <Copy />, extra: 'Ctrl C' },
-            ]}
+        <fieldset key={size} aria-label={label} style={{ border: 0, margin: 0, padding: 0 }}>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+              gap: '8px',
+              alignItems: 'center',
+            }}
           >
-            <Button variant="outline">
-              More actions
-              <ChevronDown />
-            </Button>
-          </Dropdown>
-        </Grid>
+            <span style={{ color: 'var(--leaf-color-text-muted)' }}>{label}</span>
+            <Dropdown
+              size={size}
+              items={[
+                { key: 'edit', label: 'Edit', icon: <Pencil /> },
+                { key: 'copy', label: 'Copy link', icon: <Copy />, extra: 'Ctrl C' },
+              ]}
+            >
+              <Button variant="outline">
+                More actions
+                <ChevronDown />
+              </Button>
+            </Dropdown>
+          </div>
+        </fieldset>
       ))}
     </Flex>
   );

@@ -1,4 +1,4 @@
-import { Button, Drawer, type DrawerProps, Paragraph, Space } from '@ifhover/leaf-ui';
+import { Button, Drawer, type DrawerProps, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const placements = [
@@ -13,7 +13,7 @@ export function DrawerPlacement() {
   const [placement, setPlacement] = useState<DrawerProps['placement']>('right');
   return (
     <>
-      <Space wrap>
+      <Flex wrap align="center" gap="md">
         {placements.map((item) => (
           <Button
             key={item.value}
@@ -25,7 +25,7 @@ export function DrawerPlacement() {
             {item.label}
           </Button>
         ))}
-      </Space>
+      </Flex>
       <Drawer
         open={open}
         placement={placement}
@@ -33,11 +33,11 @@ export function DrawerPlacement() {
         description="Drawers float with edge insets; bottom placement defaults to a swipe-to-close handle."
         onClose={() => setOpen(false)}
       >
-        <Paragraph>
+        <p>
           {placement === 'bottom'
             ? 'Bottom placement enables showSwipeHandle by default so dragging the top handle downward closes the drawer.'
             : 'Open details from the selected edge as a floating rounded panel; set showSwipeHandle to enable swipe-to-close on any side.'}
-        </Paragraph>
+        </p>
       </Drawer>
     </>
   );

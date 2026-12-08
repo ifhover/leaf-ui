@@ -163,23 +163,8 @@
     "reorder": "Reorder tab {label}",
     "closeLabel": "Close tab {label}"
   },
-  "backTop": {
-    "backToTop": "Back to top"
-  },
   "button": {
     "moreActions": "More actions"
-  },
-  "carousel": {
-    "carousel": "Carousel",
-    "previousSlide": "Previous slide",
-    "nextSlide": "Next slide",
-    "goTo": "Go to {index}",
-    "slide": "slide",
-    "role": "carousel"
-  },
-  "errorBoundary": {
-    "title": "This content could not be displayed",
-    "description": "Please retry or come back later."
   },
   "fileList": {
     "fileType": "FILE",
@@ -193,9 +178,6 @@
     "preview": "Preview {name}",
     "download": "Download {name}",
     "remove": "Remove {name}"
-  },
-  "floatButton": {
-    "quickActions": "Quick actions"
   },
   "image": {
     "previewImage": "Preview image{alt}",
@@ -229,17 +211,8 @@
     "flipHorizontal": "Flip horizontal",
     "flipVertical": "Flip vertical"
   },
-  "infiniteScroll": {
-    "loadingFailedRetry": "Loading failed. Retry",
-    "allItemsLoaded": "All items loaded",
-    "loadMore": "Load more"
-  },
   "inputOTP": {
     "verificationCode": "Verification code"
-  },
-  "layout": {
-    "expandSidebar": "Expand sidebar",
-    "collapseSidebar": "Collapse sidebar"
   },
   "loadingBar": {
     "pageLoadingProgress": "Page loading progress"
@@ -249,11 +222,6 @@
   },
   "popconfirm": {
     "actionFailedPleaseRetry": "Action failed. Please retry."
-  },
-  "qrCode": {
-    "qrCode": "QR code",
-    "refreshCode": "Refresh code",
-    "expired": "QR code expired"
   },
   "scrollbar": {
     "verticalScrollbar": "Vertical scrollbar",
@@ -283,11 +251,6 @@
     "label": "Choose time range",
     "clear": "Clear time range"
   },
-  "tour": {
-    "previous": "Previous",
-    "finish": "Finish",
-    "next": "Next"
-  },
   "transfer": {
     "selectAllVisibleItems": "Select all visible items",
     "available": "Available",
@@ -297,12 +260,6 @@
     "noItems": "No items",
     "moveToSelected": "Move to selected",
     "moveToAvailable": "Move to available"
-  },
-  "typography": {
-    "editText": "Edit text",
-    "collapse": "Collapse",
-    "expand": "Expand",
-    "copyText": "Copy text"
   },
   "upload": {
     "uploadUrlCannotBeEmpty": "Upload URL cannot be empty",

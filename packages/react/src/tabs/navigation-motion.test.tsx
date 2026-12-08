@@ -1,10 +1,8 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Carousel } from '../carousel';
 import { ConfigProvider } from '../config-provider';
 import { inertProps } from '../shared/inert';
-import { Statistic } from '../statistic';
 import { Tree } from '../tree';
 import { Tabs } from './tabs';
 
@@ -138,98 +136,6 @@ describe('Navigation motion contracts', () => {
     await userEvent.keyboard('{ArrowLeft}');
     expect(screen.getByRole('tab', { name: 'Last' })).toHaveFocus();
     expect(screen.getByRole('tab', { name: 'Last' })).toHaveAttribute('aria-selected', 'true');
-  });
-
-  it('preserves carousel slide state and moves forward through the last-to-first wrap', async () => {
-    const { recorded } = animationRecorder();
-    const { container } = render(
-      <ConfigProvider locale="en-US">
-        <Carousel>
-          <input aria-label="Slide draft" />
-          <button type="button">Second content</button>
-          <button type="button">Third content</button>
-        </Carousel>
-      </ConfigProvider>,
-    );
-    await userEvent.type(screen.getByRole('textbox'), 'Saved');
-    for (let index = 0; index < 3; index++)
-      fireEvent.click(screen.getByRole('button', { name: 'Next slide' }));
-    const current = container.querySelector<HTMLElement>('[data-slide-index="0"]');
-    const wrap = recorded.filter((entry) => entry.node === current).at(-1);
-    expect(String(wrap?.keyframes[0]?.transform)).toContain('translateX(12%)');
-    expect(screen.getByRole('textbox')).toHaveValue('Saved');
-    expect(
-      container.querySelectorAll('.leaf-carousel__slide[inert][aria-hidden="true"]'),
-    ).toHaveLength(2);
-  });
-
-  it('honors motion:false while preserving carousel selection and statistic updates', () => {
-    const { animate } = animationRecorder();
-    const { rerender } = render(
-      <ConfigProvider theme={{ motion: false }}>
-        <Carousel>
-          <span>First content</span>
-          <span>Second content</span>
-        </Carousel>
-        <Statistic value={10} />
-      </ConfigProvider>,
-    );
-    fireEvent.click(screen.getByRole('button', { name: '下一张' }));
-    expect(screen.getByText('Second content')).toBeInTheDocument();
-    rerender(
-      <ConfigProvider theme={{ motion: false }}>
-        <Statistic value={20} />
-      </ConfigProvider>,
-    );
-    expect(screen.getByText('20')).toBeInTheDocument();
-    expect(animate).not.toHaveBeenCalled();
-  });
-
-  it('uses natural carousel heights under external scale after completed transitions and mirrors RTL motion', () => {
-    const { recorded } = animationRecorder();
-    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (
-      this: HTMLElement,
-    ) {
-      if (this.classList.contains('leaf-carousel__track'))
-        return this.querySelector('[data-active]')?.textContent === 'Tall slide' ? 200 : 80;
-      return 34;
-    });
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
-      this: HTMLElement,
-    ) {
-      if (this.classList.contains('leaf-carousel__track'))
-        return new DOMRect(0, 0, 240, this.offsetHeight * 0.8);
-      return new DOMRect(0, 0, 300, 34);
-    });
-    const { container } = render(
-      <ConfigProvider direction="rtl" locale="en-US">
-        <Carousel>
-          <span>Short slide</span>
-          <span>Tall slide</span>
-        </Carousel>
-      </ConfigProvider>,
-    );
-    fireEvent.click(screen.getByRole('button', { name: 'Next slide' }));
-    const track = container.querySelector('.leaf-carousel__track');
-    expect(recorded.find((entry) => entry.node === track)?.keyframes).toEqual([
-      { height: '80px' },
-      { height: '200px' },
-    ]);
-    expect(
-      String(
-        recorded.find((entry) => entry.node.dataset.slideIndex === '1')?.keyframes[0]?.transform,
-      ),
-    ).toContain('translateX(-12%)');
-    for (const entry of recorded)
-      Object.defineProperty(entry.animation, 'playState', {
-        value: 'finished',
-        configurable: true,
-      });
-    fireEvent.click(screen.getByRole('button', { name: 'Next slide' }));
-    expect(recorded.filter((entry) => entry.node === track).at(-1)?.keyframes).toEqual([
-      { height: '200px' },
-      { height: '80px' },
-    ]);
   });
 
   it('reveals tree children without losing their state and makes closed groups inert', async () => {

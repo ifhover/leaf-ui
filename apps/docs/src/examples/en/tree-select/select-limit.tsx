@@ -1,4 +1,4 @@
-import { Flex, Text, TreeSelect } from '@ifhover/leaf-ui';
+import { Flex, TreeSelect } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const options = [
@@ -27,9 +27,9 @@ export function SelectLimit() {
         defaultExpandAll
         placeholder="Choose up to two people"
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Selected: {value.length} / 2
-      </Text>
+      </span>
     </Flex>
   );
 }

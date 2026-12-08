@@ -1,4 +1,4 @@
-import { Form, FormField, InputSearch, Text } from '@ifhover/leaf-ui';
+import { Form, FormField, InputSearch } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function InputSearchDemo() {
@@ -9,9 +9,9 @@ export function InputSearchDemo() {
       <FormField label="Search projects">
         <InputSearch placeholder="Enter a keyword" enterButton="Search" onSearch={setQuery} />
       </FormField>
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Search: {query || 'No search yet'}
-      </Text>
+      </span>
     </Form>
   );
 }

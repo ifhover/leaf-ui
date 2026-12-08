@@ -1,4 +1,4 @@
-import { ConfigProvider, Flex, FormField, Grid, Input, Slider, Text } from '@ifhover/leaf-ui';
+import { ConfigProvider, Flex, FormField, Input, Slider } from '@ifhover/leaf-ui';
 import { Fragment, useState } from 'react';
 
 export function ConfigProviderSizes() {
@@ -8,9 +8,16 @@ export function ConfigProviderSizes() {
       <FormField label="基础高度">
         <Slider min={28} max={44} value={height} onChange={setHeight} showValue={false} />
       </FormField>
-      <Text tone="muted">当前高度: {height}px</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>当前高度: {height}px</span>
       <ConfigProvider theme={{ controlHeight: height }}>
-        <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+            gap: 16,
+            alignItems: 'center',
+          }}
+        >
           {(
             [
               ['sm', '小尺寸'],
@@ -19,13 +26,13 @@ export function ConfigProviderSizes() {
             ] as const
           ).map(([size, label]) => (
             <Fragment key={size}>
-              <Text tone="muted">{label}</Text>
+              <span style={{ color: 'var(--leaf-color-text-muted)' }}>{label}</span>
               <Flex align="start">
                 <Input size={size} aria-label={label} defaultValue={label} style={{ width: 160 }} />
               </Flex>
             </Fragment>
           ))}
-        </Grid>
+        </div>
       </ConfigProvider>
     </Flex>
   );

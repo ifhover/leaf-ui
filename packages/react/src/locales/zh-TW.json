@@ -163,23 +163,8 @@
     "reorder": "移動標籤頁 {label}",
     "closeLabel": "關閉標籤頁 {label}"
   },
-  "backTop": {
-    "backToTop": "回到頂部"
-  },
   "button": {
     "moreActions": "更多操作"
-  },
-  "carousel": {
-    "carousel": "輪播",
-    "previousSlide": "上一張",
-    "nextSlide": "下一張",
-    "goTo": "轉到 {index}",
-    "slide": "幻燈片",
-    "role": "輪播"
-  },
-  "errorBoundary": {
-    "title": "內容暫時無法顯示",
-    "description": "請重試，或稍後返回。"
   },
   "fileList": {
     "fileType": "檔案",
@@ -193,9 +178,6 @@
     "preview": "預覽 {name}",
     "download": "下載 {name}",
     "remove": "移除 {name}"
-  },
-  "floatButton": {
-    "quickActions": "快捷操作"
   },
   "image": {
     "previewImage": "預覽圖片{alt}",
@@ -229,17 +211,8 @@
     "flipHorizontal": "水平翻轉",
     "flipVertical": "垂直翻轉"
   },
-  "infiniteScroll": {
-    "loadingFailedRetry": "載入失敗，重試",
-    "allItemsLoaded": "已載入全部內容",
-    "loadMore": "載入更多"
-  },
   "inputOTP": {
     "verificationCode": "驗證碼"
-  },
-  "layout": {
-    "expandSidebar": "展開側欄",
-    "collapseSidebar": "收起側欄"
   },
   "loadingBar": {
     "pageLoadingProgress": "頁面載入進度"
@@ -249,11 +222,6 @@
   },
   "popconfirm": {
     "actionFailedPleaseRetry": "操作失敗，請重試"
-  },
-  "qrCode": {
-    "qrCode": "二維碼",
-    "refreshCode": "重新整理二維碼",
-    "expired": "二維碼已過期"
   },
   "scrollbar": {
     "verticalScrollbar": "縱向捲軸",
@@ -283,11 +251,6 @@
     "label": "選擇時間範圍",
     "clear": "清除時間範圍"
   },
-  "tour": {
-    "previous": "上一步",
-    "finish": "完成",
-    "next": "下一步"
-  },
   "transfer": {
     "selectAllVisibleItems": "選擇本頁全部",
     "available": "可選專案",
@@ -297,12 +260,6 @@
     "noItems": "暫無專案",
     "moveToSelected": "移至已選",
     "moveToAvailable": "移回可選"
-  },
-  "typography": {
-    "editText": "編輯文本",
-    "collapse": "收起",
-    "expand": "展開",
-    "copyText": "複製文本"
   },
   "upload": {
     "uploadUrlCannotBeEmpty": "上傳地址不能為空",

@@ -1,16 +1,23 @@
-import { Button, Flex, Grid, Text } from '@ifhover/leaf-ui';
+import { Button, Flex } from '@ifhover/leaf-ui';
 
 export function ButtonStates() {
   return (
-    <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
-      <Text tone="muted">Disabled</Text>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+        gap: 16,
+        alignItems: 'center',
+      }}
+    >
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>Disabled</span>
       <Flex align="center" wrap>
         <Button disabled>Save</Button>
       </Flex>
-      <Text tone="muted">Loading</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>Loading</span>
       <Flex align="center" wrap>
         <Button loading>Save</Button>
       </Flex>
-    </Grid>
+    </div>
   );
 }

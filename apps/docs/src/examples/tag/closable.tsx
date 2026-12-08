@@ -1,11 +1,11 @@
-import { Space, Tag, Text } from '@ifhover/leaf-ui';
+import { Flex, Tag } from '@ifhover/leaf-ui';
 
 import { useState } from 'react';
 
 export function TagClosable() {
   const [tags, setTags] = useState(['Leaf', 'React']);
   return (
-    <Space wrap>
+    <Flex wrap align="center" gap="md">
       {tags.map((tag) => (
         <Tag
           key={tag}
@@ -16,10 +16,10 @@ export function TagClosable() {
         </Tag>
       ))}
       {tags.length === 0 && (
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           所有标签已关闭
-        </Text>
+        </span>
       )}
-    </Space>
+    </Flex>
   );
 }

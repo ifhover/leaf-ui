@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { Popconfirm } from './popconfirm/popconfirm';
 import { Result } from './result/result';
 import { Tag } from './tag/tag';
-import { Timeline } from './timeline/timeline';
 
 describe('feedback status naming', () => {
   it('emits danger for Tag while accepting error', () => {
@@ -33,20 +32,6 @@ describe('feedback status naming', () => {
     );
     expect(document.querySelector('.leaf-popconfirm__icon')).not.toHaveClass(
       'leaf-popconfirm__icon--error',
-    );
-  });
-
-  it('resolves Timeline error to the shared danger token', () => {
-    const { rerender } = render(
-      <Timeline items={[{ key: 'danger', color: 'danger', children: 'Danger' }]} />,
-    );
-    const danger = document.querySelector<HTMLElement>('.leaf-timeline__item');
-    expect(danger?.style.getPropertyValue('--leaf-timeline-color')).toBe(
-      'var(--leaf-color-danger)',
-    );
-    rerender(<Timeline items={[{ key: 'legacy', color: 'error', children: 'Legacy' }]} />);
-    expect(danger?.style.getPropertyValue('--leaf-timeline-color')).toBe(
-      'var(--leaf-color-danger)',
     );
   });
 });

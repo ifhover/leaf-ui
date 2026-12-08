@@ -1,4 +1,4 @@
-import { Flex, Scrollbar, Text } from '@ifhover/leaf-ui';
+import { Flex, Scrollbar } from '@ifhover/leaf-ui';
 
 const items = Array.from({ length: 12 }, (_, index) => index + 1);
 
@@ -7,7 +7,7 @@ export function ScrollbarBasic() {
     <Scrollbar height={200} aria-label="Project activity">
       <Flex direction="column" gap="md">
         {items.map((item) => (
-          <Text key={item}>Project activity {item}</Text>
+          <span key={item}>Project activity {item}</span>
         ))}
       </Flex>
     </Scrollbar>

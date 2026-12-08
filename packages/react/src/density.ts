@@ -13,9 +13,9 @@ export const densityTokens = {
     'density-option-height': 32,
     'density-option-padding': 6,
     'density-field-padding': 10,
-    'density-dialog-block': 20,
-    'density-dialog-inline': 20,
-    'density-dialog-gap': 16,
+    'density-dialog-block': 16,
+    'density-dialog-inline': 16,
+    'density-dialog-gap': 12,
   },
   compact: {
     'control-height': 32,
@@ -26,9 +26,9 @@ export const densityTokens = {
     'density-option-height': 28,
     'density-option-padding': 4,
     'density-field-padding': 8,
-    'density-dialog-block': 16,
-    'density-dialog-inline': 16,
-    'density-dialog-gap': 12,
+    'density-dialog-block': 12,
+    'density-dialog-inline': 12,
+    'density-dialog-gap': 10,
   },
 };
 

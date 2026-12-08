@@ -1,4 +1,4 @@
-import { Flex, Text, VirtualList } from '@ifhover/leaf-ui';
+import { Flex, VirtualList } from '@ifhover/leaf-ui';
 
 const items = Array.from({ length: 10000 }, (_, index) => ({
   id: index + 1,
@@ -16,7 +16,7 @@ export function VirtualListBasic() {
       aria-label="Project list"
       renderItem={(item) => (
         <Flex align="center" style={{ height: 44 }}>
-          <Text>{item.name}</Text>
+          <span>{item.name}</span>
         </Flex>
       )}
     />

@@ -243,22 +243,33 @@ test('modal and confirm share unified header weight, spacing, footer background,
     modal('.leaf-modal > .leaf-modal__header > .leaf-modal__heading h2')['font-weight'],
     'var(--leaf-font-weight,500)',
   );
-  assert.equal(modal('.leaf-modal__description')['margin-block-start'], 'var(--leaf-spacing-sm)');
+  assert.equal(modal('.leaf-modal__description')['margin-block-start'], 'var(--leaf-spacing-xs)');
+  const modalShell = modal('.leaf-modal');
+  assert.equal(
+    modalShell['--leaf-dialog-close-top'],
+    'max(4px,calc(var(--leaf-dialog-close-block)+(var(--leaf-line-height-lg)- 32px)/2))',
+  );
+  assert.equal(
+    modalShell['--leaf-dialog-close-end'],
+    'max(4px,calc(var(--leaf-dialog-close-inline)- 8px))',
+  );
+  assert.equal(
+    modalShell['--leaf-dialog-close-radius'],
+    'max(0px,var(--leaf-component-modal-radius,var(--leaf-radius-xl))- min(var(--leaf-dialog-close-top),var(--leaf-dialog-close-end))- var(--leaf-component-modal-border-width,var(--leaf-border-width,1px)))',
+  );
   const close = modal('.leaf-modal__close');
   assert.equal(close['box-sizing'], 'border-box');
   assert.equal(close.width, '32px');
   assert.equal(close.height, '32px');
   assert.equal(close.padding, '8px');
+  assert.equal(close['border-radius'], 'var(--leaf-dialog-close-radius)');
   const closeIcon = modal('.leaf-modal__close > svg');
   assert.equal(closeIcon.width, '16px');
   assert.equal(closeIcon.height, '16px');
   const floatingClose = modal('.leaf-modal > .leaf-modal__close');
   assert.equal(floatingClose.position, 'absolute');
-  assert.equal(
-    floatingClose['inset-block-start'],
-    'max(4px,var(--leaf-dialog-close-block)+(var(--leaf-line-height-lg)- 32px)/ 2)',
-  );
-  assert.equal(floatingClose['inset-inline-end'], 'max(4px,var(--leaf-dialog-close-inline)- 8px)');
+  assert.equal(floatingClose['inset-block-start'], 'var(--leaf-dialog-close-top)');
+  assert.equal(floatingClose['inset-inline-end'], 'var(--leaf-dialog-close-end)');
   assert.throws(
     () => modal('.leaf-modal__tab-extra > .leaf-modal__close'),
     /missing compiled rule/u,
@@ -287,7 +298,7 @@ test('modal and confirm share unified header weight, spacing, footer background,
     modal(
       '.leaf-modal:not([data-footer-surface]):not([data-footer-padding]) > .leaf-modal__body ~ .leaf-modal__footer',
     )['margin-block-start'],
-    'var(--leaf-spacing-xs)',
+    'var(--leaf-spacing-sm)',
   );
   assert.equal(modal('.leaf-modal__header').padding, '0px');
   assert.equal(
@@ -350,13 +361,21 @@ test('modal and confirm share unified header weight, spacing, footer background,
   );
 
   const drawer = await compiledStyles('drawer/drawer.scss');
+  const drawerShell = drawer('.leaf-drawer');
+  assert.equal(
+    drawerShell['--leaf-dialog-close-end'],
+    'max(4px,calc(var(--leaf-dialog-close-inline)- 8px))',
+  );
+  assert.equal(
+    drawerShell['--leaf-dialog-close-radius'],
+    'max(0px,var(--leaf-component-drawer-radius,var(--leaf-radius-xl))- min(var(--leaf-dialog-close-top),var(--leaf-dialog-close-end))- var(--leaf-component-drawer-border-width,var(--leaf-border-width,1px)))',
+  );
+  assert.equal(drawer('.leaf-drawer__close')['border-radius'], 'var(--leaf-dialog-close-radius)');
   assert.equal(drawer('.leaf-drawer__footer').gap, '8px');
   const drawerFloatingClose = drawer('.leaf-drawer > .leaf-drawer__close');
   assert.equal(drawerFloatingClose.position, 'absolute');
-  assert.equal(
-    drawerFloatingClose['inset-inline-end'],
-    'max(4px,var(--leaf-dialog-close-inline)- 8px)',
-  );
+  assert.equal(drawerFloatingClose['inset-block-start'], 'var(--leaf-dialog-close-top)');
+  assert.equal(drawerFloatingClose['inset-inline-end'], 'var(--leaf-dialog-close-end)');
   assert.throws(
     () => drawer('.leaf-drawer__tab-extra > .leaf-drawer__close'),
     /missing compiled rule/u,
@@ -471,10 +490,25 @@ test('modal dividers use the shared divider role and medium radius across modal 
     shared['box-shadow'],
     'var(--leaf-component-modal-shadow,var(--leaf-surface-shadow,var(--leaf-shadow-md)))',
   );
+  assert.equal(shared.transform, 'scale(1)');
+  assert.equal(shared.filter, 'blur(0px)');
+  assert.match(shared.transition, /cubic-bezier\(0\.32,0\.72,0,1\)/u);
+  const closingModal = modal('.leaf-modal-mask[data-state=closing] .leaf-modal');
+  assert.equal(closingModal.transform, 'scale(0.9)');
+  assert.equal(closingModal.filter, 'blur(4px)');
+  assert.equal(closingModal['transition-duration'], 'calc(var(--leaf-motion-duration)* 1.2)');
+  assert.equal(closingModal['transition-timing-function'], 'cubic-bezier(0.32,0.72,0,1)');
+  const closingBackdrop = modal('.leaf-modal-mask[data-state=closing] .leaf-modal-backdrop');
+  assert.equal(closingBackdrop['transition-duration'], 'calc(var(--leaf-motion-duration)* 1.2)');
+  assert.equal(closingBackdrop['transition-timing-function'], 'cubic-bezier(0.32,0.72,0,1)');
   const confirm = await compiledStyles('alert/alert.scss');
   assert.equal(
     confirm('.leaf-confirm')['border-radius'],
     'var(--leaf-component-confirm-radius,var(--leaf-component-modal-radius,var(--leaf-radius-xl)))',
+  );
+  assert.equal(
+    confirm('.leaf-confirm')['--leaf-dialog-close-radius'],
+    'max(0px,var(--leaf-component-confirm-radius,var(--leaf-component-modal-radius,var(--leaf-radius-xl)))- min(var(--leaf-dialog-close-top),var(--leaf-dialog-close-end))- var(--leaf-component-confirm-border-width,var(--leaf-component-modal-border-width,var(--leaf-border-width,1px))))',
   );
   assert.equal(
     confirm('.leaf-confirm')['box-shadow'],

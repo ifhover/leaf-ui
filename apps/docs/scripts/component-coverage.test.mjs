@@ -61,7 +61,6 @@ test('reference-only exceptions retain their canonical role in both languages', 
       assert.ok(reason);
       const source = await readFile(path.join(directory, file), 'utf8');
       assert.doesNotMatch(source, /export const leafDoc\b/);
-      if (file === 'empty.mdx') assert.match(source, /\/components\/result#empty-api/);
     }
   }
 });

@@ -1,4 +1,4 @@
-import { Button, Card, Flex, LinkButton, Text } from '@ifhover/leaf-ui';
+import { Button, Card, Flex, LinkButton } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function CardActions() {
@@ -23,7 +23,7 @@ export function CardActions() {
         </Flex>
       }
     >
-      <Text role="status">{saved ? 'Changes saved.' : 'There are unsaved changes.'}</Text>
+      <span role="status">{saved ? 'Changes saved.' : 'There are unsaved changes.'}</span>
     </Card>
   );
 }

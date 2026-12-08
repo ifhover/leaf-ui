@@ -1,4 +1,4 @@
-import { Button, Dropdown, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, Dropdown, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DropdownContextMenu() {
@@ -15,7 +15,7 @@ export function DropdownContextMenu() {
       >
         <Button variant="outline">Right-click here</Button>
       </Dropdown>
-      {action && <Text role="status">Selected: {action}</Text>}
+      {action && <span role="status">Selected: {action}</span>}
     </Flex>
   );
 }

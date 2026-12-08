@@ -1,4 +1,4 @@
-import { Button, Card, Flex, Form, FormField, Input, Text } from '@ifhover/leaf-ui';
+import { Button, Card, Flex, Form, FormField, Input } from '@ifhover/leaf-ui';
 import { useId, useState } from 'react';
 
 export function CardTabsWithTitle() {
@@ -34,15 +34,15 @@ export function CardTabsWithTitle() {
           {
             key: 'notes',
             label: '说明',
-            children: <Text>修改项目名称后，在基本信息中保存。</Text>,
+            children: <span>修改项目名称后，在基本信息中保存。</span>,
           },
         ],
       }}
       footer={
         <Flex align="center" gap="sm" justify="space-between" wrap>
-          <Text role="status" tone="muted">
+          <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
             {saved ? '已保存' : '尚未保存'}
-          </Text>
+          </span>
           <Button type="submit" form={formId} disabled={activeKey !== 'settings'}>
             保存修改
           </Button>

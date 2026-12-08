@@ -1,4 +1,4 @@
-import { Button, Form, FormField, Input, Modal, Paragraph } from '@ifhover/leaf-ui';
+import { Button, Form, FormField, Input, Modal } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function ModalTabs() {
@@ -32,9 +32,7 @@ export function ModalTabs() {
             {
               key: 'notes',
               label: 'Notes',
-              children: (
-                <Paragraph>Input values in General remain preserved when switching tabs.</Paragraph>
-              ),
+              children: <p>Input values in General remain preserved when switching tabs.</p>,
             },
           ],
         }}

@@ -6,8 +6,6 @@ export type {
   FeedbackTypeInput,
 } from './alert';
 export { Alert } from './alert';
-export type { AffixProps, AnchorItem, AnchorProps } from './anchor';
-export { Affix, Anchor } from './anchor';
 export type {
   AutoCompleteOption,
   AutoCompleteOptionGroup,
@@ -16,13 +14,12 @@ export type {
 export { AutoComplete } from './autocomplete';
 export type { AvatarGroupProps, AvatarProps } from './avatar';
 export { Avatar, AvatarGroup } from './avatar';
-export type { BackTopProps } from './backtop';
-export { BackTop } from './backtop';
 export type { BadgeProps } from './badge';
 export { Badge } from './badge';
 export type { BreadcrumbItem, BreadcrumbProps } from './breadcrumb';
 export { Breadcrumb } from './breadcrumb';
 export type {
+  ButtonLoadingMode,
   ButtonProps,
   ButtonSize,
   ButtonVariant,
@@ -34,8 +31,6 @@ export type { CalendarProps } from './calendar';
 export { Calendar } from './calendar';
 export type { CardProps, CardTabsProps, CardTitleProps } from './card';
 export { Card, CardTitle } from './card';
-export type { CarouselHandle, CarouselProps } from './carousel';
-export { Carousel } from './carousel';
 export type { CascaderFieldNames, CascaderOption, CascaderProps } from './cascader';
 export { Cascader, mapCascaderOptions } from './cascader';
 export type { CheckboxGroupProps, CheckboxOption, CheckboxProps } from './checkbox';
@@ -91,21 +86,10 @@ export type { DrawerProps, DrawerTabsProps } from './drawer';
 export { Drawer } from './drawer';
 export type { DropdownItem, DropdownProps } from './dropdown';
 export { Dropdown } from './dropdown';
-export type { EmptyProps } from './empty';
-export { Empty } from './empty';
-export type { ErrorBoundaryFallbackProps, ErrorBoundaryProps } from './errorboundary';
-export { ErrorBoundary } from './errorboundary';
 export type { FileItem, FileListProps } from './filelist';
 export { FileList } from './filelist';
 export type { FlexGap, FlexProps } from './flex';
 export { Flex } from './flex';
-export type {
-  FloatButtonAction,
-  FloatButtonGroupProps,
-  FloatButtonPlacement,
-  FloatButtonProps,
-} from './floatbutton';
-export { FAB, FloatButton, FloatButtonGroup } from './floatbutton';
 export type {
   FormError,
   FormErrorSummaryProps,
@@ -119,8 +103,6 @@ export type {
 export { Form, FormErrorSummary, FormField, FormGroup, FormList } from './form';
 export type { FormValidationApi, FormValidationOptions } from './form/validation';
 export { useFormValidation } from './form/validation';
-export type { ColProps, GridBreakpoint, GridProps, RowProps } from './grid';
-export { Col, Grid, Row } from './grid';
 export type {
   ImagePreviewApi,
   ImagePreviewItem,
@@ -128,12 +110,8 @@ export type {
   ImagePreviewProviderProps,
 } from './image';
 export { ImagePreviewProvider, useImagePreview } from './image';
-export type { InfiniteScrollProps } from './infinitescroll';
-export { InfiniteScroll } from './infinitescroll';
 export type { InputGroupProps, InputProps, InputSearchProps } from './input';
 export { Input, InputGroup, InputSearch } from './input';
-export type { InputMaskProps } from './inputmask';
-export { InputMask } from './inputmask';
 export type {
   InputNumberProps,
   InputNumberVariant,
@@ -143,8 +121,6 @@ export type {
 export { InputNumber } from './inputnumber';
 export type { InputOTPProps } from './inputotp';
 export { InputOTP } from './inputotp';
-export type { LayoutProps, LayoutSiderProps } from './layout';
-export { Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutSider } from './layout';
 export type {
   LinkButtonAnchorProps,
   LinkButtonButtonProps,
@@ -158,10 +134,6 @@ export type { LoadingProps, LoadingVariant } from './loading';
 export { Loading } from './loading';
 export type { LoadingBarApi, LoadingBarProps, LoadingBarProviderProps } from './loadingbar';
 export { LoadingBar, LoadingBarProvider, useLoadingBar } from './loadingbar';
-export type { MasonryProps } from './masonry';
-export { Masonry } from './masonry';
-export type { MentionOption, MentionsProps } from './mentions';
-export { Mentions } from './mentions';
 export type { MenuGroupProps, MenuItem, MenuProps } from './menu';
 export { Menu, MenuGroup } from './menu';
 export type { MessageApi, MessageOptions, MessageProps, MessageProviderProps } from './message';
@@ -183,16 +155,12 @@ export type { PopoverProps } from './popover';
 export { Popover } from './popover';
 export type { ProgressProps, ProgressSegment } from './progress';
 export { Progress } from './progress';
-export type { QRCodeProps } from './qrcode';
-export { QRCode } from './qrcode';
 export type { RadioGroupProps, RadioOption, RadioProps } from './radio';
 export { Radio, RadioGroup } from './radio';
 export type { RateProps } from './rate';
 export { Rate } from './rate';
 export type { ResultProps } from './result';
 export { Result } from './result';
-export type { ScrollAreaProps } from './scrollarea';
-export { ScrollArea } from './scrollarea';
 export type { ScrollbarProps } from './scrollbar';
 export { Scrollbar } from './scrollbar';
 export type {
@@ -230,12 +198,8 @@ export {
 } from './skeleton';
 export type { SliderMark, SliderProps } from './slider';
 export { Slider } from './slider';
-export type { SpaceProps } from './space';
-export { Space } from './space';
 export type { SplitterPanel, SplitterProps } from './splitter';
-export { ResizablePanels, Splitter } from './splitter';
-export type { CountdownProps, StatisticProps } from './statistic';
-export { Countdown, Statistic } from './statistic';
+export { Splitter } from './splitter';
 export type { StepItem, StepsProps } from './steps';
 export { Steps } from './steps';
 export type { SwitchProps } from './switch';
@@ -267,12 +231,8 @@ export type { TextareaProps } from './textarea';
 export { Textarea } from './textarea';
 export type { TextareaAutoSize } from './textarea/textarea';
 export type { LeafComponentStateTokens, LeafComponentTokens, LeafThemeStyle } from './theme';
-export type { TimelineItem, TimelineProps } from './timeline';
-export { Timeline } from './timeline';
 export type { TooltipProps } from './tooltip';
 export { Tooltip } from './tooltip';
-export type { TourProps, TourStep } from './tour';
-export { Tour } from './tour';
 export type { TransferChangeInfo, TransferItem, TransferProps } from './transfer';
 export { Transfer } from './transfer';
 export type {
@@ -286,13 +246,6 @@ export type {
 export { moveTreeNode, Tree } from './tree';
 export type { TreeSelectOption, TreeSelectProps, TreeSelectValue } from './treeselect';
 export { TreeSelect } from './treeselect';
-export type {
-  ParagraphProps,
-  TextProps,
-  TitleProps,
-  TypographyProps,
-} from './typography';
-export { Paragraph, Text, Title, Typography } from './typography';
 export type {
   AvatarUploadProps,
   UploadChangeInfo,

@@ -1,4 +1,4 @@
-import { Button, Flex, Popconfirm, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, Popconfirm } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function PopconfirmAsync() {
@@ -16,7 +16,7 @@ export function PopconfirmAsync() {
           提交审核
         </Button>
       </Popconfirm>
-      {submitted && <Text role="status">已提交审核。</Text>}
+      {submitted && <span role="status">已提交审核。</span>}
     </Flex>
   );
 }

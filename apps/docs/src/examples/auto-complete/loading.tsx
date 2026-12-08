@@ -5,7 +5,6 @@ import {
   Flex,
   Form,
   FormField,
-  Text,
 } from '@ifhover/leaf-ui';
 import { useRef, useState } from 'react';
 
@@ -38,7 +37,7 @@ export function AutoCompleteLoading() {
           errorContent={
             state === 'error' ? (
               <Flex direction="column" align="start" gap={8}>
-                <Text>建议加载失败</Text>
+                <span>建议加载失败</span>
                 <Button onClick={retry} size="sm">
                   重试
                 </Button>
@@ -47,9 +46,9 @@ export function AutoCompleteLoading() {
           }
         />
       </FormField>
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         {state === 'loading' ? '正在加载' : state === 'error' ? '加载失败' : '已加载 2 条建议'}
-      </Text>
+      </span>
       <Flex>
         <Button
           disabled={state === 'loading'}

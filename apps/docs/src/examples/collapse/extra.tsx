@@ -1,4 +1,4 @@
-import { Button, Collapse, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, Collapse, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function CollapseExtra() {
@@ -19,9 +19,9 @@ export function CollapseExtra() {
           },
         ]}
       />
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         {read ? '已读' : '未读'}
-      </Text>
+      </span>
     </Flex>
   );
 }

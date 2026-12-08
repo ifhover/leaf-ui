@@ -90,7 +90,23 @@
       transform: rotate(180deg);
     }
     &--multiple {
-      @include selection.trigger-padding('tree-select', var(--leaf-tree-select-end-padding));
+      @include selection.trigger-padding(
+        'tree-select',
+        var(--leaf-tree-select-end-padding),
+        var(--leaf-density-field-padding)
+      );
+      &:has(.leaf-selection__tag) {
+        padding-inline-start: var(
+          --leaf-component-tree-select-padding-left,
+          var(--leaf-selection-block-padding)
+        );
+        &:where(:dir(rtl)) {
+          padding-inline-start: var(
+            --leaf-component-tree-select-padding-right,
+            var(--leaf-selection-block-padding)
+          );
+        }
+      }
     }
     &--multiple &__input {
       height: var(--leaf-selection-tag-height);

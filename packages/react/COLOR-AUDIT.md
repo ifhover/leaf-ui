@@ -24,7 +24,7 @@ Snapshot: 0.9.0 development sources, generated from a static source scan. The ch
 | Field-family border debt | 0 | 0 |
 | Legal hardcoded-color exceptions | 40 | 54 |
 | Legal color-mix exceptions | 5 | 5 |
-| Reviewed derived-token exceptions | 5 | 5 |
+| Reviewed derived-token exceptions | 3 | 3 |
 | Reviewed color-scale step exceptions | 0 | 0 |
 | Reviewed field-structure exceptions | 16 | 24 |
 
@@ -82,8 +82,8 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 
 | Token | Component files | Shared/infrastructure files | Occurrences |
 | --- | ---: | ---: | ---: |
-| `--leaf-color-border` | 29 | 4 | 61 |
-| `--leaf-color-border-hover` | 7 | 2 | 11 |
+| `--leaf-color-border` | 24 | 3 | 56 |
+| `--leaf-color-border-hover` | 5 | 2 | 9 |
 | `--leaf-color-danger` | 7 | 1 | 10 |
 | `--leaf-color-danger-active` | 1 | 0 | 1 |
 | `--leaf-color-danger-border` | 1 | 1 | 4 |
@@ -91,7 +91,7 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 | `--leaf-color-danger-ink` | 7 | 1 | 12 |
 | `--leaf-color-danger-soft` | 0 | 1 | 2 |
 | `--leaf-color-danger-soft-hover` | 0 | 1 | 1 |
-| `--leaf-color-divider` | 17 | 6 | 34 |
+| `--leaf-color-divider` | 15 | 5 | 31 |
 | `--leaf-color-info` | 2 | 0 | 2 |
 | `--leaf-color-info-ink` | 0 | 1 | 1 |
 | `--leaf-color-info-soft` | 0 | 1 | 1 |
@@ -102,8 +102,8 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 | `--leaf-color-on-primary` | 9 | 1 | 13 |
 | `--leaf-color-on-success` | 1 | 1 | 2 |
 | `--leaf-color-on-warning` | 1 | 1 | 2 |
-| `--leaf-color-option-hover` | 9 | 2 | 24 |
-| `--leaf-color-primary` | 24 | 3 | 65 |
+| `--leaf-color-option-hover` | 9 | 3 | 22 |
+| `--leaf-color-primary` | 21 | 3 | 63 |
 | `--leaf-color-primary-active` | 4 | 0 | 6 |
 | `--leaf-color-primary-alpha-20` | 0 | 1 | 1 |
 | `--leaf-color-primary-alpha-4` | 1 | 0 | 1 |
@@ -111,23 +111,23 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 | `--leaf-color-primary-hover` | 4 | 1 | 8 |
 | `--leaf-color-primary-link-active` | 3 | 0 | 4 |
 | `--leaf-color-primary-link-hover` | 1 | 0 | 1 |
-| `--leaf-color-primary-soft` | 3 | 2 | 8 |
+| `--leaf-color-primary-soft` | 4 | 2 | 9 |
 | `--leaf-color-primary-soft-hover` | 2 | 1 | 4 |
 | `--leaf-color-success` | 2 | 0 | 4 |
 | `--leaf-color-success-ink` | 0 | 1 | 1 |
 | `--leaf-color-success-soft` | 0 | 1 | 1 |
 | `--leaf-color-success-soft-hover` | 0 | 0 | 0 |
-| `--leaf-color-surface` | 34 | 5 | 61 |
+| `--leaf-color-surface` | 27 | 5 | 54 |
 | `--leaf-color-surface-alpha-55` | 1 | 0 | 1 |
-| `--leaf-color-surface-alpha-90` | 1 | 0 | 1 |
-| `--leaf-color-surface-muted` | 24 | 4 | 53 |
-| `--leaf-color-surface-raised` | 6 | 2 | 8 |
-| `--leaf-color-text` | 54 | 4 | 117 |
-| `--leaf-color-text-muted` | 47 | 6 | 105 |
-| `--leaf-color-text-subtle` | 13 | 1 | 18 |
+| `--leaf-color-surface-alpha-90` | 0 | 0 | 0 |
+| `--leaf-color-surface-muted` | 19 | 4 | 44 |
+| `--leaf-color-surface-raised` | 4 | 2 | 6 |
+| `--leaf-color-text` | 42 | 4 | 100 |
+| `--leaf-color-text-muted` | 40 | 6 | 99 |
+| `--leaf-color-text-subtle` | 12 | 1 | 17 |
 | `--leaf-color-text-subtle-alpha-9` | 1 | 0 | 1 |
 | `--leaf-color-warning` | 2 | 1 | 3 |
-| `--leaf-color-warning-alpha-16` | 1 | 0 | 1 |
+| `--leaf-color-warning-alpha-16` | 0 | 0 | 0 |
 | `--leaf-color-warning-border` | 0 | 1 | 1 |
 | `--leaf-color-warning-ink` | 0 | 1 | 1 |
 | `--leaf-color-warning-soft` | 0 | 1 | 1 |
@@ -144,6 +144,8 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 - `--leaf-color-success-ink`
 - `--leaf-color-success-soft`
 - `--leaf-color-success-soft-hover`
+- `--leaf-color-surface-alpha-90`
+- `--leaf-color-warning-alpha-16`
 - `--leaf-color-warning-border`
 - `--leaf-color-warning-ink`
 - `--leaf-color-warning-soft`
@@ -238,9 +240,6 @@ These entries are controlled exceptions, not compliance claims. Their exact expr
 ### `progress/progress.scss`
 - hardcodedColors: `rgb(255 255 255/0.35)` x1 - The moving light band is a shine effect over the progress fill, not a foreground/background role.
 
-### `qrcode/qrcode.scss`
-- derivedTokenUsages: `var(--leaf-color-surface-alpha-90)` x1 - Invalid/loading QR scrim deliberately obscures machine-readable content more strongly than a generic busy overlay.
-
 ### `rate/rate.scss`
 - hardcodedColors: `#ffc53d` x1 - Rating gold is an independent rating semantic, not warning feedback.
 
@@ -269,15 +268,12 @@ These entries are controlled exceptions, not compliance claims. Their exact expr
 ### `treeselect/treeselect.scss`
 - fieldFamilyBorders: `border:0` x2 - Native inner control/action border reset or moving-highlight transparency; the outer field is painted by the shared field recipe.
 
-### `typography/typography.scss`
-- derivedTokenUsages: `var(--leaf-color-warning-alpha-16)` x1 - Inline mark highlighting annotates document content; it is distinct from warning feedback and status-label surfaces.
-
 ### `upload/upload.scss`
 - hardcodedColors: `#fff` x1 - 头像照片上的深色媒体遮罩固定使用白字，与区域主题和品牌前景色独立；遮罩背景复用 spotlight 家族，强制颜色模式使用系统前景。
 
 ## Ongoing controls
 
-1. Fields: outer shells select shared field/validation recipes; ColorPicker reuses Input for its value field and Mentions reuses Textarea. Native border resets, internal dividers and swatch outlines have separate drawing responsibilities. All field shells inherit primary focus from the shared field default. Explicit neutral focus is reserved for reviewed exceptions.
+1. Fields: outer shells select shared field/validation recipes; ColorPicker reuses Input for its value field. Native border resets, internal dividers and swatch outlines have separate drawing responsibilities. All field shells inherit primary focus from the shared field default. Explicit neutral focus is reserved for reviewed exceptions.
 2. Options and surfaces: ordinary feedback uses semantic roles; branded selection, danger feedback, inset canvases, segmented surfaces, calendar selection and halos select reviewed families. A new component may not copy an existing component-specific exception.
 3. Reviewed local recipes: rating colors, media canvases, control mechanics, masking strengths and optical effects retain distinct responsibilities. Their expressions/counts are frozen with reasons below rather than counted as completed migrations or freely reusable defaults.
 4. Solid fills: checked controls, selected calendar days and finished Steps pair base-tone fills with matching `on-*` content and `primary` borders rather than darkened `primary-indicator` or `primary-fill-border` roles.

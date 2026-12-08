@@ -1,4 +1,4 @@
-import { AutoComplete, Flex, Form, FormField, Text } from '@ifhover/leaf-ui';
+import { AutoComplete, Flex, Form, FormField } from '@ifhover/leaf-ui';
 
 const options = [
   {
@@ -8,8 +8,8 @@ const options = [
         value: 'alice@example.com',
         label: (
           <Flex gap={8} align="center">
-            <Text strong>Alice</Text>
-            <Text tone="muted">Design</Text>
+            <span style={{ fontWeight: 700 }}>Alice</span>
+            <span style={{ color: 'var(--leaf-color-text-muted)' }}>Design</span>
           </Flex>
         ),
         searchLabel: 'Alice Design',
@@ -18,8 +18,8 @@ const options = [
         value: 'bob@example.com',
         label: (
           <Flex gap={8} align="center">
-            <Text strong>Bob</Text>
-            <Text tone="muted">Engineering</Text>
+            <span style={{ fontWeight: 700 }}>Bob</span>
+            <span style={{ color: 'var(--leaf-color-text-muted)' }}>Engineering</span>
           </Flex>
         ),
         searchLabel: 'Bob Engineering',

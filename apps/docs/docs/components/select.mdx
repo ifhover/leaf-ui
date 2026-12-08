@@ -32,6 +32,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="basic" preview={<SelectBasic />} fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/basic.tsx"
+
 ```
 
 </ComponentExample>
@@ -49,6 +50,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="controlled" preview={<SelectControlled />} fileName="controlled.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/controlled.tsx"
+
 ```
 
 </ComponentExample>
@@ -60,6 +62,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="control-sizes" preview={<ControlSizes />} fileName="control-sizes.tsx">
 
 ```tsx lineNumbers file="../../src/examples/guide/control-sizes.tsx"
+
 ```
 
 </ComponentExample>
@@ -71,6 +74,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="search" preview={<SelectSearch />} fileName="search.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/search.tsx"
+
 ```
 
 </ComponentExample>
@@ -82,6 +86,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="multiple" preview={<SelectMultiple />} fileName="multiple.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/multiple.tsx"
+
 ```
 
 </ComponentExample>
@@ -93,6 +98,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="states" preview={<SelectStates />} fileName="states.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/states.tsx"
+
 ```
 
 </ComponentExample>
@@ -104,6 +110,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="grouped-options" preview={<GroupedOptions />} fileName="grouped-options.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/grouped-options.tsx"
+
 ```
 
 </ComponentExample>
@@ -115,17 +122,19 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="limits" preview={<SelectLimits />} fileName="limits.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/limits.tsx"
+
 ```
 
 </ComponentExample>
 
 ### 标签换行
 
-默认允许标签换行。设置 `tagWrap={false}` 后，放不下的标签合并为 `+N`；`maxTagCount` 只限制显示数量，不限制实际选择。`maxTagCount="responsive"` 同样按可用宽度单行折叠。
+默认单行显示，放不下的标签合并为 `+N`。设置 `tagWrap` 后允许标签换行；`maxTagCount` 只限制显示数量，不限制实际选择。`maxTagCount="responsive"` 同样按可用宽度单行折叠。
 
 <ComponentExample exampleId="single-line" preview={<SingleLine />} fileName="single-line.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/single-line.tsx"
+
 ```
 
 </ComponentExample>
@@ -139,6 +148,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="create-option" preview={<CreateOption />} fileName="create-option.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/create-option.tsx"
+
 ```
 
 </ComponentExample>
@@ -150,6 +160,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="virtual-list" preview={<VirtualList />} fileName="virtual-list.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/virtual-list.tsx"
+
 ```
 
 </ComponentExample>
@@ -161,6 +172,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="rich-options" preview={<SelectRichOptions />} fileName="rich-options.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/rich-options.tsx"
+
 ```
 
 </ComponentExample>
@@ -172,6 +184,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="custom-tags" preview={<CustomTags />} fileName="custom-tags.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/custom-tags.tsx"
+
 ```
 
 </ComponentExample>
@@ -183,6 +196,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="popup" preview={<SelectPopup />} fileName="popup.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/popup.tsx"
+
 ```
 
 </ComponentExample>
@@ -194,6 +208,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 <ComponentExample exampleId="popup-action" preview={<PopupAction />} fileName="popup-action.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/popup-action.tsx"
+
 ```
 
 </ComponentExample>
@@ -226,7 +241,7 @@ Select 的组件参数。
 | `notFoundContent` | `ReactNode` | — | 没有选项时的内容 |
 | `maxCount` | `number` | — | 多选数量上限，已选项可继续取消 |
 | `maxTagCount` | `number \| 'responsive'` | — | 最多展示的标签数；responsive 根据可用宽度自动折叠。 |
-| `tagWrap` | `boolean` | `true` | 允许多选标签换行；false 单行显示并自动折叠溢出项。 |
+| `tagWrap` | `boolean` | `false` | 允许多选标签换行；false 单行显示并自动折叠溢出项。 |
 | `allowCreate` | `boolean` | `false` | 允许选择新建项；查询文字与已有 value 或搜索文字完全相同时不出现新建项，同时启用搜索。 |
 | `onCreate` | `(option: `[`SelectOption`](#selectoption)`) => void` | — | 选择新建项后返回该选项；组件内部保留它，需要持久保存时由应用更新 options。 |
 | `labelRender` | `(option: `[`SelectOption`](#selectoption)`) => ReactNode` | — | 自定义选中值的展示。 |

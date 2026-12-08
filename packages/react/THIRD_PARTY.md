@@ -9,8 +9,6 @@ Leaf UI 的样式、组件接口、主题和语言集成为项目源码。以下
 | 浮层定位 | [Floating UI](https://github.com/floating-ui/floating-ui) | MIT |
 | 指针、触摸和键盘拖拽排序 | [dnd-kit](https://github.com/clauderic/dnd-kit) | MIT |
 | 虚拟列表与动态行高 | [TanStack Virtual](https://github.com/TanStack/virtual) | MIT |
-| 格式输入 | [IMask](https://github.com/uNmAnNeR/imaskjs) | MIT |
-| 二维码 | [qrcode.react](https://github.com/zpao/qrcode.react) | ISC |
 
 各外部依赖的完整许可证随其 npm 包分发。
 

@@ -1,19 +1,26 @@
-import { Avatar, Flex, Grid, Text } from '@ifhover/leaf-ui';
+import { Avatar, Flex } from '@ifhover/leaf-ui';
 export function AvatarShapes() {
   return (
-    <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
-      <Text tone="muted">Circle</Text>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+        gap: 16,
+        alignItems: 'center',
+      }}
+    >
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>Circle</span>
       <Flex align="center" wrap>
         <Avatar shape="circle" alt="Leaf">
           LF
         </Avatar>
       </Flex>
-      <Text tone="muted">Square</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>Square</span>
       <Flex align="center" wrap>
         <Avatar shape="square" alt="Leaf">
           LF
         </Avatar>
       </Flex>
-    </Grid>
+    </div>
   );
 }

@@ -54,7 +54,7 @@ The neutral appearance (`neutral`) is used by default for hover and selection; s
 
 ### Collapsed menu
 
-Control the collapsed state with `collapsed`. Icons remain visible, and submenus open in a popup. When embedding a menu inside `Layout.Sider`, pass `embedded` to remove outer padding, inherit a transparent background, and center collapsed icons.
+Control the collapsed state with `collapsed`. Icons remain visible, and submenus open in a popup. When embedding a menu inside an outer sidebar container, pass `embedded` to remove outer padding, inherit a transparent background, and center collapsed icons.
 
 <ComponentExample exampleId="collapsed" preview={<MenuCollapsed />} fileName="collapsed.tsx" width={240}>
 
@@ -119,7 +119,7 @@ Menu component props.
 | `defaultOpenKeys` | `readonly string[]` | `[]` | Initially open keys |
 | `onOpenChange` | `(keys: string[]) => void` | — | Open state changes |
 | `collapsed` | `boolean` | `false` | Controlled collapsed state |
-| `embedded` | `boolean` | `false` | Blend into an outer container such as Layout.Sider with transparent background, zero padding, and centered collapsed icons. |
+| `embedded` | `boolean` | `false` | Blend into an outer sidebar container with transparent background, zero padding, and centered collapsed icons. |
 | `itemRender` | `(item: `[`MenuItem`](#menuitem-api)`, content: ReactNode) => ReactNode` | — | Customize item content. |
 | `linkRender` | `(item: `[`MenuItem`](#menuitem-api)`, link: ReactNode) => ReactNode` | — | Render a router link while retaining supplied accessibility and event props. |
 | `itemClassName` | `string \| ((item: `[`MenuItem`](#menuitem-api)`) => string)` | — | Item class, or a class computed from an item. |

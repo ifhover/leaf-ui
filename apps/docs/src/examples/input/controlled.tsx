@@ -1,4 +1,4 @@
-import { Form, FormField, Input, Text } from '@ifhover/leaf-ui';
+import { Form, FormField, Input } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function InputControlled() {
@@ -14,9 +14,9 @@ export function InputControlled() {
           onPressEnter={() => setSubmitted(value)}
         />
       </FormField>
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         已提交：{submitted || '等待输入'}
-      </Text>
+      </span>
     </Form>
   );
 }

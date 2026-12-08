@@ -1,11 +1,11 @@
-import { Flex, Tag, Text } from '@ifhover/leaf-ui';
+import { Flex, Tag } from '@ifhover/leaf-ui';
 import { Check, CircleAlert, CircleX, Info, Sparkles, Tag as TagIcon } from 'lucide-react';
 
 export function TagIcons() {
   return (
     <Flex direction="column" gap="sm" align="start">
       <Flex gap="sm" align="center" wrap>
-        <Text tone="muted">soft</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>soft</span>
         <Tag icon={<TagIcon />}>默认</Tag>
         <Tag color="success" icon={<Check />}>
           成功
@@ -24,7 +24,7 @@ export function TagIcons() {
         </Tag>
       </Flex>
       <Flex gap="sm" align="center" wrap>
-        <Text tone="muted">solid</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>solid</span>
         <Tag variant="solid" icon={<TagIcon />}>
           默认
         </Tag>

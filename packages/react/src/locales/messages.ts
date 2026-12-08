@@ -164,23 +164,8 @@ export interface LocaleMessages {
     readonly reorder: string;
     readonly closeLabel: string;
   };
-  readonly backTop: {
-    readonly backToTop: string;
-  };
   readonly button: {
     readonly moreActions: string;
-  };
-  readonly carousel: {
-    readonly carousel: string;
-    readonly previousSlide: string;
-    readonly nextSlide: string;
-    readonly goTo: string;
-    readonly slide: string;
-    readonly role: string;
-  };
-  readonly errorBoundary: {
-    readonly title: string;
-    readonly description: string;
   };
   readonly fileList: {
     readonly fileType: string;
@@ -194,9 +179,6 @@ export interface LocaleMessages {
     readonly preview: string;
     readonly download: string;
     readonly remove: string;
-  };
-  readonly floatButton: {
-    readonly quickActions: string;
   };
   readonly image: {
     readonly previewImage: string;
@@ -230,17 +212,8 @@ export interface LocaleMessages {
     readonly flipHorizontal: string;
     readonly flipVertical: string;
   };
-  readonly infiniteScroll: {
-    readonly loadingFailedRetry: string;
-    readonly allItemsLoaded: string;
-    readonly loadMore: string;
-  };
   readonly inputOTP: {
     readonly verificationCode: string;
-  };
-  readonly layout: {
-    readonly expandSidebar: string;
-    readonly collapseSidebar: string;
   };
   readonly loadingBar: {
     readonly pageLoadingProgress: string;
@@ -250,11 +223,6 @@ export interface LocaleMessages {
   };
   readonly popconfirm: {
     readonly actionFailedPleaseRetry: string;
-  };
-  readonly qrCode: {
-    readonly qrCode: string;
-    readonly refreshCode: string;
-    readonly expired: string;
   };
   readonly scrollbar: {
     readonly verticalScrollbar: string;
@@ -284,11 +252,6 @@ export interface LocaleMessages {
     readonly label: string;
     readonly clear: string;
   };
-  readonly tour: {
-    readonly previous: string;
-    readonly finish: string;
-    readonly next: string;
-  };
   readonly transfer: {
     readonly selectAllVisibleItems: string;
     readonly available: string;
@@ -298,12 +261,6 @@ export interface LocaleMessages {
     readonly noItems: string;
     readonly moveToSelected: string;
     readonly moveToAvailable: string;
-  };
-  readonly typography: {
-    readonly editText: string;
-    readonly collapse: string;
-    readonly expand: string;
-    readonly copyText: string;
   };
   readonly upload: {
     readonly uploadUrlCannotBeEmpty: string;

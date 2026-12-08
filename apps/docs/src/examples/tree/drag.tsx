@@ -1,4 +1,4 @@
-import { Space, Text, Tree, type TreeNode } from '@ifhover/leaf-ui';
+import { Flex, Tree, type TreeNode } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const initialData: TreeNode[] = [
@@ -16,7 +16,7 @@ const initialData: TreeNode[] = [
 export function TreeDrag() {
   const [data, setData] = useState(initialData);
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <Tree
         aria-label="项目"
         data={data}
@@ -24,9 +24,9 @@ export function TreeDrag() {
         draggable
         onDrop={(info) => setData(info.data)}
       />
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         调整后的顶层节点：{data.map((node) => node.key).join(', ')}
-      </Text>
-    </Space>
+      </span>
+    </Flex>
   );
 }

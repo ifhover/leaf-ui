@@ -1,4 +1,4 @@
-import { Button, Flex, Skeleton, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, Skeleton } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function SkeletonContent() {
@@ -12,7 +12,7 @@ export function SkeletonContent() {
         </Button>
       </Flex>
       <Skeleton loading={loading}>
-        <Text>Project content is ready.</Text>
+        <span>Project content is ready.</span>
       </Skeleton>
     </Flex>
   );

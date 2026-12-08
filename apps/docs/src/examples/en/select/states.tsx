@@ -1,4 +1,4 @@
-import { Flex, Select, Text } from '@ifhover/leaf-ui';
+import { Flex, Select } from '@ifhover/leaf-ui';
 
 const options = [
   { value: 'design', label: 'Design studio' },
@@ -11,7 +11,7 @@ export function SelectStates() {
   return (
     <Flex direction="column" gap="md">
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Disabled</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Disabled</span>
         <Select
           aria-label="Disabled team selection"
           options={options}
@@ -20,11 +20,11 @@ export function SelectStates() {
         />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Loading</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Loading</span>
         <Select aria-label="Loading teams" options={[]} loading placeholder="Loading" />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Empty options</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Empty options</span>
         <Select
           aria-label="No available teams"
           options={[]}

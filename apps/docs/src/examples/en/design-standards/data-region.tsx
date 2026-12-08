@@ -1,4 +1,4 @@
-import { CardTitle, Flex, Input, Table, Text, Typography } from '@ifhover/leaf-ui';
+import { CardTitle, Flex, Input, Table } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const members = [
@@ -13,33 +13,31 @@ export function DataRegion() {
     member.name.toLowerCase().includes(search.trim().toLowerCase()),
   );
   return (
-    <Typography>
-      <Flex direction="column" gap="md">
-        <CardTitle level={2} size="lg" description="View member names and their teams.">
-          Team members
-        </CardTitle>
-        <Flex align="center" gap="sm" wrap>
-          <Input
-            aria-label="Search members"
-            placeholder="Search members"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-          />
-          <Text tone="muted" role="status">
-            {visible.length} {visible.length === 1 ? 'member' : 'members'}
-          </Text>
-        </Flex>
-        <Table
-          aria-label="Team members"
-          data={visible}
-          rowKey="id"
-          columns={[
-            { dataIndex: 'name', title: 'Member' },
-            { dataIndex: 'team', title: 'Team' },
-          ]}
-          pagination={false}
+    <Flex direction="column" gap="md">
+      <CardTitle level={2} size="lg" description="View member names and their teams.">
+        Team members
+      </CardTitle>
+      <Flex align="center" gap="sm" wrap>
+        <Input
+          aria-label="Search members"
+          placeholder="Search members"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
         />
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
+          {visible.length} {visible.length === 1 ? 'member' : 'members'}
+        </span>
       </Flex>
-    </Typography>
+      <Table
+        aria-label="Team members"
+        data={visible}
+        rowKey="id"
+        columns={[
+          { dataIndex: 'name', title: 'Member' },
+          { dataIndex: 'team', title: 'Team' },
+        ]}
+        pagination={false}
+      />
+    </Flex>
   );
 }

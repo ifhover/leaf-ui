@@ -1,4 +1,4 @@
-import { Grid, ScrollArea, Tabs, Text } from '@ifhover/leaf-ui';
+import { Scrollbar, Tabs } from '@ifhover/leaf-ui';
 import { Fragment } from 'react';
 
 const items = [
@@ -20,22 +20,24 @@ const appearances = [
 
 export function TabsSizes() {
   return (
-    <ScrollArea orientation="horizontal" aria-label="标签页样式与尺寸对照">
-      <Grid
-        columns={4}
-        gap={24}
-        align="center"
-        style={{ gridTemplateColumns: 'max-content repeat(3, minmax(240px, 1fr))' }}
+    <Scrollbar orientation="horizontal" aria-label="标签页样式与尺寸对照">
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'max-content repeat(3, minmax(240px, 1fr))',
+          gap: 24,
+          alignItems: 'center',
+        }}
       >
         <span aria-hidden="true" />
         {sizes.map((size) => (
-          <Text key={size.value} tone="muted">
+          <span key={size.value} style={{ color: 'var(--leaf-color-text-muted)' }}>
             {size.label}
-          </Text>
+          </span>
         ))}
         {appearances.map((appearance) => (
           <Fragment key={appearance.value}>
-            <Text tone="muted">{appearance.label}</Text>
+            <span style={{ color: 'var(--leaf-color-text-muted)' }}>{appearance.label}</span>
             {sizes.map((size) => (
               <Tabs
                 key={size.value}
@@ -47,7 +49,7 @@ export function TabsSizes() {
             ))}
           </Fragment>
         ))}
-      </Grid>
-    </ScrollArea>
+      </div>
+    </Scrollbar>
   );
 }

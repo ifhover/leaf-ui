@@ -1,4 +1,4 @@
-import { Card, Flex, Grid } from '@ifhover/leaf-ui';
+import { Card, Flex } from '@ifhover/leaf-ui';
 import { withBase } from '@rspress/core/runtime';
 import {
   ArrowRight,
@@ -69,11 +69,7 @@ const featureIcons = {
 };
 
 export function IntroductionFeatures({ children }: { children: ReactNode }) {
-  return (
-    <Grid columns={{ xs: 1, sm: 2 }} gap={16} className="leaf-intro-features rp-not-doc">
-      {children}
-    </Grid>
-  );
+  return <div className="leaf-intro-features rp-not-doc">{children}</div>;
 }
 
 export function IntroductionFeature({

@@ -3,15 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
-import {
-  DatePicker,
-  Pagination,
-  Select,
-  Statistic,
-  useConfirm,
-  useMessage,
-  useNotification,
-} from '../index';
+import { DatePicker, Pagination, Select, useConfirm, useMessage, useNotification } from '../index';
 import {
   getMessage,
   localeChain,
@@ -68,7 +60,6 @@ describe('scoped JSON translations', () => {
       >
         <Select aria-label="Choice" options={[]} />
         <DatePicker aria-label="Date" defaultValue={new Date(2026, 9, 16)} />
-        <Statistic title="Number" value={1234.5} precision={1} />
       </ConfigProvider>,
     );
     expect(screen.getByTestId('scope')).toHaveAttribute('lang', 'ja-JP-x-test');
@@ -84,14 +75,6 @@ describe('scoped JSON translations', () => {
       ),
     ).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
-    expect(
-      screen.getByText(
-        new Intl.NumberFormat('ja-JP-x-test', {
-          minimumFractionDigits: 1,
-          maximumFractionDigits: 1,
-        }).format(1234.5),
-      ),
-    ).toBeInTheDocument();
     await userEvent.click(screen.getByRole('combobox', { name: 'Choice' }));
     expect(screen.getByText('Aucune option')).toBeInTheDocument();
     expect(screen.getByText('Aucune option').closest('[lang]')).toHaveAttribute(

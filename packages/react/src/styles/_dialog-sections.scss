@@ -1,3 +1,4 @@
+@use './geometry';
 @use './mixins';
 
 @mixin sections($component, $inline-padding: var(--leaf-density-dialog-inline)) {
@@ -30,12 +31,22 @@
     --leaf-#{$component}-close-inset-right,
     var(--leaf-dialog-padding-end)
   );
+  --leaf-dialog-close-top: max(
+    4px,
+    calc(var(--leaf-dialog-close-block) + (var(--leaf-line-height-lg) - 32px) / 2)
+  );
+  --leaf-dialog-close-end: max(4px, calc(var(--leaf-dialog-close-inline) - 8px));
+  // 按同心圆角规范（外圆角 - 最小边内缩 - 边框宽度）派生关闭按钮圆角，小圆角与直角主题收敛为 0。
+  --leaf-dialog-close-radius: #{geometry.inner-radius(
+      var(--leaf-component-#{$component}-radius, var(--leaf-radius-xl)),
+      min(var(--leaf-dialog-close-top), var(--leaf-dialog-close-end)),
+      var(--leaf-component-#{$component}-border-width, var(--leaf-border-width, 1px))
+    )};
   // 预留关闭按钮及其内部 8px 留白所需的标题右侧避让宽度，防止长标题与右上角按钮重叠。
   --leaf-dialog-close-clearance: max(
     0px,
     calc(
-      max(4px, calc(var(--leaf-dialog-close-inline) - 8px)) + 32px +
-        var(--leaf-spacing-sm) - var(--leaf-dialog-close-inline)
+      var(--leaf-dialog-close-end) + 32px + var(--leaf-spacing-sm) - var(--leaf-dialog-close-inline)
     )
   );
   --leaf-dialog-divider: var(
@@ -91,7 +102,7 @@
   }
   &__description,
   & > &__header > &__heading > &__description {
-    margin-block-start: var(--leaf-spacing-sm);
+    margin-block-start: var(--leaf-spacing-xs);
     color: var(--leaf-color-text-muted);
     font-size: var(--leaf-font-size-sm);
     line-height: var(--leaf-line-height-sm);
@@ -177,7 +188,7 @@
     > .leaf-#{$component}__header ~ .leaf-#{$component}__footer,
     > .leaf-#{$component}__body ~ .leaf-#{$component}__footer,
     > .leaf-dialog-tabs ~ .leaf-#{$component}__footer {
-      margin-block-start: var(--leaf-spacing-xs);
+      margin-block-start: var(--leaf-spacing-sm);
     }
   }
   &[data-footer-surface] > &__footer,
@@ -203,7 +214,7 @@
     height: 32px;
     padding: 8px;
     border: 0;
-    border-radius: var(--leaf-radius);
+    border-radius: var(--leaf-dialog-close-radius);
 
     @include mixins.text-action;
 
@@ -215,11 +226,8 @@
   // 浮层关闭按钮绝对定位于右上角，从外边距减去按钮自身 8px 内边距以对齐标题及内容边界。
   & > &__close {
     position: absolute;
-    inset-block-start: max(
-      4px,
-      calc(var(--leaf-dialog-close-block) + (var(--leaf-line-height-lg) - 32px) / 2)
-    );
-    inset-inline-end: max(4px, calc(var(--leaf-dialog-close-inline) - 8px));
+    inset-block-start: var(--leaf-dialog-close-top);
+    inset-inline-end: var(--leaf-dialog-close-end);
     z-index: 1;
   }
   &--closable > &__header > &__heading:last-child {

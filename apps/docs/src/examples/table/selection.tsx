@@ -1,4 +1,4 @@
-import { Button, Flex, Table, type TableKey, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, Table, type TableKey } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const members = [
@@ -15,7 +15,9 @@ export function TableSelection() {
   return (
     <Flex direction="column" gap="sm">
       <Flex align="center" gap="sm">
-        <Text tone="muted">已选 {selectedRowKeys.length} 项</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>
+          已选 {selectedRowKeys.length} 项
+        </span>
         <Button size="sm" disabled={!selectedRowKeys.length} onClick={() => setSelectedRowKeys([])}>
           清空选择
         </Button>

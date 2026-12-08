@@ -1,4 +1,4 @@
-import { Button, Drawer, Paragraph } from '@ifhover/leaf-ui';
+import { Button, Drawer } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DrawerBasic() {
@@ -12,9 +12,7 @@ export function DrawerBasic() {
         description="Maintained by the design team, including version and permission notes."
         onClose={() => setOpen(false)}
       >
-        <Paragraph>
-          This document is maintained by the design team and was last updated this week.
-        </Paragraph>
+        <p>This document is maintained by the design team and was last updated this week.</p>
       </Drawer>
     </>
   );

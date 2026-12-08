@@ -46,7 +46,6 @@ const componentSidebar = [
     text: '通用',
     items: [
       { text: 'ConfigProvider', tag: '全局配置,配置', link: '/components/config-provider' },
-      { text: 'Typography', tag: '排版', link: '/components/typography' },
       { text: 'Button', tag: '按钮', link: '/components/button' },
       { text: 'ButtonGroup', tag: '按钮组', link: '/components/button-group' },
       { text: 'LinkButton', tag: '链接按钮', link: '/components/link-button' },
@@ -57,22 +56,14 @@ const componentSidebar = [
     text: '布局',
     items: [
       { text: 'Splitter', tag: '分割面板', link: '/components/splitter' },
-      { text: 'Layout', tag: '布局', link: '/components/layout' },
-      { text: 'Grid', tag: '栅格', link: '/components/grid' },
       { text: 'Flex', tag: '弹性布局', link: '/components/flex' },
-      { text: 'Space', tag: '间距', link: '/components/space' },
-      { text: 'ScrollArea', tag: '滚动区域', link: '/components/scroll-area' },
       { text: 'Scrollbar', tag: '滚动条', link: '/components/scrollbar' },
-      { text: 'Masonry', tag: '瀑布流', link: '/components/masonry' },
     ],
   },
   {
     text: '导航',
     items: [
-      { text: 'FloatButton', tag: '悬浮按钮', link: '/components/float-button' },
-      { text: 'Anchor', tag: '锚点与固钉', link: '/components/anchor' },
       { text: 'Menu', tag: '菜单', link: '/components/menu' },
-      { text: 'BackTop', tag: '回到顶部', link: '/components/back-top' },
       { text: 'Steps', tag: '步骤条', link: '/components/steps' },
       { text: 'Breadcrumb', tag: '面包屑', link: '/components/breadcrumb' },
       { text: 'Pagination', tag: '分页', link: '/components/pagination' },
@@ -82,13 +73,9 @@ const componentSidebar = [
   {
     text: '数据展示',
     items: [
-      { text: 'Statistic', tag: '统计数值', link: '/components/statistic' },
       { text: 'Table', tag: '表格', link: '/components/table' },
       { text: 'Descriptions', tag: '描述列表', link: '/components/descriptions' },
-      { text: 'QRCode', tag: '二维码', link: '/components/qr-code' },
-      { text: 'Timeline', tag: '时间线', link: '/components/timeline' },
       { text: 'VirtualList', tag: '虚拟列表', link: '/components/virtual-list' },
-      { text: 'InfiniteScroll', tag: '无限滚动', link: '/components/infinite-scroll' },
       { text: 'Tag', tag: '标签', link: '/components/tag' },
       { text: 'Badge', tag: '角标', link: '/components/badge' },
       { text: 'AvatarGroup', tag: '头像组', link: '/components/avatar' },
@@ -100,7 +87,6 @@ const componentSidebar = [
   {
     text: '媒体',
     items: [
-      { text: 'Carousel', tag: '轮播', link: '/components/carousel' },
       { text: 'useImagePreview', tag: '图片预览', link: '/components/image' },
       { text: 'FileList', tag: '文件列表', link: '/components/file-list' },
     ],
@@ -108,11 +94,9 @@ const componentSidebar = [
   {
     text: '数据录入',
     items: [
-      { text: 'Mentions', tag: '提及', link: '/components/mentions' },
       { text: 'Upload', tag: '文件上传', link: '/components/upload' },
       { text: 'Transfer', tag: '穿梭框', link: '/components/transfer' },
       { text: 'InputOTP', tag: '验证码输入', link: '/components/input-otp' },
-      { text: 'InputMask', tag: '格式输入', link: '/components/input-mask' },
       { text: 'Input', tag: '输入框', link: '/components/input' },
       { text: 'InputNumber', tag: '数字输入框', link: '/components/input-number' },
       { text: 'Textarea', tag: '文本域', link: '/components/textarea' },
@@ -140,10 +124,8 @@ const componentSidebar = [
   {
     text: '反馈与交互',
     items: [
-      { text: 'Tour', tag: '引导', link: '/components/tour' },
       { text: 'Notification', tag: '通知提醒', link: '/components/notification' },
       { text: 'Popconfirm', tag: '气泡确认', link: '/components/popconfirm' },
-      { text: 'ErrorBoundary', tag: '错误边界', link: '/components/error-boundary' },
       { text: 'LoadingBar', tag: '顶部加载条', link: '/components/loading-bar' },
       { text: 'Dropdown', tag: '下拉菜单', link: '/components/dropdown' },
       { text: 'Modal', tag: '弹窗', link: '/components/modal' },

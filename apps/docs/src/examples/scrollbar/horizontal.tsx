@@ -1,4 +1,4 @@
-import { Card, Flex, Scrollbar, Text } from '@ifhover/leaf-ui';
+import { Card, Flex, Scrollbar } from '@ifhover/leaf-ui';
 
 export function ScrollbarHorizontal() {
   return (
@@ -6,7 +6,7 @@ export function ScrollbarHorizontal() {
       <Flex gap="md" style={{ width: 'max-content' }}>
         {['A', 'B', 'C', 'D', 'E'].map((name) => (
           <Card key={name} title={name} style={{ width: 180, flex: 'none' }}>
-            <Text>横向浏览内容</Text>
+            <span>横向浏览内容</span>
           </Card>
         ))}
       </Flex>

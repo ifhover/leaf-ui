@@ -1,17 +1,17 @@
-import { Alert, Flex, Text } from '@ifhover/leaf-ui';
+import { Alert, Flex } from '@ifhover/leaf-ui';
 
 export function AlertTypes() {
   return (
     <Flex direction="column" gap="lg">
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Default</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Default</span>
         <Alert
           title="A new version is available"
           description="Refresh the page to switch to the latest version."
         />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Success</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Success</span>
         <Alert
           type="success"
           title="Project saved"
@@ -19,7 +19,7 @@ export function AlertTypes() {
         />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Warning</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Warning</span>
         <Alert
           type="warning"
           title="Storage is almost full"
@@ -27,7 +27,7 @@ export function AlertTypes() {
         />
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Danger</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Danger</span>
         <Alert
           type="danger"
           title="Save failed. Try again later."

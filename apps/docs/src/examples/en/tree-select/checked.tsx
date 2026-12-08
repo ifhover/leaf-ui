@@ -1,4 +1,4 @@
-import { Flex, Text, TreeSelect } from '@ifhover/leaf-ui';
+import { Flex, TreeSelect } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const options = [
@@ -26,7 +26,7 @@ export function TreeSelectChecks() {
   return (
     <Flex direction="column" gap="md">
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Output child values</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Output child values</span>
         <TreeSelect
           aria-label="Output child values"
           treeCheckable
@@ -35,12 +35,12 @@ export function TreeSelectChecks() {
           onChange={setChildren}
           defaultExpandAll
         />
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           Callback values: {children.join(', ') || 'None'}
-        </Text>
+        </span>
       </Flex>
       <Flex direction="column" gap="sm">
-        <Text tone="muted">Consolidate parent values</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Consolidate parent values</span>
         <TreeSelect
           aria-label="Consolidate parent values"
           treeCheckable
@@ -50,9 +50,9 @@ export function TreeSelectChecks() {
           onChange={setParents}
           defaultExpandAll
         />
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           Callback values: {parents.join(', ') || 'None'}
-        </Text>
+        </span>
       </Flex>
     </Flex>
   );

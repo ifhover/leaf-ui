@@ -1,32 +1,53 @@
-import { Button, ConfigProvider, Flex, Grid, Text } from '@ifhover/leaf-ui';
+import { Button, ConfigProvider, Flex } from '@ifhover/leaf-ui';
 
 export function ConfigProviderInheritance() {
   return (
     <ConfigProvider components={{ Button: { size: 'sm' } }}>
-      <Grid columns={1} gap={24}>
-        <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
-          <Text tone="muted">Outer defaults</Text>
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 24 }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+            gap: 16,
+            alignItems: 'center',
+          }}
+        >
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>Outer defaults</span>
           <Flex align="start">
             <Button>Continue</Button>
           </Flex>
-        </Grid>
+        </div>
         <ConfigProvider components={{ Button: { size: 'xs' } }}>
-          <Grid columns={1} gap={24}>
-            <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
-              <Text tone="muted">Inner override</Text>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 24 }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+                gap: 16,
+                alignItems: 'center',
+              }}
+            >
+              <span style={{ color: 'var(--leaf-color-text-muted)' }}>Inner override</span>
               <Flex align="start">
                 <Button>Continue</Button>
               </Flex>
-            </Grid>
-            <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
-              <Text tone="muted">Instance override</Text>
+            </div>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+                gap: 16,
+                alignItems: 'center',
+              }}
+            >
+              <span style={{ color: 'var(--leaf-color-text-muted)' }}>Instance override</span>
               <Flex align="start">
                 <Button size="md">Continue</Button>
               </Flex>
-            </Grid>
-          </Grid>
+            </div>
+          </div>
         </ConfigProvider>
-      </Grid>
+      </div>
     </ConfigProvider>
   );
 }

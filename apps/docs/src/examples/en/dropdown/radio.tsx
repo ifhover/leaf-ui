@@ -1,4 +1,4 @@
-import { Button, Dropdown, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, Dropdown, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DropdownRadio() {
@@ -27,9 +27,9 @@ export function DropdownRadio() {
       >
         <Button variant="outline">Change view</Button>
       </Dropdown>
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Current view: {view === 'list' ? 'List' : 'Grid'}
-      </Text>
+      </span>
     </Flex>
   );
 }

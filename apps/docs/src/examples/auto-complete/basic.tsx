@@ -1,4 +1,4 @@
-import { AutoComplete, Flex, Form, FormField, Text } from '@ifhover/leaf-ui';
+import { AutoComplete, Flex, Form, FormField } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const options = [
@@ -25,8 +25,8 @@ export function AutoCompleteBasic() {
         />
       </FormField>
       <Flex direction="column" gap={8} role="status">
-        <Text tone="muted">输入：{value || '空'}</Text>
-        <Text tone="muted">最近选中：{selected || '无'}</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>输入：{value || '空'}</span>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>最近选中：{selected || '无'}</span>
       </Flex>
     </Form>
   );

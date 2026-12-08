@@ -1,4 +1,4 @@
-import { AutoComplete, Flex, Form, FormField, Text } from '@ifhover/leaf-ui';
+import { AutoComplete, Flex, Form, FormField } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const options = [
@@ -25,8 +25,10 @@ export function AutoCompleteBasic() {
         />
       </FormField>
       <Flex direction="column" gap={8} role="status">
-        <Text tone="muted">Input: {value || 'Empty'}</Text>
-        <Text tone="muted">Last selection: {selected || 'None'}</Text>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>Input: {value || 'Empty'}</span>
+        <span style={{ color: 'var(--leaf-color-text-muted)' }}>
+          Last selection: {selected || 'None'}
+        </span>
       </Flex>
     </Form>
   );

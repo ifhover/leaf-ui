@@ -1,4 +1,4 @@
-import { Button, Drawer, type DrawerProps, Paragraph, Space } from '@ifhover/leaf-ui';
+import { Button, Drawer, type DrawerProps, Flex } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const placements = [
@@ -13,7 +13,7 @@ export function DrawerPlacement() {
   const [placement, setPlacement] = useState<DrawerProps['placement']>('right');
   return (
     <>
-      <Space wrap>
+      <Flex wrap align="center" gap="md">
         {placements.map((item) => (
           <Button
             key={item.value}
@@ -25,7 +25,7 @@ export function DrawerPlacement() {
             {item.label}
           </Button>
         ))}
-      </Space>
+      </Flex>
       <Drawer
         open={open}
         placement={placement}
@@ -33,11 +33,11 @@ export function DrawerPlacement() {
         description="抽屉面板四周保留浮层留白，底部弹出默认支持拖动顶部手柄条下滑关闭。"
         onClose={() => setOpen(false)}
       >
-        <Paragraph>
+        <p>
           {placement === 'bottom'
             ? '从底部弹出时默认开启 showSwipeHandle，可直接向下拖动顶部指示条关闭。'
             : '从选定的页面边缘以悬浮圆角面板展开详情；也可通过 showSwipeHandle 开启边缘滑动关闭条。'}
-        </Paragraph>
+        </p>
       </Drawer>
     </>
   );

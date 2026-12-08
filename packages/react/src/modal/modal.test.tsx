@@ -321,12 +321,133 @@ describe('Modal and Confirm', () => {
     }
     render(<Example />);
     await userEvent.click(screen.getByText('Open'));
-    expect(document.body.style.overflow).toBe('hidden');
+    expect(document.documentElement.style.overflow).toBe('hidden');
+    expect(document.body.style.overflow).toBe('');
     expect(screen.getByRole('dialog', { name: 'Settings' })).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.documentElement.style.overflow).toBe('');
     expect(document.body.style.overflow).toBe('');
     expect(screen.getByRole('button', { name: 'Open' })).toHaveFocus();
+  });
+  it('preserves scrollbar gutter without width jump when locking scroll and restores inline styles', async () => {
+    const root = document.documentElement;
+    const prevInnerWidth = Object.getOwnPropertyDescriptor(window, 'innerWidth');
+    const prevClientWidth = Object.getOwnPropertyDescriptor(root, 'clientWidth');
+    const prevSupports = CSS.supports;
+    const prevOverflow = root.style.overflow;
+    const prevGutter = root.style.scrollbarGutter;
+    const prevPaddingRight = root.style.paddingRight;
+
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1200 });
+    Object.defineProperty(root, 'clientWidth', { configurable: true, value: 1185 });
+    CSS.supports = vi.fn(
+      (prop: string, value?: string) => prop === 'scrollbar-gutter' && value === 'stable',
+    );
+    root.style.overflow = 'auto';
+    root.style.paddingRight = '4px';
+
+    try {
+      const { rerender } = render(
+        <Modal open title="Scroll lock">
+          Body
+        </Modal>,
+      );
+      expect(root.style.overflow).toBe('hidden');
+      expect(root.style.scrollbarGutter).toBe('stable');
+      expect(root.style.paddingRight).toBe('4px');
+
+      rerender(
+        <Modal open={false} title="Scroll lock">
+          Body
+        </Modal>,
+      );
+      expect(root.style.overflow).toBe('auto');
+      expect(root.style.scrollbarGutter).toBe(prevGutter);
+      expect(root.style.paddingRight).toBe('4px');
+    } finally {
+      root.style.overflow = prevOverflow;
+      root.style.scrollbarGutter = prevGutter;
+      root.style.paddingRight = prevPaddingRight;
+      CSS.supports = prevSupports;
+      if (prevInnerWidth) Object.defineProperty(window, 'innerWidth', prevInnerWidth);
+      else Reflect.deleteProperty(window, 'innerWidth');
+      if (prevClientWidth) Object.defineProperty(root, 'clientWidth', prevClientWidth);
+      else Reflect.deleteProperty(root, 'clientWidth');
+    }
+  });
+  it('omits scrollbar-gutter when no classic scrollbar occupies viewport width', () => {
+    const root = document.documentElement;
+    const prevInnerWidth = Object.getOwnPropertyDescriptor(window, 'innerWidth');
+    const prevClientWidth = Object.getOwnPropertyDescriptor(root, 'clientWidth');
+    const prevSupports = CSS.supports;
+
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1200 });
+    Object.defineProperty(root, 'clientWidth', { configurable: true, value: 1200 });
+    CSS.supports = vi.fn(() => true);
+
+    try {
+      const { rerender } = render(
+        <Modal open title="No scrollbar">
+          Body
+        </Modal>,
+      );
+      expect(root.style.overflow).toBe('hidden');
+      expect(root.style.scrollbarGutter).toBe('');
+      expect(root.style.paddingRight).toBe('');
+
+      rerender(
+        <Modal open={false} title="No scrollbar">
+          Body
+        </Modal>,
+      );
+      expect(root.style.overflow).toBe('');
+      expect(root.style.scrollbarGutter).toBe('');
+    } finally {
+      CSS.supports = prevSupports;
+      if (prevInnerWidth) Object.defineProperty(window, 'innerWidth', prevInnerWidth);
+      else Reflect.deleteProperty(window, 'innerWidth');
+      if (prevClientWidth) Object.defineProperty(root, 'clientWidth', prevClientWidth);
+      else Reflect.deleteProperty(root, 'clientWidth');
+    }
+  });
+  it('falls back to padding-right compensation when scrollbar-gutter is unsupported', () => {
+    const root = document.documentElement;
+    const prevInnerWidth = Object.getOwnPropertyDescriptor(window, 'innerWidth');
+    const prevClientWidth = Object.getOwnPropertyDescriptor(root, 'clientWidth');
+    const prevSupports = CSS.supports;
+    const prevPaddingRight = root.style.paddingRight;
+
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1200 });
+    Object.defineProperty(root, 'clientWidth', { configurable: true, value: 1185 });
+    CSS.supports = vi.fn(() => false);
+    root.style.paddingRight = '4px';
+
+    try {
+      const { rerender } = render(
+        <Modal open title="Fallback padding">
+          Body
+        </Modal>,
+      );
+      expect(root.style.overflow).toBe('hidden');
+      expect(root.style.paddingRight).toBe('19px');
+      expect(root.style.scrollbarGutter).toBe('');
+
+      rerender(
+        <Modal open={false} title="Fallback padding">
+          Body
+        </Modal>,
+      );
+      expect(root.style.overflow).toBe('');
+      expect(root.style.paddingRight).toBe('4px');
+    } finally {
+      root.style.paddingRight = prevPaddingRight;
+      CSS.supports = prevSupports;
+      if (prevInnerWidth) Object.defineProperty(window, 'innerWidth', prevInnerWidth);
+      else Reflect.deleteProperty(window, 'innerWidth');
+      if (prevClientWidth) Object.defineProperty(root, 'clientWidth', prevClientWidth);
+      else Reflect.deleteProperty(root, 'clientWidth');
+    }
   });
   it('allows a portalled picker inside a modal, closing the picker first', async () => {
     const close = vi.fn();

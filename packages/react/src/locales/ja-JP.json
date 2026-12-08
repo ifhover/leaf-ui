@@ -163,23 +163,8 @@
     "reorder": "タブ「{label}」を並べ替え",
     "closeLabel": "タブ「{label}」を閉じる"
   },
-  "backTop": {
-    "backToTop": "ページの先頭へ"
-  },
   "button": {
     "moreActions": "その他の操作"
-  },
-  "carousel": {
-    "carousel": "カルーセル",
-    "previousSlide": "前のスライド",
-    "nextSlide": "次のスライド",
-    "goTo": "{index}枚目に移動",
-    "slide": "スライド",
-    "role": "カルーセル"
-  },
-  "errorBoundary": {
-    "title": "このコンテンツを表示できませんでした",
-    "description": "再試行するか、しばらくしてからもう一度お試しください。"
   },
   "fileList": {
     "fileType": "ファイル",
@@ -193,9 +178,6 @@
     "preview": "{name}をプレビュー",
     "download": "{name}をダウンロード",
     "remove": "{name}を削除"
-  },
-  "floatButton": {
-    "quickActions": "クイック操作"
   },
   "image": {
     "previewImage": "画像をプレビュー{alt}",
@@ -229,17 +211,8 @@
     "flipHorizontal": "左右反転",
     "flipVertical": "上下反転"
   },
-  "infiniteScroll": {
-    "loadingFailedRetry": "読み込みに失敗しました。再試行",
-    "allItemsLoaded": "すべて読み込みました",
-    "loadMore": "さらに読み込む"
-  },
   "inputOTP": {
     "verificationCode": "認証コード"
-  },
-  "layout": {
-    "expandSidebar": "サイドバーを展開",
-    "collapseSidebar": "サイドバーを折りたたむ"
   },
   "loadingBar": {
     "pageLoadingProgress": "ページの読み込み状況"
@@ -249,11 +222,6 @@
   },
   "popconfirm": {
     "actionFailedPleaseRetry": "操作に失敗しました。もう一度お試しください。"
-  },
-  "qrCode": {
-    "qrCode": "QRコード",
-    "refreshCode": "コードを更新",
-    "expired": "QRコードの有効期限が切れました"
   },
   "scrollbar": {
     "verticalScrollbar": "縦スクロールバー",
@@ -283,11 +251,6 @@
     "label": "時刻の範囲を選択",
     "clear": "時刻の範囲をクリア"
   },
-  "tour": {
-    "previous": "前へ",
-    "finish": "完了",
-    "next": "次へ"
-  },
   "transfer": {
     "selectAllVisibleItems": "表示中の項目をすべて選択",
     "available": "選択可能",
@@ -297,12 +260,6 @@
     "noItems": "項目がありません",
     "moveToSelected": "選択済みに移動",
     "moveToAvailable": "選択可能に戻す"
-  },
-  "typography": {
-    "editText": "テキストを編集",
-    "collapse": "折りたたむ",
-    "expand": "展開",
-    "copyText": "テキストをコピー"
   },
   "upload": {
     "uploadUrlCannotBeEmpty": "アップロード先のURLを指定してください",

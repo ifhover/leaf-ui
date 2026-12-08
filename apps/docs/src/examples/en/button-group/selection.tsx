@@ -1,4 +1,4 @@
-import { ButtonGroup, ButtonGroupItem, Flex, Grid, Text } from '@ifhover/leaf-ui';
+import { ButtonGroup, ButtonGroupItem, Flex } from '@ifhover/leaf-ui';
 import { Bold, Italic, Underline } from 'lucide-react';
 import { useState } from 'react';
 
@@ -8,8 +8,15 @@ export function ButtonGroupSelection() {
   const [pinned, setPinned] = useState(true);
 
   return (
-    <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
-      <Text tone="muted">Single (value)</Text>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+        gap: 16,
+        alignItems: 'center',
+      }}
+    >
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>Single (value)</span>
       <Flex align="center" wrap>
         <ButtonGroup
           value={period}
@@ -21,7 +28,7 @@ export function ButtonGroupSelection() {
           <ButtonGroupItem value="month">Month</ButtonGroupItem>
         </ButtonGroup>
       </Flex>
-      <Text tone="muted">Multiple (multiple)</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>Multiple (multiple)</span>
       <Flex align="center" wrap>
         <ButtonGroup
           multiple
@@ -40,7 +47,7 @@ export function ButtonGroupSelection() {
           </ButtonGroupItem>
         </ButtonGroup>
       </Flex>
-      <Text tone="muted">Per item (selected)</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>Per item (selected)</span>
       <Flex align="center" wrap>
         <ButtonGroup aria-label="Toggle actions">
           <ButtonGroupItem selected={pinned} onClick={() => setPinned((prev) => !prev)}>
@@ -49,6 +56,6 @@ export function ButtonGroupSelection() {
           <ButtonGroupItem onClick={() => setPinned(false)}>Reset</ButtonGroupItem>
         </ButtonGroup>
       </Flex>
-    </Grid>
+    </div>
   );
 }

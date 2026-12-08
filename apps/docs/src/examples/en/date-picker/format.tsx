@@ -1,4 +1,4 @@
-import { Button, DatePicker, Form, FormField, Space, Text } from '@ifhover/leaf-ui';
+import { Button, DatePicker, Flex, Form, FormField } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function Format() {
@@ -16,13 +16,13 @@ export function Format() {
       <FormField label="Meeting date">
         <DatePicker name="meetingDate" format="DD/MM/YYYY" defaultValue={new Date(2026, 9, 15)} />
       </FormField>
-      <Space>
+      <Flex align="center" gap="md">
         <Button type="submit">Submit</Button>
         <Button type="reset">Reset</Button>
-      </Space>
-      <Text tone="muted" role="status">
+      </Flex>
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         FormData: {submitted === null ? 'Not submitted' : JSON.stringify(submitted)}
-      </Text>
+      </span>
     </Form>
   );
 }

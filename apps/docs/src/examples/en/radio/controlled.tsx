@@ -1,4 +1,4 @@
-import { Flex, RadioGroup, Text } from '@ifhover/leaf-ui';
+import { Flex, RadioGroup } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function RadioControlled() {
@@ -15,9 +15,9 @@ export function RadioControlled() {
           { label: 'Important messages only', value: 'important' },
         ]}
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Selected: {value}
-      </Text>
+      </span>
     </Flex>
   );
 }

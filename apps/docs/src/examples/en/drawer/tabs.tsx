@@ -1,4 +1,4 @@
-import { Button, Descriptions, Drawer, Paragraph } from '@ifhover/leaf-ui';
+import { Button, Descriptions, Drawer } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DrawerTabs() {
@@ -29,9 +29,7 @@ export function DrawerTabs() {
             {
               key: 'changelog',
               label: 'Changelog',
-              children: (
-                <Paragraph>The latest release enabled automatic connection pool scaling.</Paragraph>
-              ),
+              children: <p>The latest release enabled automatic connection pool scaling.</p>,
             },
           ],
         }}

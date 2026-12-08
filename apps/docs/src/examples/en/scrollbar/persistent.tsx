@@ -1,4 +1,4 @@
-import { Flex, Scrollbar, Text } from '@ifhover/leaf-ui';
+import { Flex, Scrollbar } from '@ifhover/leaf-ui';
 
 const tracks = [
   { persistent: false, label: 'Overlay', name: 'Overlay track' },
@@ -11,7 +11,7 @@ export function ScrollbarPersistent() {
     <Flex direction="column" gap="lg">
       {tracks.map((track) => (
         <Flex key={track.name} direction="column" gap="sm">
-          <Text tone="muted">{track.label}</Text>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{track.label}</span>
           <Scrollbar
             persistent={track.persistent}
             scrollbar="always"
@@ -21,7 +21,7 @@ export function ScrollbarPersistent() {
           >
             <Flex direction="column" gap="sm">
               {options.map((option) => (
-                <Text key={option}>Option {option}</Text>
+                <span key={option}>Option {option}</span>
               ))}
             </Flex>
           </Scrollbar>

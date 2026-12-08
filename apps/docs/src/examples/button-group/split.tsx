@@ -1,4 +1,4 @@
-import { Button, ButtonGroup, ButtonGroupItem, Dropdown, Flex, Text } from '@ifhover/leaf-ui';
+import { Button, ButtonGroup, ButtonGroupItem, Dropdown, Flex } from '@ifhover/leaf-ui';
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 
@@ -27,9 +27,9 @@ export function ButtonGroupSplit() {
         </ButtonGroup>
       </Flex>
       {result && (
-        <Text tone="muted" role="status">
+        <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
           {result}
-        </Text>
+        </span>
       )}
     </Flex>
   );

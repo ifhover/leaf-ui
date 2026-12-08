@@ -1,4 +1,4 @@
-import { Splitter, Text } from '@ifhover/leaf-ui';
+import { Splitter } from '@ifhover/leaf-ui';
 
 export function SplitterVertical() {
   return (
@@ -6,8 +6,8 @@ export function SplitterVertical() {
       direction="vertical"
       style={{ height: 240 }}
       panels={[
-        { key: 'top', children: <Text>上方面板</Text> },
-        { key: 'bottom', children: <Text>下方面板</Text> },
+        { key: 'top', children: <span>上方面板</span> },
+        { key: 'bottom', children: <span>下方面板</span> },
       ]}
     />
   );

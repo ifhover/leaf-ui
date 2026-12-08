@@ -1,4 +1,4 @@
-import { Flex, Select, Text } from '@ifhover/leaf-ui';
+import { Flex, Select } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const options = [
@@ -21,9 +21,9 @@ export function SelectMultiple() {
         onChange={setValue}
         placeholder="请选择团队"
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         当前值：{value.join(', ') || '未选择'}
-      </Text>
+      </span>
     </Flex>
   );
 }

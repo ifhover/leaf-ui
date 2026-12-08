@@ -1,4 +1,4 @@
-import { Button, Card, Flex, Loading, Text } from '@ifhover/leaf-ui';
+import { Button, Card, Flex, Loading } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function LoadingOverlay() {
@@ -15,13 +15,13 @@ export function LoadingOverlay() {
       <Loading spinning={spinning} tip="正在读取项目">
         <Card title="项目概览">
           <Flex direction="column" gap="md">
-            <Text>在此查看项目进度。</Text>
+            <span>在此查看项目进度。</span>
             <Flex>
               <Button variant="outline" onClick={() => setEdited(true)}>
                 编辑项目
               </Button>
             </Flex>
-            {edited && <Text role="status">已打开项目编辑</Text>}
+            {edited && <span role="status">已打开项目编辑</span>}
           </Flex>
         </Card>
       </Loading>

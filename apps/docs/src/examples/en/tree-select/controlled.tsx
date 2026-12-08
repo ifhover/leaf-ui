@@ -1,4 +1,4 @@
-import { Button, Flex, Text, TreeSelect, type TreeSelectOption } from '@ifhover/leaf-ui';
+import { Button, Flex, TreeSelect, type TreeSelectOption } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const treeOptions: readonly TreeSelectOption[] = [
@@ -35,9 +35,9 @@ export function TreeSelectControlled() {
         defaultExpandAll
         placeholder="Select a team"
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Current value: {value ?? 'None'}
-      </Text>
+      </span>
       <Flex>
         <Button variant="outline" onClick={() => setValue('visual')}>
           Reset

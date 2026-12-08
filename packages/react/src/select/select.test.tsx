@@ -75,7 +75,9 @@ describe('Select custom popup', () => {
         onChange={change}
       />,
     );
-    expect(container.querySelectorAll('.leaf-select__tag')).toHaveLength(2);
+    expect(
+      container.querySelectorAll('.leaf-select__content > .leaf-select__tag:not([hidden])'),
+    ).toHaveLength(2);
     expect(screen.getByText('+1')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('combobox'));
     await userEvent.click(screen.getByRole('option', { name: '设计' }));
@@ -483,5 +485,41 @@ describe('Select custom popup', () => {
     const customItems = screen.getAllByRole('option');
     expect(customItems[0]?.querySelector('[data-query="ap"]')).not.toBeNull();
     expect(customItems[0]?.querySelector('mark.leaf-select__match')?.textContent).toBe('Ap');
+  });
+
+  it('inherits density option height by default and honors explicit optionHeight', async () => {
+    const { rerender } = render(<Select aria-label="默认选项行高" options={options} />);
+    await userEvent.click(screen.getByRole('combobox'));
+    const defaultPanel = screen.getByRole('listbox').closest('.leaf-floating') as HTMLElement;
+    expect(defaultPanel.style.getPropertyValue('--leaf-select-option-height')).toBe('');
+
+    rerender(<Select aria-label="自定义选项行高" options={options} optionHeight={40} />);
+    const customPanel = screen.getByRole('listbox').closest('.leaf-floating') as HTMLElement;
+    expect(customPanel.style.getPropertyValue('--leaf-select-option-height')).toBe('40px');
+  });
+
+  it('defaults multiple selection to single-line wrapping off and honors tagWrap', () => {
+    const { container, rerender } = render(
+      <Select
+        aria-label="默认单行多选"
+        multiple
+        options={options}
+        defaultValue={['design', 'product']}
+      />,
+    );
+    expect(container.querySelector('.leaf-select__content')).toHaveAttribute('data-single-line');
+
+    rerender(
+      <Select
+        aria-label="允许换行多选"
+        multiple
+        tagWrap
+        options={options}
+        defaultValue={['design', 'product']}
+      />,
+    );
+    expect(container.querySelector('.leaf-select__content')).not.toHaveAttribute(
+      'data-single-line',
+    );
   });
 });

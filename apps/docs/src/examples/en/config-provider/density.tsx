@@ -1,4 +1,4 @@
-import { ConfigProvider, Flex, Form, FormField, Input, Select, Text } from '@ifhover/leaf-ui';
+import { ConfigProvider, Flex, Form, FormField, Input, Select } from '@ifhover/leaf-ui';
 
 export function ConfigProviderDensity() {
   return (
@@ -6,7 +6,9 @@ export function ConfigProviderDensity() {
       {(['comfortable', 'compact'] as const).map((density) => (
         <ConfigProvider key={density} density={density}>
           <Flex direction="column" gap="sm">
-            <Text tone="muted">{density === 'compact' ? 'Compact' : 'Comfortable'}</Text>
+            <span style={{ color: 'var(--leaf-color-text-muted)' }}>
+              {density === 'compact' ? 'Compact' : 'Comfortable'}
+            </span>
             <Form onSubmit={(event) => event.preventDefault()}>
               <FormField label="Project name">
                 <Input defaultValue="Leaf UI" />

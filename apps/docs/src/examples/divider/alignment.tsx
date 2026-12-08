@@ -1,4 +1,4 @@
-import { Divider, Flex, Text } from '@ifhover/leaf-ui';
+import { Divider, Flex } from '@ifhover/leaf-ui';
 
 const alignments = [
   { align: 'start', label: '起始' },
@@ -11,7 +11,7 @@ export function DividerAlignment() {
     <Flex direction="column" gap="lg">
       {alignments.map(({ align, label }) => (
         <Flex key={align} direction="column" gap="sm">
-          <Text tone="muted">{label}</Text>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{label}</span>
           <Divider align={align}>设置</Divider>
         </Flex>
       ))}

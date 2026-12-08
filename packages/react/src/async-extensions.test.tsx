@@ -5,9 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   Button,
   ConfigProvider,
-  ErrorBoundary,
   FileList,
-  InfiniteScroll,
   Popconfirm,
   Tree,
   useLoadingBar,
@@ -99,105 +97,6 @@ describe('Async components and lifecycle', () => {
     await userEvent.click(screen.getByRole('button', { name: 'OK' }));
     expect(confirm).toHaveBeenCalledTimes(2);
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-  });
-  it('recovers ErrorBoundary when resetKeys changes and reports the original error', () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-    const reported = vi.fn();
-    function Broken({ broken }: { broken: boolean }) {
-      if (broken) throw new Error('broken');
-      return <span>Recovered</span>;
-    }
-    const { rerender } = render(
-      <ErrorBoundary resetKeys={[0]} onError={reported} fallback={<p>Fallback</p>}>
-        <Broken broken />
-      </ErrorBoundary>,
-    );
-    expect(screen.getByText('Fallback')).toBeInTheDocument();
-    expect(reported).toHaveBeenCalledWith(
-      expect.objectContaining({ message: 'broken' }),
-      expect.anything(),
-    );
-    rerender(
-      <ErrorBoundary resetKeys={[1]} onError={reported} fallback={<p>Fallback</p>}>
-        <Broken broken={false} />
-      </ErrorBoundary>,
-    );
-    expect(screen.getByText('Recovered')).toBeInTheDocument();
-  });
-  it('offers manual loading without IntersectionObserver and retries failures', async () => {
-    vi.stubGlobal('IntersectionObserver', undefined);
-    const load = vi
-      .fn()
-      .mockRejectedValueOnce(new Error('Offline'))
-      .mockResolvedValueOnce(undefined);
-    render(
-      <ConfigProvider locale="en-US">
-        <InfiniteScroll dataLength={0} hasMore onLoadMore={load} />
-      </ConfigProvider>,
-    );
-    await userEvent.click(await screen.findByRole('button', { name: 'Load more' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Loading failed. Retry' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Load more' }));
-    await waitFor(() => expect(load).toHaveBeenCalledTimes(2));
-  });
-  it('prevents overlapping observer loads, aborts on unmount, and works in StrictMode', async () => {
-    const callbacks: ((entries: Partial<IntersectionObserverEntry>[]) => void)[] = [];
-    class Observer {
-      constructor(callback: (entries: Partial<IntersectionObserverEntry>[]) => void) {
-        callbacks.push(callback);
-      }
-      observe() {}
-      disconnect() {}
-    }
-    vi.stubGlobal('IntersectionObserver', Observer);
-    let signal: AbortSignal | undefined;
-    const load = vi.fn(async (request: AbortSignal) => {
-      signal = request;
-      return new Promise<void>(() => {});
-    });
-    const { unmount } = render(
-      <StrictMode>
-        <InfiniteScroll dataLength={0} hasMore onLoadMore={load} />
-      </StrictMode>,
-    );
-    act(() => {
-      callbacks.at(-1)?.([{ isIntersecting: true }]);
-      callbacks.at(-1)?.([{ isIntersecting: true }]);
-    });
-    await waitFor(() => expect(load).toHaveBeenCalledOnce());
-    unmount();
-    expect(signal?.aborted).toBe(true);
-  });
-  it('re-requests when dataLength resets back to 0 or hasMore turns back on', async () => {
-    const callbacks: IntersectionObserverCallback[] = [];
-    class Observer {
-      constructor(callback: IntersectionObserverCallback) {
-        callbacks.push(callback);
-      }
-      observe() {}
-      disconnect() {}
-    }
-    vi.stubGlobal('IntersectionObserver', Observer);
-    const load = vi.fn(async () => {});
-    const { rerender } = render(<InfiniteScroll dataLength={0} hasMore onLoadMore={load} />);
-    act(() => {
-      callbacks.at(-1)?.(
-        [{ isIntersecting: true }] as IntersectionObserverEntry[],
-        {} as IntersectionObserver,
-      );
-    });
-    await waitFor(() => expect(load).toHaveBeenCalledTimes(1));
-
-    // 加载完成第一批数据并清空回 0 条时，不应被之前的 '0:0' 去重键死锁
-    rerender(<InfiniteScroll dataLength={10} hasMore={false} onLoadMore={load} />);
-    rerender(<InfiniteScroll dataLength={0} hasMore onLoadMore={load} />);
-    act(() => {
-      callbacks.at(-1)?.(
-        [{ isIntersecting: true }] as IntersectionObserverEntry[],
-        {} as IntersectionObserver,
-      );
-    });
-    await waitFor(() => expect(load).toHaveBeenCalledTimes(2));
   });
   it('renders a bounded virtual window for ten thousand rows with list positions', () => {
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (

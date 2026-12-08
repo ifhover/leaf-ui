@@ -12,35 +12,35 @@ import { DataRegion } from '../../src/examples/design-standards/data-region';
 
 ## 从组件理解视觉语言
 
-| 组件                           | 当前外观                                                                                    | 页面组合方式                                                                                                                               |
-| ------------------------------ | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Menu](/components/menu)       | 默认 `neutral`，悬停使用轻底、选中复用 `surface-muted` 中性灰阶。                           | 导航保持克制的黑白灰层级，不叠加额外大面积品牌色块；需要独立浮卡感或主色高亮时可选 `raised` 或 `primary`。                                 |
-| [Button](/components/button)   | 默认 `outline`，中性内容面、纯边框与轻量底阴影，悬停边框与文字转主色悬停态、按下变深。     | 普通操作默认使用 `outline`，主要操作使用 `solid` 承载主题色（支持 `'neutral'` 自适应黑白反色）；局部区域也可按需用 `ConfigProvider` 调整按钮主题色。 |
-| [Card](/components/card)       | 纯白内容面配柔化外框与最轻静止阴影（`shadow-xs`），支持 `selected` 选中态。 | 独立任务分区需要清晰容器边界时使用，可通过 `description` 或独立 `CardTitle` 补充说明。 |
-| [Table](/components/table) | 默认使用中性内容表面与浅灰表头（`md` 600 / `sm` 400 字重）、细行分隔线与柔化边框。           | 主要数据区域直接放置表格，筛选和其他操作控件与表格并列。                                                                                   |
+| 组件                         | 当前外观                                                                               | 页面组合方式                                                                                                                                         |
+| ---------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Menu](/components/menu)     | 默认 `neutral`，悬停使用轻底、选中复用 `surface-muted` 中性灰阶。                      | 导航保持克制的黑白灰层级，不叠加额外大面积品牌色块；需要独立浮卡感或主色高亮时可选 `raised` 或 `primary`。                                           |
+| [Button](/components/button) | 默认 `outline`，中性内容面、纯边框与轻量底阴影，悬停边框与文字转主色悬停态、按下变深。 | 普通操作默认使用 `outline`，主要操作使用 `solid` 承载主题色（支持 `'neutral'` 自适应黑白反色）；局部区域也可按需用 `ConfigProvider` 调整按钮主题色。 |
+| [Card](/components/card)     | 纯白内容面配柔化外框与最轻静止阴影（`shadow-xs`），支持 `selected` 选中态。            | 独立任务分区需要清晰容器边界时使用，可通过 `description` 或独立 `CardTitle` 补充说明。                                                               |
+| [Table](/components/table)   | 默认使用中性内容表面与浅灰表头（`md` 600 / `sm` 400 字重）、细行分隔线与柔化边框。     | 主要数据区域直接放置表格，筛选和其他操作控件与表格并列。                                                                                             |
 
 “底板”和“内容面”是角色，不是固定浅灰和纯白。用户改变表面色或切换深色外观后，分组关系仍应保留。选中状态沿用组件自身的表面、勾选、边框或指示，不在页面层强制统一成“永远没有背景”或另一套主题色高亮。
 
 ## 组织页面
 
 - 先确定页面标题、任务分区与数据区域，再选容器。页面标题承担主要层级，分区标题不要全部做成大号强标题；相关操作靠近对应内容。
-- 导航、页头、工具栏和内容职责分开。导航用 Menu；普通并列内容用 Flex / Grid；独立任务区用 Card；数据区优先直接用 Table。
+- 导航、页头、工具栏和内容职责分开。导航用 Menu；普通并列内容用 Flex 或原生 CSS Grid；独立任务区用 Card；数据区优先直接用 Table。
 - 用间距区分相关性，不为每段文字或每行字段增加卡片、分割线与阴影。页面级操作和行内操作分开，一个任务区优先只强调一个主要动作。
 - 控件紧凑不等于内容拥挤。同一组间距一致，分区之间比组内更宽；长标签允许换行，不缩小字体和点击区域硬塞。
 
 ## 字号与字重
 
-| 文字角色           | 默认字号 / 行高 | 使用方式                                                                                          |
-| ------------------ | --------------- | ------------------------------------------------------------------------------------------------- |
-| 正文               | 14px / 20px     | `--leaf-font-size` / `--leaf-line-height`；正文常规字重 400。                                     |
-| 次要、小号文字     | 13px / 18px     | `--leaf-font-size-sm` / `--leaf-line-height-sm`。`Text tone="muted"` 只改变颜色，不自动缩小字号。 |
-| 大号文字           | 16px / 22px     | `--leaf-font-size-lg` / `--leaf-line-height-lg`。不要把每个标签都放大。                           |
+| 文字角色           | 默认字号 / 行高 | 使用方式                                                                                                          |
+| ------------------ | --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 正文               | 14px / 20px     | `--leaf-font-size` / `--leaf-line-height`；正文常规字重 400。                                                     |
+| 次要、小号文字     | 13px / 18px     | `--leaf-font-size-sm` / `--leaf-line-height-sm`。次要文字通过 `--leaf-color-text-muted` 调整颜色，不自动缩小字号。                 |
+| 大号文字           | 16px / 22px     | `--leaf-font-size-lg` / `--leaf-line-height-lg`。不要把每个标签都放大。                                           |
 | 控件与普通标题     | 默认字重 500    | `--leaf-font-weight`；使用 Button、Card、Modal 与 Drawer 等组件默认值（Table `md` 表头使用 600，`sm` 使用 400）。 |
-| 强调文字与醒目标题 | 默认字重 700    | `Text strong` 或标题组件；标题使用 `--leaf-heading-weight`，不要把所有正文加粗。                  |
+| 强调文字与醒目标题 | 默认字重 700    | 强调整文或标题组件；标题使用 `--leaf-heading-weight`，不要把所有正文加粗。                                  |
 
-优先用 Typography、Text、Paragraph、CardTitle 和 Title。自定义页面根节点应继承 `--leaf-font-family`、`--leaf-font-size` 与 `--leaf-line-height`；ConfigProvider 提供变量，不会自动把任意原生文本变成库的排版。默认字体栈以 Inter 开始，在系统字体 `PingFang SC` 之后内置并自动按需加载思源黑体（`Noto Sans SC Variable`）本地分片，并以 `Microsoft YaHei` 等作为回退；Apple 设备优先命中 `PingFang SC` 保持零下载，其他环境按渲染字符分片补齐字重，配置 `theme.fontFamily` 后继续继承，不另引入展示字体。
+卡片或分区标题可用 CardTitle，页面与自定义容器文本直接使用原生语义标签并继承 `--leaf-font-family`、`--leaf-font-size` 与 `--leaf-line-height`；ConfigProvider 提供变量，不会自动把任意原生文本变成库的排版。默认字体栈以 Inter 开始，在系统字体 `PingFang SC` 之后内置并自动按需加载思源黑体（`Noto Sans SC Variable`）本地分片，并以 `Microsoft YaHei` 等作为回退；Apple 设备优先命中 `PingFang SC` 保持零下载，其他环境按渲染字符分片补齐字重，配置 `theme.fontFamily` 后继续继承，不另引入展示字体。
 
-CardTitle 与 Card 标题的 `sm / md / lg` 默认分别为 14/20、16/22、18/24px，`sm / md` 使用常规控件字重（默认 500），`lg` 使用强标题字重（默认 700）。Title 的 `level={1..6}` 同时决定语义与默认大小：依次为基础字号的 2.3、1.85、1.5、1.25、1.1、1 倍，行高 1.3；它不是固定的整数像素表。选择真实的标题层级，不用较大的标题级别充当普通标签。
+CardTitle 与 Card 标题的 `sm / md / lg` 默认分别为 14/20、16/22、18/24px，`sm / md` 使用常规控件字重（默认 500），`lg` 使用强标题字重（默认 700）。选择真实的 HTML 标题层级，不用较大的标题级别充当普通标签。
 
 ## 间距与密度
 
@@ -54,7 +54,7 @@ CardTitle 与 Card 标题的 `sm / md / lg` 默认分别为 14/20、16/22、18/2
 
 基础间距 `--leaf-spacing` 默认宽松 8px、紧凑 6px，上表依次为其 0.5、1、2、3、4 倍。用 `ConfigProvider density="compact"` 切换区域密度，或通过 `theme.spacing` 配置基础间距；显式主题和组件参数优先。紧凑密度不缩小正文。
 
-Flex 的 `gap="sm|md|lg"` 与 Space 的 `size="sm|md|lg"` 直接读取对应变量。Grid 的 `gap` 不解析这些名称，使用 `gap="var(--leaf-spacing-md)"`；需要 xs / xl 时同样传 CSS 变量。不要给每个区块各写一组近似的像素间距。
+Flex 的 `gap="sm|md|lg"` 直接读取对应变量；使用自定义布局时传入 `var(--leaf-spacing-md)` 等 CSS 变量。不要给每个区块各写一组近似的像素间距。
 
 ## 尺寸、圆角与阴影
 
@@ -64,7 +64,7 @@ Flex 的 `gap="sm|md|lg"` 与 Space 的 `size="sm|md|lg"` 直接读取对应变�
 | 表单行 / 标签间距        | 16 / 6px       | 12 / 4px       | 交给 Form / FormField；对应 `--leaf-density-form-gap` / `--leaf-density-label-gap`。                                  |
 | 列表行纵向内边距         | 12px           | 8px            | 由组件密度处理；不要设成固定行高裁切多行内容。                                                                        |
 | 浮层选项最小高度         | 32px           | 28px           | 跟随控件高度，保留组件键盘与点击区域。                                                                                |
-| 对话框块向 / 行向内边距  | 20 / 20px      | 16 / 16px      | 沿用 Modal / Drawer 的现有结构，不为页面另造一套弹窗间距。                                                            |
+| 对话框块向 / 行向内边距  | 16 / 16px      | 12 / 12px      | 沿用 Modal / Drawer 的现有结构，不为页面另造一套弹窗间距。                                                            |
 
 尺寸和密度是两个维度：同一行控件使用一致 `size`；通过 ConfigProvider 统一密度，不逐个缩放。触屏操作应提供更宽松的目标，不因套用紧凑表格而缩小所有按钮。
 
@@ -78,10 +78,10 @@ Input、InputNumber、InputSearch、Select、AutoComplete、Cascader、TreeSelec
 
 | 页面用途                   | 读取的主题变量 / 组件用法                                                                                                             |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 正文、说明                 | `--leaf-color-text`、`--leaf-color-text-muted`；Text / Paragraph 的 `tone`。不要给整段正文加 opacity 代替文字角色。                   |
+| 正文、说明                 | `--leaf-color-text`、`--leaf-color-text-muted`。不要给整段正文加 opacity 代替文字角色。                   |
 | 内容面、柔和底板、浮起表面 | `--leaf-color-surface`、`--leaf-color-surface-muted`、`--leaf-color-surface-raised`。不把“白色卡片”写成固定白色。                     |
 | 外框、交互边框、分割线     | `--leaf-color-border`、`--leaf-color-border-hover`、`--leaf-color-divider`；不把分割线全部改成外框色。                                |
-| 普通表面上的主题色文字     | `--leaf-color-primary`（或 `Text tone="primary"` / [LinkButton](/components/link-button)）；主色展示直接使用当前主题原色。 |
+| 普通表面上的主题色文字     | `--leaf-color-primary`（或 [LinkButton](/components/link-button)）；主色展示直接使用当前主题原色。            |
 | 主题色实底与其文字         | `--leaf-color-primary` 配 `--leaf-color-on-primary`，优先使用 `Button variant="solid"`，不要自行指定白字。                            |
 | 成功、警告、危险、信息     | 使用对应状态组件；自定义语义文字使用该 family 的 `*-ink`，浅底使用 `*-soft`，实底与 `on-*` 成对使用。状态色表达含义，不装饰普通分区。 |
 
@@ -113,7 +113,7 @@ Input、InputNumber、InputSearch、Select、AutoComplete、Cascader、TreeSelec
 
 - 一般操作使用默认描边按钮，主要操作使用 `variant="solid"`，轻量主题色辅助操作使用 `variant="ghost"`；行内链接式操作使用独立 [LinkButton](/components/link-button)，危险操作使用实底红 `variant="danger"`，相关操作分组与切换使用独立 [ButtonGroup](/components/button-group)。
 - 不在页面 CSS 中额外叠加悬停抬起、缩放、彩色光晕或装饰渐变。保留组件自身的交互反馈，不在页面中重新设计每种状态。
-- 输入和选择类字段悬停时边框切换至 `--leaf-color-primary-hover`，聚焦或展开时默认使用清晰的 `--leaf-color-primary` 主题色边框并叠加克制的 2px 淡主题色外环；Textarea、Mentions 和 InputNumber 也遵循同一规则。错误、警告和禁用状态保留各自反馈（其中错误、警告聚焦时同步呈现对应语义外环）；按钮保留中性键盘焦点轮廓。
+- 输入和选择类字段悬停时边框切换至 `--leaf-color-primary-hover`，聚焦或展开时默认使用清晰的 `--leaf-color-primary` 主题色边框并叠加克制的 2px 淡主题色外环；Textarea 和 InputNumber 也遵循同一规则。错误、警告和禁用状态保留各自反馈（其中错误、警告聚焦时同步呈现对应语义外环）；按钮保留中性键盘焦点轮廓。
 
 ## 最小组合
 

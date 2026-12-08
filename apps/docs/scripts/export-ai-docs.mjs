@@ -135,7 +135,6 @@ export async function exportAiDocs({ repository, output, base, sourceCommit = nu
         if (target.startsWith('api/')) return target === id;
         if (target === id) return true;
         const module = entry.module.split('/').filter(Boolean).at(-1);
-        if (id === 'components/result' && module === 'empty') return true;
         if (id === 'components/textarea' && entry.module.startsWith('./textarea/')) return true;
         if (id === 'components/time-picker' && entry.module === './shared/time') return true;
         if (id === 'guide/theming' && ['theme', 'types'].includes(module)) return true;

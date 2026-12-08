@@ -1,9 +1,9 @@
-import { Button, Space } from '@ifhover/leaf-ui';
+import { Button, Flex } from '@ifhover/leaf-ui';
 import { ArrowRight, Plus } from 'lucide-react';
 
 export function IconButtons() {
   return (
-    <Space wrap>
+    <Flex wrap align="center" gap="md">
       <Button>
         <Plus />
         New project
@@ -15,6 +15,6 @@ export function IconButtons() {
       <Button size="icon" aria-label="Add project">
         <Plus />
       </Button>
-    </Space>
+    </Flex>
   );
 }

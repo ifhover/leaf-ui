@@ -1,4 +1,4 @@
-import { Button, Descriptions, Drawer, Paragraph } from '@ifhover/leaf-ui';
+import { Button, Descriptions, Drawer } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DrawerTabs() {
@@ -29,7 +29,7 @@ export function DrawerTabs() {
             {
               key: 'changelog',
               label: '变更记录',
-              children: <Paragraph>最近一次发布启用了连接池自动缩容。</Paragraph>,
+              children: <p>最近一次发布启用了连接池自动缩容。</p>,
             },
           ],
         }}

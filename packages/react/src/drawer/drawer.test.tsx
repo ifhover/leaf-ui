@@ -70,7 +70,7 @@ describe('Drawer', () => {
       </ConfigProvider>,
     );
     await userEvent.click(screen.getByRole('button', { name: 'Open drawer' }));
-    expect(document.body.style.overflow).toBe('hidden');
+    expect(document.documentElement.style.overflow).toBe('hidden');
     await userEvent.click(screen.getByRole('combobox'));
     await userEvent.keyboard('{Escape}');
     expect(screen.getByRole('dialog', { name: 'Details' })).toBeInTheDocument();
@@ -80,10 +80,10 @@ describe('Drawer', () => {
     );
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('dialog', { name: 'Edit' })).toBeNull();
-    expect(document.body.style.overflow).toBe('hidden');
+    expect(document.documentElement.style.overflow).toBe('hidden');
     expect(screen.getByRole('button', { name: 'Open modal' })).toHaveFocus();
     await userEvent.keyboard('{Escape}');
-    expect(document.body.style.overflow).toBe('');
+    expect(document.documentElement.style.overflow).toBe('');
     expect(screen.getByRole('button', { name: 'Open drawer' })).toHaveFocus();
   });
   it('stacks a newly opened drawer above an earlier open modal and preserves closing order', async () => {

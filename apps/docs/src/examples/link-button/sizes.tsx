@@ -1,23 +1,30 @@
-import { Flex, Grid, LinkButton, Text } from '@ifhover/leaf-ui';
+import { Flex, LinkButton } from '@ifhover/leaf-ui';
 import { ArrowRight, ExternalLink, RefreshCw } from 'lucide-react';
 
 export function LinkButtonSizes() {
   return (
-    <Grid columns={{ xs: 1, sm: 2 }} gap={16} align="center">
-      <Text tone="muted">超小 (xs)</Text>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+        gap: 16,
+        alignItems: 'center',
+      }}
+    >
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>超小 (xs)</span>
       <Flex align="center" gap={16} wrap>
         <LinkButton size="xs" icon={<RefreshCw aria-hidden="true" />}>
           刷新列表
         </LinkButton>
       </Flex>
-      <Text tone="muted">小 (sm)</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>小 (sm)</span>
       <Flex align="center" gap={16} wrap>
         <LinkButton size="sm" href="#api">
           继续配置
           <ArrowRight aria-hidden="true" />
         </LinkButton>
       </Flex>
-      <Text tone="muted">中 (md)</Text>
+      <span style={{ color: 'var(--leaf-color-text-muted)' }}>中 (md)</span>
       <Flex align="center" gap={16} wrap>
         <LinkButton
           href="https://ifhover.github.io/leaf-ui/"
@@ -27,6 +34,6 @@ export function LinkButtonSizes() {
           新标签页打开
         </LinkButton>
       </Flex>
-    </Grid>
+    </div>
   );
 }

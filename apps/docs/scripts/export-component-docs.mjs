@@ -12,7 +12,6 @@ const markdown = unified().use(remarkParse).use(remarkGfm);
 export const componentPageExceptions = new Map([
   ['index.mdx', 'Component catalog, not a component reference.'],
   ['icons.mdx', 'Cross-component icon integration guide.'],
-  ['empty.mdx', 'Compatibility migration page; the canonical Empty API belongs to Result.'],
 ]);
 
 function validateBase(base) {

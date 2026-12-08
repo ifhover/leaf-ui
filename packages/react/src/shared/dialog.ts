@@ -94,8 +94,99 @@ export interface DialogFocusOptions {
   initialFocus?: FocusTarget;
   returnFocus?: boolean | FocusTarget;
 }
-let savedOverflow = '';
+interface ScrollLockSnapshot {
+  rootOverflow: string;
+  rootScrollbarGutter: string;
+  rootPaddingRight: string;
+  bodyLocked: boolean;
+  bodyOverflow: string;
+  bodyScrollbarGutter: string;
+  bodyPaddingRight: string;
+}
+
+let scrollLockSnapshot: ScrollLockSnapshot | null = null;
 let scrollLocks = 0;
+
+function supportsScrollbarGutter(): boolean {
+  return (
+    typeof CSS !== 'undefined' &&
+    typeof CSS.supports === 'function' &&
+    CSS.supports('scrollbar-gutter', 'stable')
+  );
+}
+
+/**
+ * 锁定页面滚动并保留原生滚动条占位，防止打开弹窗时页面宽度跳动。
+ * 默认锁定根元素 html 而非 body，避免打断常规页面的 sticky 定位；仅当 body 自身承担滚动容器时才一并锁定。
+ */
+function lockDocumentScroll() {
+  const root = document.documentElement;
+  const body = document.body;
+  if (!root || !body) return;
+
+  const snapshot: ScrollLockSnapshot = {
+    rootOverflow: root.style.overflow,
+    rootScrollbarGutter: root.style.scrollbarGutter,
+    rootPaddingRight: root.style.paddingRight,
+    bodyLocked: false,
+    bodyOverflow: body.style.overflow,
+    bodyScrollbarGutter: body.style.scrollbarGutter,
+    bodyPaddingRight: body.style.paddingRight,
+  };
+  scrollLockSnapshot = snapshot;
+
+  // jsdom 等无真实布局环境中 clientWidth 为 0，此时不推导滚动条宽度，避免误加空槽或 padding。
+  const scrollbarWidth =
+    root.clientWidth > 0 ? Math.max(0, window.innerWidth - root.clientWidth) : 0;
+  const canUseGutter = supportsScrollbarGutter();
+  if (scrollbarWidth > 0) {
+    if (canUseGutter) {
+      root.style.scrollbarGutter = 'stable';
+    } else {
+      const basePaddingRight = Number.parseFloat(getComputedStyle(root).paddingRight) || 0;
+      root.style.paddingRight = `${basePaddingRight + scrollbarWidth}px`;
+    }
+  }
+  root.style.overflow = 'hidden';
+
+  const bodyComputed = getComputedStyle(body);
+  const bodyScrollable =
+    (bodyComputed.overflowY === 'auto' || bodyComputed.overflowY === 'scroll') &&
+    body.scrollHeight > body.clientHeight;
+  if (bodyScrollable) {
+    snapshot.bodyLocked = true;
+    const bodyScrollbarWidth =
+      body.clientWidth > 0 ? Math.max(0, body.offsetWidth - body.clientWidth) : 0;
+    if (bodyScrollbarWidth > 0) {
+      if (canUseGutter) {
+        body.style.scrollbarGutter = 'stable';
+      } else {
+        const bodyBasePadding = Number.parseFloat(bodyComputed.paddingRight) || 0;
+        body.style.paddingRight = `${bodyBasePadding + bodyScrollbarWidth}px`;
+      }
+    }
+    body.style.overflow = 'hidden';
+  }
+}
+
+function unlockDocumentScroll() {
+  const snapshot = scrollLockSnapshot;
+  scrollLockSnapshot = null;
+  if (!snapshot) return;
+
+  const root = document.documentElement;
+  const body = document.body;
+  if (root) {
+    root.style.overflow = snapshot.rootOverflow;
+    root.style.scrollbarGutter = snapshot.rootScrollbarGutter;
+    root.style.paddingRight = snapshot.rootPaddingRight;
+  }
+  if (snapshot.bodyLocked && body) {
+    body.style.overflow = snapshot.bodyOverflow;
+    body.style.scrollbarGutter = snapshot.bodyScrollbarGutter;
+    body.style.paddingRight = snapshot.bodyPaddingRight;
+  }
+}
 
 /** Share focus, Escape and scroll ownership between nested dialogs and drawers. */
 export function useDialog(
@@ -121,10 +212,7 @@ export function useDialog(
     const previous = active instanceof HTMLElement ? active : null;
     const focusable = () =>
       tabbable(node, { getShadowRoot: (element) => element.shadowRoot ?? undefined });
-    if (modal && scrollLocks++ === 0) {
-      savedOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-    }
+    if (modal && scrollLocks++ === 0) lockDocumentScroll();
     stack.push(node);
     const resolve = (target?: FocusTarget) =>
       typeof target === 'function' ? target() : target?.current;
@@ -175,7 +263,7 @@ export function useDialog(
       const wasTop = stack.at(-1) === node;
       const index = stack.indexOf(node);
       if (index >= 0) stack.splice(index, 1);
-      if (modal && --scrollLocks === 0) document.body.style.overflow = savedOverflow;
+      if (modal && --scrollLocks === 0) unlockDocumentScroll();
       if (wasTop && focusOptions.current.returnFocus !== false) {
         const destination =
           typeof focusOptions.current.returnFocus === 'object' ||

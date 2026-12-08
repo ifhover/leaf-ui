@@ -129,7 +129,7 @@ test('API directory links resolve to component API headings in both languages', 
   for (const language of ['', 'en/']) {
     const directory = await readFile(path.join(docsRoot, `docs/${language}api/index.mdx`), 'utf8');
     const links = [...directory.matchAll(/\]\(\/(?:en\/)?components\/([^/#]+)#([^)]+)\)/gu)];
-    assert.ok(links.length > 70, 'Component API directory is populated');
+    assert.ok(links.length > 50, 'Component API directory is populated');
     for (const [, slug, anchor] of links) {
       const page = await readFile(
         path.join(docsRoot, `docs/${language}components/${slug}.mdx`),

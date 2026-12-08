@@ -241,4 +241,11 @@ describe('SelectionContent width caching', () => {
     );
     expect(tagReads).toBe(reads + 3);
   });
+
+  it('keeps newly added items visible when clientWidth is 0 and single-line measurement has not run', () => {
+    containerWidth = 0;
+    const { container, rerender } = render(<SelectionContent items={[]} tagWrap={false} />);
+    rerender(<SelectionContent items={items} tagWrap={false} />);
+    expect(container.querySelectorAll('[data-selection-item]:not([hidden])')).toHaveLength(3);
+  });
 });

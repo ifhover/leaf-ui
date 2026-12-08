@@ -45,44 +45,19 @@
 @use '../colorpicker/colorpicker';
 @use '../filelist/filelist';
 @use '../upload/upload';
-@use '../layout/layout';
-@use '../grid/grid';
-@use '../space/space';
 @use '../flex/flex';
-@use '../scrollarea/scrollarea';
 @use '../scrollbar/scrollbar';
-@use '../masonry/masonry';
-@use '../backtop/backtop';
 @use '../descriptions/descriptions';
-@use '../timeline/timeline';
 @use '../menu/menu';
 @use '../virtuallist/virtuallist';
-@use '../infinitescroll/infinitescroll';
-@use '../qrcode/qrcode';
 @use '../image/image';
 @use '../inputotp/inputotp';
-@use '../inputmask/inputmask';
 @use '../transfer/transfer';
 @use '../timerangepicker/timerangepicker';
 @use '../notification/notification';
 @use '../popconfirm/popconfirm';
-@use '../errorboundary/errorboundary';
 @use '../loadingbar/loadingbar';
 
-@use '../typography/typography';
-
-@use '../statistic/statistic';
-
-@use '../anchor/anchor';
-
 @use '../splitter/splitter';
-
-@use '../tour/tour';
-
-@use '../carousel/carousel';
-
-@use '../floatbutton/floatbutton';
-
-@use '../mentions/mentions';
 
 @use '../table/table';

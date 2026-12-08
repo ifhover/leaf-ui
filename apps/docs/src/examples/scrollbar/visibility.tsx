@@ -1,4 +1,4 @@
-import { Flex, Scrollbar, Text } from '@ifhover/leaf-ui';
+import { Flex, Scrollbar } from '@ifhover/leaf-ui';
 
 const modes = [
   { value: 'auto', label: '自动显示', name: '自动显示列表' },
@@ -12,7 +12,7 @@ export function ScrollbarVisibility() {
     <Flex direction="column" gap="lg">
       {modes.map((mode) => (
         <Flex key={mode.value} direction="column" gap="sm">
-          <Text tone="muted">{mode.label}</Text>
+          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{mode.label}</span>
           <Scrollbar
             orientation="vertical"
             scrollbar={mode.value}
@@ -21,7 +21,7 @@ export function ScrollbarVisibility() {
           >
             <Flex direction="column" gap="sm">
               {options.map((option) => (
-                <Text key={option}>选项 {option}</Text>
+                <span key={option}>选项 {option}</span>
               ))}
             </Flex>
           </Scrollbar>

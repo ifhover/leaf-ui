@@ -1,4 +1,4 @@
-import { Button, Flex, Form, FormField, Slider, Text } from '@ifhover/leaf-ui';
+import { Button, Flex, Form, FormField, Slider } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function SliderControlled() {
@@ -23,9 +23,9 @@ export function SliderControlled() {
           }}
         />
       </FormField>
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         已确认：{completed}
-      </Text>
+      </span>
       <Flex align="center">
         <Button type="reset" variant="outline">
           重置

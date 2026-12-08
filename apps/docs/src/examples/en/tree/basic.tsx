@@ -1,4 +1,4 @@
-import { Space, Text, Tree, type TreeNode } from '@ifhover/leaf-ui';
+import { Flex, Tree, type TreeNode } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 const treeData: TreeNode[] = [
@@ -24,7 +24,7 @@ const treeData: TreeNode[] = [
 export function TreeBasic() {
   const [selected, setSelected] = useState<string[]>([]);
   return (
-    <Space direction="vertical" align="stretch">
+    <Flex direction="column" align="stretch" gap="md">
       <Tree
         aria-label="Design resources"
         data={treeData}
@@ -32,9 +32,9 @@ export function TreeBasic() {
         selectedKeys={selected}
         onSelect={setSelected}
       />
-      <Text role="status" tone="muted">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Selected keys: {selected.join(', ') || 'None'}
-      </Text>
-    </Space>
+      </span>
+    </Flex>
   );
 }

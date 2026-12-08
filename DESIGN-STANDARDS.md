@@ -33,7 +33,7 @@
 ### 文字
 
 - 只使用 400 / 500 / 700 三种字重：正文 400，控件和普通分区标签 500，强调文字和醒目标题 700。
-- 正文使用 400，Modal、Confirm、Drawer 与 Card（`sm / md`）标题使用 `fontWeight`（默认 500），`Table` `md` 表头使用 600（`sm` 使用 400）；`Typography` 与 `Card` `lg` 强标题使用 `headingWeight`（默认 700）；普通标签和按钮使用 `fontWeight`（500）。
+- 正文使用 400，Modal、Confirm、Drawer 与 Card（`sm / md`）标题使用 `fontWeight`（默认 500），`Table` `md` 表头使用 600（`sm` 使用 400）；`Card` `lg` 强标题使用 `headingWeight`（默认 700）；普通标签和按钮使用 `fontWeight`（500）。
 - 伴随文字的指示物（Steps 图标、Result 与 Upload 符号）按文字尺寸确定大小，不按控件高度。
 
 ### 阴影与边框
@@ -52,17 +52,17 @@
 
 ### 状态契约
 
-| 状态        | 要求                                                                                                                                                                                                                                                                    |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 默认        | 文字清晰、图标对齐一致、几何稳定                                                                                                                                                                                                                                        |
-| 悬停        | 颜色或边框反馈；普通操作与悬浮按钮保持位置、尺寸与阴影层级不变                                                                                                                                                                                                          |
-| 按下        | 立即的颜色反馈；`Button` 与其余控件、条目按下均使用克制的变色、透明度或阴影收敛（零按压位移、零按压缩放、零外缘波纹、不改变外围几何）                                                                                                                               |
-| 键盘焦点    | 可见且不引起布局位移：输入和选择类字段（含 Textarea、Mentions、InputNumber）与 InputOTP 激活格聚焦或展开时统一使用清晰边框（默认 `--leaf-color-primary`，校验态或显式中性变体随其变化）并叠加克制的 2px 10% 半透明外环；按钮使用中性键盘轮廓；强制颜色模式保留可辨识轮廓 |
+| 状态        | 要求                                                                                                                                                                                                                                                                     |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 默认        | 文字清晰、图标对齐一致、几何稳定                                                                                                                                                                                                                                         |
+| 悬停        | 颜色或边框反馈；普通操作与悬浮按钮保持位置、尺寸与阴影层级不变                                                                                                                                                                                                           |
+| 按下        | 立即的颜色反馈；`Button` 与其余控件、条目按下均使用克制的变色、透明度或阴影收敛（零按压位移、零按压缩放、零外缘波纹、不改变外围几何）                                                                                                                                    |
+| 键盘焦点    | 可见且不引起布局位移：输入和选择类字段（含 Textarea、InputNumber）与 InputOTP 激活格聚焦或展开时统一使用清晰边框（默认 `--leaf-color-primary`，校验态或显式中性变体随其变化）并叠加克制的 2px 10% 半透明外环；按钮使用中性键盘轮廓；强制颜色模式保留可辨识轮廓 |
 | 选中        | 语义化的选中背景 / 指示加 ARIA 状态；不能只靠颜色，且已选状态的样式不受悬停或高亮覆盖                                                                                                                                                                                    |
-| 禁用        | 不可操作，原生 / ARIA 状态正确；与 loading 区分                                                                                                                                                                                                                         |
-| 加载        | 尽量保持标签与宽度；暴露 busy 状态；防止重复提交                                                                                                                                                                                                                        |
-| 错误 / 警告 | 状态文字和图标；适用时提供可聚焦摘要；不只依赖颜色                                                                                                                                                                                                                      |
-| 空          | 说明什么为空，必要时提供下一步操作                                                                                                                                                                                                                                      |
+| 禁用        | 不可操作，原生 / ARIA 状态正确；与 loading 区分                                                                                                                                                                                                                          |
+| 加载        | 尽量保持标签与宽度；暴露 busy 状态；防止重复提交                                                                                                                                                                                                                         |
+| 错误 / 警告 | 状态文字和图标；适用时提供可聚焦摘要；不只依赖颜色                                                                                                                                                                                                                       |
+| 空          | 说明什么为空，必要时提供下一步操作                                                                                                                                                                                                                                       |
 
 ### 颜色
 
@@ -79,7 +79,7 @@
 ### 动效
 
 - 普通操作反馈使用 120–200 ms 缓动。链接文字颜色按 Ant Design 使用 200 ms ease-in-out，均随区域 motionDuration 缩放。对话框与抽屉最长 320 ms；抽屉滑入无过冲。Message 与 Notification 整体入场，内部图标 / 文字无弹性。
-- 选中指示在同组切换时可移动到新选中项（`Tabs` 的 `card` / `segmented` 滑块保留 `--leaf-motion-spring`，`line` 指示线使用 `calc(var(--leaf-motion-color) * 1.5) ease` 平移），其余组件、浮层与弹窗均采用无过冲 `--leaf-motion-easing`；悬停时 Card、按钮与悬浮按钮保持位置与表面阴影；`Button`、`FloatButton` / `BackTop`、选项行、日历格与各类交互控件按下均只改变颜色、透明度或阴影收敛而不做按压缩放与位移，不移动周围排版。
+- 选中指示在同组切换时可移动到新选中项（`Tabs` 的 `card` / `segmented` 滑块保留 `--leaf-motion-spring`，`line` 指示线使用 `calc(var(--leaf-motion-color) * 1.5) ease` 平移），其余组件与浮层采用无过冲 `--leaf-motion-easing`（`Modal` 与 `Drawer` 采用无过冲长减速曲线 `cubic-bezier(0.32, 0.72, 0, 1)`）；悬停时 Card 与按钮保持位置与表面阴影；`Button`、选项行、日历格与各类交互控件按下均只改变颜色、透明度或阴影收敛而不做按压缩放与位移，不移动周围排版。
 - 遵守系统减少动态效果和 `theme.motion={false}`；动画永不阻塞功能，所有动效在减少动态效果下均关闭。
 - 颜色过渡共用 `--leaf-motion-color`（当前等于标准动效时长），覆盖字段、按钮、菜单表面与浮层选项行。
 
@@ -88,7 +88,7 @@
 ### Button
 
 - 外观：`solid`、`outline`、`ghost`、`danger`，默认 `outline`（公开 API 已移除 `text` 与 `link`，`text` 仅由内部 `ButtonControl` 保留供复合组件复用）。所有外观按下均只呈现颜色或边框反馈，保持布局占位与位置静止，不做按压位移或缩放。
-- 按钮与紧凑操作在悬停、按下和恢复时共用同一绘制过渡时长与缓动。loading 内容使用同一缓动，无弹性。无外缘波纹；指针激活不显示焦点光环；键盘焦点使用中性轮廓，强制颜色模式下仍可见。
+- 按钮与紧凑操作在悬停、按下和恢复时共用同一绘制过渡时长与缓动。`loading` 默认使用 `loadingMode="overlay"`（保留内容占位并居中淡入加载动画，保持原宽度不变）；显式传入 `loadingMode="inline"` 时在行内起始位置展示加载动画，并通过无弹性过渡平滑插值按钮宽度变化。无外缘波纹；指针激活不显示焦点光环；键盘焦点使用中性轮廓，强制颜色模式下仍可见。
 - `solid`：默认透明边框配极轻底阴影 `--leaf-shadow-control`，悬停切至 `--leaf-color-primary-hover`，按下加深为基色混入 10% 黑色（`--leaf-button-active`），不量化。前景色见 [颜色系统：角色映射与选阶](COLOR-SYSTEM.md#角色映射与选阶)。
 - `outline`：内容表面、正文色配 `--leaf-color-border` 边框与极轻底阴影 `--leaf-shadow-control`；悬停时边框与文字切至 `--leaf-color-primary-hover`（背景保持内容表面），按下时边框与文字进一步加深至 `--leaf-color-primary-link-active`，松开恢复。独立分散按钮（含 `ButtonGroup attached={false}`）在悬停与按下时保留完整四边主色边框。文字、边框与背景使用共享颜色过渡，显式组件和状态覆盖优先。
 - `ghost`：主色浅底次级外观，静止态使用 `--leaf-color-primary` 前景、`--leaf-color-primary-soft` 背景、透明边框与无静止阴影；悬停切至 `--leaf-color-primary-soft-hover`，按下采用 `--leaf-color-primary` 与 `--leaf-color-primary-soft-hover` 混合过渡，不改变几何。
@@ -97,7 +97,7 @@
 
 ### LinkButton
 
-- 独立行内链接动作组件（替代原 `Button variant="link"` 与 `Typography` 的 `Link`），传入 `href` 时渲染原生 `<a>`，否则渲染 `<button>`；不叠加按钮外框、默认底色与控件高度限制。
+- 独立行内链接动作组件（替代原 `Button variant="link"`），传入 `href` 时渲染原生 `<a>`，否则渲染 `<button>`；不叠加按钮外框、默认底色与控件高度限制。
 - 支持 `variant="primary" | "secondary"`（`primary` 使用 `--leaf-color-primary` 搭配 `--leaf-color-primary-link-hover` / `--leaf-color-primary-link-active`，`secondary` 使用弱化中性文字并在悬停时转向正文色）、`size="xs" | "sm" | "md"`（图标 `14 / 18 / 20px`，`xs` 字号/行高减缩为 `12 / 16px`）、`underline: boolean | 'hover' | 'always' | 'none'`（默认 `'hover'`）、`external`、`icon`、`disabled` 与 `loading`。
 
 ### ButtonGroup
@@ -122,24 +122,24 @@
 
 ### 选项行
 
-- Select、Cascader、TreeSelect 与时间列消费带选中强调的 `choice-option(false, true)` 配方：未选中项悬停和键盘高亮使用半强度中性反馈（32% `option-hover`）与完整继承正文文字色；已选中项使用 `--leaf-color-primary-soft` 浅主题色底与 `--leaf-font-weight` 字重、不再在右侧显示对号图标，且悬停/聚焦/按下/高亮不覆盖已选中样式（`TreeSelect` 在 `treeCheckable` 模式下仍使用复选框）。AutoComplete、Mentions、独立 Tree 与 Dropdown 继续使用中性 `choice-option` 配方（独立 Tree 保留选中对号；AutoComplete 与 Mentions 的 ARIA 候选态保持中性）。
+- Select、Cascader、TreeSelect 与时间列消费带选中强调的 `choice-option(false, true)` 配方：未选中项悬停和键盘高亮使用半强度中性反馈（32% `option-hover`）与完整继承正文文字色；已选中项使用 `--leaf-color-primary-soft` 浅主题色底与 `--leaf-font-weight` 字重、不再在右侧显示对号图标，且悬停/聚焦/按下/高亮不覆盖已选中样式（`TreeSelect` 在 `treeCheckable` 模式下仍使用复选框）。AutoComplete、独立 Tree 与 Dropdown 继续使用中性 `choice-option` 配方（独立 Tree 保留选中对号；AutoComplete 的 ARIA 候选态保持中性）。
 - Checkbox 与 Radio 禁用时，未选中的指示器使用 `surface-muted` 背景和 `border` 边框，已选中或半选的指示器使用 `border` 背景，保留组件级 disabled 颜色覆盖；文字和整体不可交互状态沿用共享禁用规则。
 - 每行只渐变自身背景色（默认 200ms），不使用移动高亮、透明度或内缩动画。
-- 这些行跟随当前控件高度（宽松 / 紧凑 36 / 32 px，遵循显式组件 token），Select、Dropdown、AutoComplete、Mentions 与非树线模式 TreeSelect 浮层的候选项之间统一留出 2px 间隙（与 Cascader 一致），长标签换行并增高行。Select 与 AutoComplete 的显式 `optionHeight` 优先，Select 浮层外框内边距默认为 `4px`、分组标题上下内边距收敛为 `6px / 2px`；Select 默认本地搜索（`filterOption === true`）保持全局子串匹配，将前缀匹配（`startsWith`）排在非前缀匹配之前并保持组界顺序，使用 `--leaf-color-primary` 粗体 `<mark>` 高亮字符串、数字及简单 JSX `label` 中的命中子串（`optionRender` 第二个参数透传 `{ query, highlight }` 上下文，自定义组件不自动穿透）；`filterOption` 为自定义函数或 `false` 时维持原顺序。其他浮动列表（Menu 子菜单、时间列）使用通用浮层选项最小高度。Tree 的层级缩进属于行布局。
+- Cascader、AutoComplete 与 TreeSelect 浮层行跟随当前控件高度（宽松 / 紧凑 36 / 32 px，遵循显式组件 token），Select 选项默认使用独立浮层选项高度 `--leaf-density-option-height`（宽松 / 紧凑 32 / 28 px，不随 Select 控件高度拉伸），Select 与 AutoComplete 的显式 `optionHeight` 优先；Select、Dropdown、AutoComplete 与非树线模式 TreeSelect 浮层的候选项之间统一留出 2px 间隙（与 Cascader 一致），长标签换行并增高行。Select 浮层外框内边距默认为 `4px`、分组标题上下内边距收敛为 `6px / 2px`；Select 默认本地搜索（`filterOption === true`）保持全局子串匹配，将前缀匹配（`startsWith`）排在非前缀匹配之前并保持组界顺序，使用 `--leaf-color-primary` 粗体 `<mark>` 高亮字符串、数字及简单 JSX `label` 中的命中子串（`optionRender` 第二个参数透传 `{ query, highlight }` 上下文，自定义组件不自动穿透）；`filterOption` 为自定义函数或 `false` 时维持原顺序。其他浮动列表（Menu 子菜单、时间列）使用通用浮层选项最小高度。Tree 的层级缩进属于行布局。
 - Dropdown 浮层外框默认内边距为 `4px`，候选项间隔 `2px`（由 `--leaf-component-dropdown-gap` 控制），未指定宽度时从 160px 最小宽度按完整内容增宽，达到最大宽度或视口边界后才换行；右侧 extra 按自身内容占位，不固定占据一半菜单。`size` 的 sm / md / lg 同时控制字号、行高、图标（`12 / 13 / 15px`）、选项最小高度（默认 `32 / 34 / 36px`）与行内间距（`6 / 8 / 10px`，默认 md 图文间距仍为 12px），子菜单继承尺寸。含子菜单的父菜单项收窄右侧内边距且悬停/展开时箭头保持静止；分组标题上下间距收敛为 `4px / 2px`；子菜单紧贴父触发项边缘并与当前触发项顶边平齐，向父菜单方向内收消除外侧空隙。
-- 浮层外框默认使用 `--leaf-radius-popup`（14px，组件圆角覆盖优先），选项为该圆角减 4px（默认 10px，最小 0）。Mentions 跟随其 Textarea 字段，所有基于 DateInput 的日期 / 时间浮层跟随 DatePicker 字段槽。Portal 几何不得继承外层 Card 或 Menu 的表面圆角。
+- 浮层外框默认使用 `--leaf-radius-popup`（14px，组件圆角覆盖优先），选项为该圆角减 4px（默认 10px，最小 0）。所有基于 DateInput 的日期 / 时间浮层跟随 DatePicker 字段槽。Portal 几何不得继承外层 Card 或 Menu 的表面圆角。
 - 选中值变化时立即更新触发器标签，不重放内部文字动画。Cascader 父级变化时立即替换更深列，不用会被看成闪烁的淡入。
 
 ### 多选标签
 
-- Select、TreeSelect、Cascader 共用多选标签：高度为当前控件高度减 8 px，行内间距 6 px。字段内边距默认上下各 3 px；Select 的行内起点与单选共用字段间距，TreeSelect、Cascader 的行内起点为 3 px。行内终点预留清除与箭头的实际空间；显式组件内边距优先。
-- 默认换行；`tagWrap={false}` 或 `maxTagCount="responsive"` 保持单行、截断长标签并把多余值折叠为 `+N`。放不下标签时只显示计数。
+- Select、TreeSelect、Cascader 共用多选标签：按控件高度与边框派生高度（`compact sm 20px / sm 22px / md 26px / lg 28px`，极小高度下自动收窄，外圆角减上下内边距与边框派生同心圆角：`sm / md / lg` 为 `3 / 5 / 6px`，直角主题归零），采用无内描边的 `surface-muted` 浅灰底与 `4px` 统一间距，可移除标签尾端收窄为 `4px` 内边距以对称包裹 `16px` 关闭按钮（悬停背景为 `option-hover`），溢出 `+N` 计数使用弱化文字与 `tabular-nums`。Select 与 TreeSelect 多选空态行内起点保留 `var(--leaf-density-field-padding)`（`10px` / 紧凑 `8px`）以对齐单选字段，存在标签时切换为与上下内边距一致的对称行内起点；Cascader 在存在选区时共用该对称内边距。行内终点预留清除与箭头的实际空间；显式组件内边距优先。
+- `Select` 默认不换行（`tagWrap={false}`，放不下的标签折叠为 `+N`，传入 `tagWrap` 允许换行）；`TreeSelect`、`Cascader` 默认换行（`tagWrap={true}`，传入 `tagWrap={false}` 或 `maxTagCount="responsive"` 保持单行、截断长标签并把多余值折叠为 `+N`）。放不下标签时只显示计数。
 - 折叠只影响展示，不改变选择或 FormData；按宽度折叠不重放选择入场动画。
 - TreeSelect 在浮层卸载后保留展开分支；搜索展开是临时的，方向键只展开；checkbox 行的标签与空白区域都可激活。
 
 ### 浮层滚动
 
-- Select、AutoComplete、TreeSelect、Mentions、Cascader 的浮层溢出使用共享 Scrollbar，包括 Cascader 列的横向溢出。每个滚动区域只保留一个滚动视口，使虚拟列表测量、滚动回调和键盘导航使用同一元素。滚动条交互保留触发器的输入焦点。
+- Select、AutoComplete、TreeSelect、Cascader 的浮层溢出使用共享 Scrollbar，包括 Cascader 列的横向溢出。每个滚动区域只保留一个滚动视口，使虚拟列表测量、滚动回调和键盘导航使用同一元素。滚动条交互保留触发器的输入焦点。
 
 ### Menu
 
@@ -150,7 +150,7 @@
 - `raised` 与 `primary` 入场时长为标准时长的 1.2 倍（默认 240ms），立即清除旧选中，无灰色退出。
 - 所有外观的菜单项统一使用控件字重（默认 500），内联、浮动、选中与未选中项一致；行背景覆盖层保持 `inset: 0`（不做矩形内缩扩张），保留危险语义、禁用行为、键盘轮廓、减少 / 关闭动效与系统强制颜色。只高亮当前页，不高亮其祖先。
 - 子菜单由点击、键盘或代码更新展开状态时共用相同过渡；首次挂载为展开状态也有进入动画，首次懒加载先建立收起布局，关闭时保留内容并立即禁用交互。快速反向切换从当前进度继续；嵌套子菜单只响应自身展开状态，折叠态浮动弹层独立管理开启状态且透传自定义渲染、链接包装与类名，折叠叶子项通过 `Tooltip` 展示名称。内联子菜单中按下 `Escape` 只收起当前焦点所在最近一层父级并将焦点移回父项，减少或关闭动效时直接呈现目标状态。
-- 内联菜单行使用基础圆角（默认 10px），浮动弹层外框使用 `--leaf-radius-popup`（默认 14px，内边距 `4px`）配 `10px` 同心选项。顶层行高为控件高度加 2px（38 / 34px），二级及更深子菜单与折叠浮动子菜单行最小高度与控件高度对齐（`var(--leaf-control-height)`，默认 `36px`，允许内容撑高不写死像素高度，项间距 `3px`）；16px 图标占 20px 槽，图标与文字间距 12px。内联子项占满菜单可用宽度，不显示层级竖线；二级项的内容起点与有图标的一级项文字起点对齐，更深层级每级缩进 32px（由 `--leaf-menu-depth` 计算）。内联和浮动子菜单的普通未选中文字与 `neutral` 未选中文字均基于 `currentColor` 与 `transparent` 混合以适应 `--leaf-component-menu-background` 等自定义或透明背景；折叠菜单传透明背景时浮层回退至 `--leaf-color-surface-raised`，组件文字与背景覆盖优先；`embedded` 模式清除外框背景与内边距、居中折叠图标并对中性选中态使用半透明混色（搭配 `Layout.Sider` 的 `header` / `footer` 插槽使用）。选中、危险和禁用语义保持原样；子菜单与浮层保留共享的展开动效，按下只应用颜色反馈而不做按压缩放。
+- 内联菜单行使用基础圆角（默认 10px），浮动弹层外框使用 `--leaf-radius-popup`（默认 14px，内边距 `4px`）配 `10px` 同心选项。顶层行高为控件高度加 2px（38 / 34px），二级及更深子菜单与折叠浮动子菜单行最小高度与控件高度对齐（`var(--leaf-control-height)`，默认 `36px`，允许内容撑高不写死像素高度，项间距 `3px`）；16px 图标占 20px 槽，图标与文字间距 12px。内联子项占满菜单可用宽度，不显示层级竖线；二级项的内容起点与有图标的一级项文字起点对齐，更深层级每级缩进 32px（由 `--leaf-menu-depth` 计算）。内联和浮动子菜单的普通未选中文字与 `neutral` 未选中文字均基于 `currentColor` 与 `transparent` 混合以适应 `--leaf-component-menu-background` 等自定义或透明背景；折叠菜单传透明背景时浮层回退至 `--leaf-color-surface-raised`，组件文字与背景覆盖优先；`embedded` 模式清除外框背景与内边距、居中折叠图标并对中性选中态使用半透明混色（供外层侧边栏容器嵌入使用）。选中、危险和禁用语义保持原样；子菜单与浮层保留共享的展开动效，按下只应用颜色反馈而不做按压缩放。
 
 ### Tabs
 
@@ -197,24 +197,26 @@
 ### 对话框通用
 
 - 默认表面中，对话框标题、表单边缘与页脚操作共用同一行内内边距；正文与标题、操作之间有足够间隔。标题与辅助描述共用独立的文字列；关闭操作在行内终点；正文滚动时标题与页脚不动。
-- Modal、Drawer 及基于 Modal 的浮层默认使用半透明灰色遮罩、无背景模糊；ConfigProvider `maskBlur` 显式开启模糊。Tour 保留现有无模糊聚光遮罩。
-- Modal 与 Drawer 的标题图标共用中性表面，与右侧标题文字保持 `--leaf-dialog-gap` 水平间距（宽松 16 px / 紧凑 12 px，窄屏 12 px），具体几何遵循各自组件约定。边框与表面来自当前浅 / 深区域，包括自定义色板与密度。
+- Modal、Drawer 及基于 Modal 的浮层默认使用半透明灰色遮罩、无背景模糊；ConfigProvider `maskBlur` 显式开启模糊。
+- Modal 与 Drawer 的标题图标共用中性表面，与右侧标题文字保持 `--leaf-dialog-gap` 水平间距（宽松 12 px / 紧凑 10 px，窄屏 12 px），具体几何遵循各自组件约定。边框与表面来自当前浅 / 深区域，包括自定义色板与密度。
+- 对话框锁定背景页面滚动时优先锁定根元素 `documentElement` 并结合 `scrollbar-gutter: stable`（存在占宽度滚动条且不支持时回退 `padding-right` 补偿）保留原生滚动条占位，避免开关弹窗时页面宽度跳动；仅当 `body` 自身承担独立滚动容器时才同步锁定 `body`。
 
 ### Modal 与 Confirm
 
 - 水平居中，普通高度时通过额外的底部弹性留白维持视觉偏上，位置与底部视口内缩 16dvh（限制在 24–160 px）时一致；内容增高时优先压缩额外留白，达到高度上限时上下各留 24 px，最大高度为 `100dvh - 48px`，继续增高则滚动正文。
 - 默认阴影为共享 `shadow-md`；显式组件与表面阴影优先。
 - Modal 与 Confirm 统一使用 `--leaf-radius-xl` 圆角（默认 24 px），外框使用实体 `--leaf-color-border`；标题区、正文区与页脚操作区之间不绘制横线分隔，统一通过容器内边距与区块留白组织层次；显式组件圆角和边框颜色优先。
-- Modal 默认使用内容表面（默认浅色 `#ffffff` / 深色 `#0d0d0d`）。标题使用大号文字（默认 16 px）与常规控件字重（`fontWeight`，默认 500），说明与上方标题间隔 `--leaf-spacing-sm`（8 px，紧凑 6 px，与容器区块 `gap` 16 px / 12 px 构成 1:2 比例）；对话框浮层本身承担统一的四周内边距（宽松 20 px / 紧凑 16 px）与区块间隔 `gap`（宽松 16 px / 紧凑 12 px），标题栏与页脚本身不再叠加内边距（`padding: 0`，仅在显式分区覆盖或自定义页眉 / 页脚背景时抵消外边距贴边生效）；标题与描述直接位于浮层内部（无标题时不渲染空标题栏）；正文滚动画布保持 `width: auto` 与横向全宽以抵消 `.leaf-scrollbar` 的 `100%` 宽度约束并使滚动条贴边，内容容器补齐行内边距并归零首尾子元素外垂直边距；Modal（含 Confirm）与 Drawer 页脚默认保持 `transparent`（延续内容表面，可通过 `footerBackground` 覆盖；显式覆盖背景时贴合左右与底部同心内圆角并默认保留 `--leaf-spacing-md` 上下留白），存在上方区域且未覆写背景或页脚内边距时补充 `--leaf-spacing-xs`（4 px，紧凑 3 px）上外边距（`size="mini"` 与 Confirm 补充 `--leaf-spacing-sm` 8 px / 紧凑 6 px）以与表单字段间距区分并保持底部包裹平衡，取消操作默认使用描边按钮。关闭按钮为 32 px、内边距 8 px、内部图标 16 px，固定绝对定位于浮层右上角：纵向按首行标题行高垂直居中（`inset-block-start` 从顶部外边距出发并叠加 `(line-height-lg - 32px) / 2`，默认 15 px），横向从外边距减去按钮自身 8 px 内边距（`inset-inline-end` 默认 12 px、紧凑 8 px，低边距场景下限保护 4 px），使 16 px 关闭图标精准对齐首行标题中心与内容行内终点边界；启用浮层关闭按钮时自动为头部文字行内终点预留避让距离（无标题、无顶部标签且未覆写正文内边距时，为非 `mini` 首块正文预留相同右侧避让，为 `mini` 正文保留左右对称避让），避免文字或控件与关闭按钮重叠。支持通过 `padding?: ContainerPadding`（`number | string | 'none' | { header?, body?, footer? }`）按整体或分区独立覆盖内边距；显式组件内边距与分区背景优先（Confirm 不继承公开 `padding`）。
+- Modal 默认使用内容表面（默认浅色 `#ffffff` / 深色 `#0d0d0d`）。标题使用大号文字（默认 16 px）与常规控件字重（`fontWeight`，默认 500），说明与上方标题间隔 `--leaf-spacing-xs`（4 px，紧凑 3 px，与容器区块 `gap` 12 px / 10 px 拉开层次）；对话框浮层本身承担统一的四周内边距（宽松 16 px / 紧凑 12 px）与区块间隔 `gap`（宽松 12 px / 紧凑 10 px），标题栏与页脚本身不再叠加内边距（`padding: 0`，仅在显式分区覆盖或自定义页眉 / 页脚背景时抵消外边距贴边生效）；标题与描述直接位于浮层内部（无标题时不渲染空标题栏）；正文滚动画布保持 `width: auto` 与横向全宽以抵消 `.leaf-scrollbar` 的 `100%` 宽度约束并使滚动条贴边，内容容器补齐行内边距并归零首尾子元素外垂直边距；Modal（含 Confirm）与 Drawer 页脚默认保持 `transparent`（延续内容表面，可通过 `footerBackground` 覆盖；显式覆盖背景时贴合左右与底部同心内圆角并默认保留 `--leaf-spacing-md` 上下留白），存在上方区域且未覆写背景或页脚内边距时补充 `--leaf-spacing-sm`（8 px，紧凑 6 px，与区块 `gap` 合计 20 px / 16 px）上外边距（`size="mini"` 与 Confirm 同样补充 `--leaf-spacing-sm` 8 px / 紧凑 6 px）以与表单字段间距区分并保持底部包裹平衡，取消操作默认使用描边按钮。关闭按钮为 32 px、内边距 8 px、内部图标 16 px，固定绝对定位于浮层右上角：纵向按首行标题行高垂直居中（`inset-block-start` 从顶部外边距出发并叠加 `(line-height-lg - 32px) / 2`，默认 11 px、紧凑 7 px），横向从外边距减去按钮自身 8 px 内边距（`inset-inline-end` 默认 8 px、紧凑 4 px，低边距场景下限保护 4 px），使 16 px 关闭图标精准对齐首行标题中心与内容行内终点边界；关闭按钮圆角按同心圆角公式（外框圆角减去最小边内缩与边框宽度）派生（默认宽松 15 px、紧凑 16 px 正圆，直角主题归 0）；启用浮层关闭按钮时自动为头部文字行内终点预留避让距离（无标题、无顶部标签且未覆写正文内边距时，为非 `mini` 首块正文预留相同右侧避让，为 `mini` 正文保留左右对称避让），避免文字或控件与关闭按钮重叠。支持通过 `padding?: ContainerPadding`（`number | string | 'none' | { header?, body?, footer? }`）按整体或分区独立覆盖内边距；显式组件内边距与分区背景优先（Confirm 不继承公开 `padding`）。
+- Modal 开合动画采用原地缩放（`scale(0.9) ↔ 1`）叠加轻柔失焦对焦（`blur(4px) ↔ 0px`）与透明度过渡，与 Drawer 共用无过冲长减速曲线 `cubic-bezier(0.32, 0.72, 0, 1)`（打开 `1.5 × --leaf-motion-duration`，关闭 `1.2 × --leaf-motion-duration` 并同步遮罩退场时长）；减少动态效果下关闭缩放与模糊。
 - Modal 的标题图标底座在默认 `size="md"` 下使用大号控件尺寸（默认 40 px），图形为 20 px，无边框，圆角使用基础圆角 `--leaf-radius`（默认 10 px），顶部与标题行对齐（`align-self: flex-start`，不做垂直居中）；默认采用 `--leaf-color-surface-muted` 灰色背景配 `--leaf-color-text` 黑色/正文色图标。`size="md"` 说明使用区域小号文字（默认 13 px / 行高 18 px）。启用 `danger` 时主确认按钮切为 `variant="danger"`，标题图标底座消费 `status-label-family(danger)` 的减淡红色背景（`--leaf-color-danger-soft`）与直接危险色前景（`--leaf-status-label-base`，即 `--leaf-color-danger`，不加深）。
-- Modal 新增 `size="mini"` 紧凑确认布局：未手动设置 `width` 时默认收窄至 `340 px`；头部改为居中纵向排布（图标底座扩展为 `controlHeightLg + 2px`，默认 42 px、圆角 `--leaf-radius` 10 px、`align-self: center`），说明与无 description 时的简短正文在标题下方 `--leaf-spacing-sm`（8 px）处居中显示并使用基础字号；有居中图标时标题位于关闭按钮下方不额外偏置，无图标时左右对称预留关闭按钮避让；页脚按钮采用等分网格布局（双按钮平分区域，单按钮铺满全宽，极窄屏自动换行堆叠）。
-- Modal、Confirm 与 Drawer 的页脚容器均自带 `8 px` 按钮间距（`gap: 8px`），内置取消/确认按钮直接放在页脚容器内，自定义页脚无需额外包裹 `Space`。
+- Modal 新增 `size="mini"` 紧凑确认布局：未手动设置 `width` 时默认收窄至 `340 px`；头部改为居中纵向排布（图标底座扩展为 `controlHeightLg + 2px`，默认 42 px、圆角 `--leaf-radius` 10 px、`align-self: center`），说明与无 description 时的简短正文在标题下方 `--leaf-spacing-xs`（4 px，紧凑 3 px）处居中显示并使用基础字号；有居中图标时标题位于关闭按钮下方不额外偏置，无图标时左右对称预留关闭按钮避让；页脚按钮采用等分网格布局（双按钮平分区域，单按钮铺满全宽，极窄屏自动换行堆叠）。
+- Modal、Confirm 与 Drawer 的页脚容器均自带 `8 px` 按钮间距（`gap: 8px`），内置取消/确认按钮直接放在页脚容器内，自定义页脚无需额外包裹间距容器。
 - Modal 支持通过 `tabs` 在顶部集成 `line` 标签页：有标题时位于标题与说明下方，无标题时替代标题区并在标签栏末端预留关闭按钮避让间距（关闭按钮仍对齐标签栏垂直中心）；标签栏底部始终绘制贯穿全宽的 `1 px` `--leaf-dialog-divider` 分割线，标签页内容与可选共享 `children` 共同放入滚动正文容器内，行为复用 `Tabs` 且隔离独立 `Tabs` 默认参数。
 - Confirm 复用 `Modal` 的 `size="mini"` 紧凑确认架构（默认宽 `340 px`、居中图标与标题、无分割线透明等分按钮页脚、字重 500），并移除 `info` 类型与内联错误条：默认 `type="default"` 采用 `--leaf-color-surface-muted` 灰色底座配 `--leaf-color-text` 黑色 `Info` 图标，其余 `success`（无圆圈 `Check`）、`warning`（`TriangleAlert`）与 `danger`（`CircleAlert`，失败弹窗用 `CircleX`）分别消费 `status-label-family` 的减淡语义底色与未加深的基色图标（`--leaf-status-label-background` / `--leaf-status-label-base`），`type="danger"` 同步启用 `danger` 按钮样式；`onConfirm` 失败时不再留在原框内展示红色错误条，而是关闭当前框（返回 `false`）并顺位弹出单按钮 `danger` 失败提示框（仍支持 `icon={null}` 隐藏图标）；`closable` 与 `maskClosable` 默认关闭。
 
 ### Drawer
 
-- 抽屉外层遮罩四边保留轻量留白（`--leaf-drawer-offset`，默认跟随 `--leaf-spacing-sm`，即宽松 8 px / 紧凑 6 px），四个方向（`left`、`right`、`top`、`bottom`）均以悬浮面板展示并使用四角统一 `--leaf-radius-xl` 圆角（默认 24 px）。使用普通内容表面与实体 `--leaf-color-border` 外框，不嵌套卡片；标题、内容和页脚沿用与 Modal 统一的对话框浮层内边距（宽松 20 px / 紧凑 16 px，区块间隔 16 / 12 px；支持 `padding?: ContainerPadding` 按整体或分区覆盖），正文独立滚动，标题图标保留带边框的中性圆形底座。标题与描述样式对齐 Modal（标题 16 px / 常规控件字重 `fontWeight` 默认 500 / 行高 22 px，描述 13 px / 行高 18 px / 上间距 8 px），无标题且无 `extra` 时不渲染空标题栏；关闭按钮对齐 Modal（32 px、8 px 内边距、16 px 图标，绝对定位于浮层右上角并与首行标题及内容边界对齐，存在 `extra` 时在其首行与关闭按钮并行对齐并预留避让间距）。
+- 抽屉外层遮罩四边保留轻量留白（`--leaf-drawer-offset`，默认跟随 `--leaf-spacing-sm`，即宽松 8 px / 紧凑 6 px），四个方向（`left`、`right`、`top`、`bottom`）均以悬浮面板展示并使用四角统一 `--leaf-radius-xl` 圆角（默认 24 px）。使用普通内容表面与实体 `--leaf-color-border` 外框，不嵌套卡片；标题、内容和页脚沿用与 Modal 统一的对话框浮层内边距（宽松 16 px / 紧凑 12 px，区块间隔 12 / 10 px；支持 `padding?: ContainerPadding` 按整体或分区覆盖），正文独立滚动，标题图标保留带边框的中性圆形底座。标题与描述样式对齐 Modal（标题 16 px / 常规控件字重 `fontWeight` 默认 500 / 行高 22 px，描述 13 px / 行高 18 px / 上间距 4 px），无标题且无 `extra` 时不渲染空标题栏；关闭按钮对齐 Modal（32 px、8 px 内边距、16 px 图标，绝对定位于浮层右上角并与首行标题及内容边界对齐，圆角按同心圆角公式由外框圆角、最小边内缩与边框派生，存在 `extra` 时在其首行与关闭按钮并行对齐并预留避让间距）。
 - 支持 `showSwipeHandle?: boolean` 在靠近展开边缘的一侧居中显示 `48 × 4 px` 胶囊拖拽指示条并支持指针拖拽滑动关闭（`bottom` 方向默认开启，其余方向默认关闭并可显式覆写）；显示手柄时对应边缘至少保留 `24 px` 安全内边距以避免遮挡头部或内容。
 - 标题、内容与页脚通过留白自然分隔，不绘制头部分隔线或页脚分隔线；页脚保持 `transparent`（延续内容表面），显式 `footerBackground` 覆盖优先。
 - Drawer 支持通过 `tabs` 在顶部集成 `line` 标签页（布局与分割线规则对齐 Modal）：有标题时位于标题下方且 `extra` 留在标题行，无标题时替代标题区并将 `extra` 与 `tabs.extra` 一并移至标签栏末端；底部抽屉在无标题且开启 `showSwipeHandle` 时为标签栏与关闭按钮保留顶部 `24 px` 拖拽条安全区。
@@ -287,13 +289,12 @@
 ### 其他复合表面
 
 - Form 的 `settings` 布局左侧标签列使用 `labelWidth`，右侧控件列默认占用扣除列间距后的剩余宽度；可通过 `settingsControlWidth` 按表单或字段覆盖为固定宽度。控件默认左对齐，也可按表单或字段切换为右对齐。标签和说明与控件顶部对齐；只有标签且右侧是单行控件时，标签保留一个控件高度并在该高度内垂直居中；窄容器仍改为上下排列。
-- Carousel 上一页 / 下一页使用浅中性底、无描边与阴影的圆形柔和按钮，复用文字动作的中性悬停 / 按下反馈，不缩放。按钮相对内容视口垂直居中，不包含底部指示点区域。
 - Transfer 采用左右双栏单层净白面板（容器默认宽度 `464px`，面板间距 `12px`）：直接消费 `--leaf-color-surface` 与 `--leaf-color-border`（外框带 `--leaf-shadow-xs`，无内层嵌套灰色托盘，搜索框聚焦不加深面板外框）；标题区与计数保留在净白面板顶部，底部使用 `1px solid var(--leaf-color-divider)` 分割线；列表区保留 `gap: 4px`（虚拟列表项包装 `2px 8px` 内边距），每个条目使用 `var(--leaf-radius)`（默认 `10px`）独立圆角与原生 `Checkbox description` 支持，悬停用中性浅底、按下深化为 `--leaf-color-option-hover`（不做按压缩放）、选中用 `--leaf-color-surface-muted` 与 `--leaf-color-text`（绝不彼此粘连）。显式组件背景、标题背景、边框与阴影覆盖优先。
 - 带边框的 Descriptions 与 `Collapse`（`bordered` 外框及 `variant="separated"` 独立卡片）外框统一使用 `--leaf-color-border` 保持纯白边界清晰，`Collapse`（`bordered` 形态）使用 `--leaf-shadow-xs` 与 `12 / 16 / 20px`（`sm / md / lg`）容器圆角；`Collapse` 默认分割线样式（`variant="default"`，无外框透明底）使用 `1px` `--leaf-color-divider` 隔断条目；触发头采用“可选前置 `icon` + `label` 标题（`sm / md / lg` 对应 `14 / 16 / 18px`）与可选 `description` 副标题 + 右侧指示器（`chevron` 180° 翻转或 `plus` 45° 旋转）”，触发头悬停仅加深指示器颜色而保持表面静止；触发头无框时使用 `8px` `--leaf-control-radius-sm` 焦点圆角，内容展开保持 `grid-template-rows` 与平移动效，组件圆角与内容绘制作用到可见表面。
 - 窄屏下 Form 与 Transfer 按自身容器宽度响应。
 - Checkbox / Radio 卡片选项：整张卡片是一个可点击 label，采用 `10px 12px` 内边距、单行基准高度下限及与输入框一致的基础圆角（卡片使用 `--leaf-current-radius` / `--leaf-radius`，成组列表外框使用 `--leaf-radius`），含中性图标底座、标题 / 描述列和行尾原生控件；卡片内部使用顶部对齐并固定将行尾选中控件与首行标题居中对齐。未选中态悬停切为 `border-hover` 与 `surface-muted`；选中后使用主题色边框与 `--leaf-color-primary-soft` 淡主色底面（图标底座切为 `--leaf-color-surface`），悬停已选中卡片时维持选中边框与底色不变。组内可排成响应式或固定列数（`columns` / `--leaf-choice-columns`）网格，或一个共享边框与行分隔的列表，无渐变或抬起。状态标签不可交互；辅助文字是可访问描述，不属于选项名称。
 - Alert 仅保留 `default`、`success`、`warning` 与 `danger`（`error` 为兼容别名，移除 `info`）：默认 `default` 采用 shadcn 风格的白底（`--leaf-color-surface`）、`1px` `--leaf-color-border` 边框与 `--leaf-color-text` 黑字/图标；其余语义状态采用 `1px` 语义淡色边框（`25%` 反馈基色混入 `--leaf-color-border`）与减淡浅底（`50%` 对应状态 `*-soft` 混入当前表面），图标与 `14px`（`500` 字重）标题均消费对应状态深化文字色（`status-ink-family`，即 `*-ink`）；统一使用基础圆角（`--leaf-radius`，与输入框一致）与统一内边距（`10px 12px`，有无描述一致），带描述时收紧描述间距（`4px`），内置图标与关闭图标为 `16px / 14px`。显式组件颜色、背景、边框、圆角和内边距覆盖优先，保留播报 role。
-- Result 沿用 shadcn Empty 式的紧凑居中排版（仅保留单一紧凑尺寸，不提供 `size` 参数与 `info` 状态）：所有状态的非图片图标均无边框，放入 `40 px` 圆角方框底座（使用基础圆角 `--leaf-radius` 默认 `10 px`、内部 `20 px` 图标），`empty` 使用 `--leaf-color-surface-muted` 浅灰底配 `--leaf-color-text` 黑色/正文色图标（Windows 强制颜色模式下补回 `CanvasText` 细框），`success` / `warning` / `danger`（`error` 为兼容别名）与 `Confirm` 一致消费 `status-label-family`（`*-soft` 减淡底与未加深基色 `--leaf-status-label-base` 图标）；自定义 `<img>` 图标不套底座。图标下方留白 `--leaf-spacing-md`（16 px），标题使用大号文字 `16 px`（`--leaf-font-size-lg` / `--leaf-line-height-lg`），紧随其后的描述使用小号文字 `13 px`（`--leaf-font-size-sm` / `--leaf-line-height-sm`），标题与描述间距 `--leaf-spacing-sm`（8 px），补充内容盒带 `1 px` `--leaf-color-border` 与 medium 圆角并与上方保持 `--leaf-spacing-lg`（24 px）上间距，操作区统一保持 `--leaf-spacing-md`（16 px）上间距。兼容组件 `Empty` 同步取消 `size` 属性并复用同一无边框中性底座，提示标题使用 `--leaf-color-text-muted`、基础字号与 400 字重。
+- Result 沿用 shadcn Empty 式的紧凑居中排版（仅保留单一紧凑尺寸，不提供 `size` 参数与 `info` 状态）：所有状态的非图片图标均无边框，放入 `40 px` 圆角方框底座（使用基础圆角 `--leaf-radius` 默认 `10 px`、内部 `20 px` 图标），`empty` 使用 `--leaf-color-surface-muted` 浅灰底配 `--leaf-color-text` 黑色/正文色图标（Windows 强制颜色模式下补回 `CanvasText` 细框），`success` / `warning` / `danger`（`error` 为兼容别名）与 `Confirm` 一致消费 `status-label-family`（`*-soft` 减淡底与未加深基色 `--leaf-status-label-base` 图标）；自定义 `<img>` 图标不套底座。图标下方留白 `--leaf-spacing-md`（16 px），标题使用大号文字 `16 px`（`--leaf-font-size-lg` / `--leaf-line-height-lg`），紧随其后的描述使用小号文字 `13 px`（`--leaf-font-size-sm` / `--leaf-line-height-sm`），标题与描述间距 `--leaf-spacing-sm`（8 px），补充内容盒带 `1 px` `--leaf-color-border` 与 medium 圆角并与上方保持 `--leaf-spacing-lg`（24 px）上间距，操作区统一保持 `--leaf-spacing-md`（16 px）上间距。
 - Scrollbar 轨道覆盖在内容上，在悬停、滚动或键盘聚焦时出现；拖动不抢输入焦点，也不显示指针焦点轮廓。`size="sm"` 用于密集列表：更窄的轨道（6 px、距边 2 px）和更淡的滑块。
 - Scrollbar 的 persistent 使轨道常驻并按 orientation 为对应轴预留独立空间；scrollbar="always" 仍是常显覆盖式，hidden 优先隐藏并不预留。时间列统一使用 persistent，避免遮挡数值与勾选。
 

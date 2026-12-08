@@ -1,4 +1,4 @@
-import { Flex, Menu, Text } from '@ifhover/leaf-ui';
+import { Flex, Menu } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function MenuControlled() {
@@ -15,9 +15,9 @@ export function MenuControlled() {
           { key: 'settings', label: 'Settings' },
         ]}
       />
-      <Text tone="muted" role="status">
+      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Selected key: {selectedKey}
-      </Text>
+      </span>
     </Flex>
   );
 }

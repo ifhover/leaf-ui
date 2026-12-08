@@ -249,9 +249,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   min-height: 36px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 
   &__nav {
     display: flex;
@@ -264,11 +264,14 @@
     }
 
     .leaf-docs-nav__link {
-      padding: 5px 8px;
-      font-size: 13.5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      color: var(--leaf-site-muted);
+      font-size: 13px;
+      font-weight: 500;
 
       &[aria-current='page'] {
-        background: var(--leaf-sidebar-active);
+        background: var(--leaf-site-soft);
         color: var(--leaf-site-text);
         font-weight: 500;
       }
@@ -279,33 +282,44 @@
     display: flex;
     align-items: center;
     flex: none;
-    gap: 4px;
+    gap: 6px;
   }
 
-  &__search {
-    display: flex;
-    align-items: center;
-    margin-inline-end: 4px;
-
-    .leaf-docs-search-button.leaf-button {
-      width: clamp(134px, 11.5vw, 188px);
-      height: 32px;
-      min-height: 32px;
-      border-radius: 9px;
-    }
-  }
-
-  .leaf-docs-theme-button.leaf-button {
-    border-color: transparent;
-    background: transparent;
-    box-shadow: none;
+  .leaf-docs-color-switcher.leaf-color-picker,
+  .leaf-docs-nav__language.leaf-button,
+  .leaf-docs-theme-button.leaf-button,
+  .leaf-docs-nav__source {
+    height: 32px;
+    min-height: 32px;
+    border: 1px solid var(--leaf-site-border);
+    border-radius: 10px;
+    background: var(--leaf-site-panel);
+    box-shadow: var(--leaf-site-control-shadow);
+    color: var(--leaf-site-text);
 
     &:hover:not(:disabled),
     &:active:not(:disabled) {
-      border-color: transparent;
-      background: var(--leaf-color-surface-muted);
+      border-color: var(--leaf-color-border-hover);
+      background: var(--leaf-site-soft);
       color: var(--leaf-site-text);
     }
+  }
+
+  .leaf-docs-color-switcher.leaf-color-picker {
+    width: 32px;
+  }
+
+  .leaf-docs-nav__language.leaf-button {
+    padding-inline: 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .leaf-docs-theme-button.leaf-button,
+  .leaf-docs-nav__source {
+    width: 32px;
+    min-width: 32px;
+    padding: 0;
   }
 
   :is(.leaf-docs-nav__link, .leaf-docs-nav__source):focus-visible {
