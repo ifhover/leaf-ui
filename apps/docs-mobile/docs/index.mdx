@@ -1,0 +1,35 @@
+# 介绍
+
+Leaf UI Mobile 是面向移动端触控场景的 React 组件库，提供渐进式高斯模糊遮罩、连续 3D 滚轮选择器及手机设置页分组表单。
+
+## 特性
+
+- **轻量克制**：包含 26 个高频移动端基础与业务组件，无冗余运行时依赖，支持按子路径按需引入。
+- **渐进景深动效**：浮层、确认弹窗与动作面板采用渐进式高斯模糊遮罩，淡入淡出过渡平顺自然。
+- **共享主题变量**：沿用 Leaf UI CSS 变量契约，通过 `[data-leaf-theme='dark']` 原生切换深色外观并实时适配品牌主色。
+
+## 安装
+
+```bash
+pnpm add @ifhover/leaf-ui-mobile
+```
+
+## 引入样式与使用
+
+在应用入口引入全局样式文件后按需导入组件：
+
+```tsx
+import '@ifhover/leaf-ui-mobile/style.css';
+import { Button, NavBar } from '@ifhover/leaf-ui-mobile';
+
+export function App() {
+  return (
+    <>
+      <NavBar title="账户中心" onBack={() => history.back()} />
+      <Button>确认提交</Button>
+    </>
+  );
+}
+```
+
+右侧仿真舞台列出了全部组件列表，可直接点击任意组件查看真机交互并同步跳转至对应文档页。

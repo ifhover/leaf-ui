@@ -1,0 +1,39 @@
+# 账户与系统设置
+
+典型的移动端设置页架构，通过灰底圆角白卡呈现个人资料、开关偏好与交互弹层，无多余分割线条。
+
+## 组合组件
+
+- [NavBar 导航栏](/components/nav-bar)：左侧定制头像、昵称与邮箱组合信息，顶部无底边线与页面自然过渡
+- [Form 表单](/components/form) / [Input 输入框](/components/input) / [Switch 开关](/components/switch)：构建个人资料与偏好开关分组卡片
+- [ImageUploader 图片上传](/components/image-uploader)：整行点击触发圆形头像更换与删除操作
+- [Picker 滚轮选择器](/components/picker) / [ActionSheet 动作面板](/components/action-sheet) / [Confirm 确认弹窗](/components/confirm)：分别承担语言选择、格式切换、缓存清理与退出登录二次确认
+- [Button 按钮](/components/button)：底部全宽胶囊退出操作按钮
+
+## 页面结构
+
+```tsx
+<div className="page">
+  <NavBar height={54} onBack={onBack} left={userHeader} right={moreAction} />
+  <div className="scroll-pane">
+    <Form surface="white">
+      <FormGroup title="个人资料">
+        <FormItem label="头像" align="right" center onClick={() => avatarRef.current?.trigger()}>
+          <ImageUploader ref={avatarRef} maxCount={1} shape="circle" />
+        </FormItem>
+        <FormItem label="昵称">
+          <Input value={nickname} onChange={setNickname} />
+        </FormItem>
+      </FormGroup>
+      <FormGroup title="偏好与通知">
+        <FormItem label="推送通知" align="right" center>
+          <Switch checked={notify} onChange={setNotify} />
+        </FormItem>
+        <FormItem label="显示语言" align="right" onClick={() => setLangOpen(true)}>
+          {languageLabel}
+        </FormItem>
+      </FormGroup>
+    </Form>
+  </div>
+</div>
+```

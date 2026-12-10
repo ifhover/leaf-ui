@@ -1,0 +1,10 @@
+/* DatePicker 复用 Picker 滚轮与顶部工具栏样式，此处保留组件级独立扩展钩子 */
+.leaf-m-date-picker {
+  width: 100%;
+}
+
+.leaf-m-date-picker-popup {
+  .leaf-m-picker__column-item-label {
+    font-variant-numeric: tabular-nums;
+  }
+}

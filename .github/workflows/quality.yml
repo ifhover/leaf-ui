@@ -27,6 +27,9 @@ jobs:
       - run: pnpm check
       - run: pnpm build
       - run: pnpm --filter @ifhover/leaf-ui measure:bundle
+      - run: pnpm test:mobile
+      - run: pnpm build:mobile
+      - run: pnpm build:docs:mobile
       - name: Ensure checks did not change release sources
         run: git diff --exit-code && test -z "$(git ls-files --others --exclude-standard)"
       - uses: actions/upload-artifact@v4
@@ -44,6 +47,18 @@ jobs:
           name: npm-release
           include-hidden-files: true
           path: packages/react/.quality/release/
+          if-no-files-found: error
+          retention-days: 14
+          overwrite: true
+      - name: Pack the checked mobile release without rebuilding
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: pnpm release:pack:mobile
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: npm-release-mobile
+          include-hidden-files: true
+          path: packages/mobile/.quality/release/
           if-no-files-found: error
           retention-days: 14
           overwrite: true

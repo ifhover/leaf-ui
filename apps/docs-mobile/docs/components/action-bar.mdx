@@ -1,0 +1,48 @@
+# ActionBar 底部操作栏
+
+位于页面底部、弹窗底部或侧边抽屉底部的固定操作容器，提供等宽、权重分栏与左侧摘要搭配主按钮三种布局，并默认叠加底部安全区留白。
+
+## 引入
+
+```tsx
+import { ActionBar } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 多按钮分栏与左侧摘要
+
+```tsx
+{
+  /* 抽屉底部权重双按钮（抽屉内自带 Popup 安全区时传 safeArea={false}） */
+}
+<ActionBar bordered safeArea={false} layout="weighted">
+  <Button block variant="secondary" onClick={handleReset}>
+    重置
+  </Button>
+  <Button block onClick={handleApply}>
+    查看 12 件作品
+  </Button>
+</ActionBar>;
+
+{
+  /* 页面底部结算栏 */
+}
+<ActionBar extra={<span>¥1,760</span>}>
+  <Button onClick={handleSubmit}>提交预约</Button>
+</ActionBar>;
+```
+
+## API
+
+### Props
+
+| 参数          | 类型                              | 默认值    | 说明                                                         |
+| ------------- | --------------------------------- | --------- | ------------------------------------------------------------ |
+| `extra`       | `ReactNode`                       | -         | 左侧附加摘要内容区；传入后右侧操作区自动右对齐排列           |
+| `children`    | `ReactNode`                       | -         | 主操作按钮区                                                 |
+| `layout`      | `'equal' \| 'weighted' \| 'auto'` | `'equal'` | 无 `extra` 时的按钮布局比例（`weighted` 为 `0.9fr / 1.6fr`） |
+| `bordered`    | `boolean`                         | `false`   | 是否显示顶部 `1px` 分割线                                    |
+| `safeArea`    | `boolean`                         | `true`    | 是否自动叠加 `--leaf-m-safe-area-bottom` 底部安全区留白      |
+| `fixed`       | `boolean`                         | `false`   | 是否固定定位在视口底部                                       |
+| `placeholder` | `boolean`                         | `false`   | `fixed` 开启时是否在文档流中自动生成等高占位容器             |

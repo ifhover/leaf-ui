@@ -203,7 +203,7 @@ export async function exportAiDocs({ repository, output, base, sourceCommit = nu
     await writeFile(path.join(output, 'locales', name), resource);
   }
   const llms = await readFile(path.join(output, 'llms.txt'), 'utf8');
-  const text = `# Leaf UI ${version}\n\n> Version-specific documentation for ${manifest.name}@${version}.\n\nRead only the pages required for your task. Match the package name and version installed in the application; do not substitute the latest version.\n\n## API discovery\n\n- [API and exported type index](${origin}${base}api/index.json): Map exact public exports to individual Markdown pages.\n\n${llms.replace(/^# .+\n/, '')}`;
+  const text = `# Leaf UI ${version}\n\n> Latest documentation for ${manifest.name}@${version}.\n\nRead only the pages required for your task.\n\n## API discovery\n\n- [API and exported type index](${origin}${base}api/index.json): Map exact public exports to individual Markdown pages.\n\n${llms.replace(/^# .+\n/, '')}`;
   await writeFile(path.join(output, 'llms.txt'), text, 'utf8');
   await writeFile(path.join(output, 'llm.txt'), text, 'utf8');
   console.log(`AI documentation exported for Leaf UI ${version}: ${pages.length} Markdown pages.`);

@@ -1,0 +1,72 @@
+# PullToRefresh 下拉刷新
+
+包裹滚动列表顶部实现阻尼下拉刷新，自动协同父级滚动位置，完整覆盖下拉、释放、刷新中与刷新成功四态切换。
+
+## 引入
+
+```tsx
+import { PullToRefresh } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 基础用法
+
+```tsx
+<PullToRefresh
+  onRefresh={async () => {
+    await fetchLatestList();
+  }}
+>
+  {items.map((item) => (
+    <div key={item.id}>{item.title}</div>
+  ))}
+</PullToRefresh>
+```
+
+### 搭配触底加载
+
+推荐跟随整页自然滚动：由 `PullToRefresh` 包裹列表条目和末尾的 `InfiniteScroll`，并在下拉刷新期间通过 `disabled={refreshing}` 暂停触底加载；刷新完成后递增 `key` 重置可能残留的失败状态。
+
+```tsx
+<PullToRefresh
+  onRefresh={async () => {
+    setRefreshing(true);
+    try {
+      const firstPage = await fetchList(1);
+      setItems(firstPage);
+      setHasMore(true);
+      setRefreshKey((k) => k + 1);
+    } finally {
+      setRefreshing(false);
+    }
+  }}
+>
+  {items.map((item) => (
+    <div key={item.id}>{item.title}</div>
+  ))}
+  <InfiniteScroll
+    key={refreshKey}
+    disabled={refreshing}
+    hasMore={hasMore}
+    loadMore={loadNextPage}
+  />
+</PullToRefresh>
+```
+
+## API
+
+### Props
+
+| 参数             | 类型                          | 默认值           | 说明                               |
+| ---------------- | ----------------------------- | ---------------- | ---------------------------------- |
+| `onRefresh`      | `() => Promise<void> \| void` | -                | 松手超过阈值时触发刷新回调         |
+| `disabled`       | `boolean`                     | `false`          | 是否禁用下拉刷新                   |
+| `threshold`      | `number`                      | `56`             | 触发刷新所需的有效下拉阈值（px）   |
+| `headHeight`     | `number`                      | `48`             | 顶部刷新提示栏停靠高度（px）       |
+| `completeDelay`  | `number`                      | `450`            | 刷新成功后“刷新成功”停顿时长（ms） |
+| `pullingText`    | `ReactNode`                   | `'下拉即可刷新'` | 下拉未达阈值时提示文案             |
+| `canReleaseText` | `ReactNode`                   | `'释放立即刷新'` | 下拉达到阈值时提示文案             |
+| `refreshingText` | `ReactNode`                   | `'正在刷新...'`  | 刷新请求进行中文案                 |
+| `completeText`   | `ReactNode`                   | `'刷新成功'`     | 刷新完成文案                       |
+| `renderText`     | `(status) => ReactNode`       | -                | 自定义各状态渲染函数               |

@@ -1,0 +1,112 @@
+@layer leaf-ui-mobile {
+  .leaf-m-tab-bar {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--leaf-m-surface);
+    font-family: var(--leaf-m-font-family);
+
+    &--bordered {
+      border-top: 1px solid var(--leaf-m-divider);
+    }
+
+    &--fixed {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+    }
+
+    &--safe-area {
+      padding-bottom: var(--leaf-m-safe-area-bottom, env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  .leaf-m-tab-bar__item {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 52px;
+    margin: 0;
+    padding: 4px 6px;
+    border: 0;
+    background: transparent;
+    color: var(--leaf-m-text-muted);
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 140ms ease;
+
+    &[data-active='true'] {
+      color: var(--leaf-m-primary);
+    }
+
+    &:disabled {
+      color: var(--leaf-m-text-subtle);
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .leaf-m-tab-bar__icon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 24px;
+  }
+
+  .leaf-m-tab-bar__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .leaf-m-tab-bar__dot {
+    position: absolute;
+    top: 0;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--leaf-m-danger);
+    box-shadow: 0 0 0 1.5px var(--leaf-m-surface);
+  }
+
+  .leaf-m-tab-bar__badge {
+    position: absolute;
+    top: -3px;
+    right: -10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--leaf-m-danger);
+    color: var(--leaf-m-on-danger);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 1.5px var(--leaf-m-surface);
+  }
+
+  .leaf-m-tab-bar__label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 500;
+  }
+}

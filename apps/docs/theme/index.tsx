@@ -8,7 +8,6 @@ import { type LayoutProps, Layout as RspressLayout } from '@rspress/core/theme-o
 import { DocTopBar } from '../src/components/docs-nav';
 import { DocsSearchProvider } from '../src/components/docs-search';
 import { DocsThemeProvider } from '../src/components/docs-theme';
-import { VersionSwitcher } from '../src/components/version-switcher';
 
 export * from '@rspress/core/theme-original';
 export { CodeButtonGroup } from '../src/components/code-button-group';
@@ -38,12 +37,6 @@ function DocsShell(props: LayoutProps) {
     <div className={shellClassName}>
       <RspressLayout
         {...props}
-        afterNavTitle={
-          <>
-            <VersionSwitcher />
-            {props.afterNavTitle}
-          </>
-        }
         beforeDocContent={
           isDocSplit ? (
             <>

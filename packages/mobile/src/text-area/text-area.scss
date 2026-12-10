@@ -1,0 +1,112 @@
+@layer leaf-ui-mobile {
+  .leaf-m-text-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    border: 0;
+    font-family: var(--leaf-m-font-family);
+  }
+
+  .leaf-m-text-area--plain {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .leaf-m-text-area--filled {
+    padding: 10px 14px;
+    border-radius: var(--leaf-m-control-radius, 12px);
+    background: var(--leaf-m-surface-muted);
+    transition: background-color 180ms ease;
+
+    &.leaf-m-text-area--error {
+      background: rgb(239 68 68 / 0.08);
+    }
+  }
+
+  [data-leaf-theme='dark'] .leaf-m-text-area--filled.leaf-m-text-area--error {
+    background: rgb(239 68 68 / 0.16);
+  }
+
+  .leaf-m-text-area--disabled {
+    cursor: not-allowed;
+  }
+
+  .leaf-m-text-area__control {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    resize: none;
+    background: transparent;
+    color: var(--leaf-m-text);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 22px;
+    -webkit-appearance: none;
+    appearance: none;
+
+    &::placeholder {
+      color: var(--leaf-m-text-subtle);
+    }
+
+    &:disabled {
+      color: var(--leaf-m-text-subtle);
+      cursor: not-allowed;
+      -webkit-text-fill-color: var(--leaf-m-text-subtle);
+    }
+  }
+
+  .leaf-m-text-area__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .leaf-m-text-area__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.18);
+    color: #ffffff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 150ms ease;
+
+    &:active {
+      background: rgb(0 0 0 / 0.28);
+    }
+  }
+
+  [data-leaf-theme='dark'] .leaf-m-text-area__clear {
+    background: rgb(255 255 255 / 0.22);
+    color: var(--leaf-m-surface);
+
+    &:active {
+      background: rgb(255 255 255 / 0.32);
+    }
+  }
+
+  .leaf-m-text-area__count {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--leaf-m-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .leaf-m-text-area--error .leaf-m-text-area__count {
+    color: var(--leaf-m-danger);
+  }
+}

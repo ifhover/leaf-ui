@@ -1,0 +1,186 @@
+@layer leaf-ui-mobile {
+  .leaf-m-nav-bar__placeholder {
+    width: 100%;
+  }
+
+  .leaf-m-nav-bar {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    background: transparent;
+    color: var(--leaf-m-text);
+    font-family: var(--leaf-m-font-family);
+    user-select: none;
+    transition: color 480ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    // 使用独立背景层承载表面色，使亮暗色主题都能连续随滚动渐显
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      box-sizing: border-box;
+      background: var(--leaf-m-surface);
+      opacity: var(--leaf-m-nav-bar-bg-opacity, 1);
+      pointer-events: none;
+      transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &[data-scroll-linked='true']::before {
+      transition: opacity 220ms ease-out;
+    }
+
+    &--fixed {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+    }
+
+    &--safe-top {
+      padding-top: var(--leaf-m-safe-area-top, env(safe-area-inset-top, 0px));
+    }
+
+    &--bordered::before {
+      border-bottom: 1px solid var(--leaf-m-divider);
+    }
+
+    &--transparent {
+      color: #ffffff;
+
+      .leaf-m-nav-bar__back,
+      .leaf-m-nav-bar__title,
+      .leaf-m-nav-bar__right {
+        color: #ffffff;
+      }
+
+      .leaf-m-nav-bar__back:active {
+        background: rgb(255 255 255 / 0.16);
+      }
+    }
+  }
+
+  .leaf-m-nav-bar__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: var(--leaf-m-nav-bar-height, 48px);
+    padding: 0 12px;
+  }
+
+  .leaf-m-nav-bar__left {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 44%;
+
+    &[data-stretch='true'] {
+      flex: 1 1 auto;
+      max-width: none;
+    }
+  }
+
+  .leaf-m-nav-bar__back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    flex-shrink: 0;
+    min-width: 32px;
+    height: 32px;
+    margin: 0 0 0 -4px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--leaf-m-text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 140ms ease,
+      color 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 140ms ease;
+
+    &:active {
+      background: var(--leaf-m-surface-muted);
+      opacity: 0.78;
+    }
+  }
+
+  .leaf-m-nav-bar__back-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .leaf-m-nav-bar__back-text {
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .leaf-m-nav-bar__left-slot {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .leaf-m-nav-bar__title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 56%;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--leaf-m-text);
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: var(--leaf-m-nav-bar-title-opacity, 1);
+    transition:
+      opacity 240ms ease-out,
+      color 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .leaf-m-nav-bar__right {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-left: auto;
+    font-size: 14px;
+    color: var(--leaf-m-primary);
+    transition: color 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .leaf-m-nav-bar__spacer {
+    width: 28px;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-m-nav-bar,
+    .leaf-m-nav-bar::before,
+    .leaf-m-nav-bar__back,
+    .leaf-m-nav-bar__title,
+    .leaf-m-nav-bar__right {
+      transition: none;
+    }
+  }
+}

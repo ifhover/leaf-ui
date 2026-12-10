@@ -1,0 +1,85 @@
+# Form 表单
+
+仿手机系统设置页的分组圆角表单，支持白色卡片（适配灰底页面）与灰色卡片（适配白底页面），行间自动以细线分隔。
+
+## 引入
+
+```tsx
+import { Form, FormGroup, FormItem, Input } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 白色卡片（灰底背景）
+
+```tsx
+<Form surface="white" onSubmit={handleSubmit}>
+  <FormGroup title="基本资料">
+    <FormItem label="姓名" required>
+      <Input value={name} onChange={setName} clearable placeholder="请输入姓名" />
+    </FormItem>
+    <FormItem label="出生日期" placeholder="请选择" onClick={() => setOpen(true)}>
+      {birthdayText}
+    </FormItem>
+  </FormGroup>
+</Form>
+```
+
+### 灰色卡片（白底背景 · 左对齐）
+
+```tsx
+<Form surface="muted" align="left" labelWidth={84}>
+  <FormGroup title="云端备份">
+    <FormItem label="设备名称">
+      <Input value={deviceName} onChange={setDeviceName} />
+    </FormItem>
+    <FormItem label="备份频率" onClick={() => setOpen(true)}>
+      {cycleLabel}
+    </FormItem>
+  </FormGroup>
+</Form>
+```
+
+## API
+
+### Form Props
+
+| 参数           | 类型                         | 默认值         | 说明                                                                |
+| -------------- | ---------------------------- | -------------- | ------------------------------------------------------------------- |
+| `surface`      | `'white' \| 'muted'`         | `'white'`      | 分组卡片背景表面（`white` 适配灰底页，`muted` 适配白底页）          |
+| `layout`       | `'horizontal' \| 'vertical'` | `'horizontal'` | 字段标签排布方向                                                    |
+| `labelWidth`   | `number \| string`           | `'auto'`       | 水平布局标签宽度（默认 `'auto'` 单行自适应，超容器 `55%` 自动折行） |
+| `align`        | `'left' \| 'right'`          | `'right'`      | 水平布局内容与子 `Input` 对齐方向（垂直布局自动左对齐）             |
+| `inset`        | `boolean`                    | `true`         | 是否开启左右留白的圆角分组卡片外观                                  |
+| `requiredMark` | `boolean`                    | `true`         | 是否渲染必填星号                                                    |
+| `disabled`     | `boolean`                    | `false`        | 全局禁用表单内条目与输入                                            |
+| `readOnly`     | `boolean`                    | `false`        | 全局只读                                                            |
+| `footer`       | `ReactNode`                  | -              | 底部操作区（通常放置提交按钮）                                      |
+| `onSubmit`     | `(event: FormEvent) => void` | -              | 表单提交事件                                                        |
+
+### FormGroup Props
+
+| 参数      | 类型                 | 默认值      | 说明                         |
+| --------- | -------------------- | ----------- | ---------------------------- |
+| `title`   | `ReactNode`          | -           | 分组上方标题                 |
+| `footer`  | `ReactNode`          | -           | 分组下方补充说明             |
+| `surface` | `'white' \| 'muted'` | 继承 `Form` | 覆盖当前分组卡片背景表面     |
+| `inset`   | `boolean`            | 继承 `Form` | 覆盖当前分组卡片圆角留白样式 |
+
+### FormItem Props
+
+| 参数          | 类型                         | 默认值                     | 说明                                       |
+| ------------- | ---------------------------- | -------------------------- | ------------------------------------------ |
+| `label`       | `ReactNode`                  | -                          | 字段标签文本                               |
+| `required`    | `boolean`                    | `false`                    | 是否标记必填                               |
+| `layout`      | `'horizontal' \| 'vertical'` | 继承 `Form`                | 覆盖排布方向                               |
+| `labelWidth`  | `number \| string`           | 继承 `Form`                | 覆盖标签宽度                               |
+| `align`       | `'left' \| 'right'`          | 继承 `Form`                | 覆盖内容对齐方向                           |
+| `center`      | `boolean`                    | `false`                    | 水平布局下是否使标签与右侧控件垂直居中对齐 |
+| `clickable`   | `boolean`                    | 传入 `onClick` 时为 `true` | 是否启用行点击反馈并渲染为按钮语义         |
+| `arrow`       | `boolean`                    | 随 `clickable`             | 是否显示右侧箭头                           |
+| `placeholder` | `ReactNode`                  | -                          | `children` 为空时展示的占位文案            |
+| `extra`       | `ReactNode`                  | -                          | 右侧附加内容                               |
+| `error`       | `ReactNode`                  | -                          | 校验错误提示，同时驱动内部 `Input` 错误态  |
+| `help`        | `ReactNode`                  | -                          | 辅助说明文案（无 `error` 时展示）          |
+| `onClick`     | `() => void`                 | -                          | 行点击事件                                 |

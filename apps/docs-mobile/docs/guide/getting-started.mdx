@@ -1,0 +1,117 @@
+# 快速上手
+
+面向移动端触控场景的 React 组件库，提供渐进高斯模糊遮罩、连续滚轮选择器及分组设置表单，支持 React 18 与 React 19。
+
+## 安装
+
+```bash
+pnpm add @ifhover/leaf-ui-mobile
+```
+
+或使用 `npm` / `yarn`：
+
+```bash
+npm install @ifhover/leaf-ui-mobile
+```
+
+组件依赖 `react`、`react-dom` 作为 peerDependencies，内置线性图标直接随包提供，无需额外配置图标库。
+
+## 引入样式与组件
+
+### 全量引入样式
+
+在应用入口文件（如 `main.tsx`）引入全局样式后，即可从主包或子路径导入组件：
+
+```tsx
+import '@ifhover/leaf-ui-mobile/style.css';
+import { Button, NavBar } from '@ifhover/leaf-ui-mobile';
+
+export function App() {
+  return (
+    <>
+      <NavBar title="账户中心" onBack={() => history.back()} />
+      <Button variant="primary" block>
+        确认提交
+      </Button>
+    </>
+  );
+}
+```
+
+### CSS 层级与样式覆写
+
+全局样式表采用 CSS Cascade Layers 声明为：
+
+```css
+@layer leaf-ui-mobile.tokens, leaf-ui-mobile;
+```
+
+- `leaf-ui-mobile.tokens` 放置基础主题与安全区变量；
+- `leaf-ui-mobile` 放置全部组件规则。
+
+由于组件样式全部位于具名图层内部，业务中普通的非 `@layer` 样式规则或 Tailwind 工具类会天然拥有更高层叠优先级，无需通过高权重选择器或 `!important` 覆盖默认样式。
+
+### 按子路径导入
+
+除主入口外，每个组件均导出独立子路径，方便按模块组织代码与构建拆包：
+
+```tsx
+import '@ifhover/leaf-ui-mobile/style.css';
+import { Button } from '@ifhover/leaf-ui-mobile/button';
+import { Picker } from '@ifhover/leaf-ui-mobile/picker';
+```
+
+## 全局 Provider 挂载
+
+组件库内的声明式组件（如 `<Toast open={...} />`、`<Confirm open={...} />`、`<ImagePreview open={...} />`）可直接渲染使用；若需通过 Hooks 命令式调用或统一定位浮层挂载容器，建议在应用根节点外层包裹对应的 Provider：
+
+```tsx
+import '@ifhover/leaf-ui-mobile/style.css';
+import {
+  MobileConfirmProvider,
+  MobileImagePreviewProvider,
+  MobilePortalProvider,
+  MobileToastProvider,
+} from '@ifhover/leaf-ui-mobile';
+
+export function Root({ children }: { children: React.ReactNode }) {
+  return (
+    <MobilePortalProvider>
+      <MobileToastProvider>
+        <MobileConfirmProvider>
+          <MobileImagePreviewProvider>{children}</MobileImagePreviewProvider>
+        </MobileConfirmProvider>
+      </MobileToastProvider>
+    </MobilePortalProvider>
+  );
+}
+```
+
+各 Provider 职责如下：
+
+| 组件                         | 配套 Hook / 能力          | 说明                                                                   |
+| ---------------------------- | ------------------------- | ---------------------------------------------------------------------- |
+| `MobileToastProvider`        | `useMobileToast()`        | 提供 `show`、`success`、`fail`、`loading`、`clear` 命令式轻提示        |
+| `MobileConfirmProvider`      | `useMobileConfirm()`      | 提供返回 `Promise<boolean>` 的 `confirm()` 异步确认框                  |
+| `MobileImagePreviewProvider` | `useMobileImagePreview()` | 提供 `show()` / `close()` 命令式全屏图片预览                           |
+| `MobilePortalProvider`       | `container` 属性          | 统一指定所有弹层的挂载根节点（传入非 `body` 容器时自动切换为容器限位） |
+
+## 移动端视口与安全区适配
+
+在刘海屏或带有底部手势指示条的移动设备上，请在页面 HTML 的 `<head>` 中加入 `viewport-fit=cover`：
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+```
+
+组件库已在根节点声明两个安全区变量，默认读取设备 `env()` 并在未开启安全区时平滑回退为 `0px`：
+
+- `--leaf-m-safe-area-top`: `env(safe-area-inset-top, 0px)`
+- `--leaf-m-safe-area-bottom`: `env(safe-area-inset-bottom, 0px)`
+
+以下组件默认集成了安全区避让，无需业务层重复垫高内边距：
+
+- **顶部避让**：`NavBar`（开启 `safeAreaInsetTop` 时，默认 `true`）、`Popup` 顶部弹出、`Toast` 顶部定位、`ImagePreview` 顶部操作栏
+- **底部避让**：`TabBar`、`ActionBar`（均可通过 `safeAreaInsetBottom` 控制，默认 `true`）、`Popup` / `ActionSheet` 底部弹出、`Toast` 底部定位、`ImagePreview` 底部指示区
+
+若在电脑端页面内嵌局部手机预览容器，可直接在容器上覆盖 `--leaf-m-safe-area-top: 0px;` 与 `--leaf-m-safe-area-bottom: 0px;` 关闭设备边缘预留空间。

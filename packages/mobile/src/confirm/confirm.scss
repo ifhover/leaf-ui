@@ -1,0 +1,239 @@
+@layer leaf-ui-mobile {
+  .leaf-m-confirm-root {
+    --leaf-m-duration-enter: 280ms;
+    --leaf-m-duration-leave: 240ms;
+    --leaf-m-easing-enter: cubic-bezier(0.22, 1, 0.36, 1);
+    --leaf-m-easing-leave: cubic-bezier(0.4, 0, 0.2, 1);
+    position: fixed;
+    inset: 0;
+    z-index: var(--leaf-m-z-confirm, 1150);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    pointer-events: auto;
+    font-family: var(--leaf-m-font-family);
+
+    &[data-contained='true'] {
+      position: absolute;
+    }
+
+    &[data-state='closing'] {
+      pointer-events: none;
+    }
+  }
+
+  .leaf-m-confirm__dialog {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 304px);
+    overflow: hidden;
+    border: 1px solid var(--leaf-m-border);
+    border-radius: var(--leaf-m-dialog-radius, 20px);
+    background: var(--leaf-m-surface);
+    color: var(--leaf-m-text);
+    box-shadow: var(--leaf-m-shadow-dialog);
+    will-change: transform, opacity;
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      transform var(--leaf-m-duration-enter, 280ms)
+        var(--leaf-m-easing-enter, cubic-bezier(0.22, 1, 0.36, 1)),
+      opacity var(--leaf-m-duration-enter, 280ms)
+        var(--leaf-m-easing-enter, cubic-bezier(0.22, 1, 0.36, 1));
+    -webkit-tap-highlight-color: transparent;
+
+    &[data-state='enter'] {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    &[data-state='closing'] {
+      opacity: 0;
+      transform: scale(0.95);
+      transition:
+        transform var(--leaf-m-duration-leave, 240ms)
+          var(--leaf-m-easing-leave, cubic-bezier(0.4, 0, 0.2, 1)),
+        opacity var(--leaf-m-duration-leave, 240ms)
+          var(--leaf-m-easing-leave, cubic-bezier(0.4, 0, 0.2, 1));
+    }
+  }
+
+  .leaf-m-confirm__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 22px 20px 18px;
+  }
+
+  .leaf-m-confirm__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: var(--leaf-m-primary-soft);
+    color: var(--leaf-m-primary);
+
+    &[data-type='success'] {
+      background: var(--leaf-m-success-soft);
+      color: var(--leaf-m-success);
+    }
+
+    &[data-type='warning'] {
+      background: var(--leaf-m-warning-soft);
+      color: var(--leaf-m-warning);
+    }
+
+    &[data-type='danger'] {
+      background: var(--leaf-m-danger-soft);
+      color: var(--leaf-m-danger);
+    }
+  }
+
+  .leaf-m-confirm__title {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 24px;
+    color: var(--leaf-m-text);
+  }
+
+  .leaf-m-confirm__body {
+    margin-top: 8px;
+    width: 100%;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--leaf-m-text-muted);
+  }
+
+  .leaf-m-confirm__description {
+    word-break: break-word;
+  }
+
+  // 双栏原生分割模式
+  .leaf-m-confirm__actions[data-layout='divided'] {
+    display: flex;
+    border-top: 1px solid var(--leaf-m-divider);
+
+    .leaf-m-confirm__btn {
+      flex: 1 1 0;
+      height: 48px;
+      background: transparent;
+      border-radius: 0;
+
+      &:active:not(:disabled) {
+        background: var(--leaf-m-surface-muted);
+      }
+
+      & + .leaf-m-confirm__btn {
+        border-left: 1px solid var(--leaf-m-divider);
+      }
+    }
+
+    .leaf-m-confirm__btn--cancel {
+      color: var(--leaf-m-text-muted);
+      font-weight: 500;
+    }
+
+    .leaf-m-confirm__btn--confirm {
+      color: var(--leaf-m-primary);
+      font-weight: 600;
+
+      &[data-type='danger'] {
+        color: var(--leaf-m-danger);
+      }
+
+      &[data-type='warning'] {
+        color: var(--leaf-m-warning);
+      }
+
+      &[data-type='success'] {
+        color: var(--leaf-m-success);
+      }
+    }
+  }
+
+  // 圆角胶囊按钮模式
+  .leaf-m-confirm__actions[data-layout='pill'] {
+    display: flex;
+    gap: 10px;
+    padding: 0 18px 18px;
+
+    .leaf-m-confirm__btn {
+      flex: 1 1 0;
+      height: 42px;
+      border-radius: var(--leaf-m-control-radius, 12px);
+    }
+
+    .leaf-m-confirm__btn--cancel {
+      background: var(--leaf-m-surface-muted);
+      color: var(--leaf-m-text);
+      font-weight: 500;
+
+      &:active:not(:disabled) {
+        background: var(--leaf-m-option-hover);
+      }
+    }
+
+    .leaf-m-confirm__btn--confirm {
+      background: var(--leaf-m-primary);
+      color: var(--leaf-m-on-primary);
+      font-weight: 600;
+
+      &:active:not(:disabled) {
+        background: var(--leaf-m-primary-active);
+      }
+
+      &[data-type='danger'] {
+        background: var(--leaf-m-danger);
+        color: var(--leaf-m-on-danger);
+
+        &:active:not(:disabled) {
+          background: var(--leaf-m-danger-active);
+        }
+      }
+    }
+  }
+
+  .leaf-m-confirm__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 12px;
+    border: 0;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      opacity 140ms ease;
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  .leaf-m-confirm__spinner {
+    animation: leaf-m-confirm-spin 900ms linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes leaf-m-confirm-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-m-confirm__dialog {
+      transition: none;
+    }
+  }
+}

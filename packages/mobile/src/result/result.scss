@@ -1,0 +1,101 @@
+@layer leaf-ui-mobile {
+  .leaf-m-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 36px 24px;
+    text-align: center;
+    font-family: var(--leaf-m-font-family);
+  }
+
+  .leaf-m-result__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: var(--leaf-m-surface-muted);
+    color: var(--leaf-m-text-subtle);
+    flex-shrink: 0;
+
+    &[data-status='success'] {
+      background: var(--leaf-m-success-soft);
+      color: var(--leaf-m-success);
+    }
+
+    &[data-status='error'] {
+      background: var(--leaf-m-danger-soft);
+      color: var(--leaf-m-danger);
+    }
+
+    &[data-status='warning'] {
+      background: var(--leaf-m-warning-soft);
+      color: var(--leaf-m-warning);
+    }
+
+    &[data-status='info'] {
+      background: var(--leaf-m-primary-soft);
+      color: var(--leaf-m-primary);
+    }
+  }
+
+  .leaf-m-result__title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--leaf-m-text);
+  }
+
+  .leaf-m-result__description {
+    margin-top: 6px;
+    max-width: 260px;
+    font-size: 13.5px;
+    line-height: 20px;
+    color: var(--leaf-m-text-muted);
+    word-break: break-word;
+  }
+
+  .leaf-m-result__content {
+    margin-top: 12px;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .leaf-m-result__extra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .leaf-m-result--compact {
+    padding: 20px 16px;
+
+    .leaf-m-result__icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 10px;
+    }
+
+    .leaf-m-result__title {
+      font-size: 15px;
+      line-height: 21px;
+    }
+
+    .leaf-m-result__description {
+      margin-top: 4px;
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .leaf-m-result__extra {
+      margin-top: 12px;
+    }
+  }
+}

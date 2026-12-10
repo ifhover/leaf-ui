@@ -1,0 +1,128 @@
+@layer leaf-ui-mobile {
+  .leaf-m-tabs {
+    width: 100%;
+    font-family: var(--leaf-m-font-family);
+  }
+
+  .leaf-m-tabs__header {
+    position: relative;
+    background: var(--leaf-m-surface);
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &[data-bordered='true'] {
+      border-bottom: 1px solid var(--leaf-m-divider);
+    }
+  }
+
+  .leaf-m-tabs--sticky .leaf-m-tabs__header {
+    position: sticky;
+    top: var(--leaf-m-tabs-sticky-top, 0px);
+    z-index: 20;
+  }
+
+  .leaf-m-tabs__nav {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-width: 100%;
+  }
+
+  .leaf-m-tabs__tab {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: var(--leaf-m-text-muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 150ms ease;
+
+    &[data-active='true'] {
+      color: var(--leaf-m-text);
+      font-weight: 600;
+    }
+
+    &:disabled {
+      color: var(--leaf-m-text-subtle);
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  .leaf-m-tabs--scrollable .leaf-m-tabs__tab {
+    flex: 0 0 auto;
+    padding: 0 16px;
+  }
+
+  .leaf-m-tabs__title-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .leaf-m-tabs__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--leaf-m-danger);
+    flex-shrink: 0;
+  }
+
+  .leaf-m-tabs__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--leaf-m-danger);
+    color: var(--leaf-m-on-danger);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .leaf-m-tabs__line {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--leaf-m-primary);
+    pointer-events: none;
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 140ms ease;
+  }
+
+  .leaf-m-tabs__content {
+    width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-m-tabs__line {
+      transition: none;
+    }
+  }
+}

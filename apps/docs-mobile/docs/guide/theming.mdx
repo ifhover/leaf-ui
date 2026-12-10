@@ -1,0 +1,132 @@
+# 主题与颜色
+
+Leaf UI Mobile 基于原生 CSS 自定义属性构建视觉系统，支持按需覆盖品牌主色、切换浅色 / 深色外观以及对局部页面区域独立换肤。桌面端阅读时，可直接点击右侧仿真舞台上方的外观开关与色板圆点实时预览切换效果。
+
+## 修改品牌主色与语义色
+
+在 `@ifhover/leaf-ui-mobile/style.css` 之后引入项目样式，在 `:root` 覆盖对应 CSS 变量即可调整主色调（建议同时提供悬停态、按下态、浅色底与前景色以维持交互反馈一致性）：
+
+```css
+:root {
+  --leaf-m-primary: #1e964f;
+  --leaf-m-primary-hover: #27ae5f;
+  --leaf-m-primary-active: #16793e;
+  --leaf-m-primary-soft: #e7f6ed;
+  --leaf-m-on-primary: #ffffff;
+}
+```
+
+### 与桌面端 `@ifhover/leaf-ui` 自动联动
+
+全部 `--leaf-m-*` 主题与颜色变量内部默认通过 `var(--leaf-color-*, ...)` 回退。当项目同时接入桌面端 `@ifhover/leaf-ui` 时，通过根变量或主题配方设置的 `--leaf-color-*`（如 `--leaf-color-primary`、`--leaf-color-surface`、`--leaf-color-text`）会自动同步到移动端组件；若仅针对移动端单独微调，覆盖 `--leaf-m-*` 变量即可。
+
+## 切换浅色与深色模式
+
+通过在 `<html>`、应用根容器或任意局部节点设置 `data-leaf-theme` 属性控制外观：
+
+```tsx
+// 全局启用深色模式
+document.documentElement.setAttribute('data-leaf-theme', 'dark');
+
+// 或恢复浅色模式
+document.documentElement.setAttribute('data-leaf-theme', 'light');
+```
+
+在深色模式下同时调整主色柔和底色（如 `--leaf-m-primary-soft`），建议配合属性选择器分别指定：
+
+```css
+:root,
+[data-leaf-theme='light'] {
+  --leaf-m-primary: #1e964f;
+  --leaf-m-primary-soft: #e7f6ed;
+}
+
+[data-leaf-theme='dark'] {
+  --leaf-m-primary: #1e964f;
+  --leaf-m-primary-soft: #0a2615;
+}
+```
+
+## 局部区域覆盖
+
+所有视觉变量均可作用于任意 DOM 节点或内联 `style`，适合在页面局部卡片、特定业务流程页或对比预览容器内覆盖颜色、圆角或遮罩动效：
+
+```tsx
+<section
+  data-leaf-theme="dark"
+  style={
+    {
+      '--leaf-m-primary': '#ff6900',
+      '--leaf-m-primary-active': '#e05b00',
+      '--leaf-m-primary-soft': '#331600',
+    } as React.CSSProperties
+  }
+>
+  <Button variant="primary">局部主题按钮</Button>
+</section>
+```
+
+## CSS 变量参考
+
+以下默认回退值均来自源码主题令牌定义；当未设置 `--leaf-color-*` 时按表中默认值渲染。
+
+### 品牌与语义色
+
+| 变量名                    | 浅色默认值 | 深色默认值 | 说明                 |
+| ------------------------- | ---------- | ---------- | -------------------- |
+| `--leaf-m-primary`        | `#007aff`  | `#007aff`  | 品牌主色             |
+| `--leaf-m-primary-hover`  | `#2997ff`  | `#2997ff`  | 主色悬停态           |
+| `--leaf-m-primary-active` | `#006ee6`  | `#006ee6`  | 主色按下态           |
+| `--leaf-m-primary-soft`   | `#e6f2ff`  | `#000c1a`  | 主色浅底背景         |
+| `--leaf-m-on-primary`     | `#ffffff`  | `#ffffff`  | 主色背景上的前景文字 |
+| `--leaf-m-success`        | `#4bb418`  | `#4bb418`  | 成功状态色           |
+| `--leaf-m-success-soft`   | `#edf8e8`  | `#081202`  | 成功状态浅底背景     |
+| `--leaf-m-warning`        | `#e69f12`  | `#e69f12`  | 警告状态色           |
+| `--leaf-m-warning-soft`   | `#fdf5e7`  | `#171002`  | 警告状态浅底背景     |
+| `--leaf-m-danger`         | `#ff4d4f`  | `#ff4d4f`  | 危险与校验错误色     |
+| `--leaf-m-danger-active`  | `#e64547`  | `#e64547`  | 危险按钮按下态       |
+| `--leaf-m-danger-soft`    | `#ffeded`  | `#1a0808`  | 危险状态浅底背景     |
+| `--leaf-m-on-danger`      | `#ffffff`  | `#ffffff`  | 危险色上的前景文字   |
+
+### 文字与表面层
+
+| 变量名                    | 浅色默认值 | 深色默认值 | 说明                         |
+| ------------------------- | ---------- | ---------- | ---------------------------- |
+| `--leaf-m-text`           | `#0d0d0d`  | `#f5f5f5`  | 主标题与正文文字色           |
+| `--leaf-m-text-muted`     | `#6c6c6c`  | `#a1a1a1`  | 次要说明与图标色             |
+| `--leaf-m-text-subtle`    | `#747474`  | `#7d7d7d`  | 占位符与弱提示文字色         |
+| `--leaf-m-surface`        | `#ffffff`  | `#141414`  | 默认容器与列表行背景         |
+| `--leaf-m-surface-raised` | `#ffffff`  | `#1c1c1c`  | 浮层、弹窗等抬升表面背景     |
+| `--leaf-m-surface-muted`  | `#f5f5f5`  | `#262626`  | 次级页面底色、输入框与标签底 |
+| `--leaf-m-border`         | `#e5e5e5`  | `#2c2c2c`  | 边框与描边线                 |
+| `--leaf-m-divider`        | `#eaeaea`  | `#242424`  | 列表行与分组内部分割线       |
+| `--leaf-m-option-hover`   | `#e5e5e5`  | `#323232`  | 选项与列表行按压反馈底色     |
+
+### 圆角、动效与渐进高斯模糊
+
+| 变量名                          | 默认值                           | 说明                               |
+| ------------------------------- | -------------------------------- | ---------------------------------- |
+| `--leaf-m-sheet-radius`         | `24px`                           | 底部抽屉与动作面板外缘圆角         |
+| `--leaf-m-dialog-radius`        | `20px`                           | 确认弹窗外缘圆角                   |
+| `--leaf-m-control-radius`       | `12px`                           | 表单分组卡片与通用控件圆角         |
+| `--leaf-m-duration`             | `280ms`                          | 常规状态切换过渡时长               |
+| `--leaf-m-duration-enter`       | `320ms`                          | 浮层与渐进遮罩进场时长             |
+| `--leaf-m-duration-leave`       | `280ms`                          | 浮层与渐进遮罩退场时长             |
+| `--leaf-m-easing`               | `cubic-bezier(0.22, 1, 0.36, 1)` | 常规缓动曲线                       |
+| `--leaf-m-easing-enter`         | `cubic-bezier(0.22, 1, 0.36, 1)` | 浮层与遮罩进场缓动                 |
+| `--leaf-m-easing-leave`         | `cubic-bezier(0.4, 0, 0.2, 1)`   | 浮层与遮罩退场缓动                 |
+| `--leaf-m-backdrop-blur-soft`   | `3px`                            | 渐进高斯模糊遮罩远端（轻柔层）半径 |
+| `--leaf-m-backdrop-blur-mid`    | `10px`                           | 渐进高斯模糊遮罩中景层半径         |
+| `--leaf-m-backdrop-blur-strong` | `22px`                           | 渐进高斯模糊遮罩近面板边缘层半径   |
+| `--leaf-m-shadow-sheet`         | 多层柔和上投影                   | 底部弹出面板阴影（浅/深区分）      |
+| `--leaf-m-shadow-dialog`        | 多层柔和外投影                   | 居中确认弹窗阴影（浅/深区分）      |
+
+### 字体、层级与安全区
+
+| 变量名                      | 默认值                               | 说明                     |
+| --------------------------- | ------------------------------------ | ------------------------ |
+| `--leaf-m-font-family`      | 回退 `--leaf-font-family` / 系统字体 | 全局组件字体栈           |
+| `--leaf-m-z-popup`          | `var(--leaf-z-index-modal, 1100)`    | 浮层与动作面板基础层级   |
+| `--leaf-m-z-confirm`        | `calc(var(--leaf-m-z-popup) + 50)`   | 确认弹窗叠加层级         |
+| `--leaf-m-safe-area-top`    | `env(safe-area-inset-top, 0px)`      | 顶部状态栏安全区预留     |
+| `--leaf-m-safe-area-bottom` | `env(safe-area-inset-bottom, 0px)`   | 底部手势指示条安全区预留 |

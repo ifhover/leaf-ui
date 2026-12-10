@@ -1,0 +1,262 @@
+@layer leaf-ui-mobile {
+  .leaf-m-image-preview-root {
+    --leaf-m-duration-enter: 240ms;
+    --leaf-m-duration-leave: 200ms;
+    --leaf-m-easing-enter: cubic-bezier(0.22, 1, 0.36, 1);
+    --leaf-m-easing-leave: cubic-bezier(0.4, 0, 0.2, 1);
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--leaf-m-z-popup, 1100) + 60);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--leaf-m-font-family);
+    color: #ffffff;
+    pointer-events: auto;
+    user-select: none;
+    touch-action: none;
+
+    &[data-contained='true'] {
+      position: absolute;
+    }
+
+    &[data-state='closing'] {
+      pointer-events: none;
+    }
+  }
+
+  .leaf-m-image-preview__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: rgb(10 10 12 / 0.92);
+    backdrop-filter: blur(8px);
+    opacity: 1;
+    transition: opacity var(--leaf-m-duration-enter, 240ms) var(--leaf-m-easing-enter);
+  }
+
+  @supports (-webkit-backdrop-filter: blur(1px)) {
+    .leaf-m-image-preview__backdrop {
+      -webkit-backdrop-filter: blur(8px);
+    }
+  }
+
+  .leaf-m-image-preview-root[data-state='enter'] .leaf-m-image-preview__backdrop {
+    opacity: 0;
+  }
+
+  .leaf-m-image-preview-root[data-state='closing'] .leaf-m-image-preview__backdrop {
+    opacity: 0;
+    transition: opacity var(--leaf-m-duration-leave, 200ms) var(--leaf-m-easing-leave);
+  }
+
+  .leaf-m-image-preview__header {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    padding: calc(14px + var(--leaf-m-safe-area-top, env(safe-area-inset-top, 0px))) 16px 10px;
+    transition: opacity 200ms ease;
+  }
+
+  .leaf-m-image-preview-root[data-state='enter'] .leaf-m-image-preview__header,
+  .leaf-m-image-preview-root[data-state='closing'] .leaf-m-image-preview__header,
+  .leaf-m-image-preview-root[data-state='enter'] .leaf-m-image-preview__footer,
+  .leaf-m-image-preview-root[data-state='closing'] .leaf-m-image-preview__footer {
+    opacity: 0;
+  }
+
+  .leaf-m-image-preview__header-side {
+    display: inline-flex;
+    align-items: center;
+
+    &--end {
+      justify-content: flex-end;
+    }
+  }
+
+  .leaf-m-image-preview__index {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: rgb(255 255 255 / 0.92);
+  }
+
+  .leaf-m-image-preview__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.14);
+    color: #ffffff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 140ms ease;
+
+    &:active {
+      background: rgb(255 255 255 / 0.24);
+    }
+  }
+
+  .leaf-m-image-preview__body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .leaf-m-image-preview__stage {
+    position: relative;
+    display: block;
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: hidden;
+    outline: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      opacity var(--leaf-m-duration-enter, 240ms) var(--leaf-m-easing-enter),
+      transform var(--leaf-m-duration-enter, 240ms) var(--leaf-m-easing-enter);
+  }
+
+  .leaf-m-image-preview-root[data-state='enter'] .leaf-m-image-preview__stage {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  .leaf-m-image-preview-root[data-state='closing'] .leaf-m-image-preview__stage {
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity var(--leaf-m-duration-leave, 200ms) var(--leaf-m-easing-leave),
+      transform var(--leaf-m-duration-leave, 200ms) var(--leaf-m-easing-leave);
+  }
+
+  .leaf-m-image-preview__track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .leaf-m-image-preview__slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .leaf-m-image-preview__img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+    transform-origin: center center;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .leaf-m-image-preview__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+    color: rgb(255 255 255 / 0.9);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 140ms ease,
+      opacity 140ms ease;
+
+    &--prev {
+      left: 10px;
+    }
+
+    &--next {
+      right: 10px;
+    }
+
+    &:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+    }
+
+    &:active:not(:disabled) {
+      background: rgb(255 255 255 / 0.24);
+    }
+  }
+
+  .leaf-m-image-preview__footer {
+    position: relative;
+    z-index: 2;
+    padding: 10px 16px calc(18px + var(--leaf-m-safe-area-bottom, env(safe-area-inset-bottom, 0px)));
+    transition: opacity 200ms ease;
+  }
+
+  .leaf-m-image-preview__indicators {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .leaf-m-image-preview__dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.34);
+    cursor: pointer;
+    transition:
+      width 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 180ms ease;
+
+    &[data-active='true'] {
+      width: 14px;
+      background: #ffffff;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-m-image-preview__backdrop,
+    .leaf-m-image-preview__header,
+    .leaf-m-image-preview__stage,
+    .leaf-m-image-preview__track,
+    .leaf-m-image-preview__img,
+    .leaf-m-image-preview__footer,
+    .leaf-m-image-preview__dot {
+      transition: none;
+    }
+  }
+}

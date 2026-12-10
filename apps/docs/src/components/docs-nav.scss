@@ -74,10 +74,6 @@
 
   &__brand {
     gap: 10px;
-
-    .leaf-docs-versions {
-      margin-inline-start: 0;
-    }
   }
 
   &__home {
@@ -155,6 +151,15 @@
       color: var(--leaf-site-text);
       font-weight: 600;
     }
+
+    &--external {
+      gap: 4px;
+    }
+  }
+
+  &__external-arrow {
+    flex: none;
+    color: var(--leaf-site-muted);
   }
 
   &__link-description,
@@ -472,11 +477,16 @@
     line-height: 20px;
   }
 
-  .leaf-docs-nav__link-arrow {
+  .leaf-docs-nav__link-arrow,
+  .leaf-docs-nav__external-arrow {
     display: block;
     flex: none;
     margin-inline-start: auto;
     color: var(--leaf-color-text-muted);
+  }
+
+  .leaf-docs-nav__external-arrow {
+    display: none;
   }
 
   .leaf-docs-nav__source {
@@ -602,11 +612,6 @@
 
   .leaf-docs-nav__wordmark {
     font-size: 15px;
-  }
-
-  .leaf-docs-nav__brand .leaf-docs-versions__trigger {
-    padding-inline: 6px;
-    font-size: 11px;
   }
 
   .leaf-docs-nav__tools .leaf-button {

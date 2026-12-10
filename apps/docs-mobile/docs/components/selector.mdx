@@ -1,0 +1,50 @@
+# Selector 选择标签组
+
+移动端卡片或胶囊标签选择组，支持等宽网格分栏与自适应流式排布，适合筛选、偏好和规格选项选择。
+
+## 引入
+
+```tsx
+import { Selector } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 网格单选与胶囊多选
+
+```tsx
+<Selector
+  options={[
+    { label: '基础版', value: 'basic', description: '免费使用' },
+    { label: '专业版', value: 'pro', description: '¥29 / 月' },
+  ]}
+  columns={2}
+  value={plan}
+  onChange={setPlan}
+/>
+
+<Selector
+  multiple
+  columns={0}
+  shape="pill"
+  options={tags}
+  value={selectedTags}
+  onChange={setSelectedTags}
+/>
+```
+
+## API
+
+### Props
+
+| 参数            | 类型                               | 默认值      | 说明                                       |
+| --------------- | ---------------------------------- | ----------- | ------------------------------------------ |
+| `options`       | `readonly SelectorOption[]`        | 必填        | 选项列表，支持 `description` 与 `disabled` |
+| `value`         | `readonly (string \| number)[]`    | -           | 受控选中值                                 |
+| `defaultValue`  | `readonly (string \| number)[]`    | `[]`        | 默认选中值                                 |
+| `onChange`      | `(value, selectedOptions) => void` | -           | 选中值改变回调                             |
+| `multiple`      | `boolean`                          | `false`     | 是否开启多选                               |
+| `columns`       | `number`                           | `3`         | 每行列数；传 `0` 切换自适应流式换行        |
+| `shape`         | `'rounded' \| 'pill'`              | `'rounded'` | 选项形状                                   |
+| `showCheckMark` | `boolean`                          | `true`      | `rounded` 模式下是否展示右下角选中标识     |
+| `disabled`      | `boolean`                          | `false`     | 全局禁用                                   |

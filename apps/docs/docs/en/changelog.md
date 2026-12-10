@@ -7,6 +7,14 @@ footer: false
 
 Features, improvements and fixes included in each npm release.
 
+## 0.26.1 - 2026-12-10
+
+### Improvements and fixes
+
+- **Unified mobile documentation and cross-site navigation**: Integrated `@ifhover/leaf-ui-mobile` docs and interactive demos under the same-origin `/mobile/` subpath with a mobile link in the desktop top bar; removed multi-version switching to always publish and serve the latest docs.
+- **Updated AI docs and Agent Skills**: Upgraded the `@ifhover/leaf-ui` skill to `2.0.0` (querying the latest online docs by default) and added the `@ifhover/leaf-ui-mobile` skill along with mobile AI documentation exports.
+- **Dual-package release and CI workflow updates**: Updated release verification for the unified single-version documentation site and added CI testing, build, and automated publishing workflows for the mobile package.
+
 ## 0.26.0 - 2026-12-09
 
 ### Features

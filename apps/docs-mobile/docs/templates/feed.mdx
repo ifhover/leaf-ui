@@ -1,0 +1,35 @@
+# 发现与资讯流
+
+常见的内容浏览首页布局：顶部固定搜索栏与分类标签栏，下方独立滚动区承载下拉刷新、图文信息流与触底续传，底部挂载常驻导航栏。
+
+## 组合组件
+
+- [SearchBar 搜索栏](/components/search-bar) / [Tabs 标签页](/components/tabs)：与顶部同色实底一体固定，不额外绘制分割线
+- [PullToRefresh 下拉刷新](/components/pull-to-refresh) / [InfiniteScroll 触底加载](/components/infinite-scroll)：协同下方独立滚动容器完成列表刷新与分页续传
+- [ImagePreview 图片预览](/components/image-preview)：点击卡片插画唤醒全屏渐进高斯模糊画廊预览
+- [Result 结果状态](/components/result)：搜索无匹配结果时展示紧凑空状态提示
+- [TabBar 底部导航栏](/components/tab-bar)：固定底部的一级页面切换栏（支持红点与数字徽标）
+
+## 页面结构
+
+```tsx
+<div className="page">
+  <header className="top-bar">
+    <SearchBar value={keyword} onChange={setKeyword} shape="rounded" showCancel="focus" />
+    <Tabs activeKey={category} onChange={setCategory} items={categoryItems} />
+  </header>
+  <main className="scroll-pane">
+    <PullToRefresh onRefresh={handleRefresh}>
+      {posts.map((post, idx) => (
+        <FeedCard
+          key={post.id}
+          post={post}
+          onPreview={() => preview({ images, startPosition: idx })}
+        />
+      ))}
+      <InfiniteScroll hasMore={hasMore} loadMore={handleLoadMore} />
+    </PullToRefresh>
+  </main>
+  <TabBar items={tabBarItems} activeKey={activeTab} bordered={false} onChange={setActiveTab} />
+</div>
+```

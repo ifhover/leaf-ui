@@ -1,0 +1,67 @@
+# NavBar 导航栏
+
+位于页面顶部的移动端导航栏，提供居中的页面标题、左侧返回按钮及左右两侧可完全定制的扩展插槽。
+
+## 引入
+
+```tsx
+import { NavBar } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 基础用法
+
+```tsx
+<NavBar
+  title="消息中心"
+  backText="返回"
+  onBack={() => history.back()}
+  right={<button type="button">保存</button>}
+/>
+```
+
+### 定制左侧头像与用户信息
+
+不传 `title` 时左区会自然撑满可用宽度，可在返回图标右侧自由组合头像、昵称与邮箱。
+
+```tsx
+<NavBar
+  height={56}
+  onBack={() => history.back()}
+  left={
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+      <img src="/artworks/artwork-portrait.png" alt="林清禾" width={34} height={34} />
+      <div>
+        <div>林清禾</div>
+        <div>linqinghe@leaf-ui.dev</div>
+      </div>
+    </div>
+  }
+  right={<button type="button">更多</button>}
+/>
+```
+
+## API
+
+### Props
+
+| 参数                | 类型         | 默认值                    | 说明                                                                                                         |
+| ------------------- | ------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `title`             | `ReactNode`  | -                         | 居中标题（省略时左侧扩展区可向右延展）                                                                       |
+| `showBack`          | `boolean`    | 传入 `onBack` 时为 `true` | 是否渲染返回按钮                                                                                             |
+| `backIcon`          | `ReactNode`  | `ChevronLeft`             | 自定义返回图标                                                                                               |
+| `backText`          | `ReactNode`  | -                         | 返回图标旁文字                                                                                               |
+| `onBack`            | `() => void` | -                         | 点击返回触发回调                                                                                             |
+| `backAriaLabel`     | `string`     | `'返回'`                  | 返回按钮无障碍标签                                                                                           |
+| `left`              | `ReactNode`  | -                         | 位于返回按钮右侧的自定义节点                                                                                 |
+| `right`             | `ReactNode`  | -                         | 右侧自定义操作节点                                                                                           |
+| `bordered`          | `boolean`    | `false`                   | 是否显示底部 `1px` 分割线                                                                                    |
+| `transparent`       | `boolean`    | `false`                   | 是否启用透明悬浮背景与浅色文字（滚动后可切换为实底）                                                         |
+| `backgroundOpacity` | `number`     | -                         | 背景不透明度（`0`–`1`），适合与页面滚动位置联动实现连续渐变；传入后优先于 `transparent` 控制背景与前景色切换 |
+| `titleOpacity`      | `number`     | -                         | 居中标题不透明度（`0`–`1`），常与 `backgroundOpacity` 配合随滚动渐显标题                                     |
+| `fixed`             | `boolean`    | `false`                   | 是否固定吸顶                                                                                                 |
+| `placeholder`       | `boolean`    | `false`                   | `fixed` 开启时是否在文档流中自动生成等高占位                                                                 |
+| `safeAreaInsetTop`  | `boolean`    | `false`                   | 是否适配顶部安全区                                                                                           |
+| `height`            | `number`     | `48`                      | 导航栏内容高度（px）                                                                                         |
+| `zIndex`            | `number`     | `900`                     | 固定定位层级                                                                                                 |

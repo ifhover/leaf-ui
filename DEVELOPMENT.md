@@ -4,12 +4,14 @@
 
 ## 工作区
 
-项目通过 pnpm workspace 管理两个包：
+项目通过 pnpm workspace 管理四个包：
 
-| 路径 | 包名 | 职责 |
-| --- | --- | --- |
-| `packages/react` | `@ifhover/leaf-ui` | 组件、类型、样式、测试和发布产物 |
-| `apps/docs` | `@leaf-ui/docs` | Rspress 文档、首页和交互示例 |
+| 路径               | 包名                     | 职责                               |
+| ------------------ | ------------------------ | ---------------------------------- |
+| `packages/react`   | `@ifhover/leaf-ui`       | 桌面端组件、类型、样式、测试和产物 |
+| `packages/mobile`  | `@ifhover/leaf-ui-mobile`| 移动端组件、类型、样式、测试和产物 |
+| `apps/docs`        | `@leaf-ui/docs`          | 桌面端 Rspress 文档、首页和交互示例 |
+| `apps/docs-mobile` | `@leaf-ui/docs-mobile`   | 移动端 Rspress 文档、仿真舞台与模板 |
 
 共享 TypeScript 严格模式与 Biome 规范放在仓库根目录。SCSS 由 Prettier 格式化，纳入 pnpm lint / pnpm format。
 
@@ -40,9 +42,9 @@ packages/react/src/
 
 ## 本地开发链路
 
-`pnpm dev` 启动 Rspress。文档构建器与 TypeScript 将 `@ifhover/leaf-ui` 映射到组件源码，所以 JSX、类型与 SCSS 的修改都能直接反馈到示例中。
+`pnpm dev` 启动桌面端 Rspress，`pnpm dev:mobile` 启动移动端 Rspress。文档构建器与 TypeScript 分别将 `@ifhover/leaf-ui` 与 `@ifhover/leaf-ui-mobile` 映射到源码，所以 JSX、类型与 SCSS 的修改都能直接反馈到示例中。
 
-文档生产构建也读取同一份源码；单独的 `pnpm build:lib` 负责验证组件包的 ESM、CommonJS、CSS 和声明产物。
+`pnpm build:site` 将桌面端（`/`）与移动端（`/mobile/`）同域合并输出至 `apps/docs/site_build/`；单独的 `pnpm build:lib` 与 `pnpm build:mobile` 负责验证对应组件包的 ESM、CommonJS、CSS 和声明产物。
 
 ## 构建产物
 
@@ -77,7 +79,7 @@ pnpm --dir packages/react pack
 
 在线文档只包含组件使用说明。文档站运行与维护说明见 [apps/docs/AGENTS.md](apps/docs/AGENTS.md)，组件开发流程见 [packages/react/DEVELOPMENT.md](packages/react/DEVELOPMENT.md)。
 
-每次 npm 升版发布都需维护中英文更新记录，并同步部署版本快照。具体步骤见 [发布文档](packages/react/RELEASING.md)；`pnpm check:release` 会校验组件包当前版本的记录。`pnpm build:versions` 使用 npm gitHead 独立构建每个已发布版本，导航和 AI 查询均以快照版本为准。版本构建与 AI 文档契约见 [文档站维护说明](apps/docs/MAINTENANCE.md)，Skill 发行见 [skills/README.md](skills/README.md)。
+每次 npm 升版发布都需维护中英文更新记录，并同步部署最新文档。具体步骤见 [发布文档](packages/react/RELEASING.md)；`pnpm check:release` 会校验组件包当前版本的记录。`pnpm build:site` 同域合并构建最新桌面端与移动端站点，双端 AI Skill 默认均直接查询最新文档。站点维护说明见 [文档站维护说明](apps/docs/MAINTENANCE.md)，Skill 发行见 [skills/README.md](skills/README.md)。
 
 ## 样式与图标
 

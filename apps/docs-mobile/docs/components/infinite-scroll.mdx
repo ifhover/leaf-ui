@@ -1,0 +1,66 @@
+# InfiniteScroll 触底加载
+
+放置于长列表底部的自动分页哨兵组件，滚动接近底部时触发加载回调，内置防并发锁、到底提示与失败重试。
+
+## 引入
+
+```tsx
+import { InfiniteScroll } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 基础用法
+
+直接放置在页面或滚动列表最底部，自动跟随页面滚动或最近的可滚动父容器检测触底：
+
+```tsx
+<>
+  {list.map((item) => (
+    <div key={item.id}>{item.title}</div>
+  ))}
+  <InfiniteScroll hasMore={hasMore} loadMore={loadNextPage} />
+</>
+```
+
+### 搭配下拉刷新
+
+推荐使用全页自然滚动：将 `PullToRefresh` 包裹在列表与 `InfiniteScroll` 外层；下拉刷新期间把 `disabled` 设为 `true` 暂停触底检测，刷新第一页完成后递增 `refreshKey` 清掉可能残留的失败状态。
+
+```tsx
+<PullToRefresh
+  onRefresh={async () => {
+    setRefreshing(true);
+    try {
+      await resetToFirstPage();
+      setRefreshKey((k) => k + 1);
+    } finally {
+      setRefreshing(false);
+    }
+  }}
+>
+  {list.map((item) => (
+    <div key={item.id}>{item.title}</div>
+  ))}
+  <InfiniteScroll
+    key={refreshKey}
+    disabled={refreshing}
+    hasMore={hasMore}
+    loadMore={loadNextPage}
+  />
+</PullToRefresh>
+```
+
+## API
+
+### Props
+
+| 参数          | 类型                          | 默认值                 | 说明                                         |
+| ------------- | ----------------------------- | ---------------------- | -------------------------------------------- |
+| `hasMore`     | `boolean`                     | 必填                   | 是否仍有更多数据可加载                       |
+| `loadMore`    | `() => Promise<void> \| void` | 必填                   | 触底触发的加载回调；抛错时切换为失败重试按钮 |
+| `threshold`   | `number`                      | `120`                  | 提前触发加载的距底阈值（px）                 |
+| `disabled`    | `boolean`                     | `false`                | 是否暂停触底检测与加载（例如下拉刷新进行中） |
+| `loadingText` | `ReactNode`                   | `'加载中...'`          | 加载中文案                                   |
+| `noMoreText`  | `ReactNode`                   | `'没有更多了'`         | 无更多数据时结束提示                         |
+| `errorText`   | `ReactNode`                   | `'加载失败，点击重试'` | 加载异常时的点击重试按钮文案                 |

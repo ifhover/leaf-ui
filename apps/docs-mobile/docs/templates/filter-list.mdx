@@ -1,0 +1,37 @@
+# 多维筛选列表
+
+典型的高密度检索与筛选页面模板：将关键词搜索、排序单选、媒介多选、发货地与画幅双列滚轮、右侧综合筛选抽屉与已选条件芯片条组合于同一页面，实现实时统计与一键清空联动。
+
+## 组合组件
+
+- [SearchBar 搜索栏](/components/search-bar) / [FilterBar 筛选栏](/components/filter-bar)：常驻搜索栏与筛选按钮条联动，已选条件栏内置横向滚动阴影提示与右侧固定清空
+- [Tag 标签](/components/tag)：展示列表卡片内的材质、装裱工艺与现货发货时效状态
+- [CheckList 列表勾选](/components/check-list) / [Popup 浮层](/components/popup)：分别承接排序方式单选、媒介多选底部弹层及右侧滑出的综合筛选抽屉
+- [Picker 滚轮选择器](/components/picker)：双列滚轮选择发货城市与画幅尺寸
+- [Selector 选择标签组](/components/selector) / [Input 输入框](/components/input) / [Switch 开关](/components/switch)：在综合筛选抽屉中组合价格预设、自定义价位区间、多选标签与现货/退换开关
+- [ActionBar 底部操作栏](/components/action-bar)：分别承担媒介弹层等宽按钮区与筛选抽屉权重分布操作栏
+- [Calendar 日历](/components/calendar)：从筛选抽屉内呼出日期区间选择，叠加展示于抽屉上方筛选可按期送达的作品
+- [Result 结果状态](/components/result) / [ImagePreview 图片预览](/components/image-preview)：支持空筛选结果一键重置及列表封面图大图预览
+
+## 页面结构
+
+```tsx
+<div className="page">
+  <header className="top-bar">
+    <NavBar title="多维筛选" safeAreaInsetTop onBack={onBack} right={resetButton} />
+    <SearchBar value={keyword} onChange={setKeyword} showCancel />
+    <FilterBar items={filterItems} tags={activeChips} onClearTags={resetAll} />
+  </header>
+  <main className="scroll-pane">
+    <FilteredProductList items={filteredItems} onReset={resetAll} />
+  </main>
+  <Popup open={drawerOpen} position="right" round onClose={() => setDrawerOpen(false)}>
+    <AdvancedFilterDrawer draft={draft} count={draftMatchCount} onOpenCalendar={...} />
+    <ActionBar bordered safeArea={false} layout="weighted">
+      <Button block variant="secondary" onClick={resetDraft}>重置</Button>
+      <Button block onClick={applyDraft}>查看 {draftMatchCount} 件作品</Button>
+    </ActionBar>
+  </Popup>
+  <Calendar open={calendarOpen} mode="range" value={draft.deliveryRange} onConfirm={...} />
+</div>
+```

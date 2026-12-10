@@ -1,0 +1,31 @@
+# 个人主页与相册
+
+创作者个人空间模板：展示背景横幅、个人简介、统计数据、双列画廊作品与多页签空状态反馈。
+
+## 组合组件
+
+- [NavBar 导航栏](/components/nav-bar) / [ActionSheet 动作面板](/components/action-sheet)：页面顶部返回与右上角名片分享菜单
+- [Button 按钮](/components/button)：关注切换与私信操作胶囊按钮
+- [Tabs 标签页](/components/tabs) / [ImagePreview 图片预览](/components/image-preview)：在「作品集」双列网格与「收藏夹」之间切换，点击作品支持手势轮播预览
+- [Result 结果状态](/components/result)：在未公开收藏时展示紧凑引导提示
+- [TabBar 底部导航栏](/components/tab-bar)：固定于视图底部的主导航区
+
+## 页面结构
+
+```tsx
+<div className="page">
+  <NavBar title="个人主页" onBack={onBack} right={moreButton} />
+  <main className="scroll-pane">
+    <ProfileHeroCard followed={followed} onToggleFollow={toggleFollow} />
+    <Tabs activeKey={activeTab} onChange={setActiveTab}>
+      <TabPanel itemKey="works" title="作品集">
+        <ArtworkGrid items={artworks} onSelect={(idx) => preview({ images, startPosition: idx })} />
+      </TabPanel>
+      <TabPanel itemKey="favorites" title="收藏夹">
+        <Result status="empty" compact title="暂无公开收藏" />
+      </TabPanel>
+    </Tabs>
+  </main>
+  <TabBar items={tabBarItems} defaultActiveKey="profile" bordered={false} />
+</div>
+```

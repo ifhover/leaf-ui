@@ -1,0 +1,148 @@
+@layer leaf-ui-mobile {
+  .leaf-m-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    border: 0;
+    font-family: inherit;
+  }
+
+  .leaf-m-input--plain {
+    min-height: 24px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .leaf-m-input--filled {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--leaf-m-control-radius, 12px);
+    background: var(--leaf-m-surface-muted);
+    transition: background-color 180ms ease;
+  }
+
+  .leaf-m-input--filled.leaf-m-input--error {
+    background: rgb(239 68 68 / 0.08);
+  }
+
+  [data-leaf-theme='dark'] .leaf-m-input--filled.leaf-m-input--error {
+    background: rgb(239 68 68 / 0.16);
+  }
+
+  .leaf-m-input--disabled {
+    cursor: not-allowed;
+  }
+
+  .leaf-m-input__prefix,
+  .leaf-m-input__suffix {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--leaf-m-text-muted);
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .leaf-m-input__control {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--leaf-m-text);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 22px;
+    -webkit-appearance: none;
+    appearance: none;
+
+    &::placeholder {
+      color: var(--leaf-m-text-subtle);
+    }
+
+    &:disabled {
+      color: var(--leaf-m-text-subtle);
+      cursor: not-allowed;
+      -webkit-text-fill-color: var(--leaf-m-text-subtle);
+    }
+  }
+
+  .leaf-m-input[data-align='left'] .leaf-m-input__control {
+    text-align: left;
+  }
+
+  .leaf-m-input[data-align='center'] .leaf-m-input__control {
+    text-align: center;
+  }
+
+  .leaf-m-input[data-align='right'] .leaf-m-input__control {
+    text-align: right;
+  }
+
+  .leaf-m-input__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.18);
+    color: #ffffff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 150ms ease;
+
+    &:active {
+      background: rgb(0 0 0 / 0.28);
+    }
+  }
+
+  [data-leaf-theme='dark'] .leaf-m-input__clear {
+    background: rgb(255 255 255 / 0.22);
+    color: var(--leaf-m-surface);
+
+    &:active {
+      background: rgb(255 255 255 / 0.32);
+    }
+  }
+
+  .leaf-m-input__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 2px;
+    border: none;
+    background: transparent;
+    color: var(--leaf-m-text-muted);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    &:active {
+      opacity: 0.7;
+    }
+  }
+
+  .leaf-m-input__count {
+    flex-shrink: 0;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--leaf-m-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .leaf-m-input--error .leaf-m-input__count {
+    color: var(--leaf-m-danger);
+  }
+}

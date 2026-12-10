@@ -26,19 +26,6 @@
     justify-content: space-between;
     gap: 8px;
     min-height: 28px;
-
-    .leaf-docs-versions {
-      margin-inline-start: 0;
-
-      &__trigger.leaf-button {
-        background: var(--leaf-site-panel);
-      }
-
-      &__menu {
-        inset-inline-start: auto;
-        inset-inline-end: 0;
-      }
-    }
   }
 
   &__logo {

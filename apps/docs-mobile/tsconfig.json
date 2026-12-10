@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "react", "react-dom"],
+    "paths": {
+      "@ifhover/leaf-ui-mobile": ["../../packages/mobile/src/index.ts"],
+      "@ifhover/leaf-ui-mobile/style.css": ["../../packages/mobile/src/styles/index.scss"]
+    }
+  },
+  "include": ["rspress.config.ts", "theme", "src", "docs", "env.d.ts"]
+}

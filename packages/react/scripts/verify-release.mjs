@@ -50,61 +50,50 @@ function siteResource(relative, site) {
 export async function verifyDocumentation({ version, commit, fetcher = fetch, base = docsUrl }) {
   const root = new URL(base);
   assert.ok(root.pathname.endsWith('/'), 'The documentation base must end in /.');
-  const versions = await (await resource(new URL('versions.json', root), fetcher)).json();
-  assert.equal(versions.package, packageName, 'Documentation package mismatch.');
-  assert.equal(versions.latest, version, 'Default documentation is not npm latest.');
-  assert.equal(
-    versions.versions.find((entry) => entry.version === version)?.sourceCommit,
-    commit,
-    'The version menu must contain this exact published source.',
+  const json = async (file) => (await resource(siteResource(file, root), fetcher)).json();
+  const text = async (file) => (await resource(siteResource(file, root), fetcher)).text();
+  const api = await json('api/index.json');
+  identity(api, { version, commit }, String(root));
+  identity(await json('ai/v1/index.json'), { version, commit }, `${root}ai/v1`);
+  for (const file of ['llm.txt', 'llms.txt']) {
+    const content = await text(file);
+    assert.ok(content.startsWith(`# Leaf UI ${version}\n`), `${root}${file}: wrong version.`);
+    assert.ok(content.includes(`${packageName}@${version}`), `${root}${file}: wrong package.`);
+  }
+  // Two representative pages, not a component/theme/viewport traversal.
+  for (const language of ['zh', 'en']) {
+    const page = api.pages.find(
+      (entry) => entry.id === 'components/button' && entry.language === language,
+    );
+    assert.ok(page, `${root}: missing ${language} Button documentation.`);
+    const markdown = await text(page.markdown);
+    for (const marker of [`Leaf UI ${version}`, `Package: ${packageName}`, `Source: ${commit}`])
+      assert.ok(markdown.includes(marker), `${root}${page.markdown}: missing ${marker}.`);
+    assert.match(await text(page.html), /<!doctype html/i, `${root}${page.html}: not HTML.`);
+    const changelog = await text(language === 'en' ? 'en/changelog.md' : 'changelog.md');
+    assert.ok(
+      changelog.includes(`## ${version} - `),
+      `${root}: missing ${language} release notes.`,
+    );
+  }
+  const html = await text('index.html');
+  assert.match(html, /<!doctype html/i, `${root}: not HTML.`);
+  const assets = [...html.matchAll(/(?:src|href)=["']([^"']+\.(?:js|css)(?:\?[^"']*)?)["']/g)].map(
+    (match) => siteResource(match[1], root),
   );
-  for (const site of [root, new URL(`v/${version}/`, root)]) {
-    const json = async (file) => (await resource(siteResource(file, site), fetcher)).json();
-    const text = async (file) => (await resource(siteResource(file, site), fetcher)).text();
-    const api = await json('api/index.json');
-    identity(api, { version, commit }, String(site));
-    identity(await json('ai/v1/index.json'), { version, commit }, `${site}ai/v1`);
-    for (const file of ['llm.txt', 'llms.txt']) {
-      const content = await text(file);
-      assert.ok(content.startsWith(`# Leaf UI ${version}\n`), `${site}${file}: wrong version.`);
-      assert.ok(content.includes(`${packageName}@${version}`), `${site}${file}: wrong package.`);
-    }
-    // Two representative pages, not a component/theme/viewport traversal.
-    for (const language of ['zh', 'en']) {
-      const page = api.pages.find(
-        (entry) => entry.id === 'components/button' && entry.language === language,
-      );
-      assert.ok(page, `${site}: missing ${language} Button documentation.`);
-      const markdown = await text(page.markdown);
-      for (const marker of [`Leaf UI ${version}`, `Package: ${packageName}`, `Source: ${commit}`])
-        assert.ok(markdown.includes(marker), `${site}${page.markdown}: missing ${marker}.`);
-      assert.match(await text(page.html), /<!doctype html/i, `${site}${page.html}: not HTML.`);
-      const changelog = await text(language === 'en' ? 'en/changelog.md' : 'changelog.md');
-      assert.ok(
-        changelog.includes(`## ${version} - `),
-        `${site}: missing ${language} release notes.`,
-      );
-    }
-    const html = await text('index.html');
-    assert.match(html, /<!doctype html/i, `${site}: not HTML.`);
-    assert.ok(html.includes(version), `${site}: missing the displayed version.`);
-    const assets = [
-      ...html.matchAll(/(?:src|href)=["']([^"']+\.(?:js|css)(?:\?[^"']*)?)["']/g),
-    ].map((match) => siteResource(match[1], site));
-    for (const [extension, mime] of [
-      ['js', /javascript|ecmascript/i],
-      ['css', /text\/css/i],
-    ]) {
-      const asset = assets.find((url) => url.pathname.endsWith(`.${extension}`));
-      assert.ok(asset, `${site}: no ${extension} asset.`);
-      const response = await resource(asset, fetcher);
-      assert.match(
-        response.headers.get('content-type') ?? '',
-        mime,
-        `${asset}: unexpected MIME type.`,
-      );
-      assert.ok((await response.text()).length > 0, `${asset}: empty asset.`);
-    }
+  for (const [extension, mime] of [
+    ['js', /javascript|ecmascript/i],
+    ['css', /text\/css/i],
+  ]) {
+    const asset = assets.find((url) => url.pathname.endsWith(`.${extension}`));
+    assert.ok(asset, `${root}: no ${extension} asset.`);
+    const response = await resource(asset, fetcher);
+    assert.match(
+      response.headers.get('content-type') ?? '',
+      mime,
+      `${asset}: unexpected MIME type.`,
+    );
+    assert.ok((await response.text()).length > 0, `${asset}: empty asset.`);
   }
 }
 
@@ -181,7 +170,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     () => verifyRelease({ version, commit, tagCommit, npmOnly: values['npm-only'] }),
     { attempts: Number(values.attempts) },
   );
-  const result = `Verified ${packageName}@${version}; remote tag v${version}; commit ${commit}.${values['npm-only'] ? ' Documentation is not checked yet.' : ` Default and /v/${version}/ documentation metadata, bilingual samples and representative assets are reachable (not visual acceptance).`}`;
+  const result = `Verified ${packageName}@${version}; remote tag v${version}; commit ${commit}.${values['npm-only'] ? ' Documentation is not checked yet.' : ' Documentation metadata, bilingual samples and representative assets are reachable (not visual acceptance).'}`;
   console.log(result);
   if (process.env.GITHUB_STEP_SUMMARY)
     await appendFile(process.env.GITHUB_STEP_SUMMARY, `${result}\n`);

@@ -1,0 +1,54 @@
+# Toast 轻提示
+
+用于在页面居中或顶部/底部展示轻量化状态反馈，支持声明式渲染与 `useMobileToast()` 命令式调用。
+
+## 引入
+
+```tsx
+import { MobileToastProvider, Toast, useMobileToast } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 命令式调用
+
+```tsx
+const toast = useMobileToast();
+
+toast.show('已复制到剪贴板');
+toast.success('提交成功');
+toast.fail('网络异常，请重试');
+
+const handler = toast.loading({ content: '正在同步...', forbidClick: true });
+handler.close();
+```
+
+### 声明式调用
+
+```tsx
+<Toast open={open} icon="success" content="操作成功" position="center" />
+```
+
+## API
+
+### Toast Props
+
+| 参数           | 类型                                            | 默认值     | 说明                         |
+| -------------- | ----------------------------------------------- | ---------- | ---------------------------- |
+| `open`         | `boolean`                                       | 必填       | 是否展示轻提示               |
+| `content`      | `ReactNode`                                     | -          | 提示文案或内容               |
+| `icon`         | `'success' \| 'fail' \| 'loading' \| ReactNode` | -          | 内置状态图标或自定义图标     |
+| `position`     | `'top' \| 'center' \| 'bottom'`                 | `'center'` | 垂直展示位置                 |
+| `forbidClick`  | `boolean`                                       | `false`    | 显示期间是否禁用底层页面点击 |
+| `afterClose`   | `() => void`                                    | -          | 退出动画完全结束后触发       |
+| `getContainer` | `() => Element \| null`                         | -          | 自定义挂载容器               |
+
+### useMobileToast API
+
+| 方法               | 说明                                                 |
+| ------------------ | ---------------------------------------------------- |
+| `show(options)`    | 显示纯文字或自定义配置提示（默认 `2000ms` 自动关闭） |
+| `success(options)` | 显示成功提示                                         |
+| `fail(options)`    | 显示失败提示                                         |
+| `loading(options)` | 显示加载中提示（默认 `duration: 0` 不自动关闭）      |
+| `clear()`          | 立即关闭当前活跃的 Toast                             |

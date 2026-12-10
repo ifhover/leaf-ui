@@ -55,6 +55,24 @@ export function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
           </li>
         );
       })}
+      <li>
+        <a
+          href={__LEAF_MOBILE_DOCS_URL__}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="leaf-docs-nav__link leaf-docs-nav__link--external"
+          onClick={onNavigate}
+        >
+          <span className="leaf-docs-nav__link-copy">
+            <span>{english ? 'Mobile' : '移动端'}</span>
+            <span className="leaf-docs-nav__link-description">
+              {english ? 'Touch-first mobile components' : '触控优先的移动端组件库'}
+            </span>
+          </span>
+          <ArrowUpRight className="leaf-docs-nav__external-arrow" size={14} aria-hidden="true" />
+          <ArrowRight className="leaf-docs-nav__link-arrow" size={16} aria-hidden="true" />
+        </a>
+      </li>
     </ul>
   );
 }

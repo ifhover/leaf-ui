@@ -1,0 +1,25 @@
+{
+  "name": "@leaf-ui/docs-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "rspress dev --host 0.0.0.0 --port 3001",
+    "build": "rspress build",
+    "preview": "rspress preview --host 0.0.0.0 --port 3001",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ifhover/leaf-ui-mobile": "workspace:*",
+    "@rspress/core": "^2.0.23",
+    "lucide-react": "^1.50.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@rsbuild/plugin-sass": "^2.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "sass-embedded": "^1.105.1"
+  }
+}

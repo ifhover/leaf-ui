@@ -4,7 +4,6 @@ import { Link, Sidebar as RspressSidebar } from '@rspress/core/theme-original';
 import { useDocsSearch } from './docs-search';
 import { useDocsLocale } from './i18n';
 import { SearchButton } from './search-button';
-import { VersionSwitcher } from './version-switcher';
 
 export function DocsSidebar() {
   const { t, url } = useDocsLocale();
@@ -24,7 +23,6 @@ export function DocsSidebar() {
             <img src={withBase('/leaf.svg')} width={24} height={24} alt="" data-no-zoom />
             <span className="leaf-doc-sidebar__wordmark">Leaf UI</span>
           </Link>
-          <VersionSwitcher />
         </div>
       </div>
       <div className="leaf-doc-sidebar__search">

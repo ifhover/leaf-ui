@@ -38,7 +38,7 @@ export async function resolveInstallation(project, requestedPackage) {
   }
   if (installations.length === 0)
     throw new Error(
-      `Cannot resolve ${requestedPackage ?? supportedPackages.join(' or ')} from ${directory}. Use the target application directory and install its intended dependency version first.`,
+      `Cannot resolve ${requestedPackage ?? supportedPackages.join(' or ')} from ${directory}.`,
     );
   if (installations.length > 1)
     throw new Error(
@@ -47,9 +47,19 @@ export async function resolveInstallation(project, requestedPackage) {
   return installations[0];
 }
 
-export function versionRoot(site, version) {
-  if (typeof version !== 'string' || !versionPattern.test(version))
-    throw new Error('Documentation requires an exact installed package version.');
+export async function tryResolveInstallation(project, requestedPackage) {
+  if (!project) return null;
+  try {
+    return await resolveInstallation(project, requestedPackage);
+  } catch (error) {
+    if (error.message.startsWith('Cannot resolve ')) return null;
+    throw error;
+  }
+}
+
+export function docsRoot(site = docsSite) {
+  if (typeof site !== 'string' || site.trim().length === 0)
+    throw new Error('Documentation base URL must be a non-empty string.');
   const base = new URL(site.endsWith('/') ? site : `${site}/`);
   if (
     base.protocol !== 'https:' &&
@@ -58,7 +68,7 @@ export function versionRoot(site, version) {
     throw new Error('Documentation must use HTTPS (HTTP is allowed for localhost testing).');
   if (base.username || base.password || base.search || base.hash)
     throw new Error('Documentation base cannot contain credentials, a query or a fragment.');
-  return new URL(`v/${version}/`, base);
+  return base;
 }
 
 export function pageUrl(root, markdown) {
@@ -66,7 +76,7 @@ export function pageUrl(root, markdown) {
     throw new Error('The API index contains an invalid Markdown path.');
   const url = new URL(markdown, root);
   if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname))
-    throw new Error('Documentation cannot leave the installed version directory.');
+    throw new Error('Documentation cannot leave the documentation root directory.');
   return url;
 }
 
@@ -107,19 +117,19 @@ function text(value) {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-function validateIdentity(value, installation, commit) {
+function validateIdentity(value, index) {
   structured(
     value?.schemaVersion === 1 &&
-      value.package === installation.package &&
-      value.version === installation.version,
-    'metadata does not match the installed package/version or supported schema',
+      value.package === index.package &&
+      value.version === index.version,
+    'metadata does not match the documentation index or supported schema',
   );
-  structured(
-    value.sourceKind === 'release' && /^[a-f0-9]{40}$/i.test(value.sourceCommit ?? ''),
-    'expected a release snapshot, not workspace documentation',
-  );
-  if (commit)
-    structured(value.sourceCommit === commit, 'source commits do not match across responses');
+  if (index.sourceCommit) {
+    structured(
+      /^[a-f0-9]{40}$/i.test(value.sourceCommit ?? '') && value.sourceCommit === index.sourceCommit,
+      'source commits do not match across responses',
+    );
+  }
 }
 
 export function structuredUrl(root, document) {
@@ -133,14 +143,13 @@ export function structuredUrl(root, document) {
   return new URL(`ai/v1/${document}`, root);
 }
 
-function validateSource(value, page, root, version) {
+function validateSource(value, page, root) {
   const document = page.markdown.replace(/\.md$/, '.mdx');
   const html = page.markdown.replace(/\.md$/, '.html');
-  // Mirrors may serve the original release JSON without changing its canonical source URL.
-  const urls = [new URL(html, root).href, new URL(html, versionRoot(docsSite, version)).href];
+  const urls = [new URL(html, root).href, new URL(html, docsRoot(docsSite)).href];
   structured(
     value?.document === document && urls.includes(value.url),
-    'source does not identify the selected versioned page',
+    'source does not identify the selected documentation page',
   );
 }
 
@@ -161,17 +170,13 @@ function selectExamples(examples, selectors) {
   return selected;
 }
 
-async function queryComponent({ installation, page, root, index, examples, fetcher }) {
+async function queryComponent({ page, root, index, examples, fetcher }) {
   const source = await readUrl(structuredUrl(root, 'index.json'), fetcher, {
     allowMissing: true,
   });
   if (source === null) return null;
   const catalog = JSON.parse(source);
-  structured(
-    /^[a-f0-9]{40}$/i.test(index.sourceCommit ?? ''),
-    'the API index must identify its release commit for structured queries',
-  );
-  validateIdentity(catalog, installation, index.sourceCommit);
+  validateIdentity(catalog, index);
   structured(Array.isArray(catalog.components), 'missing component catalog');
   const slug = page.id.slice('components/'.length);
   const relative = `${page.language}/${slug}/detail.json`;
@@ -186,8 +191,8 @@ async function queryComponent({ installation, page, root, index, examples, fetch
     'invalid component catalog entry',
   );
   const detail = JSON.parse(await readUrl(structuredUrl(root, entry.document), fetcher));
-  validateIdentity(detail, installation, catalog.sourceCommit);
-  validateSource(detail.source, page, root, installation.version);
+  validateIdentity(detail, index);
+  validateSource(detail.source, page, root);
   structured(
     detail.component === entry.component &&
       detail.language === entry.language &&
@@ -225,8 +230,8 @@ async function queryComponent({ installation, page, root, index, examples, fetch
   const documents = [];
   for (const example of selected) {
     const full = JSON.parse(await readUrl(structuredUrl(root, example.document), fetcher));
-    validateIdentity(full, installation, catalog.sourceCommit);
-    validateSource(full.source, page, root, installation.version);
+    validateIdentity(full, index);
+    validateSource(full.source, page, root);
     structured(
       full.component === detail.component &&
         full.language === detail.language &&
@@ -249,7 +254,7 @@ async function queryComponent({ installation, page, root, index, examples, fetch
 }
 
 export async function queryDocs({
-  installation,
+  installation = null,
   api,
   guide,
   list = false,
@@ -272,22 +277,27 @@ export async function queryDocs({
   if (examples.length && !api) throw new Error('--examples requires --api.');
   examples = examples.map((value) => String(value).trim());
   if (!['en', 'zh'].includes(lang)) throw new Error('Supported languages: en, zh.');
-  if (!supportedPackages.includes(installation.package))
+  if (installation && !supportedPackages.includes(installation.package))
     throw new Error(`Unsupported installed Leaf UI package: ${installation.package}`);
-  const installedPackage = installation.package;
-  const root = versionRoot(site, installation.version);
+
+  const root = docsRoot(site);
   const index = JSON.parse(await readUrl(new URL('api/index.json', root), fetcher));
   if (
     index.schemaVersion !== 1 ||
-    index.package !== installedPackage ||
-    index.version !== installation.version ||
+    !supportedPackages.includes(index.package) ||
+    !text(index.version) ||
     !Array.isArray(index.pages) ||
     !Array.isArray(index.exports)
   )
-    throw new Error(
-      `Documentation metadata does not match installed ${installedPackage}@${installation.version}.`,
-    );
-  const metadata = { ...installation, documentation: root.href };
+    throw new Error('Documentation metadata does not match supported Leaf UI schema.');
+
+  const metadata = {
+    package: index.package,
+    version: index.version,
+    documentation: root.href,
+    ...(installation ? { installed: installation } : {}),
+  };
+
   if (list)
     return {
       metadata,
@@ -302,23 +312,17 @@ export async function queryDocs({
     };
   if (!api && !guide) return { metadata };
   if (api && !index.exports.some((entry) => entry.name === api))
-    throw new Error(
-      `${api} is not exported by ${installedPackage}@${installation.version}. No newer version will be substituted.`,
-    );
+    throw new Error(`${api} is not exported by ${index.package}@${index.version}.`);
   const matches = index.pages.filter((page) =>
     api ? page.symbols?.some((entry) => entry.name === api) : page.id === `guide/${guide}`,
   );
   const page =
     matches.find((candidate) => candidate.language === lang) ??
     matches.find((candidate) => ['en', 'zh'].includes(candidate.language));
-  if (!page)
-    throw new Error(
-      `No documentation for ${api ?? guide} in Leaf UI ${installation.version}. Inspect the installed declarations if needed.`,
-    );
+  if (!page) throw new Error(`No documentation for ${api ?? guide} in Leaf UI ${index.version}.`);
   const url = pageUrl(root, page.markdown);
   if (api && /^components\/[a-z][a-z0-9-]*$/.test(page.id)) {
     const component = await queryComponent({
-      installation,
       page,
       root,
       index,
@@ -329,15 +333,12 @@ export async function queryDocs({
   }
   if (examples.length)
     throw new Error(
-      'Structured examples are unavailable for this version/page. Query --api without --examples to read its complete original Markdown; no newer version will be substituted.',
+      'Structured examples are unavailable for this page. Query --api without --examples to read its complete original Markdown.',
     );
   const markdown = await readUrl(url, fetcher);
   const identity = markdown.split('\n', 1)[0].trimEnd().split(' · ');
-  if (
-    identity[0] !== `> Leaf UI ${installation.version}` ||
-    identity[1] !== `Package: ${installedPackage}`
-  )
-    throw new Error('The Markdown page does not identify the installed package version.');
+  if (identity[0] !== `> Leaf UI ${index.version}` || identity[1] !== `Package: ${index.package}`)
+    throw new Error('The Markdown page does not identify the documentation release.');
   return {
     metadata,
     mode: api ? 'legacy-page' : 'page',
@@ -345,7 +346,7 @@ export async function queryDocs({
     ...(api
       ? {
           notice:
-            'Structured component details are unavailable for this version/page; returning its complete original Markdown, including all examples.',
+            'Structured component details are unavailable for this page; returning its complete original Markdown, including all examples.',
         }
       : {}),
     markdown,
@@ -390,11 +391,11 @@ export async function main(args = process.argv.slice(2)) {
   });
   if (values.help) {
     console.log(
-      'Usage: node docs.mjs --project <app> [--api <export> | --guide <name> | --list] [--lang en|zh] [--examples <index|id|title>] [--json] [--package @ifhover/leaf-ui|@sudden3/leaf-ui]\nRepeat --examples to select multiple complete blocks (one selector per flag). Requires --api. Default: complete basic usage + API + example index. Old versions return a labeled full Markdown page; example selection never falls back to another version. --json emits one JSON value. --docs-site supports a self-hosted versioned documentation site.',
+      'Usage: node docs.mjs [--project <app>] [--api <export> | --guide <name> | --list] [--lang en|zh] [--examples <index|id|title>] [--json] [--package @ifhover/leaf-ui|@sudden3/leaf-ui] [--docs-site <url>]\nQueries the latest published Leaf UI desktop documentation by default. Repeat --examples to select multiple complete blocks (one selector per flag). Requires --api.',
     );
     return;
   }
-  const installation = await resolveInstallation(values.project, values.package);
+  const installation = await tryResolveInstallation(values.project, values.package);
   let result;
   try {
     result = await queryDocs({
@@ -407,10 +408,10 @@ export async function main(args = process.argv.slice(2)) {
       site: values['docs-site'],
     });
   } catch (error) {
-    throw new Error(
-      `${error.message}\nInstalled: ${installation.package}@${installation.version}\nDeclarations: ${installation.typesPath ?? '(not declared by the package)'}`,
-      { cause: error },
-    );
+    const installedNote = installation
+      ? `\nInstalled: ${installation.package}@${installation.version}\nDeclarations: ${installation.typesPath ?? '(not declared by the package)'}`
+      : '';
+    throw new Error(`${error.message}${installedNote}`, { cause: error });
   }
   const markdown = formatDocs(result);
   if (values.json || !markdown) console.log(JSON.stringify(result, null, 2));
@@ -425,9 +426,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try {
     await main();
   } catch (error) {
-    console.error(
-      `Leaf UI documentation: ${error.message}\nNo fallback to latest was performed. Check the installed declarations or report the missing version documentation.`,
-    );
+    console.error(`Leaf UI documentation: ${error.message}`);
     process.exitCode = 1;
   }
 }

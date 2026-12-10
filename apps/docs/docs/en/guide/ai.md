@@ -1,13 +1,17 @@
 # AI & Skills
 
-Install the Leaf UI skill so your AI assistant can retrieve the APIs, types and examples for the version installed in your project.
+Install the Leaf UI skills so your AI assistant can retrieve the latest APIs, types and examples on demand.
 
 ## Installation
 
 Run this in the project that uses Leaf UI:
 
 ```bash
+# Desktop web components (@ifhover/leaf-ui)
 npx skills add ifhover/leaf-ui --skill leaf-ui
+
+# Mobile H5 components (@ifhover/leaf-ui-mobile)
+npx skills add ifhover/leaf-ui --skill leaf-ui-mobile
 ```
 
 Choose your coding agent when prompted. Codex, Claude Code, Cursor and other Agent Skills compatible tools are supported. Skills are installed in the current project by default and can be shared with your team.
@@ -29,29 +33,36 @@ Add `--global` to share the skill across projects. It becomes available in a new
 
 ## Usage
 
-Install `@ifhover/leaf-ui` in your application, then describe the interface you need. For example:
+Install `@ifhover/leaf-ui` or `@ifhover/leaf-ui-mobile` in your application, then describe the interface you need. For example:
 
 > Use the leaf-ui skill to build a login form with a password field, validation feedback and a submitting state.
 
-The skill resolves the installed package name and exact version from the target application directory. Documentation always matches your dependency rather than newer APIs. In a monorepo, specify the application directory you are editing.
+Or for a mobile H5 screen:
 
-For new pages or substantial layout work, the skill first queries the same version's [Interface design and composition](/en/guide/design-standards), using the library's type, weight, spacing, density and color roles before retrieving components as needed. Default numbers are references, not replacements for user theme settings. Small API or behavior fixes do not require loading the whole guide.
+> Use the leaf-ui-mobile skill to build a feedback screen with ActionBar, ImageUploader and DatePicker.
 
-For versions with structured data, component details return the original introduction, complete basic usage, API and example names. Additional examples are retrieved by index, ID or title, with multiple selections supported in one query. The helper runs on Node.js; it does not require Python or compile documentation on your computer.
+Both skills always query the latest published documentation directly rather than pinning historical version paths. In a monorepo, you can pass `--project` so the helper can also locate local TypeScript declarations for reference.
 
-If the installed version has no structured data, the result is explicitly labeled as its complete original Markdown page and does not support example selection. Guides and non-component references also retain their full original text. Queries do not add the whole site to the context or switch to a newer version. If an API is missing from that version, the package is not installed, or documentation is unavailable, the assistant reports it and can check the installed TypeScript declarations.
+For new desktop pages or substantial layout work, the `leaf-ui` skill first queries [Interface design and composition](/en/guide/design-standards), using the library's type, weight, spacing, density and color roles before retrieving components as needed. Default numbers are references, not replacements for user theme settings. Small API or behavior fixes do not require loading the whole guide.
+
+For desktop components with structured data, details return the original introduction, complete basic usage, API and example names. Additional examples are retrieved by index, ID or title, with multiple selections supported in one query. The helper runs on Node.js; it does not require Python or compile documentation on your computer.
 
 ## Updating and removing
 
 ```bash
 npx skills update leaf-ui
+npx skills update leaf-ui-mobile
 npx skills remove leaf-ui
+npx skills remove leaf-ui-mobile
 ```
 
-Updating the skill does not upgrade Leaf UI. Your application's dependency still determines its component version.
+Updating a skill does not upgrade your package dependencies.
 
-## Documentation versions
+## Documentation entry points
 
-The default URL and fixed version URL show the current latest release. Documentation deployment keeps the component demos, APIs and Markdown pages for that release. The skill still handles an older installed dependency from its package declarations and matching project metadata.
+The documentation site serves only the latest release without historical version archives:
 
-AI entry points are `llm.txt`, `llms.txt` and `api/index.json` at the current release root. Component pages also offer Markdown links. The skill and its query helper are maintained on [GitHub](https://github.com/ifhover/leaf-ui/tree/main/skills/leaf-ui).
+- Desktop documentation: `llm.txt`, `llms.txt` and `api/index.json` at the site root, plus Markdown links on component pages;
+- Mobile documentation: `llm.txt`, `llms.txt` and `api/index.json` under `/mobile/`.
+
+The skills and query helpers are maintained on [GitHub](https://github.com/ifhover/leaf-ui/tree/main/skills).

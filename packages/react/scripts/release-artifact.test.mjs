@@ -66,3 +66,58 @@ test('packs checked output once, binds its commit and rejects stale or changed a
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test('packs and verifies the mobile release target with custom filename', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'leaf-mobile-release-'));
+  const packageRoot = path.join(root, 'packages/mobile');
+  const directory = path.join(packageRoot, '.quality/release');
+  const manifest = {
+    name: '@ifhover/leaf-ui-mobile',
+    version: '0.1.0',
+    files: ['dist'],
+    scripts: { prepublishOnly: 'pnpm build' },
+  };
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+  try {
+    await mkdir(path.join(packageRoot, 'dist/esm'), { recursive: true });
+    await writeFile(path.join(root, '.gitignore'), '.quality/\n');
+    await writeFile(path.join(packageRoot, 'package.json'), JSON.stringify(manifest));
+    await writeFile(path.join(packageRoot, 'dist/esm/index.js'), 'export const mobile = true;\n');
+    git('init', '--quiet');
+    git('add', '.');
+    git(
+      '-c',
+      'user.name=Release test',
+      '-c',
+      'user.email=test@example.invalid',
+      'commit',
+      '-qm',
+      'fixture',
+    );
+    const commit = git('rev-parse', 'HEAD');
+    const artifact = await packRelease({
+      root,
+      packageDir: 'packages/mobile',
+      expectedName: '@ifhover/leaf-ui-mobile',
+      filename: 'leaf-ui-mobile.tgz',
+      directory,
+    });
+    assert.equal(artifact.commit, commit);
+    assert.equal(path.basename(artifact.tarball), 'leaf-ui-mobile.tgz');
+    const verified = await verifyArtifact({
+      directory,
+      manifest,
+      commit,
+      filename: 'leaf-ui-mobile.tgz',
+    });
+    assert.equal(verified.name, '@ifhover/leaf-ui-mobile');
+    assert.equal(
+      execFileSync('tar', ['-xOf', artifact.tarball, 'package/dist/esm/index.js'], {
+        encoding: 'utf8',
+      }),
+      'export const mobile = true;\n',
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

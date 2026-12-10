@@ -10,6 +10,12 @@ import { remarkComponentDocument } from './scripts/component-document.mjs';
 import { remarkExampleSource } from './scripts/example-source.mjs';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
+const docsBase = process.env.LEAF_DOCS_BASE || '/';
+const mobileDocsUrl =
+  process.env.LEAF_MOBILE_DOCS_URL ||
+  (docsBase !== '/'
+    ? `${docsBase.replace(/\/$/, '')}/mobile/`
+    : 'https://ifhover.github.io/leaf-ui/mobile/');
 
 const guideSidebar = [
   {
@@ -286,9 +292,7 @@ export default defineConfig({
   builderConfig: {
     source: {
       define: {
-        __LEAF_DOCS_SITE_BASE__: JSON.stringify(
-          process.env.LEAF_DOCS_SITE_BASE || process.env.LEAF_DOCS_BASE || '/',
-        ),
+        __LEAF_MOBILE_DOCS_URL__: JSON.stringify(mobileDocsUrl),
       },
     },
     plugins: [pluginSass()],

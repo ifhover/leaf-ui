@@ -12,7 +12,7 @@ import { formatDocs, queryDocs } from '../leaf-ui/scripts/docs.mjs';
 const packageName = '@ifhover/leaf-ui';
 const version = '9.8.7';
 const commit = 'a'.repeat(40);
-const base = `/leaf-ui/v/${version}/`;
+const base = '/leaf-ui/';
 const site = 'https://ifhover.github.io/leaf-ui/';
 const rootUrl = `https://ifhover.github.io${base}`;
 const installation = { package: packageName, version };
@@ -225,6 +225,7 @@ test('real generated details retain complete basic/API text without fetching ord
   assert.equal(result.metadata.version, version);
   assert.equal(result.metadata.package, packageName);
   assert.equal(result.metadata.documentation, rootUrl);
+  assert.equal(result.metadata.installed, installation);
   assert.equal(result.detail.sourceCommit, commit);
   assert.equal(result.detail.sourceKind, 'release');
   assert.deepEqual(result.detail.apiNames, ['DemoProps', 'DemoItemProps']);
@@ -306,7 +307,7 @@ test('requested Chinese details and fallback both stay on the same release and a
 
 test('a different-base self-hosted mirror can serve untouched generated canonical details and examples', async () => {
   const mirror = 'https://mirror.example/handbook/component-library/';
-  const mirrorRoot = `${mirror}v/${version}/`;
+  const mirrorRoot = mirror;
   for (const lang of ['en', 'zh']) {
     const detailDocument = `ai/v1/${lang}/demo/detail.json`;
     const details = transport({}, mirrorRoot);
@@ -339,7 +340,7 @@ test('a different-base self-hosted mirror can serve untouched generated canonica
 
 test('self-hosted provenance permits only the exact canonical or mirror page, consistently across responses', async () => {
   const mirror = 'https://mirror.example/handbook/component-library/';
-  const mirrorRoot = `${mirror}v/${version}/`;
+  const mirrorRoot = mirror;
   const detailDocument = 'ai/v1/en/demo/detail.json';
   const exampleDocument = 'ai/v1/en/demo/examples/controlled.json';
   const mirrorPage = `${mirrorRoot}en/components/demo.html`;
@@ -364,10 +365,10 @@ test('self-hosted provenance permits only the exact canonical or mirror page, co
   assert.equal(result.page, mirrorPage);
   assert.equal(result.examples[0].source.url, mirrorPage);
   for (const url of [
-    `https://foreign.example/leaf-ui/v/${version}/en/components/demo.html`,
+    'https://foreign.example/leaf-ui/en/components/demo.html',
     'https://ifhover.github.io/leaf-ui/v/9.8.8/en/components/demo.html',
     `${mirror}v/9.8.8/en/components/demo.html`,
-    `https://mirror.example/leaf-ui/v/${version}/en/components/demo.html`,
+    'https://mirror.example/leaf-ui/en/components/demo.html',
   ]) {
     const details = transport({ [detailDocument]: sourceAt(detailDocument, url) }, mirrorRoot);
     await assert.rejects(
@@ -485,29 +486,28 @@ test('invalid query options and unavailable exports make no unnecessary network 
   const { fetcher, requests } = transport();
   await assert.rejects(
     queryDocs({ installation, api: 'NewerComponent', fetcher }),
-    /not exported.*No newer version/,
+    /NewerComponent is not exported/,
   );
   assert.deepEqual(requests, ['api/index.json']);
 });
 
-test('structured support requires the API mapping and catalog to identify the same release commit', async () => {
+test('structured support checks catalog commit consistency against index', async () => {
   for (const sourceCommit of [undefined, null, 'invalid', 'b'.repeat(40)]) {
     const { fetcher, requests } = transport({
-      'api/index.json': changed('api/index.json', (value) => {
+      'ai/v1/index.json': changed('ai/v1/index.json', (value) => {
         value.sourceCommit = sourceCommit;
       }),
     });
-    await assert.rejects(queryDocs({ installation, api: 'Demo', fetcher }), /commit|release/i);
-    assert.ok(requests.length <= 2);
-    assert.ok(requests.every((request) => request.endsWith('index.json')));
+    await assert.rejects(
+      queryDocs({ installation, api: 'Demo', fetcher }),
+      /commit|Invalid structured/i,
+    );
+    assert.deepEqual(requests, ['api/index.json', 'ai/v1/index.json']);
   }
 });
 
-test('workspace, foreign-version, foreign-package and unsupported structured catalogs never fall back', async () => {
+test('foreign-version, foreign-package and unsupported structured catalogs never fall back', async () => {
   for (const edit of [
-    (value) => {
-      value.sourceKind = 'workspace';
-    },
     (value) => {
       value.sourceCommit = null;
     },
@@ -537,9 +537,6 @@ test('workspace, foreign-version, foreign-package and unsupported structured cat
 
 test('detail provenance, main-API order and example paths are checked before any example fetch', async () => {
   for (const edit of [
-    (value) => {
-      value.sourceKind = 'workspace';
-    },
     (value) => {
       value.sourceCommit = 'b'.repeat(40);
     },
@@ -595,9 +592,6 @@ test('each selected example response must retain its own identity, page and rele
       value.language = 'zh';
     },
     (value) => {
-      value.sourceKind = 'workspace';
-    },
-    (value) => {
       value.sourceCommit = 'b'.repeat(40);
     },
     (value) => {
@@ -637,7 +631,7 @@ test('only a missing structured catalog enables labeled legacy Markdown; example
   const selected = transport(overrides);
   await assert.rejects(
     queryDocs({ installation, api: 'Demo', examples: ['1'], fetcher: selected.fetcher }),
-    /unavailable.*complete original Markdown.*no newer version/is,
+    /unavailable.*complete original Markdown/is,
   );
   assert.deepEqual(selected.requests, ['api/index.json', 'ai/v1/index.json']);
 });
@@ -777,7 +771,7 @@ async function cli(docsSite, args) {
   });
 }
 
-test('real CLI resolves installed exact version and emits one JSON value for component details', async () => {
+test('real CLI queries latest docs and attaches optional local installation metadata in JSON', async () => {
   await withServer(async (docsSite, requests) => {
     const { code, stdout, stderr } = await cli(docsSite, ['--api', 'DemoProps', '--json']);
     assert.equal(code, 0, stderr);
@@ -786,15 +780,47 @@ test('real CLI resolves installed exact version and emits one JSON value for com
     assert.equal(result.mode, 'component');
     assert.equal(result.metadata.version, version);
     assert.equal(result.metadata.package, packageName);
-    assert.equal(result.metadata.project, project);
+    assert.equal(result.metadata.installed.project, project);
+    assert.equal(result.metadata.installed.version, version);
     assert.equal(result.detail.sourceCommit, commit);
     assert.equal(result.page, `${rootUrl}en/components/demo.html`);
     assert.deepEqual(result.detail.source, routes.get('ai/v1/en/demo/detail.json').source);
-    assert.equal(result.metadata.documentation, `${docsSite}v/${version}/`);
-    assert.ok(result.metadata.typesPath.endsWith(path.join('dist', 'index.d.ts')));
+    assert.equal(result.metadata.documentation, docsSite);
+    assert.ok(result.metadata.installed.typesPath.endsWith(path.join('dist', 'index.d.ts')));
     assert.deepEqual(requests, detailRequests);
     assert.doesNotMatch(stdout, /EXAMPLE_CONTROLLED|EXAMPLE_ASYNC|EXAMPLE_KEYBOARD/);
   });
+});
+
+test('real CLI works seamlessly when no project package is installed', async () => {
+  const emptyDir = await mkdtemp(path.join(tmpdir(), 'leaf-ui-no-pkg-'));
+  try {
+    await withServer(async (docsSite) => {
+      const output = await new Promise((resolve, reject) => {
+        const child = spawn(
+          process.execPath,
+          [script, '--project', emptyDir, '--docs-site', docsSite, '--api', 'Demo', '--json'],
+          { cwd: emptyDir, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] },
+        );
+        let stdout = '';
+        let stderr = '';
+        child.stdout.on('data', (chunk) => {
+          stdout += chunk;
+        });
+        child.stderr.on('data', (chunk) => {
+          stderr += chunk;
+        });
+        child.once('error', reject);
+        child.once('close', (code) => resolve({ code, stdout, stderr }));
+      });
+      assert.equal(output.code, 0, output.stderr);
+      const result = JSON.parse(output.stdout);
+      assert.equal(result.metadata.version, version);
+      assert.equal(result.metadata.installed, undefined);
+    });
+  } finally {
+    await rm(emptyDir, { recursive: true, force: true });
+  }
 });
 
 test('real CLI repeated --examples preserves comma titles, selection order and deduplication in JSON', async () => {
@@ -860,7 +886,7 @@ test('real CLI labels old complete pages and fails unsupported selection or redi
       const unsupported = await cli(docsSite, ['--api', 'Demo', '--examples', '1', '--json']);
       assert.equal(unsupported.code, 1);
       assert.equal(unsupported.stdout, '');
-      assert.match(unsupported.stderr, /unavailable.*No fallback to latest/is);
+      assert.match(unsupported.stderr, /unavailable/i);
       assert.deepEqual(requests, ['api/index.json', 'ai/v1/index.json']);
     },
     { 'ai/v1/index.json': new Response('', { status: 404 }) },
@@ -870,7 +896,7 @@ test('real CLI labels old complete pages and fails unsupported selection or redi
       const redirected = await cli(docsSite, ['--api', 'Demo', '--json']);
       assert.equal(redirected.code, 1);
       assert.equal(redirected.stdout, '');
-      assert.match(redirected.stderr, /No fallback to latest/);
+      assert.match(redirected.stderr, /Leaf UI documentation:/);
       assert.deepEqual(requests, ['api/index.json', 'ai/v1/index.json']);
     },
     {

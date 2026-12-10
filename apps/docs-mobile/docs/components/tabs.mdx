@@ -1,0 +1,59 @@
+# Tabs 标签页
+
+移动端分页切换标签导航，内置滑动跟随短条指示器，支持吸顶定位、多标签横向滚动与红点/数字徽标。
+
+## 引入
+
+```tsx
+import { TabPanel, Tabs } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 基础用法
+
+```tsx
+<Tabs activeKey={activeKey} onChange={setActiveKey}>
+  <TabPanel itemKey="all" title="全部" badge={6}>
+    全部订单
+  </TabPanel>
+  <TabPanel itemKey="pending" title="待付款">
+    待付款订单
+  </TabPanel>
+</Tabs>
+```
+
+### 通过 items 配置
+
+```tsx
+<Tabs
+  scrollable
+  items={[
+    { key: 'a', title: '分类一', children: '内容一' },
+    { key: 'b', title: '分类二', children: '内容二' },
+  ]}
+/>
+```
+
+## API
+
+### Tabs Props
+
+| 参数               | 类型                       | 默认值      | 说明                                     |
+| ------------------ | -------------------------- | ----------- | ---------------------------------------- |
+| `items`            | `readonly TabItemConfig[]` | -           | 结构化页签配置（与 `<TabPanel>` 二选一） |
+| `activeKey`        | `string`                   | -           | 受控当前激活 key                         |
+| `defaultActiveKey` | `string`                   | 首个可用项  | 默认激活 key                             |
+| `onChange`         | `(key: string) => void`    | -           | 页签切换回调                             |
+| `sticky`           | `boolean`                  | `false`     | 头部栏是否启用吸顶定位                   |
+| `scrollable`       | `boolean`                  | `items > 4` | 是否允许头部标签横向滑动                 |
+| `bordered`         | `boolean`                  | `false`     | 是否显示底部细分割线                     |
+
+### TabPanel Props
+
+| 参数       | 类型                          | 默认值  | 说明                |
+| ---------- | ----------------------------- | ------- | ------------------- |
+| `itemKey`  | `string`                      | 必填    | 页签唯一标识        |
+| `title`    | `ReactNode`                   | 必填    | 标签标题            |
+| `badge`    | `boolean \| number \| string` | -       | 红点或数字/文字徽标 |
+| `disabled` | `boolean`                     | `false` | 是否禁用该标签      |

@@ -1,0 +1,140 @@
+@layer leaf-ui-mobile {
+  .leaf-m-image-uploader {
+    width: 100%;
+    font-family: var(--leaf-m-font-family);
+
+    &[data-fixed-size='true'][data-single='true'] {
+      display: inline-flex;
+      width: auto;
+    }
+
+    &[data-shape='circle'] {
+      --leaf-m-uploader-default-radius: 999px;
+    }
+  }
+
+  .leaf-m-image-uploader__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--leaf-m-uploader-columns, 3), minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .leaf-m-image-uploader[data-fixed-size='true'] .leaf-m-image-uploader__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .leaf-m-image-uploader__tile {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--leaf-m-uploader-radius, var(--leaf-m-uploader-default-radius, 10px));
+    overflow: hidden;
+    background: var(--leaf-m-surface-muted);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 150ms ease;
+
+    &:active:not(:disabled) {
+      opacity: 0.86;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  .leaf-m-image-uploader--passive .leaf-m-image-uploader__tile,
+  .leaf-m-image-uploader--passive .leaf-m-image-uploader__add {
+    cursor: inherit;
+  }
+
+  .leaf-m-image-uploader[data-fixed-size='true'] .leaf-m-image-uploader__tile,
+  .leaf-m-image-uploader[data-fixed-size='true'] .leaf-m-image-uploader__add {
+    width: var(--leaf-m-uploader-size, 76px);
+    height: var(--leaf-m-uploader-size, 76px);
+    flex-shrink: 0;
+  }
+
+  .leaf-m-image-uploader__thumb {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .leaf-m-image-uploader__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px;
+    background: rgb(15 23 42 / 0.56);
+    color: #ffffff;
+  }
+
+  .leaf-m-image-uploader__overlay--failed {
+    background: rgb(127 29 29 / 0.68);
+  }
+
+  .leaf-m-image-uploader__spinner {
+    animation: leaf-m-image-uploader-spin 0.9s linear infinite;
+  }
+
+  .leaf-m-image-uploader__status-text {
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 500;
+  }
+
+  .leaf-m-image-uploader__add {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--leaf-m-uploader-radius, var(--leaf-m-uploader-default-radius, 10px));
+    background: var(--leaf-m-surface-muted);
+    color: var(--leaf-m-text-muted);
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 150ms ease;
+
+    &:active {
+      background: var(--leaf-m-option-hover);
+    }
+  }
+
+  .leaf-m-image-uploader__add-text {
+    font-size: 11px;
+    line-height: 15px;
+    color: var(--leaf-m-text-subtle);
+  }
+
+  .leaf-m-image-uploader__input {
+    display: none;
+  }
+
+  @keyframes leaf-m-image-uploader-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

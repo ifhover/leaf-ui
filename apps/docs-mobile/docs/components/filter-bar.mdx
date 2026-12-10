@@ -1,0 +1,70 @@
+# FilterBar 筛选栏
+
+位于列表顶部的多维筛选工具条与已选条件条。工具条提供等分条件按钮、展开箭头旋转、计数角标与禁用态；下方已选条件条支持左侧独立横向滚动、按可滚方向自动显示半透明渐隐阴影，以及右侧始终固定的清空操作。
+
+## 引入
+
+```tsx
+import { FilterBar, FilterBarTags } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 基础用法与条件芯片联动
+
+```tsx
+<FilterBar
+  items={[
+    { key: 'sort', label: '排序', open: sortOpen, onClick: () => setSortOpen(true) },
+    { key: 'stock', label: '仅看现货', active: onlyStock, icon: null, onClick: toggleStock },
+    {
+      key: 'more',
+      label: '筛选',
+      badge: activeCount,
+      icon: <SlidersHorizontal size={13} />,
+      iconPosition: 'left',
+      onClick: openDrawer,
+    },
+  ]}
+  tags={selectedTags}
+  onRemoveTag={removeTag}
+  onClearTags={clearAll}
+/>
+```
+
+## API
+
+### FilterBar Props
+
+| 参数          | 类型                          | 默认值   | 说明                                               |
+| ------------- | ----------------------------- | -------- | -------------------------------------------------- |
+| `items`       | `readonly FilterBarItem[]`    | 必填     | 顶部筛选触发按钮配置数组                           |
+| `tags`        | `readonly FilterBarTagItem[]` | -        | 已选筛选条件列表；非空时在下方挂载 `FilterBarTags` |
+| `onRemoveTag` | `(key: string) => void`       | -        | 移除单个条件回调（条目未传 `onRemove` 时兜底触发） |
+| `onClearTags` | `() => void`                  | -        | 点击右侧固定清空按钮回调                           |
+| `clearText`   | `ReactNode`                   | `'清空'` | 右侧清空按钮文案                                   |
+| `bordered`    | `boolean`                     | `false`  | 是否显示底部 `1px` 分割线                          |
+
+### FilterBarItem
+
+| 字段           | 类型                | 说明                                                 |
+| -------------- | ------------------- | ---------------------------------------------------- |
+| `key`          | `string`            | 唯一标识                                             |
+| `label`        | `ReactNode`         | 按钮文本                                             |
+| `active`       | `boolean`           | 是否处于已选中高亮状态                               |
+| `open`         | `boolean`           | 是否处于弹层展开状态（自动旋转默认下游箭头）         |
+| `badge`        | `number`            | 大于 `0` 时在文案后显示 `(N)`                        |
+| `icon`         | `ReactNode \| null` | 自定义图标；传 `null` 不渲染图标，默认 `ChevronDown` |
+| `iconPosition` | `'left' \| 'right'` | 图标相对文案位置（默认 `'right'`）                   |
+| `disabled`     | `boolean`           | 禁用按钮                                             |
+| `onClick`      | `() => void`        | 点击触发回调                                         |
+
+### FilterBarTags Props
+
+| 参数        | 类型                          | 默认值                     | 说明                     |
+| ----------- | ----------------------------- | -------------------------- | ------------------------ |
+| `tags`      | `readonly FilterBarTagItem[]` | 必填                       | 已选条件列表             |
+| `onRemove`  | `(key: string) => void`       | -                          | 移除条件回调             |
+| `onClear`   | `() => void`                  | -                          | 点击右侧清空按钮回调     |
+| `clearText` | `ReactNode`                   | `'清空'`                   | 清空按钮文案             |
+| `showClear` | `boolean`                     | 传入 `onClear` 时为 `true` | 是否显示右侧固定清空按钮 |

@@ -1,0 +1,343 @@
+{
+  "name": "@ifhover/leaf-ui-mobile",
+  "version": "0.1.0",
+  "description": "Leaf UI mobile React components with progressive backdrop blur and CSS variable theming.",
+  "homepage": "https://ifhover.github.io/leaf-ui/mobile/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ifhover/leaf-ui.git",
+    "directory": "packages/mobile"
+  },
+  "bugs": {
+    "url": "https://github.com/ifhover/leaf-ui/issues"
+  },
+  "keywords": [
+    "react",
+    "mobile",
+    "ui",
+    "components",
+    "leaf-ui",
+    "scss",
+    "css-variables"
+  ],
+  "type": "module",
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.cts",
+        "default": "./dist/cjs/index.cjs"
+      }
+    },
+    "./style.css": "./dist/esm/styles/index.css",
+    "./button": {
+      "import": {
+        "types": "./dist/esm/button/index.d.ts",
+        "default": "./dist/esm/button/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/button/index.d.cts",
+        "default": "./dist/cjs/button/index.cjs"
+      }
+    },
+    "./nav-bar": {
+      "import": {
+        "types": "./dist/esm/nav-bar/index.d.ts",
+        "default": "./dist/esm/nav-bar/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/nav-bar/index.d.cts",
+        "default": "./dist/cjs/nav-bar/index.cjs"
+      }
+    },
+    "./result": {
+      "import": {
+        "types": "./dist/esm/result/index.d.ts",
+        "default": "./dist/esm/result/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/result/index.d.cts",
+        "default": "./dist/cjs/result/index.cjs"
+      }
+    },
+    "./image-preview": {
+      "import": {
+        "types": "./dist/esm/image-preview/index.d.ts",
+        "default": "./dist/esm/image-preview/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/image-preview/index.d.cts",
+        "default": "./dist/cjs/image-preview/index.cjs"
+      }
+    },
+    "./toast": {
+      "import": {
+        "types": "./dist/esm/toast/index.d.ts",
+        "default": "./dist/esm/toast/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/toast/index.d.cts",
+        "default": "./dist/cjs/toast/index.cjs"
+      }
+    },
+    "./switch": {
+      "import": {
+        "types": "./dist/esm/switch/index.d.ts",
+        "default": "./dist/esm/switch/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/switch/index.d.cts",
+        "default": "./dist/cjs/switch/index.cjs"
+      }
+    },
+    "./check-list": {
+      "import": {
+        "types": "./dist/esm/check-list/index.d.ts",
+        "default": "./dist/esm/check-list/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/check-list/index.d.cts",
+        "default": "./dist/cjs/check-list/index.cjs"
+      }
+    },
+    "./selector": {
+      "import": {
+        "types": "./dist/esm/selector/index.d.ts",
+        "default": "./dist/esm/selector/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/selector/index.d.cts",
+        "default": "./dist/cjs/selector/index.cjs"
+      }
+    },
+    "./search-bar": {
+      "import": {
+        "types": "./dist/esm/search-bar/index.d.ts",
+        "default": "./dist/esm/search-bar/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/search-bar/index.d.cts",
+        "default": "./dist/cjs/search-bar/index.cjs"
+      }
+    },
+    "./tabs": {
+      "import": {
+        "types": "./dist/esm/tabs/index.d.ts",
+        "default": "./dist/esm/tabs/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/tabs/index.d.cts",
+        "default": "./dist/cjs/tabs/index.cjs"
+      }
+    },
+    "./tab-bar": {
+      "import": {
+        "types": "./dist/esm/tab-bar/index.d.ts",
+        "default": "./dist/esm/tab-bar/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/tab-bar/index.d.cts",
+        "default": "./dist/cjs/tab-bar/index.cjs"
+      }
+    },
+    "./calendar": {
+      "import": {
+        "types": "./dist/esm/calendar/index.d.ts",
+        "default": "./dist/esm/calendar/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/calendar/index.d.cts",
+        "default": "./dist/cjs/calendar/index.cjs"
+      }
+    },
+    "./pull-to-refresh": {
+      "import": {
+        "types": "./dist/esm/pull-to-refresh/index.d.ts",
+        "default": "./dist/esm/pull-to-refresh/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/pull-to-refresh/index.d.cts",
+        "default": "./dist/cjs/pull-to-refresh/index.cjs"
+      }
+    },
+    "./infinite-scroll": {
+      "import": {
+        "types": "./dist/esm/infinite-scroll/index.d.ts",
+        "default": "./dist/esm/infinite-scroll/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/infinite-scroll/index.d.cts",
+        "default": "./dist/cjs/infinite-scroll/index.cjs"
+      }
+    },
+    "./popup": {
+      "import": {
+        "types": "./dist/esm/popup/index.d.ts",
+        "default": "./dist/esm/popup/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/popup/index.d.cts",
+        "default": "./dist/cjs/popup/index.cjs"
+      }
+    },
+    "./action-sheet": {
+      "import": {
+        "types": "./dist/esm/action-sheet/index.d.ts",
+        "default": "./dist/esm/action-sheet/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/action-sheet/index.d.cts",
+        "default": "./dist/cjs/action-sheet/index.cjs"
+      }
+    },
+    "./picker": {
+      "import": {
+        "types": "./dist/esm/picker/index.d.ts",
+        "default": "./dist/esm/picker/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/picker/index.d.cts",
+        "default": "./dist/cjs/picker/index.cjs"
+      }
+    },
+    "./date-picker": {
+      "import": {
+        "types": "./dist/esm/date-picker/index.d.ts",
+        "default": "./dist/esm/date-picker/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/date-picker/index.d.cts",
+        "default": "./dist/cjs/date-picker/index.cjs"
+      }
+    },
+    "./input": {
+      "import": {
+        "types": "./dist/esm/input/index.d.ts",
+        "default": "./dist/esm/input/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/input/index.d.cts",
+        "default": "./dist/cjs/input/index.cjs"
+      }
+    },
+    "./text-area": {
+      "import": {
+        "types": "./dist/esm/text-area/index.d.ts",
+        "default": "./dist/esm/text-area/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/text-area/index.d.cts",
+        "default": "./dist/cjs/text-area/index.cjs"
+      }
+    },
+    "./image-uploader": {
+      "import": {
+        "types": "./dist/esm/image-uploader/index.d.ts",
+        "default": "./dist/esm/image-uploader/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/image-uploader/index.d.cts",
+        "default": "./dist/cjs/image-uploader/index.cjs"
+      }
+    },
+    "./form": {
+      "import": {
+        "types": "./dist/esm/form/index.d.ts",
+        "default": "./dist/esm/form/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/form/index.d.cts",
+        "default": "./dist/cjs/form/index.cjs"
+      }
+    },
+    "./confirm": {
+      "import": {
+        "types": "./dist/esm/confirm/index.d.ts",
+        "default": "./dist/esm/confirm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/confirm/index.d.cts",
+        "default": "./dist/cjs/confirm/index.cjs"
+      }
+    },
+    "./tag": {
+      "import": {
+        "types": "./dist/esm/tag/index.d.ts",
+        "default": "./dist/esm/tag/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/tag/index.d.cts",
+        "default": "./dist/cjs/tag/index.cjs"
+      }
+    },
+    "./filter-bar": {
+      "import": {
+        "types": "./dist/esm/filter-bar/index.d.ts",
+        "default": "./dist/esm/filter-bar/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/filter-bar/index.d.cts",
+        "default": "./dist/cjs/filter-bar/index.cjs"
+      }
+    },
+    "./action-bar": {
+      "import": {
+        "types": "./dist/esm/action-bar/index.d.ts",
+        "default": "./dist/esm/action-bar/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/action-bar/index.d.cts",
+        "default": "./dist/cjs/action-bar/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "rslib build",
+    "dev": "rslib build --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm build"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@rsbuild/plugin-react": "^2.1.1",
+    "@rsbuild/plugin-sass": "^2.0.1",
+    "@rslib/core": "^1.0.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.7",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^30.1.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "sass-embedded": "^1.105.1",
+    "vite": "^8.3.2",
+    "vitest": "^5.0.3"
+  },
+  "dependencies": {
+    "lucide-react": "^1.50.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

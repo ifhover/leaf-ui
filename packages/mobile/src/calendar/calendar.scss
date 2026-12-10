@@ -1,0 +1,207 @@
+@layer leaf-ui-mobile {
+  .leaf-m-calendar-view {
+    width: 100%;
+    padding: 8px 12px 12px;
+    box-sizing: border-box;
+    font-family: var(--leaf-m-font-family);
+    user-select: none;
+  }
+
+  .leaf-m-calendar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 40px;
+    padding: 0 4px 4px;
+  }
+
+  .leaf-m-calendar__month {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--leaf-m-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .leaf-m-calendar__nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--leaf-m-text-muted);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 140ms ease;
+
+    &:active:not(:disabled) {
+      background: var(--leaf-m-surface-muted);
+    }
+
+    &:disabled {
+      color: var(--leaf-m-text-subtle);
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  .leaf-m-calendar__weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    margin-bottom: 4px;
+  }
+
+  .leaf-m-calendar__weekday {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--leaf-m-text-subtle);
+  }
+
+  .leaf-m-calendar__grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    row-gap: 4px;
+  }
+
+  .leaf-m-calendar__cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    height: 46px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--leaf-m-text);
+    font-family: inherit;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+
+    &--empty {
+      cursor: default;
+    }
+
+    &:disabled {
+      color: var(--leaf-m-text-subtle);
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    &[data-in-range='true'] {
+      border-radius: 0;
+      background: var(--leaf-m-primary-soft);
+      color: var(--leaf-m-primary);
+    }
+
+    &[data-has-range='true'][data-range-start='true']::before,
+    &[data-has-range='true'][data-range-end='true']::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: var(--leaf-m-primary-soft);
+      z-index: 0;
+    }
+
+    &[data-has-range='true'][data-range-start='true']::before {
+      right: 0;
+    }
+
+    &[data-has-range='true'][data-range-end='true']::before {
+      left: 0;
+    }
+
+    &[data-selected='true'] {
+      z-index: 1;
+      background: transparent;
+      color: var(--leaf-m-on-primary);
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 10px;
+        background: var(--leaf-m-primary);
+        z-index: 1;
+      }
+    }
+  }
+
+  .leaf-m-calendar__day {
+    position: relative;
+    z-index: 2;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+  }
+
+  .leaf-m-calendar__caption {
+    position: relative;
+    z-index: 2;
+    font-size: 10px;
+    line-height: 12px;
+    font-weight: 500;
+  }
+
+  .leaf-m-calendar__popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 18px 4px;
+  }
+
+  .leaf-m-calendar__popup-title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--leaf-m-text);
+  }
+
+  .leaf-m-calendar__footer {
+    padding: 8px 16px 14px;
+  }
+
+  .leaf-m-calendar__confirm {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--leaf-m-primary);
+    color: var(--leaf-m-on-primary);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      opacity 150ms ease;
+
+    &:active:not(:disabled) {
+      background: var(--leaf-m-primary-active);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+}

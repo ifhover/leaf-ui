@@ -1,0 +1,54 @@
+# 工单与问题反馈
+
+完整的问题收集与状态流转页模板：覆盖标签分类、多行文本计字输入、多图上传、提交按钮加载过渡及工单提交成功回执。
+
+## 组合组件
+
+- [NavBar 导航栏](/components/nav-bar)：页面标题与返回控制
+- [Selector 选择标签组](/components/selector)：紧凑流式胶囊选项标定反馈类别
+- [Form 表单](/components/form) / [Input 输入框](/components/input) / [TextArea 多行文本框](/components/text-area)：采集工单标题、限字数详述及回访邮箱
+- [ImageUploader 图片上传](/components/image-uploader) / [Switch 开关](/components/switch)：支持上传与编辑最多 4 张相关截图及回访开关
+- [Button 按钮](/components/button) / [Result 结果状态](/components/result)：提交按钮渐隐渐显加载过渡并流转为提交成功状态
+
+## 页面结构
+
+```tsx
+<div className="page">
+  <NavBar title="意见反馈" onBack={onBack} />
+  <main className="scroll-pane">
+    {submitted ? (
+      <Result
+        status="success"
+        title="反馈已提交"
+        extra={<Button onClick={reset}>继续提交</Button>}
+      />
+    ) : (
+      <Form surface="white" onSubmit={handleSubmit}>
+        <FormGroup title="问题分类">
+          <Selector
+            shape="pill"
+            columns={0}
+            options={categories}
+            value={category}
+            onChange={setCategory}
+          />
+        </FormGroup>
+        <FormGroup title="问题与截图">
+          <FormItem label="标题" required>
+            <Input value={title} onChange={setTitle} clearable />
+          </FormItem>
+          <FormItem label="详细描述" layout="vertical">
+            <TextArea value={description} onChange={setDescription} maxLength={200} showCount />
+          </FormItem>
+          <FormItem label="相关截图" layout="vertical">
+            <ImageUploader value={attachments} onChange={setAttachments} maxCount={4} columns={4} />
+          </FormItem>
+        </FormGroup>
+        <Button type="submit" block loading={submitting} loadingText="正在提交...">
+          提交反馈
+        </Button>
+      </Form>
+    )}
+  </main>
+</div>
+```

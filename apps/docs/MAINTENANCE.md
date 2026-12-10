@@ -10,10 +10,12 @@
 pnpm install
 pnpm dev
 pnpm build:docs
+pnpm build:docs:mobile
+pnpm build:site
 pnpm preview
 ```
 
-开发和预览地址为 `http://127.0.0.1:3000`。Rspress 和 TypeScript 直接引用 `packages/react/src`，组件与 SCSS 修改会热更新。当前源码构建产物位于 `apps/docs/doc_build`。
+开发和预览地址为 `http://127.0.0.1:3000`（移动端为 `http://127.0.0.1:3001`）。Rspress 和 TypeScript 直接引用 `packages/react/src`，组件与 SCSS 修改会热更新。桌面端单独构建产物位于 `apps/docs/doc_build`，`pnpm build:site` 将桌面端与移动端（`/mobile/`）合并输出到 `apps/docs/site_build`。
 
 `LEAF_DOCS_BASE` 配置部署路径，默认 `/`。自定义站内链接用 `withBase` 并指向真实 `.html`，验证直接访问和刷新。
 
@@ -29,7 +31,7 @@ pnpm preview
 
 阅读样式集中在 `theme/index.scss`：侧栏主文字 15px / 500、副标题 12px、行高 42px；代码 13px。侧栏分组标题吸顶，并保留 Rspress 展开/收起和路由。组件总览和详情页共用正文宽度与内边距。字体由 `@fontsource-variable/inter` 本地加载，中文用系统字体回退。
 
-顶部导航在 `src/components/docs-nav.tsx` 与 `.scss`，通过主题的 `Nav` 出口替换默认导航；页面入口读取 Rspress 的中英文导航配置，站内链接继续使用其 `Link`。桌面导航左侧为品牌和版本，中间搜索框独立水平居中，右侧为页面入口和外观工具，GitHub 入口复用 Rspress 的 `IconGithub` 品牌图标。宽屏的左右边界分别跟随文档侧栏和目录的外边距与内部留白，不另设导航最大宽度；导航图标与外观工具按钮保持 32px 统一高度（对齐基准控件高度）。顶栏采用与主体一致的纯实底和实体边框（不默认开启毛玻璃），默认高 64px，低于 960px 时为 56px；桌面菜单撑满顶栏内容高度，菜单项间隔 24px，页面入口不显示前置图标。低于 1440px 使用 Leaf UI Drawer 展示页面入口；低于 960px 将搜索收为图标，语言和主题色设置收进抽屉，外观切换在顶栏和抽屉内均可操作。主导航用 `aria-current` 标记当前分区，桌面保留中性高对比文字与底部细线，悬停切换文字对比与轻量背景反馈，抽屉保留 `surface-muted` 中性选中底。语言切换使用带当前语言名称的 Leaf UI Dropdown，保留当前页面、查询参数和锚点；页面导航、Escape、遮罩点击和切回桌面布局均关闭抽屉。导航高度通过 `--rp-nav-height` 同步侧栏与正文偏移。
+顶部导航在 `src/components/docs-nav.tsx` 与 `.scss`，通过主题的 `Nav` 出口替换默认导航；页面入口读取 Rspress 的中英文导航配置，并在主导航末尾追加跳转移动端文档（同域 `<base>mobile/`）的外链入口，站内链接继续使用其 `Link`。站点已移除顶部和侧栏版本切换器，桌面导航左侧仅保留品牌标识，中间搜索框独立水平居中，右侧为页面入口和外观工具，GitHub 入口复用 Rspress 的 `IconGithub` 品牌图标。宽屏的左右边界分别跟随文档侧栏和目录的外边距与内部留白，不另设导航最大宽度；导航图标与外观工具按钮保持 32px 统一高度（对齐基准控件高度）。顶栏采用与主体一致的纯实底和实体边框（不默认开启毛玻璃），默认高 64px，低于 960px 时为 56px；桌面菜单撑满顶栏内容高度，菜单项间隔 24px，页面入口不显示前置图标。低于 1440px 使用 Leaf UI Drawer 展示页面入口；低于 960px 将搜索收为图标，语言和主题色设置收进抽屉，外观切换在顶栏和抽屉内均可操作。主导航用 `aria-current` 标记当前分区，桌面保留中性高对比文字与底部细线，悬停切换文字对比与轻量背景反馈，抽屉保留 `surface-muted` 中性选中底。语言切换使用带当前语言名称的 Leaf UI Dropdown，保留当前页面、查询参数和锚点；页面导航、Escape、遮罩点击和切回桌面布局均关闭抽屉。导航高度通过 `--rp-nav-height` 同步侧栏与正文偏移。
 
 组件总览顶部的输入框实时过滤组件目录，组件侧栏顶部的输入框独立过滤当前菜单；支持中英文名称和忽略大小写的匹配，清空后恢复全部内容。侧栏由 `docs-sidebar.tsx` 复用 Rspress `SidebarList`，搜索框位于独立滚动列表之外，分组标题仍在列表内吸顶。过滤时展开匹配分组，清空后保留原来的折叠状态；指南与 API 沿用原生侧栏。
 
@@ -71,44 +73,40 @@ API 生成器从公共 TypeScript 导出更新中英文表格，保留人工说�
 
 公开 `FooProps` 的内置默认值位于私有 `FooControlProps` 实现时，生成器按此命名约定回退读取；公共 API 的类型仍取自 `FooProps`，不得把内部控件的额外外观或状态加入公开表格。
 
-两份全局配置参考也由 API 生成器同步，可分别使用 `--page=api/component-defaults`、`--page=api/theme-tokens`。没有独立默认值的参考表使用三列表头（属性、类型、说明），同步时保持三列。`documentationPage` 决定类型的唯一参考位置；AI 导出包含 `/api/` 页面及其版本标识，历史快照没有独立参考页时仍使用该快照原有的组件或指南页，不把新文档混入旧版本。
+两份全局配置参考也由 API 生成器同步，可分别使用 `--page=api/component-defaults`、`--page=api/theme-tokens`。没有独立默认值的参考表使用三列表头（属性、类型、说明），同步时保持三列。`documentationPage` 决定类型的唯一参考位置；AI 导出包含 `/api/` 页面及其当前发布标识。
 
 `LeafComponentTokens`、`LeafThemeStyle` 的完整参考放在 `api/theme-tokens`，共享浮层参数 `PopupOptions` 放在 `api/popup-options`。定制主题指南按基础配置、深色模式、局部主题、密度与进阶覆盖递进，只链接完整参数。组件侧栏先放组件总览与使用图标；ConfigProvider 放在通用分组首项，中文副标题保留“全局配置”，最右侧另放蓝色“配置”标签（英文为“Config”），沿用指南 SSR 标签的原生样式。中文 `tag` 使用 Rspress 支持的逗号分隔多标签，第一项显示为副标题，最后一项保留标签样式。使用图标文档位于 `components/icons`，与总览同组。
 
-翻译资源参考位于 `api/translations`，ConfigProvider 页面保留简短说明与 JSON 示例。内置 JSON、Schema 和类型由组件包维护；`sync-locales.mjs` 在开发和构建前复制到忽略跟踪的 `docs/public/locales/`，AI 导出另从对应发布快照源码读取并复制到该版本根目录 `locales/`。旧快照缺少资源时不补入新版本词条。JSON 下载使用 `<a href={withBase('/locales/en-US.json')} download>`，避免 Markdown 链接被 Rspress 转换成不存在的 `.json.html` 页面。
+翻译资源参考位于 `api/translations`，ConfigProvider 页面保留简短说明与 JSON 示例。内置 JSON、Schema 和类型由组件包维护；`sync-locales.mjs` 在开发和构建前复制到忽略跟踪的 `docs/public/locales/`，AI 导出同时复制一份到构建产物 `locales/`。JSON 下载使用 `<a href={withBase('/locales/en-US.json')} download>`，避免 Markdown 链接被 Rspress 转换成不存在的 `.json.html` 页面。
 
 API 类型单元格由 `scripts/api-type-display.mjs` 的 rehype 插件合并为一个行内代码容器，类型引用在容器内保持可点击并使用站点主题色；不能为标点和链接分别绘制代码底色。转换只作用于“类型 / Type”列，Markdown 源码、链接目标及 AI 导出保持原样。API 表格的说明列保留 240px 最小宽度，窄屏沿用表格内部横向滚动，避免说明被挤成过高的行。字段较多的高级 API 可使用 `leaf-api-details` 折叠表格，标题和类型锚点仍放在折叠容器外；不要隐藏主组件的常用参数表。
 
-Rspress 的 `llms: true` 输出页面 Markdown，`export-ai-docs.mjs` 输出 `api/index.json` 并写入准确包版本、提交和浏览器地址。每版根目录有 `llm.txt` / `llms.txt`；右侧 Markdown 链接必须指向当前版本。独立 Skill 维护见 [skills/README.md](../../skills/README.md)。
+Rspress 的 `llms: true` 输出页面 Markdown，`export-ai-docs.mjs` 输出 `api/index.json` 并写入准确包版本、提交和浏览器地址。站点根目录提供 `llm.txt` / `llms.txt`；右侧 Markdown 链接指向当前最新构建。移动端站点的独立导出脚本 `apps/docs-mobile/scripts/export-mobile-ai-docs.mjs` 同理导出 `/mobile/api/index.json` 与 `/mobile/llms.txt`。独立 Skill 维护见 [skills/README.md](../../skills/README.md)。
 
-`guide/design-standards` 的中英文原文同时用于界面设计指南和 Skill 查询（`--guide design-standards`）。组合示例仍引用真实 TSX，由现有示例导出链路展开，不维护额外的 AI 摘要或 Skill 内置标尺。新增 / 修改标尺的内容边界见[编写规范](DOCUMENT-WRITING.md#页面组织)；不得将当前指南覆盖到历史发布快照。
+`guide/design-standards` 的中英文原文同时用于界面设计指南和 Skill 查询（`--guide design-standards`）。组合示例仍引用真实 TSX，由现有示例导出链路展开，不维护额外的 AI 摘要或 Skill 内置标尺。新增 / 修改标尺的内容边界见[编写规范](DOCUMENT-WRITING.md#页面组织)。
 
 ## 结构化组件文档
 
-编写契约只维护在[使用文档编写规范](DOCUMENT-WRITING.md#组件页固定结构)。所有具有独立 API 的组件页声明 `leafDoc`；目录、图标接入指南与 Empty 兼容迁移页使用该规范明确的例外，不以遗漏元信息绕过检查。历史快照未声明元信息时保留原链路，不混入当前组件内容。
+编写契约只维护在[使用文档编写规范](DOCUMENT-WRITING.md#组件页固定结构)。所有具有独立 API 的组件页声明 `leafDoc`；目录、图标接入指南与 Empty 兼容迁移页使用该规范明确的例外，不以遗漏元信息绕过检查。
 
 `scripts/component-document.mjs` 使用 MDX / GFM AST 识别元信息、区域、标题和表格，按源码位置保留正文，复用 `example-source.mjs` 提取同源示例。`remarkComponentDocument` 在站点编译时校验结构并注入示例标题；API 同步脚本对结构化页面使用相同的 AST 边界保证主 API 在前，并在写回前校验。
 
 `pnpm build:docs` 在网站构建后运行 `scripts/export-component-docs.mjs`，生成 `doc_build/ai/v1/index.json`、按语言和组件拆分的 `detail.json` 与独立示例 JSON。详情保留完整基础用法和 API，只列出普通示例的身份和名称；独立示例保留完整区块。索引和 JSON 均为生成文件，禁止手改。每份产物标记包版本、文档来源及 `sourceKind`；未提供发布提交时明确为 `workspace`，不声称是已发布快照。
 
-导出层按原页面 URL 和 `LEAF_DOCS_BASE` 解析站内 Markdown 链接，保留版本路径、语言、查询参数和锚点，将文档路由转换为真实 `.html` 地址；资源链接保留其扩展。只改写链接目的地址，不改写正文或代码，原始抽取结果仍用于网页源码一致性检查。
+导出层按原页面 URL 和 `LEAF_DOCS_BASE` 解析站内 Markdown 链接，保留语言、查询参数和锚点，将文档路由转换为真实 `.html` 地址；资源链接保留其扩展。只改写链接目的地址，不改写正文或代码，原始抽取结果仍用于网页源码一致性检查。
 
-单独导出可运行 `node apps/docs/scripts/export-component-docs.mjs --output .quality/doc-structure-rollout/export`。解析、覆盖和导出测试纳入 `pnpm test:docs`；页面效果与按需排障遵循 [质量规则](../../packages/react/QUALITY.md#当前验收规则)，不依赖全量文档浏览器测试。unified / remark 依赖均为 MIT，仅作为文档构建开发依赖，不进入组件运行产物。结构升级不改写历史版本文档，查询客户端须按版本支持情况读取，不能伪造旧版结构化数据。
+单独导出可运行 `node apps/docs/scripts/export-component-docs.mjs --output .quality/doc-structure-rollout/export`。解析、覆盖和导出测试纳入 `pnpm test:docs`；页面效果与按需排障遵循 [质量规则](../../packages/react/QUALITY.md#当前验收规则)，不依赖全量文档浏览器测试。unified / remark 依赖均为 MIT，仅作为文档构建开发依赖，不进入组件运行产物。
 
-## 正式站点与历史快照
+## 正式站点与合并部署
 
-正式地址为 `https://ifhover.github.io/leaf-ui/`。`.github/workflows/pages.yml` 通过 GitHub Actions 部署 `site_build`，使用 `LEAF_DOCS_BASE=/leaf-ui/`。不提交静态产物和缓存。
+正式地址为 `https://ifhover.github.io/leaf-ui/`（移动端同域挂载在 `/leaf-ui/mobile/`）。`.github/workflows/pages.yml` 通过 GitHub Actions 运行 `pnpm build:site` 并部署 `apps/docs/site_build`，使用 `LEAF_DOCS_BASE=/leaf-ui/`（自动推导 `LEAF_MOBILE_DOCS_BASE=/leaf-ui/mobile/`）。不提交静态产物和缓存。
 
-`pnpm build:versions` 只从 npm 查询 `@ifhover/leaf-ui` 的 `latest` 稳定版本、日期和 gitHead，经 `git archive` 还原该发布提交，用对应源码、锁文件、示例与文档独立构建。需要完整 Git 历史。缺少提交、版本/包名不符、网络或权限错误、构建失败均中止部署。
+`pnpm build:site` 从当前提交依次构建桌面端 `@leaf-ui/docs` 与移动端 `@leaf-ui/docs-mobile`，去除多版本归档目录，仅发布当前最新版本站点；站点页面不再展示历史版本切换器，双端 AI Skill 默认均直接查询最新在线文档。
 
-默认入口对应 npm latest，不跳转到版本目录；同一提交额外构建 `/v/X.Y.Z/`。两份产物分别使用自己的 base，不能复制带版本路径的页面充当根站点。`versions.json` 只记录当前发布版本，站点不再生成或部署旧版本路径；版本切换基础设施保留以兼容既有链接和查询工具。
-
-当前快照只补充版本导航和 AI 基础设施，组件实现、文档与示例保持发布提交。缓存 `.version-cache` 的键包含包名、提交、base 和基础设施摘要。修改 AI 导出的 import 后同步 `build-versioned-site.mjs` 的 `platformFiles` 及其直接依赖，并执行隔离快照测试。
-
-组件版本来自 `packages/react/package.json`；更新记录同步中英文，标题由 `pnpm check:release` 校验。未发布记录放在在线 `docs` 之外。Pages 只在 npm 发布成功后或手动维护时部署，不响应普通 `main` 推送；直接运行快照构建，不先重跑工作区完整检查和库 / 文档构建。部署后由 [轻量发布核验](../../packages/react/RELEASING.md#发布完成) 检查 npm、标签、默认文档、固定快照与 AI 文档，不能把 HTTP 可达性当作视觉验收。
+组件版本来自 `packages/react/package.json`（移动端来自 `packages/mobile/package.json`）；桌面端更新记录同步中英文，标题由 `pnpm check:release` 校验。未发布记录放在在线 `docs` 之外。Pages 仅在 npm 发布工作流成功后或手动触发时部署，不响应普通 `main` 推送；`workflow_run` 触发时由 [轻量发布核验](../../packages/react/RELEASING.md#发布完成) 检查 npm、标签、默认根站点与 AI 文档，不能把 HTTP 可达性当作视觉验收。
 
 ## 开发预览
 
 开发预览的分支、地址、版本标记、记录与清理要求统一见 [开发流程](../../DEVELOPMENT-WORKFLOW.md#开发版在线文档)，不在此维护第二份发布规则。
 
-当前 Pages 与 `build:versions` 没有自动开发预览部署/清理；配置 base 之外还需独立部署步骤。记录 URL、分支、提交、部署位置和清理方式。合并或放弃后删除预览、资源、入口与活动清单，保留清理证据；正式站点只保留当前发布版本。
+当前 Pages 与 `pnpm build:site` 没有自动开发预览部署/清理；配置 base 之外还需独立部署步骤。记录 URL、分支、提交、部署位置和清理方式。合并或放弃后删除预览、资源、入口与活动清单，保留清理证据；正式站点只保留当前最新文档。

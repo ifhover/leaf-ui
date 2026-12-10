@@ -1,0 +1,299 @@
+@layer leaf-ui-mobile {
+  .leaf-m-picker-view {
+    position: relative;
+    user-select: none;
+    touch-action: none;
+    background: transparent;
+    font-family: var(--leaf-m-font-family);
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .leaf-m-picker__headers {
+    display: flex;
+    align-items: center;
+    padding: 2px 14px 4px;
+  }
+
+  .leaf-m-picker__header-cell {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    color: var(--leaf-m-text-subtle);
+  }
+
+  .leaf-m-picker__stage {
+    position: relative;
+    overflow: hidden;
+  }
+
+  // 中央选中条：纯色半透明圆角背景，去除阴影与边框并在拖动时保持颜色恒定
+  .leaf-m-picker__indicator {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 0;
+    border: 0;
+    border-radius: 13px;
+    background: rgb(0 0 0 / 0.045);
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  [data-leaf-theme='dark'] .leaf-m-picker__indicator {
+    background: rgb(255 255 255 / 0.08);
+    box-shadow: none;
+  }
+
+  // 收紧外层渐隐区间至最外缘，保证贴近上下边界的第 ±3 行倾斜清晰可见
+  .leaf-m-picker__columns {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    height: 100%;
+    padding: 0 14px;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgb(0 0 0 / 0.72) 6%,
+      #000 16%,
+      #000 84%,
+      rgb(0 0 0 / 0.72) 94%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgb(0 0 0 / 0.72) 6%,
+      #000 16%,
+      #000 84%,
+      rgb(0 0 0 / 0.72) 94%,
+      transparent 100%
+    );
+  }
+
+  .leaf-m-picker__column {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    outline: none;
+    perspective: 520px;
+    cursor: grab;
+
+    &[data-dragging='true'] {
+      cursor: grabbing;
+    }
+  }
+
+  .leaf-m-picker__list {
+    will-change: transform;
+    transform-style: preserve-3d;
+  }
+
+  .leaf-m-picker__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: var(--leaf-m-text-muted);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    cursor: pointer;
+    backface-visibility: hidden;
+    transform-origin: center center;
+
+    &[data-active='true'],
+    &[data-selected='true'] {
+      color: var(--leaf-m-text);
+      font-weight: 600;
+    }
+
+    &[data-disabled='true'] {
+      color: var(--leaf-m-text-subtle);
+      cursor: not-allowed;
+    }
+  }
+
+  .leaf-m-picker__item-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .leaf-m-picker__item-hint {
+    flex-shrink: 0;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.05);
+    color: var(--leaf-m-text-subtle);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  [data-leaf-theme='dark'] .leaf-m-picker__item-hint {
+    background: rgb(255 255 255 / 0.09);
+  }
+
+  // 弹出层头部操作栏：去硬分割线，强化主色胶囊确认按钮焦点
+  .leaf-m-picker__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 58px;
+    padding: 14px 16px 8px;
+  }
+
+  .leaf-m-picker__heading {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .leaf-m-picker__title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--leaf-m-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .leaf-m-picker__subtitle {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--leaf-m-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .leaf-m-picker__action {
+    border: 0;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      opacity 140ms ease,
+      background-color 140ms ease,
+      transform 120ms ease;
+
+    &--cancel {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--leaf-m-text-muted);
+      font-weight: 500;
+
+      &:active {
+        background: var(--leaf-m-surface-muted);
+        color: var(--leaf-m-text);
+      }
+    }
+
+    &--confirm {
+      height: 34px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--leaf-m-primary);
+      color: var(--leaf-m-on-primary);
+      font-weight: 600;
+
+      &:active:not(:disabled) {
+        background: var(--leaf-m-primary-active);
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .leaf-m-picker__body {
+    position: relative;
+    padding: 2px 0 8px;
+  }
+
+  .leaf-m-picker__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+  }
+
+  // 加载遮盖层保持完全不透明以彻底遮住待选滚轮，进退场均使用短暂清晰的渐隐渐显
+  .leaf-m-picker__loading {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--leaf-m-surface);
+    color: var(--leaf-m-primary);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0ms linear 180ms;
+
+    &[data-visible='true'] {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0ms linear 0ms;
+    }
+  }
+
+  .leaf-m-picker__loading-text {
+    font-size: 13.5px;
+    line-height: 18px;
+    color: var(--leaf-m-text-muted);
+    user-select: none;
+  }
+
+  .leaf-m-picker__spinner {
+    flex-shrink: 0;
+  }
+
+  .leaf-m-picker__loading[data-visible='true'] .leaf-m-picker__spinner {
+    animation: leaf-m-spin 900ms linear infinite;
+  }
+
+  @keyframes leaf-m-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-m-picker__indicator,
+    .leaf-m-picker__action,
+    .leaf-m-picker__loading {
+      transition: none;
+    }
+  }
+}

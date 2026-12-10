@@ -1,0 +1,42 @@
+# 差旅与日程预约
+
+面向酒店、民宿或活动预订的移动业务页面模板：集成日历区间选择、时间选择器、房型选块、增值复选及底部结算汇总。
+
+## 组合组件
+
+- [NavBar 导航栏](/components/nav-bar)：顶部行程标题与返回入口
+- [Form 表单](/components/form) / [Input 输入框](/components/input)：整合入住联系人及动态格式化后的入离店日期行
+- [Calendar 日历](/components/calendar) / [DatePicker 日期选择器](/components/date-picker)：分别处理跨天日期区间选取与到店时刻精确设置
+- [Selector 选择标签组](/components/selector) / [CheckList 列表勾选](/components/check-list)：完成单选房型与多选增值服务联动计价
+- [Popup 浮层](/components/popup) / [ActionBar 底部操作栏](/components/action-bar) / [Button 按钮](/components/button) / [Result 结果状态](/components/result)：底部费用明细滑出弹层、结算金额操作栏与下单确认结果反馈
+
+## 页面结构
+
+```tsx
+<div className="page">
+  <NavBar title="行程预约" onBack={onBack} />
+  <main className="scroll-pane">
+    <Form surface="white">
+      <FormGroup title="入住日期与联系人">
+        <FormItem label="入住日期" align="right" onClick={() => setCalendarOpen(true)}>
+          {rangeSummary}
+        </FormItem>
+        <FormItem label="预计到店" align="right" onClick={() => setArrivalOpen(true)}>
+          {arrivalTimeText}
+        </FormItem>
+      </FormGroup>
+      <FormGroup title="选择房型">
+        <Selector options={roomOptions} value={roomType} onChange={setRoomType} />
+      </FormGroup>
+      <FormGroup title="可选增值服务">
+        <CheckList multiple surface="white" inset={false} value={addons} onChange={setAddons}>
+          {addonItems}
+        </CheckList>
+      </FormGroup>
+    </Form>
+  </main>
+  <ActionBar extra={<PriceSummary total={totalAmount} onOpenDetail={() => setFeeOpen(true)} />}>
+    <Button onClick={submitBooking}>提交预约</Button>
+  </ActionBar>
+</div>
+```

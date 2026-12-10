@@ -1,0 +1,6 @@
+interface:
+  display_name: "Leaf UI Mobile"
+  short_description: "Build mobile H5 React interfaces following Leaf UI Mobile design guidelines and latest APIs"
+  default_prompt: "Use $leaf-ui-mobile to design and implement this mobile H5 interface following Leaf UI Mobile surface hierarchy, touch/safe-area guidelines and latest component APIs."
+policy:
+  allow_implicit_invocation: true

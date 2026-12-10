@@ -1,0 +1,103 @@
+@layer leaf-ui-mobile {
+  .leaf-m-selector {
+    width: 100%;
+    font-family: var(--leaf-m-font-family);
+  }
+
+  .leaf-m-selector--grid {
+    display: grid;
+    grid-template-columns: repeat(var(--leaf-m-selector-columns, 3), minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .leaf-m-selector--flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .leaf-m-selector__item {
+      padding: 8px 14px;
+    }
+  }
+
+  .leaf-m-selector__item {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--leaf-m-surface-muted);
+    color: var(--leaf-m-text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      opacity 150ms ease;
+
+    &:active:not(:disabled) {
+      opacity: 0.82;
+    }
+
+    &[data-selected='true'] {
+      background: var(--leaf-m-primary-soft);
+      color: var(--leaf-m-primary);
+      font-weight: 500;
+    }
+
+    &:disabled {
+      color: var(--leaf-m-text-subtle);
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+  }
+
+  .leaf-m-selector--pill .leaf-m-selector__item {
+    min-height: 34px;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .leaf-m-selector__label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .leaf-m-selector__description {
+    font-size: 11px;
+    line-height: 15px;
+    color: var(--leaf-m-text-subtle);
+  }
+
+  .leaf-m-selector__item[data-selected='true'] .leaf-m-selector__description {
+    color: var(--leaf-m-primary);
+    opacity: 0.82;
+  }
+
+  .leaf-m-selector__check-mark {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 14px;
+    border-top-left-radius: 7px;
+    background: var(--leaf-m-primary);
+    color: var(--leaf-m-on-primary);
+  }
+}

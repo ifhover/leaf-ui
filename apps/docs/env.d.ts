@@ -1,3 +1,3 @@
 declare module '*.css';
 declare module '*.scss';
-declare const __LEAF_DOCS_SITE_BASE__: string;
+declare const __LEAF_MOBILE_DOCS_URL__: string;

@@ -1,0 +1,51 @@
+# TabBar 底部导航栏
+
+移动端应用底部分栏导航，支持选中态图标替换、红点与超过 99 自动显示为 `99+` 的徽标以及底部安全区留白适配。
+
+## 引入
+
+```tsx
+import { TabBar } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 基础用法
+
+```tsx
+<TabBar
+  activeKey={activeKey}
+  onChange={setActiveKey}
+  items={[
+    { key: 'home', title: '首页', icon: <Home size={20} /> },
+    { key: 'discover', title: '发现', icon: <Compass size={20} />, badge: true },
+    { key: 'notice', title: '消息', icon: <Bell size={20} />, badge: 8 },
+    { key: 'mine', title: '我的', icon: <User size={20} /> },
+  ]}
+/>
+```
+
+## API
+
+### Props
+
+| 参数               | 类型                    | 默认值     | 说明                   |
+| ------------------ | ----------------------- | ---------- | ---------------------- |
+| `items`            | `readonly TabBarItem[]` | 必填       | 导航项配置数组         |
+| `activeKey`        | `string`                | -          | 受控激活项 `key`       |
+| `defaultActiveKey` | `string`                | 首个可用项 | 默认激活项 `key`       |
+| `onChange`         | `(key: string) => void` | -          | 切换导航回调           |
+| `fixed`            | `boolean`               | `false`    | 是否固定悬浮在窗口底部 |
+| `safeArea`         | `boolean`               | `true`     | 是否叠加安全区底部留白 |
+| `bordered`         | `boolean`               | `true`     | 是否显示顶部细分割线   |
+
+### TabBarItem
+
+| 字段         | 类型                          | 说明                         |
+| ------------ | ----------------------------- | ---------------------------- |
+| `key`        | `string`                      | 唯一标识                     |
+| `title`      | `ReactNode`                   | 标签文案                     |
+| `icon`       | `ReactNode`                   | 默认图标                     |
+| `activeIcon` | `ReactNode`                   | 激活态替换图标               |
+| `badge`      | `boolean \| number \| string` | 红点（`true`）或数字文案徽标 |
+| `disabled`   | `boolean`                     | 是否禁用                     |

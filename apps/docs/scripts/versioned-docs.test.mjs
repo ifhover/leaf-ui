@@ -5,7 +5,6 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { parse } from '@babel/parser';
-import { versionTarget } from '../src/components/version-path.ts';
 import {
   apiDefaultCell,
   apiSectionMatch,
@@ -310,13 +309,7 @@ test('component defaults stay scoped to their own function rather than sibling c
   );
 });
 
-import {
-  installPlatform,
-  loadPublishedReleases,
-  platformFiles,
-  publishedReleases,
-  redirectPage,
-} from './build-versioned-site.mjs';
+import { mobileBase, normalizeBase } from './build-site.mjs';
 
 test('API tables retain data-type descriptions and split grouped defaults correctly', () => {
   const rows = readApiRows(
@@ -790,116 +783,13 @@ test('scoped component defaults retain public discovery and built-in API default
   assert.equal((await properties(entry, 'ModalProps')).get('width').defaultValue, '480');
 });
 
-test('version switch preserves the page, language and anchor when available', () => {
-  const release = {
-    version: '0.2.0',
-    pages: ['en/components/button.html', 'components/index.html', 'index.html'],
-  };
-  assert.deepEqual(
-    versionTarget(
-      '/leaf-ui/',
-      '/leaf-ui/v/0.3.0/en/components/button.html',
-      '#button-api',
-      release,
-      '0.3.0',
-    ),
-    { href: '/leaf-ui/v/0.2.0/en/components/button.html#button-api', exact: true },
-  );
-  assert.equal(
-    versionTarget('/leaf-ui/', '/leaf-ui/en/components/button', '#button-api', release, '0.3.0')
-      .href,
-    '/leaf-ui/v/0.2.0/en/components/button.html#button-api',
-  );
-  assert.equal(
-    versionTarget('/', '/v/0.3.0/components/', '', release, '0.3.0').href,
-    '/v/0.2.0/components/index.html',
-  );
-});
-
-test('latest version uses the root URL when returning from an older version', () => {
-  const release = {
-    version: '0.3.0',
-    pages: ['en/components/button.html', 'components/index.html', 'index.html'],
-  };
-  assert.deepEqual(
-    versionTarget(
-      '/leaf-ui/',
-      '/leaf-ui/v/0.2.0/en/components/button.html',
-      '#button-api',
-      release,
-      '0.3.0',
-    ),
-    { href: '/leaf-ui/en/components/button.html#button-api', exact: true },
-  );
-  assert.equal(
-    versionTarget('/leaf-ui/', '/leaf-ui/components/', '', release, '0.3.0').href,
-    '/leaf-ui/components/index.html',
-  );
-  assert.equal(
-    versionTarget('/leaf-ui/', '/leaf-ui/v/0.2.0/components/missing.html', '#api', release, '0.3.0')
-      .href,
-    '/leaf-ui/components/index.html',
-  );
-});
-
-test('missing pages fall back without an unrelated anchor; old Chinese-only releases work', () => {
-  const release = {
-    version: '0.1.0',
-    pages: [
-      'components/button.html',
-      'components/index.html',
-      'guide/introduction.html',
-      'index.html',
-    ],
-  };
-  assert.deepEqual(
-    versionTarget(
-      '/leaf-ui/',
-      '/leaf-ui/v/0.3.0/en/components/menu.html',
-      '#menu-api',
-      release,
-      '0.3.0',
-    ),
-    { href: '/leaf-ui/v/0.1.0/components/index.html', exact: false },
-  );
-  assert.equal(
-    versionTarget(
-      '/leaf-ui/',
-      '/leaf-ui/v/0.3.0/en/components/button.html',
-      '#api',
-      release,
-      '0.3.0',
-    ).href,
-    '/leaf-ui/v/0.1.0/components/button.html',
-  );
-  assert.equal(
-    versionTarget('/leaf-ui/', '/leaf-ui/v/0.3.0/guide/ssr.html', '', release, '0.3.0').href,
-    '/leaf-ui/v/0.1.0/guide/introduction.html',
-  );
-});
-
-test('versions are discovered from published npm metadata and source commits', () => {
-  const sha = 'a'.repeat(40);
-  const data = {
-    name: '@ifhover/leaf-ui',
-    'dist-tags': { latest: '0.10.0' },
-    versions: {
-      '0.2.0': { gitHead: sha },
-      '0.10.0': { gitHead: sha },
-      '0.11.0-beta.1': { gitHead: sha },
-    },
-    time: { '0.2.0': '2026-10-04', '0.10.0': '2026-10-05' },
-  };
-  assert.deepEqual(
-    publishedReleases(data).versions.map((version) => version.version),
-    ['0.10.0'],
-  );
-  assert.throws(
-    () => publishedReleases({ ...data, 'dist-tags': { latest: '0.99.0' } }),
-    /reproducible/,
-  );
-  assert.throws(() => publishedReleases({ ...data, versions: { '0.2.0': {} } }), /reproducible/);
-  assert.match(redirectPage('/leaf-ui/components/index.html'), /location.search\+location.hash/);
+test('merged site base normalization and mobile subpath resolution work cleanly', () => {
+  assert.equal(normalizeBase('/'), '/');
+  assert.equal(normalizeBase('leaf-ui'), '/leaf-ui/');
+  assert.equal(normalizeBase('/leaf-ui/'), '/leaf-ui/');
+  assert.equal(mobileBase('/'), '/mobile/');
+  assert.equal(mobileBase('/leaf-ui/'), '/leaf-ui/mobile/');
+  assert.throws(() => normalizeBase('/leaf-ui?v=1/'), /非法的文档站/);
 });
 
 for (const [packageName, version] of [
@@ -940,11 +830,13 @@ for (const [packageName, version] of [
       await writeFile(path.join(output, 'en/components/textarea.md'), '# Textarea English\n');
       await writeFile(path.join(output, 'llms-full.txt'), 'Stale bundle');
       await writeFile(path.join(output, 'en/llms-full.txt'), 'Stale bundle');
-      // Run from the staged historical snapshot, which has no current workspace dependencies.
-      const scripts = platformFiles.filter(
-        (file) =>
-          file.startsWith('apps/docs/scripts/') && !file.endsWith('build-versioned-site.mjs'),
-      );
+      // Run from the staged isolated directory without workspace dependencies.
+      const scripts = [
+        'apps/docs/scripts/export-ai-docs.mjs',
+        'apps/docs/scripts/component-metadata.mjs',
+        'apps/docs/scripts/example-source.mjs',
+        'apps/docs/scripts/example-source.d.mts',
+      ];
       for (const file of scripts) {
         const target = path.join(root, file);
         await mkdir(path.dirname(target), { recursive: true });
@@ -956,7 +848,7 @@ for (const [packageName, version] of [
         {
           env: {
             ...process.env,
-            LEAF_DOCS_BASE: `/leaf-ui/v/${version}/`,
+            LEAF_DOCS_BASE: '/leaf-ui/',
             LEAF_DOCS_SOURCE_COMMIT: 'a'.repeat(40),
             LEAF_DOCS_EXAMPLE_SOURCE: new URL('./example-source.mjs', import.meta.url).href,
           },
@@ -983,9 +875,7 @@ for (const [packageName, version] of [
       );
       assert.match(
         await readFile(path.join(output, 'components/button.md'), 'utf8'),
-        new RegExp(
-          `https://ifhover.github.io/leaf-ui/v/${version.replaceAll('.', '\\.')}/components/button.html`,
-        ),
+        /https:\/\/ifhover\.github\.io\/leaf-ui\/components\/button\.html/,
       );
       assert.equal(
         await readFile(path.join(output, 'llm.txt'), 'utf8'),
@@ -993,7 +883,7 @@ for (const [packageName, version] of [
       );
       assert.match(
         await readFile(path.join(output, 'llm.txt'), 'utf8'),
-        new RegExp(`/v/${version.replaceAll('.', '\\.')}/api/index.json`),
+        /\/leaf-ui\/api\/index\.json/,
       );
       const code = await readFile(path.join(output, 'components/button.md'), 'utf8');
       assert.ok(code.startsWith(`> Leaf UI ${version} · Package: ${packageName} · Source: `));
@@ -1090,7 +980,7 @@ test('AI references own configuration types without changing historical snapshot
       const index = await exportAiDocs({
         repository: root,
         output,
-        base: '/leaf-ui/v/0.5.0/',
+        base: '/leaf-ui/',
         sourceCommit: 'b'.repeat(40),
       });
       for (const [name, reference] of Object.entries(references)) {
@@ -1114,7 +1004,7 @@ test('AI references own configuration types without changing historical snapshot
           if (separateReferences) {
             const markdown = await readFile(path.join(output, owners[0].markdown), 'utf8');
             assert.ok(markdown.includes('Leaf UI 0.5.0 · Package: @ifhover/leaf-ui'));
-            assert.ok(markdown.includes(`/v/0.5.0/${owners[0].html}`));
+            assert.ok(markdown.includes(`/leaf-ui/${owners[0].html}`));
           }
         }
       }
@@ -1138,158 +1028,5 @@ test('AI references own configuration types without changing historical snapshot
     } finally {
       await rm(root, { recursive: true, force: true });
     }
-  }
-});
-
-const registryFixture = (name, version, commit = 'a'.repeat(40)) => ({
-  name,
-  'dist-tags': { latest: version },
-  versions: { [version]: { name, gitHead: commit } },
-  time: { [version]: '2026-10-11T00:00:00Z' },
-});
-
-test('the release manifest keeps only the current package latest release', () => {
-  const current = publishedReleases(registryFixture('@ifhover/leaf-ui', '0.5.0', 'b'.repeat(40)));
-  assert.equal(current.package, '@ifhover/leaf-ui');
-  assert.equal(current.latest, '0.5.0');
-  assert.deepEqual(
-    current.versions.map(({ version }) => version),
-    ['0.5.0'],
-  );
-  assert.throws(
-    () => publishedReleases(registryFixture('@sudden3/leaf-ui', '0.4.2')),
-    /Unsupported npm package/,
-  );
-});
-
-test('only current latest metadata is requested and registry failures are not hidden', async () => {
-  const requests = [];
-  const manifest = await loadPublishedReleases(async (url) => {
-    requests.push(url);
-    return Response.json(registryFixture('@ifhover/leaf-ui', '0.5.0'));
-  });
-  assert.equal(manifest.package, '@ifhover/leaf-ui');
-  assert.equal(manifest.latest, '0.5.0');
-  assert.equal(manifest.versions.length, 1);
-  assert.equal(requests.length, 1);
-  await assert.rejects(
-    loadPublishedReleases(async () => new Response('', { status: 503 })),
-    /503/,
-  );
-  await assert.rejects(
-    loadPublishedReleases(async () => Response.json(registryFixture('@sudden3/leaf-ui', '0.4.2'))),
-    /package mismatch/,
-  );
-});
-
-test('historical platform overlays resolve components and installation instructions from the snapshot package', async () => {
-  const root = await mkdtemp(path.join(tmpdir(), 'leaf-ui-platform-test-'));
-  try {
-    for (const packageName of ['@ifhover/leaf-ui']) {
-      const snapshot = path.join(root, packageName.slice(1).replace('/', '-'));
-      const docs = path.join(snapshot, 'apps/docs');
-      await mkdir(path.join(snapshot, 'packages/react'), { recursive: true });
-      await mkdir(path.join(docs, 'theme'), { recursive: true });
-      await mkdir(path.join(docs, 'docs/en'), { recursive: true });
-      await writeFile(
-        path.join(snapshot, 'packages/react/package.json'),
-        JSON.stringify({ name: packageName, version: '0.5.0' }),
-      );
-      await writeFile(path.join(docs, 'docs/en/index.mdx'), '# Leaf UI');
-      await writeFile(path.join(docs, 'rspress.config.ts'), 'export default {};');
-      await writeFile(
-        path.join(docs, 'theme/index.tsx'),
-        'export function Layout() { return null; }',
-      );
-      await installPlatform(snapshot);
-      const switcher = await readFile(
-        path.join(docs, 'src/components/version-switcher.tsx'),
-        'utf8',
-      );
-      assert.ok(switcher.includes(`from '${packageName}'`));
-      for (const relative of ['docs/guide/ai.md', 'docs/en/guide/ai.md']) {
-        assert.ok(
-          (await readFile(path.join(docs, relative), 'utf8')).includes(`\`${packageName}\``),
-        );
-      }
-    }
-  } finally {
-    await rm(root, { recursive: true, force: true });
-  }
-});
-
-test('AI infrastructure links use only design guides available in each snapshot locale', async (t) => {
-  const repository = path.resolve(import.meta.dirname, '../../..');
-  for (const scenario of [
-    { name: 'old bilingual snapshot without design guides', guides: {} },
-    { name: 'snapshot with both MDX guides', guides: { '': 'mdx', 'en/': 'mdx' } },
-    { name: 'snapshot with both Markdown guides', guides: { '': 'md', 'en/': 'md' } },
-    { name: 'snapshot with only the Chinese guide', guides: { '': 'mdx' } },
-    { name: 'snapshot with only the English guide', guides: { 'en/': 'md' } },
-    { name: 'Chinese-only snapshot', guides: {}, english: false },
-  ]) {
-    await t.test(scenario.name, async () => {
-      const snapshot = await mkdtemp(path.join(tmpdir(), 'leaf-ui-guide-overlay-test-'));
-      try {
-        const docs = path.join(snapshot, 'apps/docs');
-        await mkdir(path.join(snapshot, 'packages/react'), { recursive: true });
-        await mkdir(path.join(docs, 'theme'), { recursive: true });
-        await writeFile(
-          path.join(snapshot, 'packages/react/package.json'),
-          JSON.stringify({ name: '@ifhover/leaf-ui', version: '0.3.0' }),
-        );
-        await writeFile(path.join(docs, 'rspress.config.ts'), 'export default {};');
-        await writeFile(
-          path.join(docs, 'theme/index.tsx'),
-          'export function Layout() { return null; }',
-        );
-        if (scenario.english !== false) {
-          await mkdir(path.join(docs, 'docs/en'), { recursive: true });
-          await writeFile(path.join(docs, 'docs/en/index.mdx'), '# Leaf UI');
-        }
-        for (const [locale, extension] of Object.entries(scenario.guides)) {
-          const guide = path.join(docs, `docs/${locale}guide/design-standards.${extension}`);
-          await mkdir(path.dirname(guide), { recursive: true });
-          await writeFile(guide, `# Original ${locale || 'Chinese'} release guide\n`);
-        }
-        await installPlatform(snapshot);
-        for (const [locale, label] of [
-          ['', '界面设计与组合'],
-          ['en/', 'Interface design and composition'],
-        ]) {
-          const relative = `apps/docs/docs/${locale}guide/ai.md`;
-          const target = path.join(snapshot, relative);
-          if (locale && scenario.english === false) {
-            await assert.rejects(readFile(target), { code: 'ENOENT' });
-            continue;
-          }
-          const source = (await readFile(path.join(repository, relative), 'utf8')).replaceAll(
-            '@ifhover/leaf-ui',
-            '@ifhover/leaf-ui',
-          );
-          const link = `[${label}](/${locale}guide/design-standards)`;
-          assert.ok(source.includes(link));
-          const extension = scenario.guides[locale];
-          assert.equal(
-            await readFile(target, 'utf8'),
-            extension ? source : source.replaceAll(link, label),
-          );
-          for (const candidate of ['md', 'mdx']) {
-            const guide = path.join(docs, `docs/${locale}guide/design-standards.${candidate}`);
-            if (candidate === extension) {
-              assert.equal(
-                await readFile(guide, 'utf8'),
-                `# Original ${locale || 'Chinese'} release guide\n`,
-              );
-            } else await assert.rejects(readFile(guide), { code: 'ENOENT' });
-          }
-        }
-        assert.ok(
-          !(await readFile(path.join(docs, 'rspress.config.ts'), 'utf8')).includes('deadLinks'),
-        );
-      } finally {
-        await rm(snapshot, { recursive: true, force: true });
-      }
-    });
   }
 });

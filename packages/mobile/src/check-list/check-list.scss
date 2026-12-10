@@ -1,0 +1,116 @@
+@layer leaf-ui-mobile {
+  .leaf-m-check-list {
+    overflow: hidden;
+    font-family: var(--leaf-m-font-family);
+
+    &[data-inset='true'] {
+      margin: 0 16px;
+      border-radius: var(--leaf-m-control-radius, 12px);
+    }
+
+    &[data-surface='white'] {
+      background: var(--leaf-m-surface);
+    }
+
+    &[data-surface='muted'] {
+      background: var(--leaf-m-surface-muted);
+    }
+  }
+
+  .leaf-m-check-list__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 13px 16px;
+    border: 0;
+    background: transparent;
+    color: var(--leaf-m-text);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 22px;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 140ms ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 16px;
+      right: 0;
+      bottom: 0;
+      height: 0;
+      border-bottom: 1px solid var(--leaf-m-divider);
+      pointer-events: none;
+    }
+
+    &:last-child::after {
+      display: none;
+    }
+
+    &:active:not(:disabled) {
+      background: rgb(15 23 42 / 0.04);
+    }
+
+    &--disabled {
+      color: var(--leaf-m-text-subtle);
+      cursor: not-allowed;
+    }
+  }
+
+  .leaf-m-check-list__prefix {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--leaf-m-text-muted);
+  }
+
+  .leaf-m-check-list__main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .leaf-m-check-list__title {
+    font-size: 15px;
+    line-height: 22px;
+    color: inherit;
+  }
+
+  .leaf-m-check-list__item--checked .leaf-m-check-list__title {
+    font-weight: 500;
+  }
+
+  .leaf-m-check-list__description {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--leaf-m-text-subtle);
+  }
+
+  .leaf-m-check-list__extra {
+    flex-shrink: 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--leaf-m-text-muted);
+  }
+
+  .leaf-m-check-list__check {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    color: var(--leaf-m-primary);
+  }
+
+  [data-leaf-theme='dark'] .leaf-m-check-list__item:active:not(:disabled) {
+    background: rgb(255 255 255 / 0.05);
+  }
+}

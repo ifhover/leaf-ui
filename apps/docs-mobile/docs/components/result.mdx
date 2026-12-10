@@ -1,0 +1,50 @@
+# Result 结果状态
+
+用于统一展示操作成功、异常失败、空数据及警告通知等页面级或局部结果状态，也供 `Picker` 等组件空态内部复用。
+
+## 引入
+
+```tsx
+import { Result } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 语义状态
+
+```tsx
+<Result
+  status="success"
+  title="提交成功"
+  description="资料已同步至云端，预计 5 分钟内生效。"
+  extra={<Button size="sm">查看详情</Button>}
+/>
+
+<Result
+  status="error"
+  title="连接超时"
+  description="无法连接远端服务，请检查当前网络环境后再试。"
+/>
+
+<Result status="empty" title="暂无数据" description="当前筛选条件下没有匹配记录。" />
+```
+
+### 紧凑模式
+
+```tsx
+<Result status="warning" compact title="存储空间即将满" description="当前配额已使用 92%" />
+```
+
+## API
+
+### Props
+
+| 参数          | 类型                                                     | 默认值         | 说明                                 |
+| ------------- | -------------------------------------------------------- | -------------- | ------------------------------------ |
+| `status`      | `'success' \| 'error' \| 'empty' \| 'warning' \| 'info'` | `'empty'`      | 结果语义状态                         |
+| `title`       | `ReactNode`                                              | 随状态缺省文案 | 主标题                               |
+| `description` | `ReactNode`                                              | -              | 辅助描述文案                         |
+| `icon`        | `ReactNode`                                              | 随状态图标     | 自定义图标节点；传 `null` 可隐藏图标 |
+| `compact`     | `boolean`                                                | `false`        | 紧凑尺寸，适合局部卡片与选择器空态   |
+| `extra`       | `ReactNode`                                              | -              | 底部操作区                           |
+| `children`    | `ReactNode`                                              | -              | 附加内容区域                         |

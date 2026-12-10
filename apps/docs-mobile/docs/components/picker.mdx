@@ -1,0 +1,105 @@
+# Picker 选择器
+
+提供单列、多列与级联滚轮选择，支持内嵌使用或搭配底部弹出层；加载态通过不透明面板渐隐渐显遮盖待选滚轮，空数据时展示 `Result` 空态。
+
+## 引入
+
+```tsx
+import { Picker, PickerView } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 基础用法
+
+```tsx
+const columns = [
+  [
+    { label: '杭州', value: 'hangzhou' },
+    { label: '宁波', value: 'ningbo' },
+    { label: '温州', value: 'wenzhou' },
+  ],
+];
+
+<PickerView columns={columns} value={value} onChange={setValue} />;
+```
+
+### 搭配弹出层使用
+
+```tsx
+const options = [
+  { label: '杭州', value: 'hangzhou' },
+  { label: '宁波', value: 'ningbo' },
+  { label: '温州', value: 'wenzhou' },
+];
+
+<Picker
+  open={open}
+  onClose={() => setOpen(false)}
+  title="选择城市"
+  options={options}
+  value={value}
+  onConfirm={setValue}
+/>;
+```
+
+### 多列选择与列标题
+
+```tsx
+<Picker
+  open={open}
+  onClose={() => setOpen(false)}
+  title="选择日期"
+  columnHeaders={['年', '月', '日']}
+  columns={dateColumns}
+  value={dateValue}
+  onChange={setDraftDate}
+  onConfirm={setDateValue}
+/>
+```
+
+### 加载与空数据状态
+
+```tsx
+<Picker
+  open={open}
+  onClose={() => setOpen(false)}
+  title="选择城市"
+  loading={loading}
+  loadingText="正在拉取城市..."
+  options={options}
+/>
+
+<Picker
+  open={emptyOpen}
+  onClose={() => setEmptyOpen(false)}
+  title="选择门店"
+  options={[]}
+  emptyText="暂无可选门店"
+  emptyDescription="当前区域暂未开通自提点"
+/>
+```
+
+## API
+
+### Props
+
+| 参数               | 类型                                | 默认值         | 说明                                        |
+| ------------------ | ----------------------------------- | -------------- | ------------------------------------------- |
+| `open`             | `boolean`                           | 必填           | 是否显示弹出层                              |
+| `onClose`          | `() => void`                        | -              | 关闭回调                                    |
+| `columns`          | `readonly PickerColumn[]`           | -              | 多列选项数组，选项支持 `hint` 与 `disabled` |
+| `options`          | `PickerColumn`                      | -              | 单列简写（未传 `columns` 时生效）           |
+| `columnHeaders`    | `readonly ReactNode[]`              | -              | 列标题                                      |
+| `value`            | `readonly (string \| number)[]`     | -              | 当前选中值                                  |
+| `defaultValue`     | `readonly (string \| number)[]`     | -              | 默认选中值                                  |
+| `onChange`         | `(value, selectedOptions) => void`  | -              | 选项改变时触发                              |
+| `onConfirm`        | `(value, selectedOptions) => void`  | -              | 点击确定按钮时触发                          |
+| `onCancel`         | `() => void`                        | -              | 点击取消按钮时触发                          |
+| `title`            | `ReactNode`                         | -              | 顶部标题（加载过程中保持展示）              |
+| `subtitle`         | `ReactNode`                         | -              | 顶部副标题                                  |
+| `loading`          | `boolean`                           | `false`        | 是否显示不透明加载遮盖层                    |
+| `loadingText`      | `ReactNode`                         | `'加载中...'`  | 加载图标下方提示文字                        |
+| `emptyText`        | `ReactNode`                         | `'暂无可选项'` | 选项为空时的 `Result` 主标题                |
+| `emptyDescription` | `ReactNode`                         | -              | 选项为空时的辅助说明                        |
+| `maskBlur`         | `'gradient' \| 'uniform' \| 'none'` | `'gradient'`   | 遮罩模糊类型                                |

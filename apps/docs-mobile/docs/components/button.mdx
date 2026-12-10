@@ -1,0 +1,46 @@
+# Button 按钮
+
+用于移动端触控触发的按钮组件，统一采用全胶囊造型，提供五种视觉变体、三档尺寸与切换 `loading` 时的文字渐隐渐显过渡。
+
+## 引入
+
+```tsx
+import { Button } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 按钮类型与尺寸
+
+```tsx
+<Button variant="primary">主要按钮</Button>
+<Button variant="secondary">次要按钮</Button>
+<Button variant="soft">浅色强调</Button>
+<Button variant="danger">危险操作</Button>
+<Button size="lg" block>通栏按钮</Button>
+```
+
+### 加载状态
+
+开启 `loading` 时按钮自动禁用，文案在默认态与加载态之间平顺渐隐渐显切换。
+
+```tsx
+<Button loading loadingText="提交中..." block>
+  提交
+</Button>
+```
+
+## API
+
+### Props
+
+| 参数          | 类型                                                        | 默认值      | 说明                         |
+| ------------- | ----------------------------------------------------------- | ----------- | ---------------------------- |
+| `variant`     | `'primary' \| 'secondary' \| 'soft' \| 'danger' \| 'ghost'` | `'primary'` | 视觉变体                     |
+| `size`        | `'sm' \| 'md' \| 'lg'`                                      | `'md'`      | 高度尺寸（`34 / 44 / 50px`） |
+| `block`       | `boolean`                                                   | `false`     | 是否撑满父容器宽度           |
+| `loading`     | `boolean`                                                   | `false`     | 加载态，开启后自动禁用防连点 |
+| `loadingText` | `ReactNode`                                                 | -           | 加载中替换文案               |
+| `icon`        | `ReactNode`                                                 | -           | 前置图标节点                 |
+| `disabled`    | `boolean`                                                   | `false`     | 是否禁用                     |
+| `type`        | `'button' \| 'submit' \| 'reset'`                           | `'button'`  | 原生按钮 `type`              |

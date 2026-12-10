@@ -1,0 +1,372 @@
+@layer leaf-ui-mobile {
+  // 父遮罩容器自身保持绝对干净（不设 opacity / will-change / filter / transform），
+  // 防止浏览器生成 Backdrop Root 阻断内部多层 backdrop-filter 对背后内容的模糊采样。
+  .leaf-m-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+
+    &[data-contained='true'] {
+      position: absolute;
+    }
+
+    &[data-state='closing'] {
+      pointer-events: none;
+    }
+  }
+
+  .leaf-m-backdrop__blur,
+  .leaf-m-backdrop__tint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--leaf-m-backdrop-progress, 1);
+    transition:
+      opacity var(--leaf-m-duration-enter, 320ms)
+        var(--leaf-m-easing-enter, cubic-bezier(0.22, 1, 0.36, 1)),
+      backdrop-filter var(--leaf-m-duration-enter, 320ms)
+        var(--leaf-m-easing-enter, cubic-bezier(0.22, 1, 0.36, 1)),
+      -webkit-backdrop-filter var(--leaf-m-duration-enter, 320ms)
+        var(--leaf-m-easing-enter, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .leaf-m-backdrop[data-dragging='true'] {
+    .leaf-m-backdrop__blur,
+    .leaf-m-backdrop__tint {
+      transition: none;
+    }
+  }
+
+  // 三层阶梯模糊配合各方向渐变遮罩，形成无断层的渐进高斯模糊景深。
+  // 标准 backdrop-filter 与 -webkit-backdrop-filter 必须分置在不同规则内，
+  // 防止 CSS 压缩器折叠属性时误删标准声明导致 Chromium 模糊失效。
+  .leaf-m-backdrop__blur {
+    &[data-tier='soft'] {
+      backdrop-filter: blur(
+        calc(var(--leaf-m-backdrop-blur-soft, 3px) * var(--leaf-m-backdrop-progress, 1))
+      );
+    }
+
+    &[data-tier='mid'] {
+      backdrop-filter: blur(
+        calc(var(--leaf-m-backdrop-blur-mid, 10px) * var(--leaf-m-backdrop-progress, 1))
+      );
+    }
+
+    &[data-tier='strong'] {
+      backdrop-filter: blur(
+        calc(var(--leaf-m-backdrop-blur-strong, 22px) * var(--leaf-m-backdrop-progress, 1))
+      );
+    }
+
+    &[data-tier='uniform'] {
+      backdrop-filter: blur(
+        calc(var(--leaf-m-backdrop-blur-mid, 10px) * var(--leaf-m-backdrop-progress, 1))
+      );
+    }
+  }
+
+  @supports (-webkit-backdrop-filter: blur(1px)) {
+    .leaf-m-backdrop__blur {
+      &[data-tier='soft'] {
+        -webkit-backdrop-filter: blur(
+          calc(var(--leaf-m-backdrop-blur-soft, 3px) * var(--leaf-m-backdrop-progress, 1))
+        );
+      }
+
+      &[data-tier='mid'] {
+        -webkit-backdrop-filter: blur(
+          calc(var(--leaf-m-backdrop-blur-mid, 10px) * var(--leaf-m-backdrop-progress, 1))
+        );
+      }
+
+      &[data-tier='strong'] {
+        -webkit-backdrop-filter: blur(
+          calc(var(--leaf-m-backdrop-blur-strong, 22px) * var(--leaf-m-backdrop-progress, 1))
+        );
+      }
+
+      &[data-tier='uniform'] {
+        -webkit-backdrop-filter: blur(
+          calc(var(--leaf-m-backdrop-blur-mid, 10px) * var(--leaf-m-backdrop-progress, 1))
+        );
+      }
+    }
+  }
+
+  // 底部弹出：上方轻薄通透，越靠近底部面板模糊与暗化越强
+  .leaf-m-backdrop[data-direction='bottom'] {
+    &[data-variant='gradient'] {
+      .leaf-m-backdrop__blur[data-tier='soft'] {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+      }
+
+      .leaf-m-backdrop__blur[data-tier='mid'] {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 16%, #000 54%, #000 100%);
+        mask-image: linear-gradient(to bottom, transparent 16%, #000 54%, #000 100%);
+      }
+
+      .leaf-m-backdrop__blur[data-tier='strong'] {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 42%, #000 82%, #000 100%);
+        mask-image: linear-gradient(to bottom, transparent 42%, #000 82%, #000 100%);
+      }
+    }
+
+    .leaf-m-backdrop__tint {
+      background: linear-gradient(
+        to bottom,
+        rgb(0 0 0 / 0.14) 0%,
+        rgb(0 0 0 / 0.34) 55%,
+        rgb(0 0 0 / 0.52) 100%
+      );
+    }
+  }
+
+  // 顶部弹出：越靠近顶部面板模糊与暗化越强
+  .leaf-m-backdrop[data-direction='top'] {
+    &[data-variant='gradient'] {
+      .leaf-m-backdrop__blur[data-tier='soft'] {
+        -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 100%);
+        mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 100%);
+      }
+
+      .leaf-m-backdrop__blur[data-tier='mid'] {
+        -webkit-mask-image: linear-gradient(to top, transparent 16%, #000 54%, #000 100%);
+        mask-image: linear-gradient(to top, transparent 16%, #000 54%, #000 100%);
+      }
+
+      .leaf-m-backdrop__blur[data-tier='strong'] {
+        -webkit-mask-image: linear-gradient(to top, transparent 42%, #000 82%, #000 100%);
+        mask-image: linear-gradient(to top, transparent 42%, #000 82%, #000 100%);
+      }
+    }
+
+    .leaf-m-backdrop__tint {
+      background: linear-gradient(
+        to top,
+        rgb(0 0 0 / 0.14) 0%,
+        rgb(0 0 0 / 0.34) 55%,
+        rgb(0 0 0 / 0.52) 100%
+      );
+    }
+  }
+
+  // 左侧抽屉：越靠左侧模糊与暗化越强
+  .leaf-m-backdrop[data-direction='left'] {
+    &[data-variant='gradient'] {
+      .leaf-m-backdrop__blur[data-tier='soft'] {
+        -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 22%, #000 100%);
+        mask-image: linear-gradient(to left, transparent 0%, #000 22%, #000 100%);
+      }
+
+      .leaf-m-backdrop__blur[data-tier='mid'] {
+        -webkit-mask-image: linear-gradient(to left, transparent 16%, #000 54%, #000 100%);
+        mask-image: linear-gradient(to left, transparent 16%, #000 54%, #000 100%);
+      }
+
+      .leaf-m-backdrop__blur[data-tier='strong'] {
+        -webkit-mask-image: linear-gradient(to left, transparent 42%, #000 82%, #000 100%);
+        mask-image: linear-gradient(to left, transparent 42%, #000 82%, #000 100%);
+      }
+    }
+
+    .leaf-m-backdrop__tint {
+      background: linear-gradient(
+        to left,
+        rgb(0 0 0 / 0.14) 0%,
+        rgb(0 0 0 / 0.34) 55%,
+        rgb(0 0 0 / 0.52) 100%
+      );
+    }
+  }
+
+  // 右侧抽屉：越靠右侧模糊与暗化越强
+  .leaf-m-backdrop[data-direction='right'] {
+    &[data-variant='gradient'] {
+      .leaf-m-backdrop__blur[data-tier='soft'] {
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 100%);
+      }
+
+      .leaf-m-backdrop__blur[data-tier='mid'] {
+        -webkit-mask-image: linear-gradient(to right, transparent 16%, #000 54%, #000 100%);
+        mask-image: linear-gradient(to right, transparent 16%, #000 54%, #000 100%);
+      }
+
+      .leaf-m-backdrop__blur[data-tier='strong'] {
+        -webkit-mask-image: linear-gradient(to right, transparent 42%, #000 82%, #000 100%);
+        mask-image: linear-gradient(to right, transparent 42%, #000 82%, #000 100%);
+      }
+    }
+
+    .leaf-m-backdrop__tint {
+      background: linear-gradient(
+        to right,
+        rgb(0 0 0 / 0.14) 0%,
+        rgb(0 0 0 / 0.34) 55%,
+        rgb(0 0 0 / 0.52) 100%
+      );
+    }
+  }
+
+  // 居中弹出（Confirm / Center Popup）：以视觉焦点为中心向外径向渐进柔化
+  .leaf-m-backdrop[data-direction='center'] {
+    &[data-variant='gradient'] {
+      .leaf-m-backdrop__blur[data-tier='soft'] {
+        backdrop-filter: blur(calc(4px * var(--leaf-m-backdrop-progress, 1)));
+      }
+
+      .leaf-m-backdrop__blur[data-tier='mid'] {
+        -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 25%, transparent 92%);
+        mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 25%, transparent 92%);
+      }
+
+      .leaf-m-backdrop__blur[data-tier='strong'] {
+        -webkit-mask-image: radial-gradient(ellipse 52% 42% at 50% 50%, #000 15%, transparent 78%);
+        mask-image: radial-gradient(ellipse 52% 42% at 50% 50%, #000 15%, transparent 78%);
+      }
+    }
+
+    .leaf-m-backdrop__tint {
+      background: radial-gradient(
+        ellipse 85% 75% at 50% 50%,
+        rgb(0 0 0 / 0.44) 0%,
+        rgb(0 0 0 / 0.24) 100%
+      );
+    }
+  }
+
+  @supports (-webkit-backdrop-filter: blur(1px)) {
+    .leaf-m-backdrop[data-direction='center'][data-variant='gradient']
+      .leaf-m-backdrop__blur[data-tier='soft'] {
+      -webkit-backdrop-filter: blur(calc(4px * var(--leaf-m-backdrop-progress, 1)));
+    }
+  }
+
+  // 均匀模式与无模糊模式使用一致的柔和底色
+  .leaf-m-backdrop[data-variant='uniform'] .leaf-m-backdrop__tint {
+    background: rgb(0 0 0 / 0.38);
+  }
+
+  .leaf-m-backdrop[data-variant='none'] .leaf-m-backdrop__tint {
+    background: rgb(0 0 0 / 0.46);
+  }
+
+  // 深色模式下提高遮罩对比度
+  [data-leaf-theme='dark'] .leaf-m-backdrop {
+    &[data-variant='gradient'] {
+      &[data-direction='bottom'] .leaf-m-backdrop__tint {
+        background: linear-gradient(
+          to bottom,
+          rgb(0 0 0 / 0.24) 0%,
+          rgb(0 0 0 / 0.46) 55%,
+          rgb(0 0 0 / 0.64) 100%
+        );
+      }
+
+      &[data-direction='top'] .leaf-m-backdrop__tint {
+        background: linear-gradient(
+          to top,
+          rgb(0 0 0 / 0.24) 0%,
+          rgb(0 0 0 / 0.46) 55%,
+          rgb(0 0 0 / 0.64) 100%
+        );
+      }
+
+      &[data-direction='left'] .leaf-m-backdrop__tint {
+        background: linear-gradient(
+          to left,
+          rgb(0 0 0 / 0.24) 0%,
+          rgb(0 0 0 / 0.46) 55%,
+          rgb(0 0 0 / 0.64) 100%
+        );
+      }
+
+      &[data-direction='right'] .leaf-m-backdrop__tint {
+        background: linear-gradient(
+          to right,
+          rgb(0 0 0 / 0.24) 0%,
+          rgb(0 0 0 / 0.46) 55%,
+          rgb(0 0 0 / 0.64) 100%
+        );
+      }
+
+      &[data-direction='center'] .leaf-m-backdrop__tint {
+        background: radial-gradient(
+          ellipse 85% 75% at 50% 50%,
+          rgb(0 0 0 / 0.56) 0%,
+          rgb(0 0 0 / 0.34) 100%
+        );
+      }
+    }
+
+    &[data-variant='uniform'] .leaf-m-backdrop__tint {
+      background: rgb(0 0 0 / 0.5);
+    }
+
+    &[data-variant='none'] .leaf-m-backdrop__tint {
+      background: rgb(0 0 0 / 0.58);
+    }
+  }
+
+  // 进场前与退场态同时将模糊半径与透明度归零，保证背景由清晰散焦及平滑聚焦回清晰；
+  // 使用 0.01px 避免 CSS 压缩器将 0px 折叠为空参数 blur() 导致部分内核跳过过渡插值。
+  .leaf-m-backdrop[data-direction][data-variant][data-state='enter'],
+  .leaf-m-backdrop[data-direction][data-variant][data-state='closing'] {
+    .leaf-m-backdrop__tint {
+      opacity: 0;
+    }
+
+    .leaf-m-backdrop__blur[data-tier] {
+      opacity: 0;
+      backdrop-filter: blur(0.01px);
+    }
+  }
+
+  @supports (-webkit-backdrop-filter: blur(1px)) {
+    .leaf-m-backdrop[data-direction][data-variant][data-state='enter'],
+    .leaf-m-backdrop[data-direction][data-variant][data-state='closing'] {
+      .leaf-m-backdrop__blur[data-tier] {
+        -webkit-backdrop-filter: blur(0.01px);
+      }
+    }
+  }
+
+  .leaf-m-backdrop[data-state='closing'] {
+    .leaf-m-backdrop__blur,
+    .leaf-m-backdrop__tint {
+      transition-duration: var(--leaf-m-duration-leave, 280ms);
+      transition-timing-function: var(--leaf-m-easing-leave, cubic-bezier(0.4, 0, 0.2, 1));
+    }
+  }
+
+  // 不支持 backdrop-filter 时平滑退化为更沉稳的渐变暗色遮罩
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .leaf-m-backdrop[data-direction='bottom'] .leaf-m-backdrop__tint {
+      background: linear-gradient(
+        to bottom,
+        rgb(0 0 0 / 0.28) 0%,
+        rgb(0 0 0 / 0.5) 55%,
+        rgb(0 0 0 / 0.68) 100%
+      );
+    }
+
+    .leaf-m-backdrop[data-direction='center'] .leaf-m-backdrop__tint {
+      background: radial-gradient(
+        ellipse 85% 75% at 50% 50%,
+        rgb(0 0 0 / 0.62) 0%,
+        rgb(0 0 0 / 0.42) 100%
+      );
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-m-backdrop__blur,
+    .leaf-m-backdrop__tint {
+      transition: none;
+    }
+  }
+}

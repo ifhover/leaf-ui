@@ -1,0 +1,173 @@
+@layer leaf-ui-mobile {
+  .leaf-m-tag {
+    --leaf-m-tag-bg: var(--leaf-m-surface-muted);
+    --leaf-m-tag-color: var(--leaf-m-text-muted);
+    --leaf-m-tag-border: var(--leaf-m-border);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    max-width: 100%;
+    border: 1px solid transparent;
+    background: var(--leaf-m-tag-bg);
+    color: var(--leaf-m-tag-color);
+    font-family: var(--leaf-m-font-family);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      border-color 140ms ease,
+      opacity 140ms ease;
+
+    &--sm {
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+    }
+
+    &--md {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+    }
+
+    &--pill {
+      border-radius: 999px;
+    }
+
+    &--closable.leaf-m-tag--sm {
+      padding-right: 4px;
+    }
+
+    &--closable.leaf-m-tag--md {
+      padding-right: 6px;
+    }
+
+    &--interactive {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+
+      &:active {
+        opacity: 0.78;
+      }
+    }
+
+    &--primary {
+      --leaf-m-tag-bg: var(--leaf-m-primary-soft);
+      --leaf-m-tag-color: var(--leaf-m-primary);
+      --leaf-m-tag-border: color-mix(in srgb, var(--leaf-m-primary) 34%, transparent);
+    }
+
+    &--success {
+      --leaf-m-tag-bg: var(--leaf-m-success-soft);
+      --leaf-m-tag-color: var(--leaf-m-success);
+      --leaf-m-tag-border: color-mix(in srgb, var(--leaf-m-success) 34%, transparent);
+    }
+
+    &--warning {
+      --leaf-m-tag-bg: var(--leaf-m-warning-soft);
+      --leaf-m-tag-color: var(--leaf-m-warning);
+      --leaf-m-tag-border: color-mix(in srgb, var(--leaf-m-warning) 36%, transparent);
+    }
+
+    &--danger {
+      --leaf-m-tag-bg: var(--leaf-m-danger-soft);
+      --leaf-m-tag-color: var(--leaf-m-danger);
+      --leaf-m-tag-border: color-mix(in srgb, var(--leaf-m-danger) 36%, transparent);
+    }
+
+    &--solid {
+      --leaf-m-tag-bg: var(--leaf-m-text);
+      --leaf-m-tag-color: var(--leaf-m-surface);
+
+      &.leaf-m-tag--primary {
+        --leaf-m-tag-bg: var(--leaf-m-primary);
+        --leaf-m-tag-color: var(--leaf-m-on-primary);
+      }
+
+      &.leaf-m-tag--success {
+        --leaf-m-tag-bg: var(--leaf-m-success);
+        --leaf-m-tag-color: #ffffff;
+      }
+
+      &.leaf-m-tag--warning {
+        --leaf-m-tag-bg: var(--leaf-m-warning);
+        --leaf-m-tag-color: #ffffff;
+      }
+
+      &.leaf-m-tag--danger {
+        --leaf-m-tag-bg: var(--leaf-m-danger);
+        --leaf-m-tag-color: var(--leaf-m-on-danger);
+      }
+    }
+
+    &--outline {
+      background: transparent;
+      border-color: var(--leaf-m-tag-border);
+    }
+  }
+
+  .leaf-m-tag__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .leaf-m-tag__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .leaf-m-tag__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .leaf-m-tag__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    opacity: 0.78;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 140ms ease;
+
+    &:active {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-m-tag,
+    .leaf-m-tag__close {
+      transition: none;
+    }
+  }
+}

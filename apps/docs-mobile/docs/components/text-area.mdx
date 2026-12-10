@@ -1,0 +1,64 @@
+# TextArea 多行文本框
+
+移动端多行文本输入组件，默认无边框透明呈现，可放进 `FormItem` 使用，也支持 `variant="filled"` 浅灰填充外观、内容自动增高、清空与字数统计。
+
+## 引入
+
+```tsx
+import { TextArea } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 表单内多行输入
+
+```tsx
+<Form surface="white" layout="vertical">
+  <FormGroup>
+    <FormItem label="个人简介">
+      <TextArea
+        value={intro}
+        onChange={setIntro}
+        autoSize={{ minRows: 2, maxRows: 5 }}
+        maxLength={100}
+        showCount
+        clearable
+        placeholder="一句话介绍你自己"
+      />
+    </FormItem>
+  </FormGroup>
+</Form>
+```
+
+### 独立填充样式
+
+```tsx
+<TextArea
+  variant="filled"
+  value={feedback}
+  onChange={setFeedback}
+  maxLength={200}
+  showCount
+  clearable
+  placeholder="请填写问题或建议"
+/>
+```
+
+## API
+
+### Props
+
+| 参数           | 类型                                                | 默认值      | 说明                                                  |
+| -------------- | --------------------------------------------------- | ----------- | ----------------------------------------------------- |
+| `value`        | `string`                                            | -           | 受控输入值                                            |
+| `defaultValue` | `string`                                            | `''`        | 默认输入值                                            |
+| `onChange`     | `(value: string, event?) => void`                   | -           | 文本变更或清空时触发                                  |
+| `onClear`      | `() => void`                                        | -           | 点击清空按钮时触发                                    |
+| `variant`      | `'plain' \| 'filled'`                               | `'plain'`   | 外观形态：`plain` 无边框透明，`filled` 浅灰圆角填充   |
+| `rows`         | `number`                                            | `3`         | 默认行数                                              |
+| `autoSize`     | `boolean \| { minRows?: number; maxRows?: number }` | `false`     | 是否随内容自动调整高度                                |
+| `clearable`    | `boolean`                                           | `false`     | 是否展示右下角清空按钮                                |
+| `showCount`    | `boolean`                                           | `false`     | 是否展示当前字数（搭配 `maxLength` 显示 `当前/上限`） |
+| `status`       | `'default' \| 'error'`                              | `'default'` | 校验状态                                              |
+| `disabled`     | `boolean`                                           | `false`     | 是否禁用                                              |
+| `readOnly`     | `boolean`                                           | `false`     | 是否只读                                              |

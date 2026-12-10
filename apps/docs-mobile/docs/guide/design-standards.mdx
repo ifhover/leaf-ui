@@ -1,0 +1,30 @@
+# 界面设计与规范
+
+Leaf UI Mobile 面向移动端触控与轻量 H5 页面，采用中性优先、表面分层、低边框与克制动效的设计原则。新建页面或重构布局时，优先通过表面色阶对比、留白间距和组件自身语义建立清晰层级，而不是叠加边框、重阴影或手写仿制控件。
+
+## 视觉语言与表面分层
+
+- **灰底白卡层级**：列表页与设置页推荐使用浅灰页面背景 `--leaf-m-surface-muted` 承载纯白分组卡片 `--leaf-m-surface`（`<Form surface="white" />`）；若页面本身为纯白底，则反转采用 `<Form surface="muted" />` 灰色卡片，依靠柔和表面反差而非四周边框划分区域。
+- **默认去分割线结构**：`NavBar` 与 `Tabs` 默认 `bordered={false}`，不展示底部横线，鼓励以顶部净白与下方内容灰底自然衔接（仅纯白全通页视觉粘连时再按需开启 `bordered`）。
+- **分组内细分隔线**：仅在关联列表项与 `FormGroup` 条目之间保留克制的 `1px` 内嵌分割线（`--leaf-m-divider`），不在每个模块外侧叠加多层框线或阴影。
+- **胶囊动作主视觉**：`Button` 统一采用全胶囊造型，主要操作用 `variant="primary"`、常规次级用 `secondary`、轻量强调用 `soft`、不可逆危险动作使用 `danger`；不在页面额外写悬停抬起、缩放或彩色光晕装饰。
+
+## 排版、对齐与防折行
+
+- **分组留白节奏**：`FormGroup` 分组标题与上方前一组或导航栏之间需保持充足纵向呼吸间隔（推荐组间不低于 `16px`–`20px` 边距），避免分组标题贴近上一板块或顶栏。
+- **表单右对齐与无边框输入**：移动端表单行内默认采用 `align="right"`（输入与选择值靠右对齐、标签靠左），`Input` 默认使用 `variant="plain"` 无边框透明外观融入卡片；单独出现在搜索或登录场景的输入框使用 `SearchBar` 或 `Input variant="filled"`。
+- **避免标签多一字折行**：表单项标签应简短明确（推荐 `2`–`5` 个字）；默认 `labelWidth="auto"` 仅在超过容器 `55%` 时折行。遇到较长说明型标签时，优先精简文辞（如以「允许回访」替代「允许进度回访」），或在整组统一设置 `layout="vertical"` / 合理 `labelWidth`，避免单个标签多出一两字折成两行。
+- **减少无必要的清除图标**：普通设置表单输入框不应默认全部打开 `clearable`，仅在搜索栏（`SearchBar showCancel`）或高频重写字段上启用一键清除。
+
+## 触控、安全区与滚动结构
+
+- **增大触控可点区**：行级列表项（`FormItem onClick`）与单图头像上传应支持**整行点击**（`FormItem` 配合 `ref.current?.trigger()` 接管整行事件，内部 `ImageUploader` 自动关闭嵌套按钮交互），避免让用户只点中极小的右侧控件；常规行高保持舒适触控热区，单选开关 `Switch` 采用克制小巧尺寸以对齐文本行。
+- **顶栏与筛选独立于滚动容器**：搭配 `NavBar`、`Tabs`、`SearchBar` 或 `FilterBar` 的长列表页，顶部导航与筛选条固定在外层（或通过 `NavBar` 搭配滚动监听传入 `backgroundOpacity` / `titleOpacity` 实现沉浸式渐显），`PullToRefresh` 与 `InfiniteScroll` 仅包裹下方独立滚动列表容器，避免连同 `Tabs` 一起被下拉拉动。
+- **安全区与底部停靠栏**：页面 HTML 头部须包含 `viewport-fit=cover`，固定在底部的导航或提交区分别交给 `TabBar`（支持 `fixed` 与 `safeArea`）与 `ActionBar`（提供 `equal` / `weighted` 分栏布局与左侧摘要 `extra`），自动叠加 `--leaf-m-safe-area-bottom` 避让底部手势条；在带底部安全区的 `Popup` 内嵌套 `ActionBar` 时传 `safeArea={false}` 防止双倍留白。
+
+## 组件选型与反馈动效
+
+- **列表筛选组合**：多维筛选使用 `FilterBar` 搭配 `Popup` 侧边抽屉或 `Picker` / `ActionSheet`；已选筛选条件交由 `FilterBarTags` 在左区独立横向滚动展示（自动按可滚方向呈现半透明渐隐阴影），清空按钮始终固定在右侧。
+- **选择器状态闭环**：选项滚轮统一使用 `Picker` / `PickerView` 或 `DatePicker`；加载远端数据时开启 `loading` 以不透明面板渐隐渐显遮盖待选轮盘并保持顶部标题可见；数据为空时无需自画空视图，组件自动渲染紧凑 `Result status="empty"`。
+- **确认弹层与渐进景深**：`Confirm` 始终横向双栏（`buttonLayout="divided"` 或 `pill"`），禁止垂直堆叠按钮；底部菜单使用 `ActionSheet`（如点击已上传图片自动弹起替换/删除菜单）；`Popup`、`ActionSheet` 与 `Confirm` 默认启用 `maskBlur="gradient"` 渐进式高斯模糊遮罩——**切勿给包裹弹层或其父遮罩容器强加 `opacity`、`transform` 或 `will-change`**，否则会生成 Backdrop Root 阻断多层模糊采样。
+- **克制渐隐状态过渡**：`Button` 切换 `loading` 与 `Picker` 切换加载态均采用柔和文字渐隐渐显过渡，不额外添加弹簧回弹或位移震动。

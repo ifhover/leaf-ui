@@ -1,0 +1,43 @@
+# SearchBar 搜索栏
+
+移动端搜索输入栏，采用紧凑填充式无边框输入框，聚焦不改变组件宽度，开启清除模式后仅在输入文字时于框内右侧显示一键清除图标。
+
+## 引入
+
+```tsx
+import { SearchBar } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 基础用法
+
+```tsx
+<SearchBar
+  value={keyword}
+  onChange={setKeyword}
+  showCancel
+  placeholder="搜索组件或城市"
+  onSearch={(val) => handleSearch(val)}
+  onClear={() => handleClear()}
+/>
+```
+
+## API
+
+### Props
+
+| 参数           | 类型                      | 默认值          | 说明                                                                 |
+| -------------- | ------------------------- | --------------- | -------------------------------------------------------------------- |
+| `value`        | `string`                  | -               | 受控输入值                                                           |
+| `defaultValue` | `string`                  | `''`            | 默认输入值                                                           |
+| `onChange`     | `(value: string) => void` | -               | 输入或清空时触发                                                     |
+| `onSearch`     | `(value: string) => void` | -               | 按回车提交搜索时触发                                                 |
+| `onCancel`     | `() => void`              | -               | 点击清除图标触发（启用 `showCancel` 时）                             |
+| `onClear`      | `() => void`              | -               | 点击内部清除图标触发                                                 |
+| `placeholder`  | `string`                  | `'搜索'`        | 占位提示                                                             |
+| `showCancel`   | `boolean \| 'focus'`      | `false`         | 传入 `true` 时在有输入内容后于框内右侧显示清除图标，不改变搜索框宽度 |
+| `cancelText`   | `ReactNode`               | -               | 预留文案属性（兼容既有类型定义）                                     |
+| `shape`        | `'rounded' \| 'pill'`     | `'pill'`        | 输入框圆角形态                                                       |
+| `clearable`    | `boolean`                 | 随 `showCancel` | 显式控制内部清除图标显隐                                             |
+| `disabled`     | `boolean`                 | `false`         | 是否禁用                                                             |

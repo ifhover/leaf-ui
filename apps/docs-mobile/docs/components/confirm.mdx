@@ -1,0 +1,63 @@
+# Confirm 确认弹窗
+
+居中确认对话框，提供声明式组件与 `useMobileConfirm()` 命令式调用。
+
+## 引入
+
+```tsx
+import { Confirm, MobileConfirmProvider, useMobileConfirm } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 函数调用
+
+```tsx
+const { confirm } = useMobileConfirm();
+
+const ok = await confirm({
+  title: '标题',
+  description: '代码是写出来给人看的，附带能在机器上运行。',
+});
+```
+
+### 按钮风格
+
+通过 `buttonLayout="pill"` 切换为圆角胶囊按钮样式。
+
+```tsx
+<Confirm
+  open={open}
+  title="标题"
+  description="代码是写出来给人看的，附带能在机器上运行。"
+  buttonLayout="pill"
+  onClose={() => setOpen(false)}
+/>
+```
+
+### 异步关闭
+
+```tsx
+await confirm({
+  title: '异步确认',
+  description: '点击确定后 1 秒自动关闭',
+  onConfirm: () => new Promise((resolve) => setTimeout(resolve, 1000)),
+});
+```
+
+## API
+
+### Props
+
+| 参数           | 类型                                              | 默认值       | 说明                                  |
+| -------------- | ------------------------------------------------- | ------------ | ------------------------------------- |
+| `open`         | `boolean`                                         | 必填         | 是否显示弹窗                          |
+| `title`        | `ReactNode`                                       | -            | 标题                                  |
+| `description`  | `ReactNode`                                       | -            | 描述内容                              |
+| `type`         | `'default' \| 'success' \| 'warning' \| 'danger'` | `'default'`  | 语义类型                              |
+| `buttonLayout` | `'divided' \| 'pill'`                             | `'divided'`  | 按钮排版样式                          |
+| `showCancel`   | `boolean`                                         | `true`       | 是否显示取消按钮                      |
+| `onConfirm`    | `() => void \| Promise<void>`                     | -            | 确认回调，返回 Promise 时自动锁定操作 |
+| `onCancel`     | `() => void`                                      | -            | 取消回调                              |
+| `maskBlur`     | `'gradient' \| 'uniform' \| 'none'`               | `'gradient'` | 遮罩模糊类型                          |
+| `maskClosable` | `boolean`                                         | `false`      | 点击遮罩是否关闭                      |
