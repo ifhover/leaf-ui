@@ -63,10 +63,15 @@ jobs:
           node packages/react/scripts/verify-release.mjs --version "$VERSION" --commit "${{ github.sha }}" --attempts 12
       - name: Verify deployed mobile documentation
         if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Publish mobile npm package'
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
 
+          const { version: expectedVersion } = JSON.parse(readFileSync('packages/mobile/package.json', 'utf8'));
+          const expectedCommit = process.env.EXPECTED_COMMIT;
           const url = 'https://ifhover.github.io/leaf-ui/mobile/api/index.json';
           let lastError;
           for (let attempt = 1; attempt <= 12; attempt += 1) {
@@ -76,8 +81,12 @@ jobs:
                 throw new Error(`HTTP ${response.status} from ${url}`);
               }
               const payload = await response.json();
-              assert.ok(Array.isArray(payload.components) && payload.components.length > 0, 'mobile api/index.json must contain components');
-              console.log(`Verified deployed mobile docs (${payload.components.length} components) at ${url}`);
+              assert.equal(payload.package, '@ifhover/leaf-ui-mobile');
+              assert.equal(payload.version, expectedVersion);
+              assert.equal(payload.sourceCommit, expectedCommit);
+              assert.ok(Array.isArray(payload.pages) && payload.pages.length > 0, 'mobile api/index.json must contain pages');
+              assert.ok(Array.isArray(payload.exports) && payload.exports.length > 0, 'mobile api/index.json must contain exports');
+              console.log(`Verified deployed mobile docs (${payload.pages.length} pages, ${payload.exports.length} exports) at ${url}`);
               process.exit(0);
             } catch (error) {
               lastError = error;
