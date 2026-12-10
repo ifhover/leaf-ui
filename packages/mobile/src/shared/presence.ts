@@ -4,7 +4,7 @@ export type PresenceState = 'enter' | 'open' | 'closing';
 
 /**
  * 管理浮层的进入、展示、退出过渡生命周期。
- * 无论初始是否 open，首帧均从 enter 态起步，确保每次打开都完整播放进入过渡动画；
+ * 无论初始是否 open，首帧均同步挂载节点并将状态锁定为 enter，避免 rAF 与异步挂载竞态导致跳过进入动画；
  * 关闭后等待退场时长结束再卸载 DOM。
  */
 export function usePresence(
@@ -12,13 +12,17 @@ export function usePresence(
   duration = 260,
   onAfterClose?: () => void,
 ): { mounted: boolean; state: PresenceState } {
-  const [mounted, setMounted] = useState(open);
+  const [unmountPending, setUnmountPending] = useState(open);
   const [state, setState] = useState<PresenceState>('enter');
   const mountedRef = useRef(open);
   const afterCloseRef = useRef(onAfterClose);
   afterCloseRef.current = onAfterClose;
   const hasOpenedRef = useRef(open);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // open 转为 true 的同一次渲染即刻挂载 DOM 且锁定为 enter，确保浏览器先提交初始关键帧再开始过渡
+  const mounted = open || unmountPending;
+  const effectiveState: PresenceState = open && !unmountPending ? 'enter' : state;
 
   useEffect(() => {
     if (closeTimerRef.current !== null) {
@@ -29,7 +33,7 @@ export function usePresence(
     if (open) {
       hasOpenedRef.current = true;
       mountedRef.current = true;
-      setMounted(true);
+      setUnmountPending(true);
       setState('enter');
 
       let frameA = 0;
@@ -63,7 +67,8 @@ export function usePresence(
     closeTimerRef.current = setTimeout(() => {
       closeTimerRef.current = null;
       mountedRef.current = false;
-      setMounted(false);
+      setUnmountPending(false);
+      setState('enter');
       if (hasOpenedRef.current) {
         hasOpenedRef.current = false;
         afterCloseRef.current?.();
@@ -78,5 +83,5 @@ export function usePresence(
     };
   }, [open, duration]);
 
-  return { mounted, state };
+  return { mounted, state: effectiveState };
 }

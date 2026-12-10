@@ -88,7 +88,12 @@ export type { PullToRefreshProps, PullToRefreshStatus } from './pull-to-refresh'
 export { PullToRefresh } from './pull-to-refresh';
 export type { ResultProps, ResultStatus } from './result';
 export { Result } from './result';
-export type { SearchBarCancelMode, SearchBarProps, SearchBarShape } from './search-bar';
+export type {
+  SearchBarCancelMode,
+  SearchBarProps,
+  SearchBarScopeOption,
+  SearchBarShape,
+} from './search-bar';
 export { SearchBar } from './search-bar';
 export type { SelectorOption, SelectorProps, SelectorShape, SelectorValue } from './selector';
 export { Selector } from './selector';

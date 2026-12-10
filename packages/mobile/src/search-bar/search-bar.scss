@@ -2,13 +2,22 @@
   .leaf-m-search-bar {
     display: flex;
     align-items: center;
+    gap: 10px;
     width: 100%;
     box-sizing: border-box;
     padding: 6px 16px;
     font-family: var(--leaf-m-font-family);
   }
 
+  .leaf-m-search-bar__left,
+  .leaf-m-search-bar__action {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
   .leaf-m-search-bar__field {
+    position: relative;
     flex: 1;
     min-width: 0;
   }
@@ -16,6 +25,12 @@
   .leaf-m-search-bar .leaf-m-search-bar__input {
     min-height: 34px;
     padding: 0 12px;
+
+    .leaf-m-input__prefix,
+    .leaf-m-input__suffix {
+      position: relative;
+      z-index: 2;
+    }
 
     .leaf-m-input__control {
       font-size: 14px;
@@ -28,7 +43,98 @@
     }
   }
 
+  .leaf-m-search-bar__prefix {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .leaf-m-search-bar__icon {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: inherit;
+  }
+
+  .leaf-m-search-bar__scope {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 2px 2px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--leaf-m-text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 150ms ease;
+
+    &:active:not(:disabled) {
+      opacity: 0.65;
+    }
+
+    &:disabled {
+      color: var(--leaf-m-text-subtle);
+      cursor: not-allowed;
+    }
+  }
+
+  .leaf-m-search-bar__scope-label {
+    max-width: 88px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .leaf-m-search-bar__scope-arrow {
+    flex-shrink: 0;
+    color: var(--leaf-m-text-muted);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    &[data-open='true'] {
+      transform: rotate(180deg);
+    }
+  }
+
+  .leaf-m-search-bar__divider {
+    flex-shrink: 0;
+    width: 1px;
+    height: 14px;
+    margin-left: 2px;
+    background: var(--leaf-m-divider);
+  }
+
+  .leaf-m-search-bar__field--readonly .leaf-m-input__control {
+    cursor: pointer;
+  }
+
+  .leaf-m-search-bar__readonly-mask {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .leaf-m-search-bar--pill .leaf-m-search-bar__input {
     border-radius: 999px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-m-search-bar__scope,
+    .leaf-m-search-bar__scope-arrow {
+      transition: none;
+    }
   }
 }

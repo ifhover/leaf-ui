@@ -103,13 +103,15 @@ export function Popup({
     startTime: number;
   } | null>(null);
 
-  // 每次关闭或切换位置时清理拖拽偏移
+  // 打开时刷新首帧 enter 样式快照确保过渡稳定播放；关闭时清理拖拽偏移
   useEffect(() => {
-    if (!open) {
-      setDragOffset(0);
-      setIsDragging(false);
-      gestureRef.current = null;
+    if (open) {
+      void panelRef.current?.offsetHeight;
+      return;
     }
+    setDragOffset(0);
+    setIsDragging(false);
+    gestureRef.current = null;
   }, [open]);
 
   // 键盘 Escape 关闭

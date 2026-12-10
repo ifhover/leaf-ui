@@ -1,9 +1,13 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MobilePortalProvider } from '../shared/portal';
 import { Popup } from './popup';
 
 describe('Popup', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
   it('默认渲染底部零内边距纯容器浮层与三层渐进式高斯模糊遮罩', () => {
     render(
       <Popup open>
@@ -93,5 +97,62 @@ describe('Popup', () => {
 
     fireEvent.pointerUp(dialog, { pointerId: 1, clientY: 220 });
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('从 open={false} 转为 open={true} 时首帧同步挂载 enter 态并在两帧后过渡至 open，关闭经由 closing 再卸载', () => {
+    vi.useFakeTimers();
+    const callbacks: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      callbacks.push(cb);
+      return callbacks.length;
+    });
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+
+    const { rerender } = render(
+      <Popup open={false}>
+        <div>延迟打开内容</div>
+      </Popup>,
+    );
+
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    rerender(
+      <Popup open>
+        <div>延迟打开内容</div>
+      </Popup>,
+    );
+
+    // 切换为 true 时同步挂载并停留在 enter 态
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveAttribute('data-state', 'enter');
+    expect(document.querySelector('.leaf-m-backdrop')).toHaveAttribute('data-state', 'enter');
+
+    // 第一帧 rAF 后仍等待下一帧，避免浏览器合并跳过初始帧
+    act(() => {
+      const first = callbacks.shift();
+      first?.(16);
+    });
+    expect(dialog).toHaveAttribute('data-state', 'enter');
+
+    // 第二帧 rAF 后进入 open 态开始入场过渡
+    act(() => {
+      const second = callbacks.shift();
+      second?.(32);
+    });
+    expect(dialog).toHaveAttribute('data-state', 'open');
+    expect(document.querySelector('.leaf-m-backdrop')).toHaveAttribute('data-state', 'open');
+
+    // 关闭时进入 closing 态，等待 320ms 退场结束再卸载 DOM
+    rerender(
+      <Popup open={false}>
+        <div>延迟打开内容</div>
+      </Popup>,
+    );
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-state', 'closing');
+
+    act(() => {
+      vi.advanceTimersByTime(320);
+    });
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });
