@@ -4,10 +4,10 @@ import {
   MobilePortalProvider,
   MobileToastProvider,
 } from '@ifhover/leaf-ui-mobile';
-import { ThemeContext } from '@rspress/core/runtime';
+import { ThemeContext, useLocation } from '@rspress/core/runtime';
 import { Link } from '@rspress/core/theme-original';
 import { ChevronLeft, Moon, Sun } from 'lucide-react';
-import { type CSSProperties, type ReactNode, useContext, useEffect, useState } from 'react';
+import { type CSSProperties, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
 import './device-preview.scss';
 
 interface AccentPreset {
@@ -80,15 +80,30 @@ export function DevicePreview({
   children,
 }: DevicePreviewProps) {
   const { theme: siteTheme } = useContext(ThemeContext);
+  const { pathname } = useLocation();
   const [deviceTheme, setDeviceTheme] = useState<'light' | 'dark'>(
     siteTheme === 'dark' ? 'dark' : 'light',
   );
   const [accentIndex, setAccentIndex] = useState(0);
   const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setDeviceTheme(siteTheme === 'dark' ? 'dark' : 'light');
   }, [siteTheme]);
+
+  // 路由切换后重置仿真屏幕视口及内部子容器的滚动位置到顶部
+  useEffect(() => {
+    if (!pathname) return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    viewport.scrollTop = 0;
+    viewport.scrollLeft = 0;
+    for (const node of viewport.querySelectorAll<HTMLElement>('*')) {
+      if (node.scrollTop !== 0) node.scrollTop = 0;
+      if (node.scrollLeft !== 0) node.scrollLeft = 0;
+    }
+  }, [pathname]);
 
   const preset = ACCENT_PRESETS[accentIndex] ?? DEFAULT_PRESET;
   const isDark = deviceTheme === 'dark';
@@ -191,6 +206,7 @@ export function DevicePreview({
               <MobileConfirmProvider>
                 <MobileImagePreviewProvider>
                   <div
+                    ref={viewportRef}
                     className="leaf-m-device__viewport"
                     data-flush-top={flushTop ? 'true' : undefined}
                   >

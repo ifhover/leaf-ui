@@ -76,6 +76,13 @@ function ComponentQuickBar({
       >
         设计规范
       </Link>
+      <Link
+        href="/guide/ai"
+        className="leaf-m-quickbar__item"
+        data-active={activeGuidePath?.startsWith('/guide/ai') ? 'true' : undefined}
+      >
+        AI 与 Skills
+      </Link>
       {MOBILE_COMPONENTS.map((item) => (
         <Link
           key={item.id}

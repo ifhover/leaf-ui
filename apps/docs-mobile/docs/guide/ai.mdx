@@ -1,0 +1,69 @@
+# AI 与 Skills
+
+安装 Leaf UI skill，让 AI 在编写移动端页面时按需查阅 `@ifhover/leaf-ui-mobile` 最新发布的组件 API、表面分层规范与页面模板。
+
+## 安装
+
+在使用 Leaf UI Mobile 的项目目录执行：
+
+```bash
+# 移动端组件库（@ifhover/leaf-ui-mobile）
+npx skills add ifhover/leaf-ui --skill leaf-ui-mobile
+
+# 桌面端组件库（@ifhover/leaf-ui）
+npx skills add ifhover/leaf-ui --skill leaf-ui
+```
+
+也可以先查看仓库中提供的全部 Skills：
+
+```bash
+npx skills add ifhover/leaf-ui --list
+```
+
+按照提示选择你的 AI 编程工具，支持 Codex、Claude Code、Cursor 等兼容 Agent Skills 的工具。默认安装到当前项目，便于团队共用；也可以直接通过 `--agent` 指定工具：
+
+```bash
+# Codex
+npx skills add ifhover/leaf-ui --skill leaf-ui-mobile --agent codex
+
+# Claude Code
+npx skills add ifhover/leaf-ui --skill leaf-ui-mobile --agent claude-code
+
+# Cursor
+npx skills add ifhover/leaf-ui --skill leaf-ui-mobile --agent cursor
+```
+
+希望所有项目共用时添加 `--global`。安装完成后，在新会话或下一轮对话中即可直接使用。
+
+## 使用
+
+在项目中安装 `@ifhover/leaf-ui-mobile` 后，直接描述需要完成的 H5 页面或交互，例如：
+
+> 使用 leaf-ui-mobile skill 为这个项目搭建“账户与系统设置”页面，采用灰底白色分组卡片、整行可点击上传头像及右对齐输入框。
+
+或针对列表筛选与加载场景：
+
+> 使用 leaf-ui-mobile skill 实现带固定顶栏 NavBar、FilterBar 筛选条以及 PullToRefresh 与 InfiniteScroll 联动的多维筛选列表页。
+
+`leaf-ui-mobile` skill 默认直接读取移动端文档站点最新发布版本的文档与模板，内置表面层级、防折行排版、安全区避让与滚动隔离等设计规范，并按需拉取准确的导出 API（`--api`）、开发指南（`--guide`）和 6 套完整页面模板（`--template`）。
+
+查询工具完全基于 Node.js 内置模块运行，无需额外依赖，也不必在本机编译文档；在 monorepo 中可通过 `--project` 指定应用目录，辅助参考本地已安装包的类型声明。关于视觉细节约定，也可直接阅读[界面设计与规范](/guide/design-standards)。
+
+## 更新与移除
+
+```bash
+npx skills update leaf-ui-mobile
+npx skills remove leaf-ui-mobile
+```
+
+更新 skill 不会升级项目中的 `@ifhover/leaf-ui-mobile` 依赖，组件包版本仍由项目的 `package.json` 控制。
+
+## AI 文档入口
+
+移动端文档站根目录已同步导出供 AI 与工具直接检索的索引文件：
+
+- `llm.txt` / `llms.txt`：移动端文档导航索引；
+- `api/index.json`：全部 143 个公共导出符号与 Markdown 页面路径映射；
+- 独立 Markdown 页面：任意页面路径后缀改为 `.md` 即可直接读取原文。
+
+skill 源码与查询脚本见 [GitHub](https://github.com/ifhover/leaf-ui/tree/main/skills/leaf-ui-mobile)。

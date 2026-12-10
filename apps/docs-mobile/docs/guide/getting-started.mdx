@@ -115,3 +115,13 @@ export function Root({ children }: { children: React.ReactNode }) {
 - **底部避让**：`TabBar`、`ActionBar`（均可通过 `safeAreaInsetBottom` 控制，默认 `true`）、`Popup` / `ActionSheet` 底部弹出、`Toast` 底部定位、`ImagePreview` 底部指示区
 
 若在电脑端页面内嵌局部手机预览容器，可直接在容器上覆盖 `--leaf-m-safe-area-top: 0px;` 与 `--leaf-m-safe-area-bottom: 0px;` 关闭设备边缘预留空间。
+
+## AI 辅助开发
+
+如果使用 Codex、Claude Code、Cursor 等 AI 编程工具，可通过以下命令安装移动端专用 skill，让 AI 按需读取最新的组件 API、页面模板与设计规范：
+
+```bash
+npx skills add ifhover/leaf-ui --skill leaf-ui-mobile
+```
+
+完整安装、指定工具、更新及文档检索说明请见 [AI 与 Skills](/guide/ai)。

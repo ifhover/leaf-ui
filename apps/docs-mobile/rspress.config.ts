@@ -83,6 +83,7 @@ export default defineConfig({
             { text: '快速上手', link: '/guide/getting-started' },
             { text: '主题与颜色', link: '/guide/theming' },
             { text: '界面设计与规范', link: '/guide/design-standards' },
+            { text: 'AI 与 Skills', link: '/guide/ai' },
           ],
         },
         {

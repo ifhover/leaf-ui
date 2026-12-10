@@ -3,10 +3,10 @@ import {
   MobileImagePreviewProvider,
   MobileToastProvider,
 } from '@ifhover/leaf-ui-mobile';
-import { ThemeContext } from '@rspress/core/runtime';
+import { ThemeContext, useLocation } from '@rspress/core/runtime';
 import { Link } from '@rspress/core/theme-original';
 import { ChevronLeft, Moon, Sun } from 'lucide-react';
-import { type ReactNode, useContext, useEffect } from 'react';
+import { type ReactNode, useContext, useEffect, useRef } from 'react';
 import './mobile-standalone-shell.scss';
 
 export interface MobileStandaloneShellProps {
@@ -36,8 +36,26 @@ export function MobileStandaloneShell({
   children,
 }: MobileStandaloneShellProps) {
   const { theme, setTheme } = useContext(ThemeContext);
+  const { pathname } = useLocation();
+  const bodyRef = useRef<HTMLElement | null>(null);
   const isDark = theme === 'dark';
   const leafTheme = isDark ? 'dark' : 'light';
+
+  // 路由切换后重置手机端全屏容器及内部子容器的滚动位置到顶部
+  useEffect(() => {
+    if (!pathname) return;
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+    }
+    const body = bodyRef.current;
+    if (!body) return;
+    body.scrollTop = 0;
+    body.scrollLeft = 0;
+    for (const node of body.querySelectorAll<HTMLElement>('*')) {
+      if (node.scrollTop !== 0) node.scrollTop = 0;
+      if (node.scrollLeft !== 0) node.scrollLeft = 0;
+    }
+  }, [pathname]);
 
   // 将深浅主题与独立模式标记同步到 html 节点，使挂在 document.body 的全屏浮层与根节点防橡皮筋规则生效
   useEffect(() => {
@@ -96,6 +114,7 @@ export function MobileStandaloneShell({
         <MobileConfirmProvider>
           <MobileImagePreviewProvider>
             <main
+              ref={bodyRef}
               className="leaf-m-standalone__body"
               data-catalog={hideNavbar ? 'true' : undefined}
             >
