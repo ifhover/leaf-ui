@@ -3,6 +3,8 @@ import { StepsBasic } from '../../../src/examples/en/steps/basic';
 import { StepsControlled } from '../../../src/examples/en/steps/controlled';
 import { StepsVertical } from '../../../src/examples/en/steps/vertical';
 import { StepsError } from '../../../src/examples/en/steps/error';
+import { StepsLabelPlacement } from '../../../src/examples/en/steps/label-placement';
+import { StepsStatuses } from '../../../src/examples/en/steps/statuses';
 import { Capabilities } from '../../../src/examples/en/steps/capabilities';
 import { StepsProgress } from '../../../src/examples/en/steps/progress';
 
@@ -47,6 +49,28 @@ Set `direction="vertical"` to arrange the steps vertically.
 <ComponentExample exampleId="vertical" preview={<StepsVertical />} fileName="vertical.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/steps/vertical.tsx"
+```
+
+</ComponentExample>
+
+### Centered labels and primary variant
+
+Set `labelPlacement="vertical"` to center labels below step icons in horizontal mode, and pass `variant="primary"` to highlight finished and active steps with the primary color.
+
+<ComponentExample exampleId="label-placement" preview={<StepsLabelPlacement />} fileName="label-placement.tsx">
+
+```tsx lineNumbers file="../../../src/examples/en/steps/label-placement.tsx"
+```
+
+</ComponentExample>
+
+### Warning and skipped states
+
+Individual step items support `warning` and `skipped` statuses for attention warnings and dashed skipped connectors.
+
+<ComponentExample exampleId="statuses" preview={<StepsStatuses />} fileName="statuses.tsx">
+
+```tsx lineNumbers file="../../../src/examples/en/steps/statuses.tsx"
 ```
 
 </ComponentExample>
@@ -96,8 +120,10 @@ Configure the current step, step data and layout.
 | --- | --- | --- | --- |
 | `items` | `readonly `[`StepItem`](#stepitem)`[]` | Required | Step items |
 | `current` | `number` | `0` | Current step index, starting at 0 |
-| `status` | `'process' \| 'finish' \| 'error'` | `'process'` | Current step status |
+| `status` | `'process' \| 'finish' \| 'warning' \| 'error'` | `'process'` | Current step status |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction |
+| `labelPlacement` | `'horizontal' \| 'vertical'` | `'horizontal'` | Placement of step labels in horizontal direction; vertical centers labels below each step icon. |
+| `variant` | `'neutral' \| 'primary'` | `'neutral'` | Color variant; defaults to neutral monochrome hierarchy, while primary highlights finished and active steps with the primary color. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Step size |
 | `loading` | `boolean` | `false` | Show a spinner for the current step |
 | `onChange` | `(current: number) => void` | — | Makes steps selectable |
@@ -114,5 +140,5 @@ Describe an individual step title, status and supporting content.
 | `title` | `ReactNode` | Required | Step title |
 | `description` | `ReactNode` | — | Supporting description |
 | `icon` | `ReactNode` | — | Custom icon |
-| `status` | `'wait' \| 'process' \| 'finish' \| 'error'` | — | Override the item status |
+| `status` | `'wait' \| 'process' \| 'finish' \| 'warning' \| 'error' \| 'skipped'` | — | Override the item status |
 | `disabled` | `boolean` | `false` | Disable interaction. |

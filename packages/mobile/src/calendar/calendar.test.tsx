@@ -66,4 +66,36 @@ describe('Calendar & CalendarView', () => {
     expect(range[1].getDate()).toBe(15);
     expect(onClose).toHaveBeenCalledTimes(1);
   });
+
+  it('支持动态 subtitle 摘要与 allowClear 一键清空（如设为长期）', () => {
+    const onChange = vi.fn();
+    const onClear = vi.fn();
+    const onClose = vi.fn();
+
+    render(
+      <Calendar
+        open
+        mode="range"
+        title="有效期区间"
+        subtitle={(val) =>
+          Array.isArray(val) ? `已选 ${val[0].getDate()} 日 - ${val[1].getDate()} 日` : '长期有效'
+        }
+        defaultValue={[new Date(2026, 7, 5), new Date(2026, 7, 10)]}
+        min={new Date(2026, 7, 1)}
+        max={new Date(2026, 7, 31)}
+        allowClear
+        clearText="设为长期"
+        onChange={onChange}
+        onClear={onClear}
+        onClose={onClose}
+      />,
+    );
+
+    expect(screen.getByText('已选 5 日 - 10 日')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '设为长期' }));
+    expect(onChange).toHaveBeenCalledWith(null);
+    expect(onClear).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
 });

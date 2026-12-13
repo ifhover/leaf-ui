@@ -29,6 +29,7 @@ export function ActionSheet({
   maskBlur = 'gradient',
   maskClosable = true,
   getContainer,
+  zIndex,
   className,
   style,
 }: ActionSheetProps) {
@@ -80,6 +81,7 @@ export function ActionSheet({
       maskBlur={maskBlur}
       maskClosable={maskClosable && pendingKey === null}
       getContainer={getContainer}
+      zIndex={zIndex}
       className={classes}
       style={style}
     >

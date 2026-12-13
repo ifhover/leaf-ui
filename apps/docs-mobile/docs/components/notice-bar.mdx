@@ -1,0 +1,42 @@
+# NoticeBar 通知提示条
+
+用于页面顶部引导条与状态提示块，内置五种柔和语义色调、右侧快捷操作插槽及折行展开能力。
+
+## 引入
+
+```tsx
+import { NoticeBar } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 语义提示与操作插槽
+
+```tsx
+<NoticeBar
+  tone="warning"
+  title="商户实名待完成"
+  extra={<Button size="sm" variant="soft">去认证</Button>}
+  closable
+>
+  完成实名认证后即可正常发起提现。
+</NoticeBar>
+```
+
+## API
+
+### Props
+
+| 参数              | 类型                                                    | 默认值      | 说明                           |
+| ----------------- | ------------------------------------------------------- | ----------- | ------------------------------ |
+| `tone`            | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | 语义色调                       |
+| `title`           | `ReactNode`                                             | -           | 可选标题                       |
+| `children`        | `ReactNode`                                             | -           | 正文内容                       |
+| `icon`            | `ReactNode \| null`                                     | 随 `tone`   | 左侧图标，传 `null` 隐藏       |
+| `extra`           | `ReactNode`                                             | -           | 右侧扩展操作区                 |
+| `closable`        | `boolean`                                               | `false`     | 是否显示关闭按钮               |
+| `onClose`         | `() => void`                                            | -           | 关闭回调                       |
+| `wrap`            | `boolean`                                               | `false`     | 是否多行折行展示完整正文       |
+| `expandable`      | `boolean`                                               | `false`     | 是否支持点击切换展开收起       |
+| `defaultExpanded` | `boolean`                                               | `false`     | 非受控初始展开态               |
+| `onClick`         | `() => void`                                            | -           | 点击提示条主体回调             |

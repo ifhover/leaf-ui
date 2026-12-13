@@ -10,6 +10,7 @@ export function FormGroup({
   footer,
   surface,
   inset,
+  bordered,
   className,
   style,
   children,
@@ -17,6 +18,7 @@ export function FormGroup({
   const formContext = useFormContext();
   const resolvedSurface = surface ?? formContext.surface;
   const resolvedInset = inset ?? formContext.inset;
+  const resolvedBordered = bordered ?? formContext.bordered;
 
   const classes = ['leaf-m-form-group', className ?? ''].filter(Boolean).join(' ');
 
@@ -25,6 +27,7 @@ export function FormGroup({
       className={classes}
       data-surface={resolvedSurface}
       data-inset={resolvedInset}
+      data-bordered={resolvedBordered ? 'true' : undefined}
       style={style}
     >
       {title !== undefined ? <div className="leaf-m-form-group__title">{title}</div> : null}

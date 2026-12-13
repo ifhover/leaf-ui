@@ -1,0 +1,61 @@
+# Checkbox 复选框
+
+轻量化移动端多选与全选控制组件，适配触控热区、半选状态及分组联动。
+
+## 引入
+
+```tsx
+import { Checkbox, CheckboxGroup } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 半选全选与多选组
+
+```tsx
+<Checkbox
+  checked={allChecked}
+  indeterminate={indeterminate}
+  onChange={handleToggleAll}
+>
+  全选卡密
+</Checkbox>
+
+<CheckboxGroup
+  value={selected}
+  onChange={setSelected}
+  options={[
+    { label: '大写字母', value: 'upper' },
+    { label: '数字', value: 'digit' },
+    { label: '特殊符号', value: 'symbol' },
+  ]}
+/>
+```
+
+## API
+
+### Checkbox Props
+
+| 参数            | 类型                   | 默认值     | 说明                       |
+| --------------- | ---------------------- | ---------- | -------------------------- |
+| `checked`       | `boolean`              | -          | 受控选中状态               |
+| `defaultChecked` | `boolean`             | `false`    | 非受控初始选中状态         |
+| `indeterminate` | `boolean`              | `false`    | 是否处于半选态             |
+| `disabled`      | `boolean`              | `false`    | 是否禁用                   |
+| `size`          | `'sm' \| 'md'`         | `'md'`     | 复选框尺寸                 |
+| `shape`         | `'circle' \| 'rounded'` | `'circle'` | 图标形状：圆形或圆角方形   |
+| `value`         | `string \| number`     | -          | 配合 `CheckboxGroup` 的值  |
+| `onChange`      | `(checked: boolean) => void` | -    | 选中状态变化回调           |
+
+### CheckboxGroup Props
+
+| 参数           | 类型                         | 默认值       | 说明                     |
+| -------------- | ---------------------------- | ------------ | ------------------------ |
+| `value`        | `readonly CheckboxValue[]`   | -            | 受控选中值数组           |
+| `defaultValue` | `readonly CheckboxValue[]`   | `[]`         | 非受控初始选中值数组     |
+| `onChange`     | `(values: CheckboxValue[]) => void` | -     | 选中值变化回调           |
+| `options`      | `readonly CheckboxGroupOption[]` | -        | 快捷配置选项列表         |
+| `direction`    | `'horizontal' \| 'vertical'` | `'vertical'` | 组内排列方向             |
+| `disabled`     | `boolean`                    | `false`      | 全局禁用                 |
+| `size`         | `'sm' \| 'md'`               | `'md'`       | 统一子项尺寸             |
+| `shape`        | `'circle' \| 'rounded'`      | `'circle'`   | 统一子项形状             |

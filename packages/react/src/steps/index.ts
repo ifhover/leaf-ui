@@ -1,2 +1,2 @@
-export type { StepItem, StepsProps } from './steps';
+export type { StepItem, StepStatus, StepsProps } from './steps';
 export { Steps } from './steps';

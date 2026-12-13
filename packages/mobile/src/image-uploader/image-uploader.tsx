@@ -24,6 +24,39 @@ function getItemIdentity(item: ImageUploadItem): string {
   return item.key ?? item.url;
 }
 
+const IMAGE_EXTENSION_PATTERN = /\.(?:png|jpe?g|gif|webp|avif|svg|bmp|ico|heic|heif)$/i;
+
+function matchesAccept(file: File, accept: string): boolean {
+  const trimmed = accept.trim();
+  if (!trimmed || trimmed === '*' || trimmed === '*/*') return true;
+  const tokens = trimmed
+    .split(',')
+    .map((part) => part.trim().toLowerCase())
+    .filter(Boolean);
+  if (tokens.length === 0) return true;
+
+  const fileType = file.type.toLowerCase();
+  const fileName = file.name.toLowerCase();
+
+  return tokens.some((token) => {
+    if (token === '*' || token === '*/*') return true;
+    if (token.startsWith('.')) {
+      return fileName.endsWith(token);
+    }
+    if (token.endsWith('/*')) {
+      const prefix = token.slice(0, -1);
+      if (fileType) {
+        return fileType.startsWith(prefix);
+      }
+      if (prefix === 'image/') {
+        return IMAGE_EXTENSION_PATTERN.test(fileName);
+      }
+      return false;
+    }
+    return fileType === token;
+  });
+}
+
 /**
  * 移动端图片上传宫格组件。
  * 支持多图选择与并发上传；点击已上传图片默认弹出 ActionSheet 提供更换图片或删除操作；
@@ -38,6 +71,9 @@ export const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(
       upload,
       beforeUpload,
       maxCount = 9,
+      maxSize,
+      onReject,
+      onUploadError,
       multiple,
       accept = 'image/*',
       columns = 3,
@@ -53,6 +89,7 @@ export const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(
       deleteText = '删除图片',
       cancelText = '取消',
       uploadText,
+      hint,
       onItemClick,
       maskBlur = 'gradient',
       getContainer,
@@ -78,6 +115,8 @@ export const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(
     const replaceInputRef = useRef<HTMLInputElement | null>(null);
     const replacingIndexRef = useRef<number | null>(null);
     const managedUrlsRef = useRef<Set<string>>(new Set());
+    const controllersRef = useRef<Map<string, AbortController>>(new Map());
+    const mountedRef = useRef(true);
 
     useImperativeHandle(
       ref,
@@ -140,8 +179,15 @@ export const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(
     };
 
     useEffect(() => {
+      mountedRef.current = true;
       const urlSet = managedUrlsRef.current;
+      const controllers = controllersRef.current;
       return () => {
+        mountedRef.current = false;
+        for (const controller of controllers.values()) {
+          controller.abort();
+        }
+        controllers.clear();
         if (typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
           for (const url of urlSet) {
             try {
@@ -155,6 +201,14 @@ export const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(
       };
     }, []);
 
+    const abortUploadForKey = (itemKey: string) => {
+      const existing = controllersRef.current.get(itemKey);
+      if (existing) {
+        existing.abort();
+        controllersRef.current.delete(itemKey);
+      }
+    };
+
     const commitItems = (updater: (prev: ImageUploadItem[]) => ImageUploadItem[]) => {
       const nextItems = updater(itemsRef.current);
       itemsRef.current = nextItems;
@@ -166,8 +220,12 @@ export const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(
 
     const runUploadForKey = async (itemKey: string, previewUrl: string, file: File) => {
       if (!upload) return;
+      abortUploadForKey(itemKey);
+      const controller = new AbortController();
+      controllersRef.current.set(itemKey, controller);
       try {
-        const result = await upload(file);
+        const result = await upload(file, { signal: controller.signal });
+        if (controller.signal.aborted || !mountedRef.current) return;
         const nextUrl = result.url;
         if (nextUrl && nextUrl !== previewUrl) {
           revokePreviewUrl(previewUrl);
@@ -184,22 +242,67 @@ export const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(
               : item,
           ),
         );
-      } catch {
+      } catch (error) {
+        if (controller.signal.aborted || !mountedRef.current) return;
         commitItems((prev) =>
           prev.map((item) =>
             getItemIdentity(item) === itemKey ? { ...item, status: 'failed' } : item,
           ),
         );
+        onUploadError?.(error, file);
+      } finally {
+        if (controllersRef.current.get(itemKey) === controller) {
+          controllersRef.current.delete(itemKey);
+        }
       }
     };
 
     const filterAcceptedFiles = async (rawFiles: File[]): Promise<File[]> => {
-      if (!beforeUpload) return rawFiles;
-      const accepted: File[] = [];
+      const typeValid: File[] = [];
+      const typeRejected: File[] = [];
       for (const file of rawFiles) {
-        const result = await beforeUpload(file, rawFiles);
-        if (result === false || result === null) continue;
-        accepted.push(result instanceof File ? result : file);
+        if (matchesAccept(file, accept)) {
+          typeValid.push(file);
+        } else {
+          typeRejected.push(file);
+        }
+      }
+      if (typeRejected.length > 0) {
+        onReject?.(typeRejected, 'type');
+      }
+
+      const sizeValid: File[] = [];
+      const sizeRejected: File[] = [];
+      for (const file of typeValid) {
+        if (maxSize !== undefined && file.size > maxSize) {
+          sizeRejected.push(file);
+        } else {
+          sizeValid.push(file);
+        }
+      }
+      if (sizeRejected.length > 0) {
+        onReject?.(sizeRejected, 'size');
+      }
+
+      if (!beforeUpload || sizeValid.length === 0) return sizeValid;
+
+      const accepted: File[] = [];
+      const rejectedByHook: File[] = [];
+      for (const file of sizeValid) {
+        try {
+          const result = await beforeUpload(file, sizeValid);
+          if (result === false || result === null) {
+            rejectedByHook.push(file);
+            continue;
+          }
+          accepted.push(result instanceof File ? result : file);
+        } catch (error) {
+          onReject?.([file], 'beforeUpload');
+          onUploadError?.(error, file);
+        }
+      }
+      if (rejectedByHook.length > 0) {
+        onReject?.(rejectedByHook, 'beforeUpload');
       }
       return accepted;
     };
@@ -212,6 +315,10 @@ export const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(
       const acceptedFiles = await filterAcceptedFiles(rawFiles);
       const remaining = Math.max(0, maxCount - itemsRef.current.length);
       const slice = acceptedFiles.slice(0, remaining);
+      const overflow = acceptedFiles.slice(remaining);
+      if (overflow.length > 0) {
+        onReject?.(overflow, 'count');
+      }
       if (slice.length === 0) return;
 
       const tasks: Array<{ key: string; url: string; file: File }> = [];
@@ -248,6 +355,9 @@ export const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(
       if (!acceptedFile) return;
 
       const previousItem = itemsRef.current[targetIndex];
+      if (previousItem) {
+        abortUploadForKey(getItemIdentity(previousItem));
+      }
       const itemKey = previousItem?.key ?? nextItemKey();
       const previewUrl = createPreviewUrl(acceptedFile);
 
@@ -292,6 +402,7 @@ export const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(
       const removed = itemsRef.current[targetIndex];
       commitItems((prev) => prev.filter((_, idx) => idx !== targetIndex));
       if (removed) {
+        abortUploadForKey(getItemIdentity(removed));
         revokePreviewUrl(removed.url);
       }
     };
@@ -429,6 +540,10 @@ export const ImageUploader = forwardRef<ImageUploaderRef, ImageUploaderProps>(
             )
           ) : null}
         </div>
+
+        {hint !== undefined && hint !== null ? (
+          <div className="leaf-m-image-uploader__hint">{hint}</div>
+        ) : null}
 
         <input
           ref={addInputRef}

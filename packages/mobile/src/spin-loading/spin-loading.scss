@@ -1,0 +1,56 @@
+@layer leaf-ui-mobile {
+  .leaf-m-spin-loading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--leaf-m-font-family);
+    color: var(--leaf-m-primary);
+
+    &--vertical {
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    &--sm .leaf-m-spin-loading__label {
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    &--md .leaf-m-spin-loading__label {
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    &--lg .leaf-m-spin-loading__label {
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+  .leaf-m-spin-loading__icon {
+    flex-shrink: 0;
+    animation: leaf-m-spin-loading-rotate 0.9s linear infinite;
+  }
+
+  .leaf-m-spin-loading__label {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--leaf-m-text-muted);
+  }
+
+  @keyframes leaf-m-spin-loading-rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-m-spin-loading__icon {
+      animation: none;
+    }
+  }
+}

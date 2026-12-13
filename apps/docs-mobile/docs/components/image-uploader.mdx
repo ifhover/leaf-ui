@@ -51,8 +51,12 @@ const avatarRef = useRef<ImageUploaderRef>(null);
 <ImageUploader
   value={images}
   onChange={setImages}
-  upload={async (file) => {
-    const url = await uploadFileToServer(file);
+  maxSize={5 * 1024 * 1024}
+  onReject={(files, reason) => console.log(reason, files)}
+  onUploadError={(error) => console.error(error)}
+  hint="支持 PNG/JPG，单张不超过 5MB"
+  upload={async (file, { signal }) => {
+    const url = await uploadFileToServer(file, { signal });
     return { url };
   }}
 />
@@ -67,9 +71,12 @@ const avatarRef = useRef<ImageUploaderRef>(null);
 | `value`            | `readonly ImageUploadItem[]`                               | -                          | 受控图片列表                                                                     |
 | `defaultValue`     | `readonly ImageUploadItem[]`                               | `[]`                       | 默认图片列表                                                                     |
 | `onChange`         | `(items: ImageUploadItem[]) => void`                       | -                          | 图片新增、替换、删除或状态变化回调                                               |
-| `upload`           | `(file: File) => Promise<ImageUploadResult>`               | -                          | 异步上传函数；不传时保留本地预览地址                                             |
-| `beforeUpload`     | `(file, files) => boolean \| File \| null \| Promise<...>` | -                          | 选图后校验或转换钩子，返回 `false` 跳过该文件                                    |
-| `maxCount`         | `number`                                                   | `9`                        | 最大上传数量                                                                     |
+| `upload`           | `(file: File, options: ImageUploadOptions) => Promise<ImageUploadResult>` | -                          | 异步上传函数（自动传入 `AbortSignal` 并在卸载/移除/替换时中止）                   |
+| `beforeUpload`     | `(file, files) => boolean \| File \| null \| Promise<...>`                | -                          | 选图后校验或转换钩子（自动捕获异常并回调 `onReject` / `onUploadError`）           |
+| `maxCount`         | `number`                                                                  | `9`                        | 最大上传数量                                                                     |
+| `maxSize`          | `number`                                                                  | -                          | 单张文件最大字节数限制                                                           |
+| `onReject`         | `(files: File[], reason: ImageUploadRejectReason) => void`                | -                          | 文件因 `type` / `size` / `count` / `beforeUpload` 被拒绝时回调                   |
+| `onUploadError`    | `(error: unknown, file: File) => void`                                    | -                          | 上传或 `beforeUpload` 异常时回调                                                 |
 | `multiple`         | `boolean`                                                  | `maxCount > 1`             | 是否开启系统多图选择                                                             |
 | `accept`           | `string`                                                   | `'image/*'`                | 接受的文件类型                                                                   |
 | `columns`          | `number`                                                   | `3`                        | 每行宫格列数（未设置 `itemSize` 时生效）                                         |
@@ -83,6 +90,7 @@ const avatarRef = useRef<ImageUploaderRef>(null);
 | `replaceText`      | `ReactNode`                                                | `'更换图片'`               | 更换按钮文案                                                                     |
 | `deleteText`       | `ReactNode`                                                | `'删除图片'`               | 删除按钮文案                                                                     |
 | `uploadText`       | `ReactNode`                                                | -                          | 上传触发方块提示文案                                                             |
+| `hint`             | `ReactNode`                                                | -                          | 上传区域下方辅助说明文字                                                         |
 | `onItemClick`      | `(item, index) => boolean \| unknown`                      | -                          | 点击图片钩子，返回 `false` 可阻止默认 `ActionSheet`                              |
 | `disabled`         | `boolean`                                                  | `false`                    | 是否禁用                                                                         |
 

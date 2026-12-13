@@ -205,4 +205,61 @@ describe('ImageUploader', () => {
     const grid = container.querySelector('.leaf-m-image-uploader__grid') as HTMLElement;
     expect(grid.style.getPropertyValue('--leaf-m-uploader-radius')).toBe('6px');
   });
+
+  it('支持 accept/maxSize/maxCount 拒绝回调、beforeUpload 异常捕获、AbortSignal 取消与 hint 展示', async () => {
+    const onReject = vi.fn();
+    const onUploadError = vi.fn();
+    const capturedSignals: AbortSignal[] = [];
+
+    const bigFile = new File([new Uint8Array(2048)], 'big.png', { type: 'image/png' });
+    const badTypeFile = new File(['hello'], 'doc.pdf', { type: 'application/pdf' });
+    const hookThrowFile = new File(['x'], 'throw.png', { type: 'image/png' });
+    const ok1 = new File(['x'], 'ok1.png', { type: 'image/png' });
+    const ok2 = new File(['x'], 'ok2.png', { type: 'image/png' });
+
+    const upload = vi.fn((_file: File, options: { signal: AbortSignal }) => {
+      capturedSignals.push(options.signal);
+      return new Promise<{ url: string }>(() => {
+        // 保持 pending 用于测试卸载中止信号
+      });
+    });
+
+    const { container, unmount } = render(
+      <ImageUploader
+        maxCount={1}
+        maxSize={1024}
+        accept="image/*"
+        hint="支持 PNG/JPG，单张不超过 1KB"
+        beforeUpload={(file) => {
+          if (file.name === 'throw.png') {
+            throw new Error('压缩失败');
+          }
+          return true;
+        }}
+        upload={upload}
+        onReject={onReject}
+        onUploadError={onUploadError}
+      />,
+    );
+
+    expect(screen.getByText('支持 PNG/JPG，单张不超过 1KB')).toBeInTheDocument();
+
+    const addInput = container.querySelectorAll('input[type="file"]')[0] as HTMLInputElement;
+    await act(async () => {
+      fireEvent.change(addInput, {
+        target: { files: [badTypeFile, bigFile, hookThrowFile, ok1, ok2] },
+      });
+    });
+
+    expect(onReject).toHaveBeenCalledWith([badTypeFile], 'type');
+    expect(onReject).toHaveBeenCalledWith([bigFile], 'size');
+    expect(onReject).toHaveBeenCalledWith([hookThrowFile], 'beforeUpload');
+    expect(onReject).toHaveBeenCalledWith([ok2], 'count');
+    expect(onUploadError).toHaveBeenCalledTimes(1);
+    expect(upload).toHaveBeenCalledTimes(1);
+    expect(capturedSignals[0]?.aborted).toBe(false);
+
+    unmount();
+    expect(capturedSignals[0]?.aborted).toBe(true);
+  });
 });

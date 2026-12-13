@@ -1,0 +1,42 @@
+# Skeleton 骨架屏
+
+用于首屏列表、卡片及详情弹窗加载时的柔和灰色脉冲占位，支持在 `loading={false}` 时无缝渲染真实内容。
+
+## 引入
+
+```tsx
+import { Skeleton, SkeletonParagraph } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 组合骨架与段落占位
+
+```tsx
+<Skeleton avatar rows={3} loading={loading}>
+  <div>真实详情内容</div>
+</Skeleton>
+
+<SkeletonParagraph rows={4} />
+```
+
+## API
+
+### Skeleton Props
+
+| 参数       | 类型        | 默认值 | 说明                           |
+| ---------- | ----------- | ------ | ------------------------------ |
+| `loading`  | `boolean`   | `true` | 为 `false` 时直接渲染 `children` |
+| `animated` | `boolean`   | `true` | 是否开启脉冲呼吸动画           |
+| `avatar`   | `boolean`   | `false` | 是否显示头像占位               |
+| `title`    | `boolean`   | `true` | 是否显示标题占位               |
+| `rows`     | `number`    | `3`    | 段落占位行数                   |
+| `round`    | `boolean`   | `true` | 是否启用圆润胶囊行角           |
+
+### SkeletonParagraph Props
+
+| 参数         | 类型               | 默认值 | 说明         |
+| ------------ | ------------------ | ------ | ------------ |
+| `rows`       | `number`           | `3`    | 段落占位行数 |
+| `animated`   | `boolean`          | `true` | 是否开启脉冲 |
+| `lineHeight` | `number \| string` | `14px` | 单行高度     |

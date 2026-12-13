@@ -200,7 +200,7 @@ export type { SliderMark, SliderProps } from './slider';
 export { Slider } from './slider';
 export type { SplitterPanel, SplitterProps } from './splitter';
 export { Splitter } from './splitter';
-export type { StepItem, StepsProps } from './steps';
+export type { StepItem, StepStatus, StepsProps } from './steps';
 export { Steps } from './steps';
 export type { SwitchProps } from './switch';
 export { Switch } from './switch';

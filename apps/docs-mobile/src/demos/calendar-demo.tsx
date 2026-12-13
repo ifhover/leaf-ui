@@ -72,11 +72,18 @@ export function CalendarScene() {
       <Calendar
         open={rangeOpen}
         onClose={() => setRangeOpen(false)}
-        title="选择入住与离店"
+        title="活动有效期区间"
+        subtitle={(val) =>
+          Array.isArray(val)
+            ? `已选 ${formatYmd(val[0])} ~ ${formatYmd(val[1])}`
+            : '未设置区间时默认长期有效'
+        }
         mode="range"
         value={rangeValue}
         min={new Date(2026, 0, 1)}
         max={new Date(2027, 11, 31)}
+        allowClear
+        clearText="设为长期"
         onConfirm={setRangeValue}
       />
     </div>

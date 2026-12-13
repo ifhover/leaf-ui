@@ -1,5 +1,6 @@
 import { Check, Loader2, X } from 'lucide-react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { useMobileOverlayLayer } from '../shared/overlay-stack';
 import { MobilePortal, useMobilePortal } from '../shared/portal';
 import { usePresence } from '../shared/presence';
 import type { ToastProps } from './toast-types';
@@ -32,15 +33,21 @@ export function Toast({
   forbidClick = false,
   afterClose,
   getContainer,
+  zIndex,
   className,
   style,
 }: ToastProps) {
   const { mounted, state } = usePresence(open, TOAST_DURATION, afterClose);
   const { target, contained } = useMobilePortal(getContainer);
+  const { zIndex: autoZIndex } = useMobileOverlayLayer(mounted, open, 'toast');
 
   if (!mounted) {
     return null;
   }
+
+  const resolvedZIndex = zIndex !== undefined ? zIndex : autoZIndex;
+  const rootStyle: CSSProperties | undefined =
+    resolvedZIndex !== undefined ? { zIndex: resolvedZIndex } : undefined;
 
   const iconNode = renderToastIcon(icon);
   const hasIcon = iconNode !== null;
@@ -56,6 +63,7 @@ export function Toast({
     <MobilePortal target={target}>
       <div
         className="leaf-m-toast-root"
+        style={rootStyle}
         data-contained={contained ? 'true' : undefined}
         data-forbid-click={forbidClick ? 'true' : undefined}
         data-position={position}

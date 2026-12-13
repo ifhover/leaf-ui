@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { claimMobileEscapeEvent, useMobileOverlayLayer } from '../shared/overlay-stack';
 import { MobilePortal, useMobilePortal } from '../shared/portal';
 import { usePresence } from '../shared/presence';
 import { useBodyScrollLock } from '../shared/scroll-lock';
@@ -91,6 +92,11 @@ export function ImagePreview({
 
   const { mounted, state } = usePresence(open, PREVIEW_DURATION, afterClose);
   const { target, contained } = useMobilePortal(getContainer);
+  const { zIndex: autoZIndex, isTop } = useMobileOverlayLayer(
+    mounted && total > 0,
+    open && total > 0,
+    'image-preview',
+  );
 
   useBodyScrollLock(mounted, target);
 
@@ -150,10 +156,12 @@ export function ImagePreview({
     if (!open || !keyboard || typeof window === 'undefined') return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        requestClose();
-      } else if (event.key === 'ArrowLeft') {
+        if (isTop() && claimMobileEscapeEvent(event)) {
+          requestClose();
+        }
+      } else if (event.key === 'ArrowLeft' && isTop()) {
         switchTo(activeIndex - 1);
-      } else if (event.key === 'ArrowRight') {
+      } else if (event.key === 'ArrowRight' && isTop()) {
         switchTo(activeIndex + 1);
       }
     };
@@ -161,7 +169,7 @@ export function ImagePreview({
     return () => {
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [open, keyboard, requestClose, switchTo, activeIndex]);
+  }, [open, keyboard, requestClose, switchTo, activeIndex, isTop]);
 
   const toggleZoom = useCallback(() => {
     const resolvedZoom = Math.max(1, maxZoom);
@@ -278,7 +286,9 @@ export function ImagePreview({
 
   if (!mounted || total === 0) return null;
 
-  const rootStyle: CSSProperties | undefined = zIndex !== undefined ? { zIndex } : undefined;
+  const resolvedZIndex = zIndex !== undefined ? zIndex : autoZIndex;
+  const rootStyle: CSSProperties | undefined =
+    resolvedZIndex !== undefined ? { zIndex: resolvedZIndex } : undefined;
   const imageEntries = buildImageEntries(images);
   const trackStyle: CSSProperties = {
     transform: `translate3d(calc(${-activeIndex * 100}% + ${dragOffsetX.toFixed(1)}px), 0, 0)`,

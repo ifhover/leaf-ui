@@ -43,13 +43,21 @@ const [open, setOpen] = useState(false);
 </Popup>
 ```
 
-### 关闭图标
+### 关闭图标、结构化插槽与全屏模式
 
-设置 `closable` 后在弹出层右上角显示悬浮关闭按钮。
+设置 `closable` 后在弹出层右上角显示悬浮关闭按钮；传入 `title` / `subtitle` / `header` / `footer` 时自动启用头部固定、内容区独立滚动的三段布局；传入 `fullScreen` 可展开为 `100vw × 100dvh` 无圆角全屏浮层。多层弹层嵌套打开时自动递增 `z-index`。
 
 ```tsx
-<Popup open={open} onClose={() => setOpen(false)} closable>
-  <div style={{ padding: 24 }}>内容</div>
+<Popup
+  open={open}
+  onClose={() => setOpen(false)}
+  title="订单详情"
+  subtitle="仅展示近 30 天记录"
+  footer={<Button block onClick={() => setOpen(false)}>关闭</Button>}
+  closable
+  fullScreen
+>
+  <div style={{ padding: 16 }}>内容</div>
 </Popup>
 ```
 
@@ -63,7 +71,14 @@ const [open, setOpen] = useState(false);
 | `onClose`        | `() => void`                                         | -            | 关闭回调                     |
 | `afterClose`     | `() => void`                                         | -            | 动画完全结束后触发           |
 | `position`       | `'bottom' \| 'top' \| 'left' \| 'right' \| 'center'` | `'bottom'`   | 弹出位置                     |
+| `fullScreen`     | `boolean`                                            | `false`      | 是否以全屏浮层模式展示       |
+| `title`          | `ReactNode`                                          | -            | 结构化头部标题               |
+| `subtitle`       | `ReactNode`                                          | -            | 结构化头部副标题             |
+| `header`         | `ReactNode`                                          | -            | 自定义头部插槽               |
+| `footer`         | `ReactNode`                                          | -            | 底部固定操作区插槽           |
+| `headerBordered` | `boolean`                                            | `false`      | 头部底部是否显示细分割线     |
 | `closable`       | `boolean`                                            | `false`      | 是否在右上角显示悬浮关闭图标 |
+| `zIndex`         | `number`                                             | 自动栈递增   | 自定义层级                   |
 | `swipeToClose`   | `boolean`                                            | `false`      | 底部弹出时是否支持下滑关闭   |
 | `round`          | `boolean`                                            | `true`       | 是否显示圆角                 |
 | `maskBlur`       | `'gradient' \| 'uniform' \| 'none'`                  | `'gradient'` | 遮罩模糊类型                 |

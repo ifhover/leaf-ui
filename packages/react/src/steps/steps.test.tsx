@@ -68,4 +68,43 @@ describe('Steps', () => {
     const frames = animate.mock.calls[0]?.[0];
     expect(frames).toEqual([{ opacity: 0.45 }, { opacity: 1 }]);
   });
+
+  it('supports labelPlacement="vertical", warning/skipped statuses, and primary variant while keeping neutral default', () => {
+    const { container, rerender } = render(
+      <Steps
+        current={1}
+        labelPlacement="vertical"
+        variant="primary"
+        items={[
+          { title: 'Submit' },
+          { title: 'Review', status: 'warning', description: 'Check details' },
+          { title: 'Refund', status: 'skipped', description: 'Not required' },
+          { title: 'Complete' },
+        ]}
+      />,
+    );
+    const list = container.querySelector('.leaf-steps');
+    expect(list).toHaveClass(
+      'leaf-steps--horizontal',
+      'leaf-steps--label-vertical',
+      'leaf-steps--primary',
+    );
+    const items = container.querySelectorAll('.leaf-steps__item');
+    expect(items[1]).toHaveAttribute('data-status', 'warning');
+    expect(items[2]).toHaveAttribute('data-status', 'skipped');
+    expect(items[1]?.querySelector('.leaf-steps__icon svg')).toBeInTheDocument();
+    expect(items[2]?.querySelector('.leaf-steps__icon svg')).toBeInTheDocument();
+
+    rerender(
+      <Steps
+        direction="vertical"
+        labelPlacement="vertical"
+        items={[{ title: 'One' }, { title: 'Two', status: 'skipped' }]}
+      />,
+    );
+    const verticalList = container.querySelector('.leaf-steps');
+    expect(verticalList).toHaveClass('leaf-steps--vertical');
+    expect(verticalList).not.toHaveClass('leaf-steps--label-vertical');
+    expect(verticalList).not.toHaveClass('leaf-steps--primary');
+  });
 });

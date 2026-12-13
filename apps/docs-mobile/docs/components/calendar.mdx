@@ -43,6 +43,12 @@ import { Calendar, CalendarView } from '@ifhover/leaf-ui-mobile';
 | `disabledDate` | `(date: Date) => boolean`           | -            | 自定义单日禁用逻辑                       |
 | `weekStartsOn` | `0 \| 1`                            | `0`          | 每周第一列：`0` 周日，`1` 周一           |
 | `allowSameDay` | `boolean`                           | `false`      | 区间模式下是否允许起止选在同一天         |
-| `title`        | `ReactNode`                         | `'选择日期'` | 弹窗标题                                 |
-| `confirmText`  | `ReactNode`                         | `'确定'`     | 确认按钮文案                             |
-| `maskBlur`     | `'gradient' \| 'uniform' \| 'none'` | `'gradient'` | 遮罩模糊效果                             |
+| `title`        | `ReactNode`                                  | `'选择日期'` | 弹窗标题                                 |
+| `subtitle`     | `ReactNode \| ((value) => ReactNode)`        | -            | 弹窗顶部副标题或基于当前草稿的动态摘要   |
+| `confirmText`  | `ReactNode`                                  | `'确定'`     | 确认按钮文案                             |
+| `allowClear`   | `boolean`                                    | `false`      | 是否显示底部清空按钮                     |
+| `clearText`    | `ReactNode`                                  | `'清空'`     | 清空按钮文案（如「设为长期」）           |
+| `onClear`      | `() => void`                                 | -            | 点击清空按钮回调                         |
+| `footer`       | `ReactNode`                                  | -            | 自定义底部操作区                         |
+| `maskBlur`     | `'gradient' \| 'uniform' \| 'none'`          | `'gradient'` | 遮罩模糊效果                             |
+| `zIndex`       | `number`                                     | 自动栈递增   | 自定义层级                               |

@@ -1,9 +1,12 @@
 import type { ComponentType } from 'react';
 import { ActionBarScene } from './action-bar-demo';
 import { ActionSheetScene } from './action-sheet-demo';
+import { AvatarScene } from './avatar-demo';
 import { ButtonScene } from './button-demo';
 import { CalendarScene } from './calendar-demo';
 import { CheckListScene } from './check-list-demo';
+import { CheckboxScene } from './checkbox-demo';
+import { CollapseScene } from './collapse-demo';
 import { ConfirmScene } from './confirm-demo';
 import { DatePickerScene } from './date-picker-demo';
 import { FilterBarScene } from './filter-bar-demo';
@@ -13,12 +16,17 @@ import { ImageUploaderScene } from './image-uploader-demo';
 import { InfiniteScrollScene } from './infinite-scroll-demo';
 import { InputScene } from './input-demo';
 import { NavBarScene } from './nav-bar-demo';
+import { NoticeBarScene } from './notice-bar-demo';
 import { PickerScene } from './picker-demo';
 import { PopupScene } from './popup-demo';
 import { PullToRefreshScene } from './pull-to-refresh-demo';
 import { ResultScene } from './result-demo';
 import { SearchBarScene } from './search-bar-demo';
+import { SegmentedScene } from './segmented-demo';
 import { SelectorScene } from './selector-demo';
+import { SkeletonScene } from './skeleton-demo';
+import { SpinLoadingScene } from './spin-loading-demo';
+import { StepsScene } from './steps-demo';
 import { SwitchScene } from './switch-demo';
 import { TabBarScene } from './tab-bar-demo';
 import { TabsScene } from './tabs-demo';
@@ -44,20 +52,28 @@ export const MOBILE_COMPONENT_GROUPS: MobileComponentGroup[] = [
 export type MobileComponentId =
   | 'button'
   | 'tag'
+  | 'avatar'
   | 'nav-bar'
   | 'tabs'
+  | 'segmented'
+  | 'steps'
   | 'tab-bar'
   | 'action-bar'
   | 'popup'
   | 'toast'
   | 'confirm'
   | 'action-sheet'
+  | 'notice-bar'
+  | 'spin-loading'
+  | 'skeleton'
+  | 'collapse'
   | 'result'
   | 'image-preview'
   | 'form'
   | 'input'
   | 'text-area'
   | 'switch'
+  | 'checkbox'
   | 'check-list'
   | 'selector'
   | 'search-bar'
@@ -98,6 +114,14 @@ export const MOBILE_COMPONENTS: MobileComponentEntry[] = [
     Component: TagScene,
   },
   {
+    id: 'avatar',
+    group: 'basic',
+    title: 'Avatar 头像',
+    sceneTitle: 'Avatar',
+    path: '/components/avatar',
+    Component: AvatarScene,
+  },
+  {
     id: 'nav-bar',
     group: 'navigation',
     title: 'NavBar 导航栏',
@@ -112,6 +136,22 @@ export const MOBILE_COMPONENTS: MobileComponentEntry[] = [
     sceneTitle: 'Tabs',
     path: '/components/tabs',
     Component: TabsScene,
+  },
+  {
+    id: 'segmented',
+    group: 'navigation',
+    title: 'Segmented 分段控制器',
+    sceneTitle: 'Segmented',
+    path: '/components/segmented',
+    Component: SegmentedScene,
+  },
+  {
+    id: 'steps',
+    group: 'navigation',
+    title: 'Steps 步骤条',
+    sceneTitle: 'Steps',
+    path: '/components/steps',
+    Component: StepsScene,
   },
   {
     id: 'tab-bar',
@@ -162,6 +202,38 @@ export const MOBILE_COMPONENTS: MobileComponentEntry[] = [
     Component: ActionSheetScene,
   },
   {
+    id: 'notice-bar',
+    group: 'feedback',
+    title: 'NoticeBar 通知提示条',
+    sceneTitle: 'NoticeBar',
+    path: '/components/notice-bar',
+    Component: NoticeBarScene,
+  },
+  {
+    id: 'spin-loading',
+    group: 'feedback',
+    title: 'SpinLoading 加载指示器',
+    sceneTitle: 'SpinLoading',
+    path: '/components/spin-loading',
+    Component: SpinLoadingScene,
+  },
+  {
+    id: 'skeleton',
+    group: 'feedback',
+    title: 'Skeleton 骨架屏',
+    sceneTitle: 'Skeleton',
+    path: '/components/skeleton',
+    Component: SkeletonScene,
+  },
+  {
+    id: 'collapse',
+    group: 'feedback',
+    title: 'Collapse 折叠面板',
+    sceneTitle: 'Collapse',
+    path: '/components/collapse',
+    Component: CollapseScene,
+  },
+  {
     id: 'result',
     group: 'feedback',
     title: 'Result 结果状态',
@@ -208,6 +280,14 @@ export const MOBILE_COMPONENTS: MobileComponentEntry[] = [
     sceneTitle: 'Switch',
     path: '/components/switch',
     Component: SwitchScene,
+  },
+  {
+    id: 'checkbox',
+    group: 'form',
+    title: 'Checkbox 复选框',
+    sceneTitle: 'Checkbox',
+    path: '/components/checkbox',
+    Component: CheckboxScene,
   },
   {
     id: 'check-list',

@@ -12,6 +12,8 @@ export interface FormProps extends Omit<FormHTMLAttributes<HTMLFormElement>, 'on
   align?: FormAlign;
   /** 是否使用带左右边距与圆角的卡片风格 */
   inset?: boolean;
+  /** 是否为分组卡片启用外框描边（常用于纯白画布中的白底卡片），默认 false */
+  bordered?: boolean;
   /** 全局禁用态 */
   disabled?: boolean;
   /** 全局只读态 */
@@ -34,6 +36,8 @@ export interface FormGroupProps {
   surface?: FormSurface;
   /** 覆盖所属 Form 的卡片圆角内嵌形态 */
   inset?: boolean;
+  /** 覆盖所属 Form 的卡片外框描边状态 */
+  bordered?: boolean;
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;

@@ -65,4 +65,38 @@ describe('Button', () => {
     fireEvent.click(busyBtn);
     expect(onClick).not.toHaveBeenCalled();
   });
+
+  it('支持 trailingIcon 后置图标且加载态随常态层一并隐藏', () => {
+    const { rerender } = render(
+      <Button
+        icon={<span data-testid="lead-icon">L</span>}
+        trailingIcon={<span data-testid="tail-icon">R</span>}
+      >
+        去处理
+      </Button>,
+    );
+
+    const btn = screen.getByRole('button', { name: /去处理/ });
+    const content = btn.querySelector('.leaf-m-button__content');
+    expect(content).not.toBeNull();
+    expect(screen.getByTestId('tail-icon').closest('.leaf-m-button__layer')).toHaveAttribute(
+      'data-active',
+      'true',
+    );
+
+    rerender(
+      <Button
+        loading
+        loadingText="处理中"
+        icon={<span data-testid="lead-icon">L</span>}
+        trailingIcon={<span data-testid="tail-icon">R</span>}
+      >
+        去处理
+      </Button>,
+    );
+    expect(screen.getByTestId('tail-icon').closest('.leaf-m-button__layer')).toHaveAttribute(
+      'data-active',
+      'false',
+    );
+  });
 });

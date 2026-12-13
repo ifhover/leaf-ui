@@ -15,6 +15,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     loading = false,
     loadingText,
     icon,
+    trailingIcon,
     disabled = false,
     className,
     children,
@@ -56,6 +57,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           {icon !== undefined ? <span className="leaf-m-button__icon">{icon}</span> : null}
           {children !== undefined && children !== null ? (
             <span className="leaf-m-button__content">{children}</span>
+          ) : null}
+          {trailingIcon !== undefined ? (
+            <span className="leaf-m-button__icon leaf-m-button__icon--trailing">
+              {trailingIcon}
+            </span>
           ) : null}
         </span>
 

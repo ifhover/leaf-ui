@@ -34,6 +34,7 @@ export function DatePicker({
   maskBlur = 'gradient',
   maskClosable = true,
   getContainer,
+  zIndex,
   className,
   style,
 }: DatePickerProps) {
@@ -97,6 +98,7 @@ export function DatePicker({
       maskBlur={maskBlur}
       maskClosable={maskClosable}
       getContainer={getContainer}
+      zIndex={zIndex}
       className={panelClasses}
       style={style}
     >

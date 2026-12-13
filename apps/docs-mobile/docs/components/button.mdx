@@ -20,13 +20,16 @@ import { Button } from '@ifhover/leaf-ui-mobile';
 <Button size="lg" block>通栏按钮</Button>
 ```
 
-### 加载状态
+### 加载状态与尾部图标
 
-开启 `loading` 时按钮自动禁用，文案在默认态与加载态之间平顺渐隐渐显切换。
+开启 `loading` 时按钮自动禁用，文案在默认态与加载态之间平顺渐隐渐显切换；使用 `trailingIcon` 可在文案右侧放置引导图标。
 
 ```tsx
 <Button loading loadingText="提交中..." block>
   提交
+</Button>
+<Button variant="soft" trailingIcon={<ChevronRight size={16} />}>
+  去处理
 </Button>
 ```
 
@@ -41,6 +44,7 @@ import { Button } from '@ifhover/leaf-ui-mobile';
 | `block`       | `boolean`                                                   | `false`     | 是否撑满父容器宽度           |
 | `loading`     | `boolean`                                                   | `false`     | 加载态，开启后自动禁用防连点 |
 | `loadingText` | `ReactNode`                                                 | -           | 加载中替换文案               |
-| `icon`        | `ReactNode`                                                 | -           | 前置图标节点                 |
-| `disabled`    | `boolean`                                                   | `false`     | 是否禁用                     |
+| `icon`         | `ReactNode`                                                 | -           | 前置图标节点                 |
+| `trailingIcon` | `ReactNode`                                                 | -           | 后置图标节点（加载态自动隐藏） |
+| `disabled`     | `boolean`                                                   | `false`     | 是否禁用                     |
 | `type`        | `'button' \| 'submit' \| 'reset'`                           | `'button'`  | 原生按钮 `type`              |

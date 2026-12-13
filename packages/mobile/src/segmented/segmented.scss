@@ -1,0 +1,111 @@
+@layer leaf-ui-mobile {
+  .leaf-m-segmented {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--leaf-m-surface-muted);
+    font-family: var(--leaf-m-font-family);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &--block {
+      display: flex;
+      width: 100%;
+
+      .leaf-m-segmented__item {
+        flex: 1 1 0;
+      }
+    }
+
+    &--disabled {
+      opacity: 0.56;
+    }
+  }
+
+  .leaf-m-segmented__thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+    z-index: 0;
+    border-radius: 999px;
+    background: var(--leaf-m-surface);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+    pointer-events: none;
+    transition:
+      transform 220ms var(--leaf-m-easing, cubic-bezier(0.22, 1, 0.36, 1)),
+      width 220ms var(--leaf-m-easing, cubic-bezier(0.22, 1, 0.36, 1)),
+      opacity 140ms ease;
+  }
+
+  .leaf-m-segmented__item {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 30px;
+    margin: 0;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--leaf-m-text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 150ms ease;
+
+    &[data-selected='true'] {
+      color: var(--leaf-m-text);
+      font-weight: 600;
+    }
+
+    &:disabled {
+      color: var(--leaf-m-text-subtle);
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+  }
+
+  .leaf-m-segmented--sm {
+    padding: 2px;
+
+    .leaf-m-segmented__thumb {
+      top: 2px;
+      bottom: 2px;
+    }
+
+    .leaf-m-segmented__item {
+      height: 26px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+  }
+
+  .leaf-m-segmented__label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  [data-leaf-theme='dark'] .leaf-m-segmented__thumb {
+    background: var(--leaf-m-surface-raised);
+    box-shadow: 0 1px 5px rgb(0 0 0 / 0.32);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-m-segmented__thumb,
+    .leaf-m-segmented__item {
+      transition: none;
+    }
+  }
+}

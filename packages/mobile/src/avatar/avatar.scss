@@ -1,0 +1,76 @@
+@layer leaf-ui-mobile {
+  .leaf-m-avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: var(--leaf-m-surface-muted);
+    color: var(--leaf-m-text-muted);
+    font-family: var(--leaf-m-font-family);
+    font-weight: 600;
+    line-height: 1;
+    user-select: none;
+    vertical-align: middle;
+
+    &--sm {
+      width: 32px;
+      height: 32px;
+      font-size: 12px;
+
+      &.leaf-m-avatar--square {
+        border-radius: 8px;
+      }
+    }
+
+    &--md {
+      width: 40px;
+      height: 40px;
+      font-size: 14px;
+
+      &.leaf-m-avatar--square {
+        border-radius: 10px;
+      }
+    }
+
+    &--lg {
+      width: 52px;
+      height: 52px;
+      font-size: 18px;
+
+      &.leaf-m-avatar--square {
+        border-radius: 12px;
+      }
+    }
+
+    &--circle {
+      border-radius: 999px;
+    }
+
+    &--square {
+      border-radius: 10px;
+    }
+  }
+
+  .leaf-m-avatar__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .leaf-m-avatar__fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 4px;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

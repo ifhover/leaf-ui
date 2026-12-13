@@ -768,6 +768,8 @@ const specificDefaults = {
   'TableVirtualOptions.overscan': '`5`',
   'TablePaginationProps.showSizeChanger': '`true`',
   'TablePaginationProps.size': 'Table size',
+  'StepsProps.labelPlacement': "`'horizontal'`",
+  'StepsProps.variant': "`'neutral'`",
 };
 function specificDefault(name, property, english) {
   const value = specificDefaults[`${name}.${property}`];
@@ -1058,6 +1060,19 @@ const apiPropertyOrder = {
   SkeletonAvatarProps: ['size', 'shape', 'active'],
   SkeletonButtonProps: ['size', 'shape', 'block', 'active'],
   SkeletonInputProps: ['size', 'block', 'active'],
+  StepsProps: [
+    'items',
+    'current',
+    'status',
+    'direction',
+    'labelPlacement',
+    'variant',
+    'size',
+    'loading',
+    'onChange',
+    'progressDot',
+    'percent',
+  ],
   SkeletonImageProps: ['size', 'active'],
   FloatButtonAction: ['key', 'label', 'icon', 'onClick', 'disabled'],
   ButtonProps: ['variant', 'size', 'danger', 'loading', 'loadingMode', 'disabled', 'fullWidth'],
@@ -2540,6 +2555,14 @@ const specific = {
   'StepsProps.percent': [
     '当前步骤图标内的进度（0–100）；点状模式不显示。',
     'Progress inside the current step icon (0–100); not displayed in dot mode.',
+  ],
+  'StepsProps.labelPlacement': [
+    '横向排列时标签的放置位置；vertical 将标签居中放在步骤圆点下方。',
+    'Placement of step labels in horizontal direction; vertical centers labels below each step icon.',
+  ],
+  'StepsProps.variant': [
+    '步骤条配色外观；默认 neutral 保持黑白灰层级，primary 使用主题色点亮已完成与当前步骤。',
+    'Color variant; defaults to neutral monochrome hierarchy, while primary highlights finished and active steps with the primary color.',
   ],
   'TabsProps.size': ['标签尺寸。', 'Tab size.'],
   'BreadcrumbProps.maxItems': [

@@ -7,6 +7,18 @@ footer: false
 
 记录每个 npm 版本的新增功能、体验改进与问题修复。
 
+## 0.27.0 - 2026-12-13
+
+### 新增功能
+
+- `@ifhover/leaf-ui`：`Steps` 新增 `labelPlacement`（支持 `vertical` 纵向排列）、`variant`（支持 `primary` 强调样式）及 `warning`、`skipped` 步骤状态。
+- `@ifhover/leaf-ui-mobile`（`0.3.0`）：新增 `Segmented`、`SpinLoading`、`Skeleton`、`Collapse`、`NoticeBar`、`Avatar`、`Checkbox`、`Steps` 8 个移动端组件。
+- `@ifhover/leaf-ui-mobile`（`0.3.0`）：`Popup` 新增 `fullScreen`、`title`、`subtitle`、`header`、`footer` 与 `headerBordered`；`Button` 新增 `trailingIcon`；`Form` 新增 `bordered` 卡片分组模式；`Calendar` 新增 `subtitle`、`allowClear`、`clearText`、`onClear`、`footer` 与 `zIndex`；`ImageUploader` 新增 `accept`、`maxSize`、`maxCount` 的 `onReject` 校验回调、`onUploadError`、`hint` 与 `AbortSignal` 取消支持。
+
+### 改进与修复
+
+- `@ifhover/leaf-ui-mobile`（`0.3.0`）：新增统一浮层层级栈管理，自动递增 `Popup`、`Confirm`、`ImagePreview`、`Toast`、`Picker`、`DatePicker`、`ActionSheet` 的 `z-index`，支持可选 `zIndex` 属性并仅关闭顶层 `Escape` 按键触发的浮层；修复 `Button` 双图标内容区布局与 `ImageUploader` 中 `beforeUpload` 异常未被捕获的问题。
+
 ## 0.26.1 - 2026-12-10
 
 ### 改进与修复

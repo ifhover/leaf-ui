@@ -51,6 +51,7 @@ import { Form, FormGroup, FormItem, Input } from '@ifhover/leaf-ui-mobile';
 | `labelWidth`   | `number \| string`           | `'auto'`       | 水平布局标签宽度（默认 `'auto'` 单行自适应，超容器 `55%` 自动折行） |
 | `align`        | `'left' \| 'right'`          | `'right'`      | 水平布局内容与子 `Input` 对齐方向（垂直布局自动左对齐）             |
 | `inset`        | `boolean`                    | `true`         | 是否开启左右留白的圆角分组卡片外观                                  |
+| `bordered`     | `boolean`                    | `false`        | 是否为分组卡片增加外框描边（适用于纯白画布下的白底卡片）            |
 | `requiredMark` | `boolean`                    | `true`         | 是否渲染必填星号                                                    |
 | `disabled`     | `boolean`                    | `false`        | 全局禁用表单内条目与输入                                            |
 | `readOnly`     | `boolean`                    | `false`        | 全局只读                                                            |
@@ -64,7 +65,8 @@ import { Form, FormGroup, FormItem, Input } from '@ifhover/leaf-ui-mobile';
 | `title`   | `ReactNode`          | -           | 分组上方标题                 |
 | `footer`  | `ReactNode`          | -           | 分组下方补充说明             |
 | `surface` | `'white' \| 'muted'` | 继承 `Form` | 覆盖当前分组卡片背景表面     |
-| `inset`   | `boolean`            | 继承 `Form` | 覆盖当前分组卡片圆角留白样式 |
+| `inset`    | `boolean`            | 继承 `Form` | 覆盖当前分组卡片圆角留白样式 |
+| `bordered` | `boolean`            | 继承 `Form` | 覆盖当前分组卡片外框描边状态 |
 
 ### FormItem Props
 

@@ -15,6 +15,7 @@ export interface FormContextValue {
   labelWidth: number | string;
   align: FormAlign;
   inset: boolean;
+  bordered: boolean;
   disabled: boolean;
   readOnly: boolean;
   requiredMark: boolean;
@@ -36,6 +37,7 @@ export const DEFAULT_FORM_CONTEXT: FormContextValue = {
   labelWidth: 'auto',
   align: 'right',
   inset: true,
+  bordered: false,
   disabled: false,
   readOnly: false,
   requiredMark: true,

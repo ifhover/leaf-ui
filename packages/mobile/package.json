@@ -1,6 +1,6 @@
 {
   "name": "@ifhover/leaf-ui-mobile",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Leaf UI mobile React components with progressive backdrop blur and CSS variable theming.",
   "homepage": "https://ifhover.github.io/leaf-ui/mobile/",
   "repository": {
@@ -294,6 +294,86 @@
       "require": {
         "types": "./dist/cjs/action-bar/index.d.cts",
         "default": "./dist/cjs/action-bar/index.cjs"
+      }
+    },
+    "./segmented": {
+      "import": {
+        "types": "./dist/esm/segmented/index.d.ts",
+        "default": "./dist/esm/segmented/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/segmented/index.d.cts",
+        "default": "./dist/cjs/segmented/index.cjs"
+      }
+    },
+    "./spin-loading": {
+      "import": {
+        "types": "./dist/esm/spin-loading/index.d.ts",
+        "default": "./dist/esm/spin-loading/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/spin-loading/index.d.cts",
+        "default": "./dist/cjs/spin-loading/index.cjs"
+      }
+    },
+    "./skeleton": {
+      "import": {
+        "types": "./dist/esm/skeleton/index.d.ts",
+        "default": "./dist/esm/skeleton/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/skeleton/index.d.cts",
+        "default": "./dist/cjs/skeleton/index.cjs"
+      }
+    },
+    "./collapse": {
+      "import": {
+        "types": "./dist/esm/collapse/index.d.ts",
+        "default": "./dist/esm/collapse/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/collapse/index.d.cts",
+        "default": "./dist/cjs/collapse/index.cjs"
+      }
+    },
+    "./notice-bar": {
+      "import": {
+        "types": "./dist/esm/notice-bar/index.d.ts",
+        "default": "./dist/esm/notice-bar/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/notice-bar/index.d.cts",
+        "default": "./dist/cjs/notice-bar/index.cjs"
+      }
+    },
+    "./avatar": {
+      "import": {
+        "types": "./dist/esm/avatar/index.d.ts",
+        "default": "./dist/esm/avatar/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/avatar/index.d.cts",
+        "default": "./dist/cjs/avatar/index.cjs"
+      }
+    },
+    "./checkbox": {
+      "import": {
+        "types": "./dist/esm/checkbox/index.d.ts",
+        "default": "./dist/esm/checkbox/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/checkbox/index.d.cts",
+        "default": "./dist/cjs/checkbox/index.cjs"
+      }
+    },
+    "./steps": {
+      "import": {
+        "types": "./dist/esm/steps/index.d.ts",
+        "default": "./dist/esm/steps/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/steps/index.d.cts",
+        "default": "./dist/cjs/steps/index.cjs"
       }
     },
     "./package.json": "./package.json"

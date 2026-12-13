@@ -122,8 +122,15 @@ export function FormScene() {
         {submitMessage ? <div className="leaf-m-demo-result">{submitMessage}</div> : null}
       </DemoBlock>
 
-      <DemoBlock title="灰色卡片（白底背景 · 左对齐）">
+      <DemoBlock title="白底描边卡片与灰卡（白底背景）">
         <div className="leaf-m-demo-white-canvas">
+          <Form surface="white" bordered align="left" labelWidth={84}>
+            <FormGroup title="纯白画布浅色描边白卡">
+              <FormItem label="店铺状态">营业中</FormItem>
+              <FormItem label="自动结算">已开启</FormItem>
+            </FormGroup>
+          </Form>
+
           <Form surface="muted" align="left" labelWidth={84}>
             <FormGroup title="云端备份">
               <FormItem label="设备名称">

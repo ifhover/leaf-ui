@@ -1,0 +1,48 @@
+# Steps 步骤条
+
+移动端轻量化交易或审批进度条，默认采用紧凑横向居中布局，支持 `warning`、`skipped` 等六种语义状态。
+
+## 引入
+
+```tsx
+import { Steps } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 横向进度与跳过态
+
+```tsx
+<Steps
+  current={2}
+  items={[
+    { title: '下单支付' },
+    { title: '无需退货', status: 'skipped' },
+    { title: '售后审核' },
+    { title: '退款完成' },
+  ]}
+/>
+```
+
+## API
+
+### Steps Props
+
+| 参数        | 类型                                           | 默认值         | 说明                     |
+| ----------- | ---------------------------------------------- | -------------- | ------------------------ |
+| `items`     | `readonly StepItem[]`                          | 必填           | 步骤数据列表             |
+| `current`   | `number`                                       | `0`            | 当前步骤索引（从 0 开始） |
+| `status`    | `'process' \| 'finish' \| 'warning' \| 'error'` | `'process'`   | 当前步骤默认状态         |
+| `direction` | `'horizontal' \| 'vertical'`                   | `'horizontal'` | 横向紧凑排布或纵向时间轴 |
+| `onChange`  | `(index: number) => void`                      | -              | 传入后可点击切换步骤     |
+
+### StepItem
+
+| 参数          | 类型                                                            | 默认值  | 说明             |
+| ------------- | --------------------------------------------------------------- | ------- | ---------------- |
+| `key`         | `string \| number`                                              | -       | 唯一标识         |
+| `title`       | `ReactNode`                                                     | 必填    | 步骤标题         |
+| `description` | `ReactNode`                                                     | -       | 补充描述         |
+| `icon`        | `ReactNode`                                                     | -       | 自定义节点图标   |
+| `status`      | `'wait' \| 'process' \| 'finish' \| 'warning' \| 'error' \| 'skipped'` | - | 单独覆盖步骤状态 |
+| `disabled`    | `boolean`                                                       | `false` | 是否禁用点击     |

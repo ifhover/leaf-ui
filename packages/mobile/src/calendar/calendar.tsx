@@ -13,7 +13,12 @@ export function Calendar({
   onClose,
   afterClose,
   title = '选择日期',
+  subtitle,
   confirmText = '确定',
+  allowClear = false,
+  clearText = '清空',
+  onClear,
+  footer,
   mode = 'single',
   value,
   defaultValue = null,
@@ -27,6 +32,7 @@ export function Calendar({
   maskBlur = 'gradient',
   maskClosable = true,
   getContainer,
+  zIndex,
   className,
   style,
 }: CalendarProps) {
@@ -66,6 +72,18 @@ export function Calendar({
     onClose?.();
   };
 
+  const handleClear = () => {
+    setRangeSelecting(false);
+    setDraftValue(null);
+    if (value === undefined) {
+      setCommittedValue(null);
+    }
+    onChange?.(null);
+    onClear?.();
+    onClose?.();
+  };
+
+  const resolvedSubtitle = typeof subtitle === 'function' ? subtitle(draftValue) : subtitle;
   const classes = ['leaf-m-calendar-popup', className ?? ''].filter(Boolean).join(' ');
 
   return (
@@ -79,11 +97,17 @@ export function Calendar({
       maskBlur={maskBlur}
       maskClosable={maskClosable}
       getContainer={getContainer}
+      zIndex={zIndex}
       className={classes}
       style={style}
     >
       <div className="leaf-m-calendar__popup-header">
         <div className="leaf-m-calendar__popup-title">{title}</div>
+        {resolvedSubtitle !== undefined &&
+        resolvedSubtitle !== null &&
+        resolvedSubtitle !== false ? (
+          <div className="leaf-m-calendar__popup-subtitle">{resolvedSubtitle}</div>
+        ) : null}
       </div>
 
       <CalendarView
@@ -98,16 +122,25 @@ export function Calendar({
         onChange={handleDraftChange}
       />
 
-      <div className="leaf-m-calendar__footer">
-        <button
-          type="button"
-          disabled={!canConfirm}
-          className="leaf-m-calendar__confirm"
-          onClick={handleConfirm}
-        >
-          {confirmText}
-        </button>
-      </div>
+      {footer !== undefined ? (
+        <div className="leaf-m-calendar__footer">{footer}</div>
+      ) : (
+        <div className="leaf-m-calendar__footer" data-has-clear={allowClear ? 'true' : undefined}>
+          {allowClear ? (
+            <button type="button" className="leaf-m-calendar__clear" onClick={handleClear}>
+              {clearText}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            disabled={!canConfirm}
+            className="leaf-m-calendar__confirm"
+            onClick={handleConfirm}
+          >
+            {confirmText}
+          </button>
+        </div>
+      )}
     </Popup>
   );
 }

@@ -82,7 +82,9 @@ export function ImageUploaderScene() {
                 value={receipts}
                 onChange={setReceipts}
                 maxCount={3}
+                maxSize={5 * 1024 * 1024}
                 uploadText="添加原稿"
+                hint="支持 PNG / JPG，单张不超过 5MB"
               />
             </FormItem>
           </FormGroup>

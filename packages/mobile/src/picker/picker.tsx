@@ -59,6 +59,8 @@ export interface PickerProps {
   maskClosable?: boolean;
   /** 自定义挂载节点 */
   getContainer?: () => Element | null;
+  /** 自定义层级 */
+  zIndex?: number;
   className?: string;
   style?: CSSProperties;
 }
@@ -93,6 +95,7 @@ export function Picker({
   maskBlur = 'gradient',
   maskClosable = true,
   getContainer,
+  zIndex,
   className,
   style,
 }: PickerProps) {
@@ -159,6 +162,7 @@ export function Picker({
       maskBlur={maskBlur}
       maskClosable={maskClosable}
       getContainer={getContainer}
+      zIndex={zIndex}
       className={panelClasses}
       style={style}
     >

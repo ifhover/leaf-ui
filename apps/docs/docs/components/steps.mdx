@@ -3,6 +3,8 @@ import { StepsBasic } from '../../src/examples/steps/basic';
 import { StepsControlled } from '../../src/examples/steps/controlled';
 import { StepsVertical } from '../../src/examples/steps/vertical';
 import { StepsError } from '../../src/examples/steps/error';
+import { StepsLabelPlacement } from '../../src/examples/steps/label-placement';
+import { StepsStatuses } from '../../src/examples/steps/statuses';
 import { Capabilities } from '../../src/examples/steps/capabilities';
 import { StepsProgress } from '../../src/examples/steps/progress';
 
@@ -47,6 +49,28 @@ export const leafDoc = { component: 'Steps', primaryApi: 'StepsProps' };
 <ComponentExample exampleId="vertical" preview={<StepsVertical />} fileName="vertical.tsx">
 
 ```tsx lineNumbers file="../../src/examples/steps/vertical.tsx"
+```
+
+</ComponentExample>
+
+### 居中标签与主题色
+
+设置 `labelPlacement="vertical"` 可在横向步骤中使标题居中位于节点下方；传入 `variant="primary"` 使用主题色点亮已完成与当前步骤。
+
+<ComponentExample exampleId="label-placement" preview={<StepsLabelPlacement />} fileName="label-placement.tsx">
+
+```tsx lineNumbers file="../../src/examples/steps/label-placement.tsx"
+```
+
+</ComponentExample>
+
+### 警告与跳过状态
+
+单项 `status` 支持 `warning` 与 `skipped`，分别表示待关注警告和虚线跳过步骤。
+
+<ComponentExample exampleId="statuses" preview={<StepsStatuses />} fileName="statuses.tsx">
+
+```tsx lineNumbers file="../../src/examples/steps/statuses.tsx"
 ```
 
 </ComponentExample>
@@ -96,8 +120,10 @@ export const leafDoc = { component: 'Steps', primaryApi: 'StepsProps' };
 | --- | --- | --- | --- |
 | `items` | `readonly `[`StepItem`](#stepitem)`[]` | 必填 | 步骤列表 |
 | `current` | `number` | `0` | 当前步骤的索引，从 0 开始 |
-| `status` | `'process' \| 'finish' \| 'error'` | `'process'` | 当前步骤状态 |
+| `status` | `'process' \| 'finish' \| 'warning' \| 'error'` | `'process'` | 当前步骤状态 |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | 排列方向 |
+| `labelPlacement` | `'horizontal' \| 'vertical'` | `'horizontal'` | 横向排列时标签的放置位置；vertical 将标签居中放在步骤圆点下方。 |
+| `variant` | `'neutral' \| 'primary'` | `'neutral'` | 步骤条配色外观；默认 neutral 保持黑白灰层级，primary 使用主题色点亮已完成与当前步骤。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 步骤尺寸 |
 | `loading` | `boolean` | `false` | 当前步骤展示加载图标 |
 | `onChange` | `(current: number) => void` | — | 设置后可点击步骤 |
@@ -114,5 +140,5 @@ export const leafDoc = { component: 'Steps', primaryApi: 'StepsProps' };
 | `title` | `ReactNode` | 必填 | 步骤名称 |
 | `description` | `ReactNode` | — | 补充说明 |
 | `icon` | `ReactNode` | — | 自定义图标 |
-| `status` | `'wait' \| 'process' \| 'finish' \| 'error'` | — | 覆盖该步骤状态 |
+| `status` | `'wait' \| 'process' \| 'finish' \| 'warning' \| 'error' \| 'skipped'` | — | 覆盖该步骤状态 |
 | `disabled` | `boolean` | `false` | 禁用交互。 |

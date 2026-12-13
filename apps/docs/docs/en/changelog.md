@@ -7,6 +7,18 @@ footer: false
 
 Features, improvements and fixes included in each npm release.
 
+## 0.27.0 - 2026-12-13
+
+### Features
+
+- `@ifhover/leaf-ui`: Added `labelPlacement` (supporting `vertical`), `variant` (supporting `primary`), and `warning` / `skipped` step statuses to `Steps`.
+- `@ifhover/leaf-ui-mobile` (`0.3.0`): Added 8 mobile components: `Segmented`, `SpinLoading`, `Skeleton`, `Collapse`, `NoticeBar`, `Avatar`, `Checkbox`, and `Steps`.
+- `@ifhover/leaf-ui-mobile` (`0.3.0`): Added `fullScreen`, `title`, `subtitle`, `header`, `footer`, and `headerBordered` to `Popup`; `trailingIcon` to `Button`; `bordered` card mode to `Form`; `subtitle`, `allowClear`, `clearText`, `onClear`, `footer`, and `zIndex` to `Calendar`; and `onReject` (for `accept`, `maxSize`, `maxCount`), `onUploadError`, `hint`, and `AbortSignal` cancellation to `ImageUploader`.
+
+### Improvements and fixes
+
+- `@ifhover/leaf-ui-mobile` (`0.3.0`): Added shared overlay stack management with auto-incrementing `z-index`, topmost-only `Escape` handling, and optional `zIndex` across `Popup`, `Confirm`, `ImagePreview`, `Toast`, `Picker`, `DatePicker`, and `ActionSheet`; fixed `Button` multi-icon content layout and caught errors from `beforeUpload` in `ImageUploader`.
+
 ## 0.26.1 - 2026-12-10
 
 ### Improvements and fixes

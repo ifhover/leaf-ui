@@ -1,0 +1,87 @@
+@layer leaf-ui-mobile {
+  .leaf-m-skeleton {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    font-family: var(--leaf-m-font-family);
+  }
+
+  .leaf-m-skeleton__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--leaf-m-surface-muted);
+  }
+
+  .leaf-m-skeleton__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .leaf-m-skeleton__title,
+  .leaf-m-skeleton__line {
+    height: 14px;
+    border-radius: 4px;
+    background: var(--leaf-m-surface-muted);
+  }
+
+  .leaf-m-skeleton__title {
+    width: 42%;
+    height: 16px;
+  }
+
+  .leaf-m-skeleton-paragraph {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .leaf-m-skeleton__line {
+    width: 100%;
+
+    &[data-last='true'] {
+      width: 64%;
+    }
+  }
+
+  .leaf-m-skeleton--round {
+    .leaf-m-skeleton__title,
+    .leaf-m-skeleton__line {
+      border-radius: 999px;
+    }
+  }
+
+  .leaf-m-skeleton--animated {
+    .leaf-m-skeleton__avatar,
+    .leaf-m-skeleton__title,
+    .leaf-m-skeleton__line {
+      animation: leaf-m-skeleton-pulse 1.5s ease-in-out infinite;
+    }
+  }
+
+  @keyframes leaf-m-skeleton-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-m-skeleton--animated {
+      .leaf-m-skeleton__avatar,
+      .leaf-m-skeleton__title,
+      .leaf-m-skeleton__line {
+        animation: none;
+      }
+    }
+  }
+}

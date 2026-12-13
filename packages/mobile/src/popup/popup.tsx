@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react';
 import { Backdrop, type BackdropVariant } from '../shared/backdrop';
+import { claimMobileEscapeEvent, useMobileOverlayLayer } from '../shared/overlay-stack';
 import { MobilePortal, useMobilePortal } from '../shared/portal';
 import { usePresence } from '../shared/presence';
 import { useBodyScrollLock } from '../shared/scroll-lock';
@@ -23,6 +24,18 @@ export interface PopupProps {
   afterClose?: () => void;
   /** 弹出方向 */
   position?: PopupPosition;
+  /** 是否以全屏浮层模式展示（100vw × 100dvh，取消圆角并自动适配安全区） */
+  fullScreen?: boolean;
+  /** 结构化头部标题 */
+  title?: ReactNode;
+  /** 结构化头部副标题 */
+  subtitle?: ReactNode;
+  /** 自定义头部区域（传入时替换默认 title/subtitle 头部） */
+  header?: ReactNode;
+  /** 底部固定操作区域 */
+  footer?: ReactNode;
+  /** 结构化头部底部是否显示细分割线，默认 false */
+  headerBordered?: boolean;
   /** 是否显示右上角悬浮关闭图标 */
   closable?: boolean;
   /** 底部浮层是否支持向下滑动关闭，默认 false */
@@ -68,6 +81,12 @@ export function Popup({
   onClose,
   afterClose,
   position = 'bottom',
+  fullScreen = false,
+  title,
+  subtitle,
+  header,
+  footer,
+  headerBordered = false,
   closable = false,
   swipeToClose = false,
   round = true,
@@ -86,8 +105,9 @@ export function Popup({
 }: PopupProps) {
   const { mounted, state } = usePresence(open, POPUP_DURATION, afterClose);
   const { target, contained } = useMobilePortal(getContainer);
+  const { zIndex: autoZIndex, isTop } = useMobileOverlayLayer(mounted, open, 'popup');
 
-  const canSwipeClose = swipeToClose && position === 'bottom';
+  const canSwipeClose = swipeToClose && position === 'bottom' && !fullScreen;
 
   useBodyScrollLock(lockScroll && mounted, target);
 
@@ -95,6 +115,7 @@ export function Popup({
   const [isDragging, setIsDragging] = useState(false);
 
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const bodyRef = useRef<HTMLDivElement | null>(null);
   const gestureRef = useRef<{
     active: boolean;
     dragging: boolean;
@@ -114,11 +135,11 @@ export function Popup({
     gestureRef.current = null;
   }, [open]);
 
-  // 键盘 Escape 关闭
+  // 键盘 Escape 关闭（仅最顶层活跃弹层响应）
   useEffect(() => {
     if (!open || !keyboard || typeof window === 'undefined') return;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && isTop() && claimMobileEscapeEvent(event)) {
         onClose?.();
       }
     };
@@ -126,7 +147,10 @@ export function Popup({
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [open, keyboard, onClose]);
+  }, [open, keyboard, onClose, isTop]);
+
+  const isScrolled = () =>
+    (panelRef.current?.scrollTop ?? 0) > 0 || (bodyRef.current?.scrollTop ?? 0) > 0;
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!canSwipeClose || !open || event.button > 0) return;
@@ -134,8 +158,7 @@ export function Popup({
     if (targetEl?.closest('button, input, textarea, select, a, [data-no-swipe="true"]')) {
       return;
     }
-    const panelEl = panelRef.current;
-    if (panelEl && panelEl.scrollTop > 0) {
+    if (isScrolled()) {
       return;
     }
 
@@ -161,7 +184,7 @@ export function Popup({
         return;
       }
       const panelEl = panelRef.current;
-      if (panelEl && panelEl.scrollTop > 0) {
+      if (isScrolled()) {
         gesture.active = false;
         return;
       }
@@ -223,8 +246,14 @@ export function Popup({
     return null;
   }
 
-  const rootStyle: CSSProperties | undefined = zIndex !== undefined ? { zIndex } : undefined;
+  const resolvedZIndex = zIndex !== undefined ? zIndex : autoZIndex;
+  const rootStyle: CSSProperties | undefined =
+    resolvedZIndex !== undefined ? { zIndex: resolvedZIndex } : undefined;
   const dragProgress = isDragging ? Math.max(0, 1 - dragOffset / 260) : undefined;
+
+  const hasHeader = header !== undefined || title !== undefined || subtitle !== undefined;
+  const hasFooter = footer !== undefined;
+  const isStructured = hasHeader || hasFooter;
 
   const panelStyle: CSSProperties = {
     ...style,
@@ -244,6 +273,7 @@ export function Popup({
         className="leaf-m-popup-root"
         style={rootStyle}
         data-position={position}
+        data-full-screen={fullScreen ? 'true' : undefined}
         data-contained={contained ? 'true' : undefined}
         data-state={state}
         data-hidden={!mounted ? 'true' : undefined}
@@ -269,8 +299,10 @@ export function Popup({
           className={panelClasses}
           style={panelStyle}
           data-position={position}
+          data-full-screen={fullScreen ? 'true' : undefined}
+          data-structured={isStructured ? 'true' : undefined}
           data-state={state}
-          data-round={round ? 'true' : undefined}
+          data-round={round && !fullScreen ? 'true' : undefined}
           data-safe-area={safeArea ? 'true' : undefined}
           data-dragging={isDragging ? 'true' : undefined}
           onPointerDown={handlePointerDown}
@@ -289,7 +321,38 @@ export function Popup({
             </button>
           ) : null}
 
-          {children}
+          {isStructured ? (
+            <>
+              {hasHeader ? (
+                <div
+                  className="leaf-m-popup__header"
+                  data-bordered={headerBordered ? 'true' : undefined}
+                  data-closable={closable ? 'true' : undefined}
+                >
+                  {header !== undefined ? (
+                    header
+                  ) : (
+                    <div className="leaf-m-popup__heading">
+                      {title !== undefined ? (
+                        <div className="leaf-m-popup__title">{title}</div>
+                      ) : null}
+                      {subtitle !== undefined ? (
+                        <div className="leaf-m-popup__subtitle">{subtitle}</div>
+                      ) : null}
+                    </div>
+                  )}
+                </div>
+              ) : null}
+
+              <div ref={bodyRef} className="leaf-m-popup__body">
+                {children}
+              </div>
+
+              {hasFooter ? <div className="leaf-m-popup__footer">{footer}</div> : null}
+            </>
+          ) : (
+            children
+          )}
         </div>
       </div>
     </MobilePortal>

@@ -139,6 +139,13 @@
     flex-shrink: 0;
   }
 
+  .leaf-m-button__content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
   .leaf-m-button__spinner {
     flex-shrink: 0;
   }

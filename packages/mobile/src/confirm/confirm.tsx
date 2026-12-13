@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import { Backdrop, type BackdropVariant } from '../shared/backdrop';
+import { claimMobileEscapeEvent, useMobileOverlayLayer } from '../shared/overlay-stack';
 import { MobilePortal, useMobilePortal } from '../shared/portal';
 import { usePresence } from '../shared/presence';
 import { useBodyScrollLock } from '../shared/scroll-lock';
@@ -126,6 +127,7 @@ export function Confirm({
 
   const { mounted, state } = usePresence(open, CONFIRM_DURATION, afterClose);
   const { target, contained } = useMobilePortal(getContainer);
+  const { zIndex: autoZIndex, isTop } = useMobileOverlayLayer(mounted, open, 'confirm');
 
   useBodyScrollLock(mounted, target);
 
@@ -138,7 +140,7 @@ export function Confirm({
   useEffect(() => {
     if (!open || !keyboard || confirmLoading || typeof window === 'undefined') return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && isTop() && claimMobileEscapeEvent(event)) {
         handleCancel();
       }
     };
@@ -146,7 +148,7 @@ export function Confirm({
     return () => {
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [open, keyboard, confirmLoading, handleCancel]);
+  }, [open, keyboard, confirmLoading, handleCancel, isTop]);
 
   const handleConfirm = async () => {
     if (confirmLoading) return;
@@ -186,7 +188,9 @@ export function Confirm({
     ) : null;
 
   const hasBody = description !== undefined || children !== undefined;
-  const rootStyle: CSSProperties | undefined = zIndex !== undefined ? { zIndex } : undefined;
+  const resolvedZIndex = zIndex !== undefined ? zIndex : autoZIndex;
+  const rootStyle: CSSProperties | undefined =
+    resolvedZIndex !== undefined ? { zIndex: resolvedZIndex } : undefined;
   const dialogClasses = ['leaf-m-confirm__dialog', className].filter(Boolean).join(' ');
 
   return (

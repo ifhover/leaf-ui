@@ -42,8 +42,18 @@ export interface CalendarProps
   afterClose?: () => void;
   /** 顶部标题 */
   title?: ReactNode;
+  /** 顶部副标题或基于当前草稿值的动态摘要 */
+  subtitle?: ReactNode | ((value: CalendarValue) => ReactNode);
   /** 确认按钮文案 */
   confirmText?: ReactNode;
+  /** 是否展示底部清空按钮，默认 false */
+  allowClear?: boolean;
+  /** 清空按钮文案，默认「清空」 */
+  clearText?: ReactNode;
+  /** 点击清空按钮回调 */
+  onClear?: () => void;
+  /** 自定义底部区域，传入时替换默认操作按钮 */
+  footer?: ReactNode;
   /** 点击确认回调 */
   onConfirm?: (value: CalendarValue) => void;
   /** 遮罩模糊效果 */
@@ -52,6 +62,8 @@ export interface CalendarProps
   maskClosable?: boolean;
   /** 自定义挂载容器 */
   getContainer?: () => Element | null;
+  /** 自定义层级 */
+  zIndex?: number;
   className?: string;
   style?: CSSProperties;
 }

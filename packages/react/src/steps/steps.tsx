@@ -1,4 +1,4 @@
-import { Check, LoaderCircle, X } from 'lucide-react';
+import { Check, LoaderCircle, Minus, TriangleAlert, X } from 'lucide-react';
 import { type HTMLAttributes, type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
 import { useComponentProps } from '../config-provider/component-defaults';
 import { classes } from '../shared/classes';
@@ -7,19 +7,23 @@ import type { ControlSize } from '../shared/types';
 
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
+export type StepStatus = 'wait' | 'process' | 'finish' | 'warning' | 'error' | 'skipped';
+
 export interface StepItem {
   key?: string;
   title: ReactNode;
   description?: ReactNode;
   icon?: ReactNode;
-  status?: 'wait' | 'process' | 'finish' | 'error';
+  status?: StepStatus;
   disabled?: boolean;
 }
 export interface StepsProps extends Omit<HTMLAttributes<HTMLOListElement>, 'onChange'> {
   items: readonly StepItem[];
   current?: number;
-  status?: 'process' | 'finish' | 'error';
+  status?: 'process' | 'finish' | 'warning' | 'error';
   direction?: 'horizontal' | 'vertical';
+  labelPlacement?: 'horizontal' | 'vertical';
+  variant?: 'neutral' | 'primary';
   size?: ControlSize;
   loading?: boolean;
   onChange?: (current: number) => void;
@@ -33,6 +37,8 @@ export function Steps(rawProps: StepsProps) {
     current = 0,
     status = 'process',
     direction = 'horizontal',
+    labelPlacement = 'horizontal',
+    variant = 'neutral',
     size = 'md',
     loading = false,
     onChange,
@@ -82,6 +88,8 @@ export function Steps(rawProps: StepsProps) {
         'leaf-steps',
         `leaf-steps--${direction}`,
         `leaf-steps--${size}`,
+        direction === 'horizontal' && labelPlacement === 'vertical' && 'leaf-steps--label-vertical',
+        variant === 'primary' && 'leaf-steps--primary',
         progressDot && 'leaf-steps--dot',
         className,
       )}
@@ -116,6 +124,10 @@ export function Steps(rawProps: StepsProps) {
                       <Check />
                     ) : state === 'error' ? (
                       <X />
+                    ) : state === 'warning' ? (
+                      <TriangleAlert />
+                    ) : state === 'skipped' ? (
+                      <Minus />
                     ) : index === current && loading ? (
                       <LoaderCircle className="leaf-steps__spinner" />
                     ) : (

@@ -1,0 +1,48 @@
+# Collapse 折叠面板
+
+移动端可折叠内容分组卡片，支持多面板同时展开与手风琴互斥模式，与 `FormGroup` 视觉卡片风格一致。
+
+## 引入
+
+```tsx
+import { Collapse, CollapsePanel } from '@ifhover/leaf-ui-mobile';
+```
+
+## 代码演示
+
+### 基础折叠与手风琴模式
+
+```tsx
+<Collapse
+  accordion
+  defaultActiveKey="risk"
+  items={[
+    { key: 'risk', title: '风控限制说明', children: '部分渠道结算临时调整为 T+1。' },
+    { key: 'notice', title: '购买使用说明', children: '下单后请在订单详情页查看卡密。' },
+  ]}
+/>
+```
+
+## API
+
+### Collapse Props
+
+| 参数               | 类型                                    | 默认值    | 说明                             |
+| ------------------ | --------------------------------------- | --------- | -------------------------------- |
+| `items`            | `readonly CollapseItem[]`               | -         | 结构化面板配置                   |
+| `activeKey`        | `CollapseKey \| readonly CollapseKey[]` | -         | 受控展开项标识                   |
+| `defaultActiveKey` | `CollapseKey \| readonly CollapseKey[]` | `[]`      | 非受控默认展开项标识             |
+| `accordion`        | `boolean`                               | `false`   | 手风琴模式（同时仅展开一项）     |
+| `onChange`         | `(keys: CollapseKey[]) => void`         | -         | 展开状态变化回调                 |
+| `surface`          | `'white' \| 'muted'`                    | `'white'` | 卡片背景表面                     |
+| `inset`            | `boolean`                               | `true`    | 是否采用左右留白圆角卡片样式     |
+| `bordered`         | `boolean`                               | `false`   | 是否展示外框描边                 |
+
+### CollapsePanel Props
+
+| 参数       | 类型               | 默认值  | 说明             |
+| ---------- | ------------------ | ------- | ---------------- |
+| `itemKey`  | `string \| number` | 必填    | 面板唯一标识     |
+| `title`    | `ReactNode`        | 必填    | 面板标题         |
+| `extra`    | `ReactNode`        | -       | 标题右侧扩展内容 |
+| `disabled` | `boolean`          | `false` | 是否禁用         |

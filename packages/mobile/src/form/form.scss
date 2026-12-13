@@ -67,6 +67,10 @@
     background: var(--leaf-m-surface-muted);
   }
 
+  .leaf-m-form-group[data-bordered='true'] .leaf-m-form-group__card {
+    border: 1px solid var(--leaf-m-border);
+  }
+
   .leaf-m-form-item {
     position: relative;
     display: flex;

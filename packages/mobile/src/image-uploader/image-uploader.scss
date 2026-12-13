@@ -5,6 +5,7 @@
 
     &[data-fixed-size='true'][data-single='true'] {
       display: inline-flex;
+      flex-direction: column;
       width: auto;
     }
 
@@ -122,6 +123,13 @@
   .leaf-m-image-uploader__add-text {
     font-size: 11px;
     line-height: 15px;
+    color: var(--leaf-m-text-subtle);
+  }
+
+  .leaf-m-image-uploader__hint {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 17px;
     color: var(--leaf-m-text-subtle);
   }
 

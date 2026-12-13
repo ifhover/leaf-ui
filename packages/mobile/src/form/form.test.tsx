@@ -124,4 +124,21 @@ describe('Form & FormGroup & FormItem', () => {
     fireEvent.click(screen.getByRole('button', { name: '保存' }));
     expect(onSubmit).toHaveBeenCalledTimes(1);
   });
+
+  it('支持 Form 与 FormGroup 粒度的 bordered 描边模式覆盖', () => {
+    const { container } = render(
+      <Form bordered>
+        <FormGroup title="继承描边">
+          <FormItem label="状态">正常</FormItem>
+        </FormGroup>
+        <FormGroup title="取消描边" bordered={false}>
+          <FormItem label="备注">无</FormItem>
+        </FormGroup>
+      </Form>,
+    );
+
+    const groups = container.querySelectorAll('.leaf-m-form-group');
+    expect(groups[0]).toHaveAttribute('data-bordered', 'true');
+    expect(groups[1]).not.toHaveAttribute('data-bordered');
+  });
 });

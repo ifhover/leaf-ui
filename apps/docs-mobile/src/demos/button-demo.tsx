@@ -1,5 +1,5 @@
 import { Button } from '@ifhover/leaf-ui-mobile';
-import { Plus } from 'lucide-react';
+import { ChevronRight, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { DemoBlock } from '../components/demo-block';
 
@@ -34,6 +34,9 @@ export function ButtonScene() {
           </div>
           <Button block icon={<Plus size={16} aria-hidden="true" />}>
             通栏新建条目
+          </Button>
+          <Button variant="soft" block trailingIcon={<ChevronRight size={16} aria-hidden="true" />}>
+            查看售后会话
           </Button>
         </div>
       </DemoBlock>

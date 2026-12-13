@@ -12,6 +12,7 @@ export function Form({
   labelWidth = 'auto',
   align = 'right',
   inset = true,
+  bordered = false,
   disabled = false,
   readOnly = false,
   requiredMark = true,
@@ -29,11 +30,12 @@ export function Form({
       labelWidth,
       align,
       inset,
+      bordered,
       disabled,
       readOnly,
       requiredMark,
     }),
-    [surface, layout, labelWidth, align, inset, disabled, readOnly, requiredMark],
+    [surface, layout, labelWidth, align, inset, bordered, disabled, readOnly, requiredMark],
   );
 
   const classes = ['leaf-m-form', className ?? ''].filter(Boolean).join(' ');

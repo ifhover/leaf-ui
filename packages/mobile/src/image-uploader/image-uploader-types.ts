@@ -7,6 +7,15 @@ export type ImageUploadStatus = 'done' | 'uploading' | 'failed';
 /** 上传卡片形状：rounded 为圆角矩形，circle 为圆形（适配头像等场景） */
 export type ImageUploadShape = 'rounded' | 'circle';
 
+/** 文件被拒绝的原因 */
+export type ImageUploadRejectReason = 'type' | 'size' | 'count' | 'beforeUpload';
+
+/** 异步上传上下文选项 */
+export interface ImageUploadOptions {
+  /** 当组件卸载、图片被移除或替换时触发取消的信号 */
+  signal: AbortSignal;
+}
+
 /** 已选或已上传图片数据结构 */
 export interface ImageUploadItem {
   key?: string;
@@ -45,7 +54,10 @@ export interface ImageUploaderProps {
   /** 图片列表变更回调 */
   onChange?: (items: ImageUploadItem[]) => void;
   /** 自定义异步上传逻辑；不传时直接保留本地预览地址 */
-  upload?: (file: File) => Promise<ImageUploadItem | ImageUploadResult>;
+  upload?: (
+    file: File,
+    options: ImageUploadOptions,
+  ) => Promise<ImageUploadItem | ImageUploadResult>;
   /** 选图后校验或转换钩子；返回 false 或 null 可跳过该文件 */
   beforeUpload?: (
     file: File,
@@ -53,6 +65,12 @@ export interface ImageUploaderProps {
   ) => boolean | File | null | Promise<boolean | File | null>;
   /** 最多允许上传图片数量，默认 9 */
   maxCount?: number;
+  /** 单张文件最大字节数限制 */
+  maxSize?: number;
+  /** 文件因类型、大小、数量或 beforeUpload 校验被拒绝时回调 */
+  onReject?: (files: File[], reason: ImageUploadRejectReason) => void;
+  /** 上传失败或 beforeUpload 抛出异常时回调 */
+  onUploadError?: (error: unknown, file: File) => void;
   /** 是否开启多选（默认 maxCount > 1 时开启） */
   multiple?: boolean;
   /** 接受的文件 MIME 类型 */
@@ -83,6 +101,8 @@ export interface ImageUploaderProps {
   cancelText?: ReactNode;
   /** 上传触发块辅助文字（如“上传照片”） */
   uploadText?: ReactNode;
+  /** 上传区域下方辅助说明文字 */
+  hint?: ReactNode;
   /** 点击已上传图片的自定义拦截钩子；返回 false 可阻止默认 ActionSheet 弹出 */
   onItemClick?: (item: ImageUploadItem, index: number) => boolean | unknown;
   /** 底部 ActionSheet 遮罩模糊效果 */

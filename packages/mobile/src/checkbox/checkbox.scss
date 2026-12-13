@@ -1,0 +1,108 @@
+@layer leaf-ui-mobile {
+  .leaf-m-checkbox {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    font-family: var(--leaf-m-font-family);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--leaf-m-text);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &--disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+  }
+
+  .leaf-m-checkbox__control {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  .leaf-m-checkbox__input {
+    position: absolute;
+    inset: -6px;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .leaf-m-checkbox__box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--leaf-m-border);
+    border-radius: 999px;
+    background: var(--leaf-m-surface);
+    color: var(--leaf-m-on-primary);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .leaf-m-checkbox--sm {
+    font-size: 13px;
+
+    .leaf-m-checkbox__box {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .leaf-m-checkbox--rounded .leaf-m-checkbox__box {
+    border-radius: 6px;
+  }
+
+  .leaf-m-checkbox--checked .leaf-m-checkbox__box,
+  .leaf-m-checkbox--indeterminate .leaf-m-checkbox__box {
+    border-color: var(--leaf-m-primary);
+    background: var(--leaf-m-primary);
+    color: var(--leaf-m-on-primary);
+  }
+
+  .leaf-m-checkbox__input:focus-visible + .leaf-m-checkbox__box {
+    outline: 2px solid var(--leaf-m-primary);
+    outline-offset: 2px;
+  }
+
+  .leaf-m-checkbox__label {
+    min-width: 0;
+    word-break: break-word;
+  }
+
+  .leaf-m-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+
+    &--horizontal {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leaf-m-checkbox__box {
+      transition: none;
+    }
+  }
+}

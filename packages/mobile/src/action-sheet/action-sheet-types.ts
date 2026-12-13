@@ -43,6 +43,8 @@ export interface ActionSheetProps {
   maskClosable?: boolean;
   /** 自定义挂载容器 */
   getContainer?: () => Element | null;
+  /** 自定义层级 */
+  zIndex?: number;
   className?: string;
   style?: CSSProperties;
 }

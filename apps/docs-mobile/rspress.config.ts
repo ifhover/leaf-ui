@@ -92,6 +92,7 @@ export default defineConfig({
           items: [
             { text: 'Button 按钮', link: '/components/button' },
             { text: 'Tag 标签', link: '/components/tag' },
+            { text: 'Avatar 头像', link: '/components/avatar' },
           ],
         },
         {
@@ -100,6 +101,8 @@ export default defineConfig({
           items: [
             { text: 'NavBar 导航栏', link: '/components/nav-bar' },
             { text: 'Tabs 标签页', link: '/components/tabs' },
+            { text: 'Segmented 分段控制器', link: '/components/segmented' },
+            { text: 'Steps 步骤条', link: '/components/steps' },
             { text: 'TabBar 底部导航栏', link: '/components/tab-bar' },
             { text: 'ActionBar 底部操作栏', link: '/components/action-bar' },
           ],
@@ -112,6 +115,10 @@ export default defineConfig({
             { text: 'Toast 轻提示', link: '/components/toast' },
             { text: 'Confirm 确认弹窗', link: '/components/confirm' },
             { text: 'ActionSheet 动作面板', link: '/components/action-sheet' },
+            { text: 'NoticeBar 通知提示条', link: '/components/notice-bar' },
+            { text: 'SpinLoading 加载指示器', link: '/components/spin-loading' },
+            { text: 'Skeleton 骨架屏', link: '/components/skeleton' },
+            { text: 'Collapse 折叠面板', link: '/components/collapse' },
             { text: 'Result 结果状态', link: '/components/result' },
             { text: 'ImagePreview 图片预览', link: '/components/image-preview' },
           ],
@@ -124,6 +131,7 @@ export default defineConfig({
             { text: 'Input 输入框', link: '/components/input' },
             { text: 'TextArea 多行文本框', link: '/components/text-area' },
             { text: 'Switch 开关', link: '/components/switch' },
+            { text: 'Checkbox 复选框', link: '/components/checkbox' },
             { text: 'CheckList 列表勾选', link: '/components/check-list' },
             { text: 'Selector 选择标签组', link: '/components/selector' },
             { text: 'SearchBar 搜索栏', link: '/components/search-bar' },

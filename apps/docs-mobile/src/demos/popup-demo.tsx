@@ -1,4 +1,4 @@
-import { type BackdropVariant, Popup, type PopupPosition } from '@ifhover/leaf-ui-mobile';
+import { type BackdropVariant, Button, Popup, type PopupPosition } from '@ifhover/leaf-ui-mobile';
 import { useState } from 'react';
 import { DemoBlock, DemoCell, DemoGroup } from '../components/demo-block';
 
@@ -8,17 +8,23 @@ export function PopupScene() {
   const [maskBlur, setMaskBlur] = useState<BackdropVariant>('gradient');
   const [closable, setClosable] = useState(false);
   const [round, setRound] = useState(true);
+  const [fullScreen, setFullScreen] = useState(false);
+  const [structured, setStructured] = useState(false);
 
   const openPopup = (opts: {
     position?: PopupPosition;
     maskBlur?: BackdropVariant;
     closable?: boolean;
     round?: boolean;
+    fullScreen?: boolean;
+    structured?: boolean;
   }) => {
     setPosition(opts.position ?? 'bottom');
     setMaskBlur(opts.maskBlur ?? 'gradient');
     setClosable(opts.closable ?? false);
     setRound(opts.round ?? true);
+    setFullScreen(opts.fullScreen ?? false);
+    setStructured(opts.structured ?? false);
     setOpen(true);
   };
 
@@ -61,11 +67,21 @@ export function PopupScene() {
         </DemoGroup>
       </DemoBlock>
 
-      <DemoBlock title="关闭图标与圆角">
+      <DemoBlock title="关闭图标、插槽与全屏">
         <DemoGroup>
           <DemoCell
             title="关闭图标"
             onClick={() => openPopup({ position: 'bottom', closable: true })}
+          />
+          <DemoCell
+            title="结构化标题与底部栏"
+            onClick={() => openPopup({ position: 'bottom', closable: true, structured: true })}
+          />
+          <DemoCell
+            title="全屏浮层模式"
+            onClick={() =>
+              openPopup({ position: 'bottom', closable: true, fullScreen: true, structured: true })
+            }
           />
           <DemoCell
             title="直角弹出层"
@@ -81,6 +97,16 @@ export function PopupScene() {
         maskBlur={maskBlur}
         round={round}
         closable={closable}
+        fullScreen={fullScreen}
+        title={structured ? '售后会话详情' : undefined}
+        subtitle={structured ? '支持独立滚动与固定操作底栏' : undefined}
+        footer={
+          structured ? (
+            <Button block onClick={() => setOpen(false)}>
+              我知道了
+            </Button>
+          ) : undefined
+        }
       >
         <div
           style={{

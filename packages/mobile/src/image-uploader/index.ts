@@ -3,6 +3,8 @@ export type {
   ImageUploaderProps,
   ImageUploaderRef,
   ImageUploadItem,
+  ImageUploadOptions,
+  ImageUploadRejectReason,
   ImageUploadResult,
   ImageUploadShape,
   ImageUploadStatus,

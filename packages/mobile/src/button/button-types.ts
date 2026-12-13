@@ -21,4 +21,6 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   loadingText?: ReactNode;
   /** 前置图标 */
   icon?: ReactNode;
+  /** 后置图标 */
+  trailingIcon?: ReactNode;
 }
