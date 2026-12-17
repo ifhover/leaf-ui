@@ -338,15 +338,15 @@ describe('new content and interaction families', () => {
     await userEvent.click(screen.getByRole('button', { name: '折叠或展开面板' }));
     expect(Math.round(resize.mock.lastCall?.[0]?.[0] ?? 0)).toBe(33);
   });
-  it('provides complete traditional Chinese and alpha-aware contrast ratios', () => {
+  it('provides complete traditional Chinese and alpha-aware contrast ratios', async () => {
     render(
       <ConfigProvider locale="zh-TW">
         <Input type="password" />
         <Upload />
       </ConfigProvider>,
     );
-    expect(screen.getByRole('button', { name: '顯示密碼' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '選擇檔案' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: '顯示密碼' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: '選擇檔案' })).toBeInTheDocument();
     expect(colorContrast('#000', '#fff')).toBeCloseTo(21, 2);
     expect(colorContrast('rgba(0,0,0,0)', '#fff')).toBeCloseTo(1, 2);
   });

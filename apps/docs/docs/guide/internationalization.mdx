@@ -18,7 +18,7 @@ export default function App() {
 }
 ```
 
-把 DatePicker 换成你的应用内容，就能统一设置应用内组件及浮层的语言。默认使用简体中文；所有内置语言及代码见 [ConfigProvider → 内置语言](/components/config-provider#内置语言)。
+把 DatePicker 换成你的应用内容，就能统一设置应用内组件及浮层的语言。默认同步内置简体中文（`zh-CN`）与英文（`en-US`）；繁体中文（`zh-TW`）、日文（`ja-JP`）与韩文（`ko-KR`）在客户端首次使用时自动按需加载，如需在 SSR 或首帧同步渲染，可从 `@ifhover/leaf-ui/locales/<tag>.json` 导入并通过 `translations` 传入。所有内置语言及代码见 [ConfigProvider → 内置语言](/components/config-provider#内置语言)。
 
 ## 在应用中切换
 

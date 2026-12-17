@@ -40,10 +40,10 @@ To omit Tailwind's Preflight reset, use this entry instead:
 
 Add the preset and adjust `content` to match your source directories:
 
-```js title="tailwind.config.cjs"
-const leafPreset = require('@ifhover/leaf-ui/tailwind').default;
+```js title="tailwind.config.mjs"
+import leafPreset from '@ifhover/leaf-ui/tailwind';
 
-module.exports = {
+export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   presets: [leafPreset],
 };

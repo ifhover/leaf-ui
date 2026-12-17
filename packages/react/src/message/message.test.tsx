@@ -28,7 +28,7 @@ it('keeps the closing slot until its transition finishes and preserves following
     message?.open({ key: 'first', content: 'First', duration: 0, onClose });
     message?.open({ key: 'second', content: 'Second', duration: 0, closable: true });
   });
-  const firstSlot = screen.getByText('First').closest('.leaf-message-slot');
+  const firstSlot = (await screen.findByText('First')).closest('.leaf-message-slot');
   if (firstSlot instanceof HTMLElement) firstSlot.style.transitionDuration = '160ms';
   const secondMessage = screen.getByText('Second').closest('.leaf-message');
   const closeButton = screen.getByRole('button', { name: '关闭' });

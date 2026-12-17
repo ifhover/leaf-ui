@@ -97,6 +97,11 @@
     }
   }
 
+  &__filter {
+    flex: 0 0 auto;
+    padding: 2px 14px 8px;
+  }
+
   &__body {
     flex: 1;
     min-height: 0;

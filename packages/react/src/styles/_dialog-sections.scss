@@ -1,113 +1,66 @@
-@use './geometry';
+@use 'sass:list';
+@use 'sass:string';
 @use './mixins';
+@forward './dialog-sections-mixins';
 
-@mixin sections($component, $inline-padding: var(--leaf-density-dialog-inline)) {
-  --leaf-dialog-heading-gap: var(--leaf-component-#{$component}-gap, var(--leaf-dialog-gap));
-  --leaf-dialog-icon-size: calc(var(--leaf-control-height) + 6px);
-  --leaf-dialog-padding-left: var(
-    --leaf-#{$component}-shell-padding-left,
-    var(--leaf-component-#{$component}-padding-left, #{$inline-padding})
-  );
-  --leaf-dialog-padding-right: var(
-    --leaf-#{$component}-shell-padding-right,
-    var(--leaf-component-#{$component}-padding-right, #{$inline-padding})
-  );
-  --leaf-dialog-padding-start: var(--leaf-dialog-padding-left);
-  --leaf-dialog-padding-end: var(--leaf-dialog-padding-right);
-  --leaf-dialog-padding-block: var(
-    --leaf-#{$component}-shell-padding-top,
-    var(--leaf-component-#{$component}-padding-top, var(--leaf-density-dialog-block))
-  );
-  --leaf-dialog-padding-bottom: var(
-    --leaf-#{$component}-shell-padding-bottom,
-    var(--leaf-component-#{$component}-padding-bottom, var(--leaf-density-dialog-block))
-  );
-  --leaf-dialog-gap: var(--leaf-density-dialog-gap);
-  --leaf-dialog-close-block: var(
-    --leaf-#{$component}-close-inset-top,
-    var(--leaf-dialog-padding-block)
-  );
-  --leaf-dialog-close-inline: var(
-    --leaf-#{$component}-close-inset-right,
-    var(--leaf-dialog-padding-end)
-  );
-  --leaf-dialog-close-top: max(
-    4px,
-    calc(var(--leaf-dialog-close-block) + (var(--leaf-line-height-lg) - 32px) / 2)
-  );
-  --leaf-dialog-close-end: max(4px, calc(var(--leaf-dialog-close-inline) - 8px));
-  // 按同心圆角规范（外圆角 - 最小边内缩 - 边框宽度）派生关闭按钮圆角，小圆角与直角主题收敛为 0。
-  --leaf-dialog-close-radius: #{geometry.inner-radius(
-      var(--leaf-component-#{$component}-radius, var(--leaf-radius-xl)),
-      min(var(--leaf-dialog-close-top), var(--leaf-dialog-close-end)),
-      var(--leaf-component-#{$component}-border-width, var(--leaf-border-width, 1px))
-    )};
-  // 预留关闭按钮及其内部 8px 留白所需的标题右侧避让宽度，防止长标题与右上角按钮重叠。
-  --leaf-dialog-close-clearance: max(
-    0px,
-    calc(
-      var(--leaf-dialog-close-end) + 32px + var(--leaf-spacing-sm) - var(--leaf-dialog-close-inline)
-    )
-  );
-  --leaf-dialog-divider: var(
-    --leaf-component-#{$component}-border-color,
-    var(--leaf-color-divider)
-  );
-  padding: var(--leaf-dialog-padding-block) var(--leaf-dialog-padding-right)
-    var(--leaf-dialog-padding-bottom) var(--leaf-dialog-padding-left);
-  gap: var(--leaf-dialog-gap);
-  &:where(:dir(rtl)) {
-    --leaf-dialog-padding-start: var(--leaf-dialog-padding-right);
-    --leaf-dialog-padding-end: var(--leaf-dialog-padding-left);
-    --leaf-dialog-close-inline: var(
-      --leaf-#{$component}-close-inset-left,
-      var(--leaf-dialog-padding-end)
-    );
+@function _replace-all($text, $search, $replacement) {
+  $index: string.index($text, $search);
+  @if $index == null {
+    @return $text;
   }
+  @return string.slice($text, 1, $index - 1) + $replacement +
+    _replace-all(string.slice($text, $index + string.length($search)), $search, $replacement);
+}
 
-  &__header {
+// 为 Modal 与 Drawer 生成精确成对选择器，避免重复编译公共结构规则，同时保持原有选择器优先级。
+@function _dialog-pair($templates...) {
+  $result: ();
+  @each $template in $templates {
+    @each $component in (modal, drawer) {
+      $result: list.append(
+        $result,
+        string.unquote(_replace-all($template, '$', $component)),
+        comma
+      );
+    }
+  }
+  @return $result;
+}
+
+@layer leaf-ui {
+  #{_dialog-pair('.leaf-$__header')} {
     display: flex;
     flex-shrink: 0;
     align-items: flex-start;
     gap: var(--leaf-dialog-heading-gap);
     padding: 0;
-    background: var(--leaf-component-#{$component}-header-background, transparent);
   }
-  &[data-header-surface] > &__header,
-  &[data-header-padding] > &__header {
+  #{_dialog-pair('.leaf-$[data-header-surface] > .leaf-$__header', '.leaf-$[data-header-padding] > .leaf-$__header')} {
     margin-block-start: calc(-1 * var(--leaf-dialog-padding-block));
     margin-inline: calc(-1 * var(--leaf-dialog-padding-start))
       calc(-1 * var(--leaf-dialog-padding-end));
     border-start-start-radius: inherit;
     border-start-end-radius: inherit;
-    padding: var(
-      --leaf-#{$component}-header-padding,
-      var(--leaf-dialog-padding-block) var(--leaf-dialog-padding-end) 0
-        var(--leaf-dialog-padding-start)
-    );
   }
-  &__heading {
+  #{_dialog-pair('.leaf-$__heading')} {
     flex: 1;
     min-width: 0;
     align-self: center;
     overflow-wrap: anywhere;
   }
-  &__heading h2,
-  & > &__header > &__heading h2 {
+  #{_dialog-pair('.leaf-$__heading h2', '.leaf-$ > .leaf-$__header > .leaf-$__heading h2')} {
     margin: 0;
-    font-size: var(--leaf-component-#{$component}-font-size, var(--leaf-font-size-lg));
     font-weight: var(--leaf-font-weight, 500);
     line-height: var(--leaf-line-height-lg);
     letter-spacing: -0.01em;
   }
-  &__description,
-  & > &__header > &__heading > &__description {
+  #{_dialog-pair('.leaf-$__description', '.leaf-$ > .leaf-$__header > .leaf-$__heading > .leaf-$__description')} {
     margin-block-start: var(--leaf-spacing-xs);
     color: var(--leaf-color-text-muted);
     font-size: var(--leaf-font-size-sm);
     line-height: var(--leaf-line-height-sm);
   }
-  &__icon {
+  #{_dialog-pair('.leaf-$__icon')} {
     box-sizing: border-box;
     flex: 0 0 var(--leaf-dialog-icon-size);
     display: inline-flex;
@@ -124,7 +77,7 @@
       height: 20px;
     }
   }
-  &__body {
+  #{_dialog-pair('.leaf-$__body')} {
     flex: 1 1 auto;
     min-height: 0;
     // 解除 .leaf-scrollbar 的 100% 宽度限制，避免叠加负外边距后整体向左偏移且右侧留空。
@@ -137,16 +90,15 @@
     border-radius: 0;
   }
   // 提高层叠优先级，防止全量样式表中后引入的 .leaf-scrollbar 覆盖对齐与滚动边界。
-  & > &__body.leaf-scrollbar {
+  #{_dialog-pair('.leaf-$ > .leaf-$__body.leaf-scrollbar')} {
     width: auto;
     max-width: none;
     border-radius: 0;
   }
-  &__viewport,
-  & > &__body > &__viewport {
+  #{_dialog-pair('.leaf-$__viewport', '.leaf-$ > .leaf-$__body > .leaf-$__viewport')} {
     overscroll-behavior: contain;
   }
-  &__content {
+  #{_dialog-pair('.leaf-$__content')} {
     box-sizing: border-box;
     display: flow-root;
     min-width: 0;
@@ -158,22 +110,17 @@
       margin-block-end: 0;
     }
   }
-  &[data-body-padding] > &__body {
-    &:not(.leaf-#{$component}__header ~ &):not(.leaf-dialog-tabs ~ &) {
-      margin-block-start: calc(-1 * var(--leaf-dialog-padding-block));
-      border-start-start-radius: inherit;
-      border-start-end-radius: inherit;
-    }
-    &:not(:has(~ .leaf-#{$component}__footer)) {
-      margin-block-end: calc(-1 * var(--leaf-dialog-padding-bottom));
-      border-end-start-radius: inherit;
-      border-end-end-radius: inherit;
-    }
-    > .leaf-#{$component}__viewport > .leaf-#{$component}__content {
-      padding: var(--leaf-#{$component}-body-padding);
-    }
+  #{_dialog-pair('.leaf-$[data-body-padding] > .leaf-$__body:not(.leaf-$__header ~ .leaf-$__body):not(.leaf-dialog-tabs ~ .leaf-$__body)')} {
+    margin-block-start: calc(-1 * var(--leaf-dialog-padding-block));
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
   }
-  &__footer {
+  #{_dialog-pair('.leaf-$[data-body-padding] > .leaf-$__body:not(:has(~ .leaf-$__footer))')} {
+    margin-block-end: calc(-1 * var(--leaf-dialog-padding-bottom));
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+  #{_dialog-pair('.leaf-$__footer')} {
     display: flex;
     flex-shrink: 0;
     align-items: center;
@@ -181,30 +128,23 @@
     flex-wrap: wrap;
     gap: 8px;
     padding: 0;
-    background: var(--leaf-component-#{$component}-footer-background, transparent);
   }
   // 去掉默认分隔线与浅灰底后，为操作底栏补充微间距，与表单行距区分并消除上紧下松。
-  &:not([data-footer-surface]):not([data-footer-padding]) {
-    > .leaf-#{$component}__header ~ .leaf-#{$component}__footer,
-    > .leaf-#{$component}__body ~ .leaf-#{$component}__footer,
-    > .leaf-dialog-tabs ~ .leaf-#{$component}__footer {
-      margin-block-start: var(--leaf-spacing-sm);
-    }
+  #{_dialog-pair(
+    '.leaf-$:not([data-footer-surface]):not([data-footer-padding]) > .leaf-$__header ~ .leaf-$__footer',
+    '.leaf-$:not([data-footer-surface]):not([data-footer-padding]) > .leaf-$__body ~ .leaf-$__footer',
+    '.leaf-$:not([data-footer-surface]):not([data-footer-padding]) > .leaf-dialog-tabs ~ .leaf-$__footer'
+  )} {
+    margin-block-start: var(--leaf-spacing-sm);
   }
-  &[data-footer-surface] > &__footer,
-  &[data-footer-padding] > &__footer {
+  #{_dialog-pair('.leaf-$[data-footer-surface] > .leaf-$__footer', '.leaf-$[data-footer-padding] > .leaf-$__footer')} {
     margin-inline: calc(-1 * var(--leaf-dialog-padding-start))
       calc(-1 * var(--leaf-dialog-padding-end));
     margin-block-end: calc(-1 * var(--leaf-dialog-padding-bottom));
     border-end-start-radius: inherit;
     border-end-end-radius: inherit;
-    padding: var(
-      --leaf-#{$component}-footer-padding,
-      var(--leaf-spacing-md) var(--leaf-dialog-padding-end) var(--leaf-dialog-padding-bottom)
-        var(--leaf-dialog-padding-start)
-    );
   }
-  &__close {
+  #{_dialog-pair('.leaf-$__close')} {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -224,38 +164,28 @@
     }
   }
   // 浮层关闭按钮绝对定位于右上角，从外边距减去按钮自身 8px 内边距以对齐标题及内容边界。
-  & > &__close {
+  #{_dialog-pair('.leaf-$ > .leaf-$__close')} {
     position: absolute;
     inset-block-start: var(--leaf-dialog-close-top);
     inset-inline-end: var(--leaf-dialog-close-end);
     z-index: 1;
   }
-  &--closable > &__header > &__heading:last-child {
+  #{_dialog-pair('.leaf-$--closable > .leaf-$__header > .leaf-$__heading:last-child')} {
     padding-inline-end: var(--leaf-dialog-close-clearance);
   }
   // 无标题、无顶部标签且未覆写正文中边距时，为首块正文预留右上角关闭按钮避让。
-  &--closable:not(.leaf-#{$component}--mini):not([data-body-padding])
-    > &__body:not(.leaf-#{$component}__header ~ .leaf-#{$component}__body):not(
-      .leaf-dialog-tabs ~ .leaf-#{$component}__body
-    )
-    > &__viewport
-    > &__content {
-    &:not(:has(> *)),
-    &:has(> :first-child:is(a, span, strong, em, small, code, b, i)) {
-      padding-inline-end: calc(var(--leaf-dialog-padding-end) + var(--leaf-dialog-close-clearance));
-    }
-    > :first-child:not(img, video, picture, a, span, strong, em, small, code, b, i) {
-      margin-inline-end: var(--leaf-dialog-close-clearance);
-      max-inline-size: calc(100% - var(--leaf-dialog-close-clearance));
-    }
+  #{_dialog-pair(
+    '.leaf-$--closable:not(.leaf-$--mini):not([data-body-padding]) > .leaf-$__body:not(.leaf-$__header ~ .leaf-$__body):not(.leaf-dialog-tabs ~ .leaf-$__body) > .leaf-$__viewport > .leaf-$__content:not(:has(> *))',
+    '.leaf-$--closable:not(.leaf-$--mini):not([data-body-padding]) > .leaf-$__body:not(.leaf-$__header ~ .leaf-$__body):not(.leaf-dialog-tabs ~ .leaf-$__body) > .leaf-$__viewport > .leaf-$__content:has(> :first-child:is(a, span, strong, em, small, code, b, i))'
+  )} {
+    padding-inline-end: calc(var(--leaf-dialog-padding-end) + var(--leaf-dialog-close-clearance));
   }
-  @media (max-width: 480px) {
-    --leaf-dialog-heading-gap: var(--leaf-component-#{$component}-gap, 12px);
-    --leaf-dialog-icon-size: var(--leaf-control-height);
+  #{_dialog-pair(
+    '.leaf-$--closable:not(.leaf-$--mini):not([data-body-padding]) > .leaf-$__body:not(.leaf-$__header ~ .leaf-$__body):not(.leaf-dialog-tabs ~ .leaf-$__body) > .leaf-$__viewport > .leaf-$__content > :first-child:not(img, video, picture, a, span, strong, em, small, code, b, i)'
+  )} {
+    margin-inline-end: var(--leaf-dialog-close-clearance);
+    max-inline-size: calc(100% - var(--leaf-dialog-close-clearance));
   }
-}
-
-@layer leaf-ui {
   .leaf-dialog-tabs {
     flex-shrink: 0;
     margin-inline: calc(-1 * var(--leaf-dialog-padding-start))
@@ -293,16 +223,15 @@
       margin-block-start: var(--leaf-dialog-gap);
     }
   }
-}
-
-@mixin tabs($component) {
   // 标题区下方衔接内嵌标签栏时收紧下边距，使标题与标签栏作为连续头部衔接。
-  &--tabbed:not([data-header-padding]) > &__header:not(.leaf-#{$component}__header--compact),
-  &--tabbed[data-header-surface]:not([data-header-padding]) > &__header {
+  #{_dialog-pair(
+    '.leaf-$--tabbed:not([data-header-padding]) > .leaf-$__header:not(.leaf-$__header--compact)',
+    '.leaf-$--tabbed[data-header-surface]:not([data-header-padding]) > .leaf-$__header'
+  )} {
     padding-block-end: var(--leaf-spacing-xs);
   }
   // 无标题时标签栏直接位于顶部，关闭按钮自动对齐标签栏垂直中心，并在标签栏末端预留避让距离。
-  &--tabbed:not(&--headed) {
+  #{_dialog-pair('.leaf-$--tabbed:not(.leaf-$--headed)')} {
     --leaf-dialog-tab-header-height: calc(var(--leaf-font-size) + 8px + 24px);
     --leaf-dialog-close-block: calc(
       (var(--leaf-dialog-tab-header-height) - var(--leaf-line-height-lg)) / 2
@@ -314,10 +243,7 @@
       --leaf-dialog-tab-header-height: calc(var(--leaf-font-size-lg) + 8px + 32px);
     }
   }
-  &--tabbed#{&}--closable:not(&--headed) > .leaf-dialog-tabs > .leaf-tabs__header {
+  #{_dialog-pair('.leaf-$--tabbed.leaf-$--closable:not(.leaf-$--headed) > .leaf-dialog-tabs > .leaf-tabs__header')} {
     padding-inline-end: calc(var(--leaf-dialog-padding-end) + var(--leaf-dialog-close-clearance));
-  }
-  > .leaf-dialog-tabs > .leaf-tabs__header {
-    background: var(--leaf-component-#{$component}-header-background, transparent);
   }
 }

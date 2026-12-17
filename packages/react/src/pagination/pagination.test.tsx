@@ -119,13 +119,13 @@ describe('Pagination', () => {
     ['zh-CN', '共 120 条'],
     ['zh-TW', '共 120 條'],
     ['en-US', 'Total 120 items'],
-  ])('localizes boolean totals for %s', (locale, text) => {
+  ])('localizes boolean totals for %s', async (locale, text) => {
     render(
       <ConfigProvider locale={locale}>
         <Pagination total={120} showTotal />
       </ConfigProvider>,
     );
-    expect(screen.getByText(text)).toBeInTheDocument();
+    expect(await screen.findByText(text)).toBeInTheDocument();
   });
 
   it('preserves custom range rendering for partial and empty pages', () => {

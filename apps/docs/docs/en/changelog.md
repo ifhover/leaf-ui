@@ -7,6 +7,24 @@ footer: false
 
 Features, improvements and fixes included in each npm release.
 
+## 0.28.0 - 2026-12-17
+
+### Features
+
+- `@ifhover/leaf-ui-mobile` (`0.4.0`): Added automatic per-component browser styles and standalone `./<component>/style.css` / `./styles/foundation.css` exports so browser builds load only base tokens and used component CSS on demand (while keeping `@ifhover/leaf-ui-mobile/style.css` compatible).
+
+### Improvements and fixes
+
+- **Significant bundle and npm package size reductions**: Extracted shared `dialog-sections` CSS slices between `Modal` and `Drawer`; converted the 59 `./<component>/style.css` entries into lightweight `@import` compositions over `foundation.css` and `components/*.css`, cutting `@ifhover/leaf-ui` unpacked package size nearly in half.
+- **Lazy-loaded imperative overlay hosts and extended locale packs**: Deferred `Confirm`, `Message`, and `Notification` overlay host renderers and their stylesheets until first use (with region-scoped preloading on hook usage); switched `zh-TW`, `ja-JP`, and `ko-KR` locale packs to on-demand dynamic loading, sharply reducing initial JS and CSS for `ConfigProvider`.
+- **Documentation search and licensing updates**: Rebuilt the docs search dialog with Leaf UI `Modal` / `Input` and search model unit tests; added MIT `LICENSE` files and `license` metadata to the repository and both packages; updated the `@ifhover/leaf-ui-mobile` Agent Skill to `1.2.0`.
+
+### Breaking changes and migration
+
+- **ESM-only distribution (CommonJS removed)**: `@ifhover/leaf-ui` (`0.28.0`) and `@ifhover/leaf-ui-mobile` (`0.4.0`) no longer publish `dist/cjs` or `require` export conditions. Use ESM `import` in Node scripts and Tailwind configs (for example, `import leafPreset from '@ifhover/leaf-ui/tailwind'`).
+- **Built-in Noto Sans SC font is now opt-in**: Default foundation, full, and component stylesheets no longer auto-import Noto Sans SC subsets (saving ~93 KB of CSS and 4.29 MB of font assets by default). The default font stack still reserves `'Noto Sans SC Variable'`; add `import '@ifhover/leaf-ui/fonts.css'` at your application entry to keep self-hosted Noto Sans SC slices.
+- **Explicit locale pack import for synchronous SSR in `zh-TW` / `ja-JP` / `ko-KR`**: `ConfigProvider` bundles `zh-CN` and `en-US` synchronously while loading `zh-TW`, `ja-JP`, and `ko-KR` on demand in the browser. For synchronous SSR or zero-flash first paint in those locales, import `@ifhover/leaf-ui/locales/<tag>.json` and pass it via `translations={{ [tag]: pack }}`.
+
 ## 0.27.0 - 2026-12-13
 
 ### Features

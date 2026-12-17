@@ -133,8 +133,7 @@ describe('component defaults rollout', () => {
     expect(node).toHaveValue('7');
   });
 
-  it('freezes request options while forwarding the calling scope to service content', () => {
-    vi.useFakeTimers();
+  it('freezes request options while forwarding the calling scope to service content', async () => {
     const view = (duration: number) => (
       <ConfigProvider locale="en-US">
         <ConfigProvider
@@ -152,6 +151,14 @@ describe('component defaults rollout', () => {
       </ConfigProvider>
     );
     const { rerender } = render(view(1));
+    // 等待按需加载的浮层宿主完成预热，再启用假定时器校验超时冻结行为。
+    await Promise.all([
+      import('../message/host'),
+      import('../notification/host'),
+      import('../confirm/host'),
+    ]);
+    await act(async () => {});
+    vi.useFakeTimers();
     fireEvent.click(screen.getByText('Message request'));
     fireEvent.click(screen.getByText('Notification request'));
     expect(screen.getByText('Message content tag').closest('.leaf-tag')).toHaveClass(

@@ -35,29 +35,22 @@ async function measureCssEntry(contents, outfile) {
   };
 }
 
-// 单独测量内置思源黑体分片 CSS 与基础样式（含内置字体）的打包 gzip 体积，保证组件自身预算不放松
+// 单独测量可选思源黑体分片 CSS 与默认 foundation（不含字体）的打包 gzip 体积，防止内置字体回流到默认入口
 const fontsCss = await measureCssEntry("import '@ifhover/leaf-ui/fonts.css';", 'fonts-css.js');
 const fontsCssGzip = fontsCss.gzip;
-assert.ok(fontsCssGzip < 35 * 1024, '内置思源黑体 CSS 体积超出 35 KiB gzip 上限');
-const foundationPath = path.join(root, 'dist/esm/styles/foundation.css');
-const foundationRaw = await readFile(foundationPath, 'utf8');
-const foundationCoreGzip = gzipSync(foundationRaw.replace(/^@import[^;]+;\s*/u, ''), {
-  level: 9,
-}).length;
-const foundationGzip = (
-  await measureCssEntry("import './dist/esm/styles/foundation.css';", 'foundation-css.js')
-).gzip;
-// 采用 foundationGzip - foundationCoreGzip 计算合并打包后的真实字体净增，消除单独压缩与跨越 32 KiB deflate 窗口拼接压缩的差值
-const fontOverheadGzip = foundationGzip - foundationCoreGzip;
-assert.ok(
-  fontOverheadGzip > 0 && fontOverheadGzip < 35 * 1024,
-  '内置思源黑体合并净增体积异常（应大于 0 且小于 35 KiB gzip）',
+assert.ok(fontsCssGzip < 35 * 1024, '可选思源黑体 CSS 体积超出 35 KiB gzip 上限');
+const foundationResult = await measureCssEntry(
+  "import './dist/esm/styles/foundation.css';",
+  'foundation-css.js',
 );
+const foundationGzip = foundationResult.gzip;
+assert.ok(foundationGzip < 5 * 1024, 'foundation.css 不应自动包含内置字体（应小于 5 KiB gzip）');
 
 const report = {
   node: process.version,
   includes: 'Leaf UI and transitive runtime dependencies; React/ReactDOM external',
-  fontsCss: { ...fontsCss, overheadGzip: fontOverheadGzip },
+  fontsCss,
+  foundationCss: foundationResult,
   cases: {},
 };
 const inputs = new Map();
@@ -108,7 +101,7 @@ console.table(
   })),
 );
 console.log(
-  `Built-in Noto Sans SC CSS: ${fontsCss.bytes} bytes (${(fontsCssGzip / 1024).toFixed(2)} KiB standalone gzip, ${(fontOverheadGzip / 1024).toFixed(2)} KiB merged overhead)`,
+  `Opt-in Noto Sans SC CSS: ${fontsCss.bytes} bytes (${(fontsCssGzip / 1024).toFixed(2)} KiB standalone gzip); foundation CSS: ${(foundationGzip / 1024).toFixed(2)} KiB gzip`,
 );
 console.log(report.includes);
 
@@ -140,19 +133,14 @@ for (const [name, modules] of inputs) {
     );
   }
 }
-// 预算公式保留原有组件自身 CSS 上限不变，仅分离计入内置思源黑体合并打包后的真实净增体积
+// 默认样式不再自动打包内置字体，恢复组件自身紧凑 CSS 预算上限
 assert.ok(report.cases.form.js.gzip < 120 * 1024, 'Form JS regression: over 120 KiB gzip');
 assert.ok(
-  report.cases.form.css.gzip < fontOverheadGzip + 21.25 * 1024,
-  'Form + services CSS regression: built-in font overhead plus over 21.25 KiB gzip',
+  report.cases.form.css.gzip < 21.25 * 1024,
+  'Form + services CSS regression: over 21.25 KiB gzip',
 );
 assert.ok(report.cases.all.js.gzip < 250 * 1024, 'Library JS regression: over 250 KiB gzip');
-// Root exports now include Table and standalone ButtonGroup / LinkButton styles;
-// keep headroom above the measured ~58.5 KiB total without loosening single-component budgets.
-assert.ok(
-  report.cases.all.css.gzip < fontOverheadGzip + 59.5 * 1024,
-  'Library CSS regression: built-in font overhead plus over 59.5 KiB gzip',
-);
+assert.ok(report.cases.all.css.gzip < 59.5 * 1024, 'Library CSS regression: over 59.5 KiB gzip');
 assert.ok(
   report.cases.button.css.gzip < report.cases.all.css.gzip,
   'Component CSS must be smaller than the whole library',

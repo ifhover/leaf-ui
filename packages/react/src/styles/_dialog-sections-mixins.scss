@@ -1,0 +1,105 @@
+@use './geometry';
+
+@mixin sections($component, $inline-padding: var(--leaf-density-dialog-inline)) {
+  --leaf-dialog-heading-gap: var(--leaf-component-#{$component}-gap, var(--leaf-dialog-gap));
+  --leaf-dialog-icon-size: calc(var(--leaf-control-height) + 6px);
+  --leaf-dialog-padding-left: var(
+    --leaf-#{$component}-shell-padding-left,
+    var(--leaf-component-#{$component}-padding-left, #{$inline-padding})
+  );
+  --leaf-dialog-padding-right: var(
+    --leaf-#{$component}-shell-padding-right,
+    var(--leaf-component-#{$component}-padding-right, #{$inline-padding})
+  );
+  --leaf-dialog-padding-start: var(--leaf-dialog-padding-left);
+  --leaf-dialog-padding-end: var(--leaf-dialog-padding-right);
+  --leaf-dialog-padding-block: var(
+    --leaf-#{$component}-shell-padding-top,
+    var(--leaf-component-#{$component}-padding-top, var(--leaf-density-dialog-block))
+  );
+  --leaf-dialog-padding-bottom: var(
+    --leaf-#{$component}-shell-padding-bottom,
+    var(--leaf-component-#{$component}-padding-bottom, var(--leaf-density-dialog-block))
+  );
+  --leaf-dialog-gap: var(--leaf-density-dialog-gap);
+  --leaf-dialog-close-block: var(
+    --leaf-#{$component}-close-inset-top,
+    var(--leaf-dialog-padding-block)
+  );
+  --leaf-dialog-close-inline: var(
+    --leaf-#{$component}-close-inset-right,
+    var(--leaf-dialog-padding-end)
+  );
+  --leaf-dialog-close-top: max(
+    4px,
+    calc(var(--leaf-dialog-close-block) + (var(--leaf-line-height-lg) - 32px) / 2)
+  );
+  --leaf-dialog-close-end: max(4px, calc(var(--leaf-dialog-close-inline) - 8px));
+  // 按同心圆角规范（外圆角 - 最小边内缩 - 边框宽度）派生关闭按钮圆角，小圆角与直角主题收敛为 0。
+  --leaf-dialog-close-radius: #{geometry.inner-radius(
+      var(--leaf-component-#{$component}-radius, var(--leaf-radius-xl)),
+      min(var(--leaf-dialog-close-top), var(--leaf-dialog-close-end)),
+      var(--leaf-component-#{$component}-border-width, var(--leaf-border-width, 1px))
+    )};
+  // 预留关闭按钮及其内部 8px 留白所需的标题右侧避让宽度，防止长标题与右上角按钮重叠。
+  --leaf-dialog-close-clearance: max(
+    0px,
+    calc(
+      var(--leaf-dialog-close-end) + 32px + var(--leaf-spacing-sm) - var(--leaf-dialog-close-inline)
+    )
+  );
+  --leaf-dialog-divider: var(
+    --leaf-component-#{$component}-border-color,
+    var(--leaf-color-divider)
+  );
+  padding: var(--leaf-dialog-padding-block) var(--leaf-dialog-padding-right)
+    var(--leaf-dialog-padding-bottom) var(--leaf-dialog-padding-left);
+  gap: var(--leaf-dialog-gap);
+  &:where(:dir(rtl)) {
+    --leaf-dialog-padding-start: var(--leaf-dialog-padding-right);
+    --leaf-dialog-padding-end: var(--leaf-dialog-padding-left);
+    --leaf-dialog-close-inline: var(
+      --leaf-#{$component}-close-inset-left,
+      var(--leaf-dialog-padding-end)
+    );
+  }
+  &__header {
+    background: var(--leaf-component-#{$component}-header-background, transparent);
+  }
+  &[data-header-surface] > &__header,
+  &[data-header-padding] > &__header {
+    padding: var(
+      --leaf-#{$component}-header-padding,
+      var(--leaf-dialog-padding-block) var(--leaf-dialog-padding-end) 0
+        var(--leaf-dialog-padding-start)
+    );
+  }
+  &__heading h2,
+  & > &__header > &__heading h2 {
+    font-size: var(--leaf-component-#{$component}-font-size, var(--leaf-font-size-lg));
+  }
+  &[data-body-padding] > &__body > .leaf-#{$component}__viewport > .leaf-#{$component}__content {
+    padding: var(--leaf-#{$component}-body-padding);
+  }
+  &__footer {
+    background: var(--leaf-component-#{$component}-footer-background, transparent);
+  }
+  &[data-footer-surface] > &__footer,
+  &[data-footer-padding] > &__footer {
+    padding: var(
+      --leaf-#{$component}-footer-padding,
+      var(--leaf-spacing-md) var(--leaf-dialog-padding-end) var(--leaf-dialog-padding-bottom)
+        var(--leaf-dialog-padding-start)
+    );
+  }
+  @media (max-width: 480px) {
+    --leaf-dialog-heading-gap: var(--leaf-component-#{$component}-gap, 12px);
+    --leaf-dialog-icon-size: var(--leaf-control-height);
+  }
+}
+
+@mixin tabs($component) {
+  > .leaf-dialog-tabs > .leaf-tabs__header {
+    background: var(--leaf-component-#{$component}-header-background, transparent);
+  }
+}

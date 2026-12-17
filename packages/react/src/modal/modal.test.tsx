@@ -514,7 +514,7 @@ describe('Modal and Confirm', () => {
       </ConfigProvider>,
     );
     await userEvent.click(screen.getByText('Open'));
-    await userEvent.click(screen.getByRole('button', { name: '确定' }));
+    await userEvent.click(await screen.findByRole('button', { name: '确定' }));
     await expect(result).resolves.toBe(true);
     await act(async () => {});
   });
@@ -563,9 +563,9 @@ describe('Modal and Confirm', () => {
     expect(firstMask?.style.zIndex).toBe('');
 
     await userEvent.click(screen.getByRole('button', { name: 'Ask' }));
-    const confirmMask = screen
-      .getByRole('alertdialog', { name: 'Root confirm' })
-      .closest<HTMLElement>('.leaf-modal-mask');
+    const confirmMask = (
+      await screen.findByRole('alertdialog', { name: 'Root confirm' })
+    ).closest<HTMLElement>('.leaf-modal-mask');
     expect(confirmMask?.style.zIndex).toBe('calc(var(--leaf-z-index-modal, 1100) + 2)');
 
     // 底层 First modal 在 Root confirm 之后先关闭，新打开的 Third modal 仍需高于 Root confirm

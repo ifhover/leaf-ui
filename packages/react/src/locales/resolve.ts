@@ -1,22 +1,81 @@
 import enUS from './en-US.json';
-import jaJP from './ja-JP.json';
-import koKR from './ko-KR.json';
 import { getMessage } from './lookup';
 import type { LeafTranslations, LocaleMessages, TranslationKey } from './types';
 import zhCN from './zh-CN.json';
-import zhTW from './zh-TW.json';
 
 export { getMessage };
 
-const builtins: Readonly<Record<string, LocaleMessages>> = {
+// 默认仅同步内置 en-US（回退模板）与 zh-CN（默认语言），其余语言包按需动态加载以缩减首屏 JS 体积。
+const syncBuiltins: Readonly<Record<string, LocaleMessages>> = {
   'en-US': enUS,
-  'ja-JP': jaJP,
-  'ko-KR': koKR,
   'zh-CN': zhCN,
-  'zh-TW': zhTW,
 };
+
+const lazyBuiltinLoaders: Readonly<
+  Record<string, () => Promise<{ default: LocaleMessages } | LocaleMessages>>
+> = {
+  'zh-TW': () => import('./zh-TW.json'),
+  'ja-JP': () => import('./ja-JP.json'),
+  'ko-KR': () => import('./ko-KR.json'),
+};
+
+const loadedBuiltins = new Map<string, LocaleMessages>();
+const pendingBuiltins = new Map<string, Promise<LocaleMessages | null>>();
 const emptyTranslations: LeafTranslations = {};
 type Group = keyof LocaleMessages;
+
+function getLoadedBuiltin(language: string): LocaleMessages | undefined {
+  return syncBuiltins[language] ?? loadedBuiltins.get(language);
+}
+
+/** 返回语言链中需要按需加载的内置语言标签（已同步内置、已缓存或已完整覆盖的不重复加载）。 */
+export function getPendingBuiltinLocales(
+  chain: readonly string[],
+  translations: LeafTranslations = emptyTranslations,
+): readonly string[] {
+  const missing: string[] = [];
+  for (const language of chain) {
+    if (!lazyBuiltinLoaders[language] || loadedBuiltins.has(language)) continue;
+    const supplied = translations[language];
+    if (supplied && isCompleteTranslation(supplied)) continue;
+    if (!missing.includes(language)) missing.push(language);
+  }
+  return missing;
+}
+
+function isCompleteTranslation(resource: LeafTranslations[string]): boolean {
+  if (!resource || typeof resource !== 'object') return false;
+  for (const group of Object.keys(enUS) as Group[]) {
+    const content = resource[group] as Record<string, unknown> | undefined;
+    if (!content || typeof content !== 'object' || Array.isArray(content)) return false;
+    for (const key of Object.keys(enUS[group])) {
+      if (content[key] === undefined) return false;
+    }
+  }
+  return true;
+}
+
+/** 按需动态加载内置扩展语言包（zh-TW / ja-JP / ko-KR）并缓存结果。 */
+export function loadBuiltinLocale(language: string): Promise<LocaleMessages | null> {
+  const ready = getLoadedBuiltin(language);
+  if (ready) return Promise.resolve(ready);
+  const loader = lazyBuiltinLoaders[language];
+  if (!loader) return Promise.resolve(null);
+  const existing = pendingBuiltins.get(language);
+  if (existing) return existing;
+  const task = loader()
+    .then((mod) => {
+      const messages = ('default' in mod ? mod.default : mod) as LocaleMessages;
+      loadedBuiltins.set(language, messages);
+      return messages;
+    })
+    .catch(() => null)
+    .finally(() => {
+      pendingBuiltins.delete(language);
+    });
+  pendingBuiltins.set(language, task);
+  return task;
+}
 
 /** Only explicit tags participate; no implicit language or region matching. */
 export function localeChain(locale: string | readonly string[]): readonly string[] {
@@ -75,7 +134,7 @@ export function resolveTranslations(
       let source = 'en-US';
       for (const language of chain) {
         const custom = translations[language]?.[group] as Record<string, unknown> | undefined;
-        const builtin = builtins[language]?.[group] as Record<string, unknown> | undefined;
+        const builtin = getLoadedBuiltin(language)?.[group] as Record<string, unknown> | undefined;
         value = custom?.[key] ?? builtin?.[key];
         if (value !== undefined) {
           source = language;

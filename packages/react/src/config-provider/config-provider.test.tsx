@@ -1,10 +1,12 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { defaultColors } from '../colors';
 import { Button, DatePicker, Drawer, Input, Modal, Pagination, Select } from '../index';
+import jaJP from '../locales/ja-JP.json';
+import koKR from '../locales/ko-KR.json';
 import { useText } from '../shared/use-text';
 import { ConfigProvider, type ConfigProviderProps, useLeafConfig } from './config-provider';
 
@@ -55,7 +57,7 @@ describe('ConfigProvider', () => {
     ['zh-HK', 'Select a date', 'Preview'],
   ])(
     'inherits built-in and extended text for %s while isolating nested languages',
-    (locale, placeholder, preview) => {
+    async (locale, placeholder, preview) => {
       function PreviewLabel() {
         const text = useText();
         return <output>{text('common.preview')}</output>;
@@ -75,11 +77,13 @@ describe('ConfigProvider', () => {
           </ConfigProvider>
         </ConfigProvider>,
       );
-      expect(screen.getByRole('combobox', { name: 'Inherited date' })).toHaveAttribute(
-        'placeholder',
-        placeholder,
-      );
-      expect(screen.getByRole('status')).toHaveTextContent(preview);
+      await waitFor(() => {
+        expect(screen.getByRole('combobox', { name: 'Inherited date' })).toHaveAttribute(
+          'placeholder',
+          placeholder,
+        );
+        expect(screen.getByRole('status')).toHaveTextContent(preview);
+      });
       expect(screen.getByRole('combobox', { name: 'Configured date' })).toHaveAttribute(
         'placeholder',
         'Project date',
@@ -320,8 +324,10 @@ describe('ConfigProvider', () => {
     const choice = screen.getByRole('combobox', { name: 'Choice' });
     const date = screen.getByRole('combobox', { name: 'Date' });
     const time = screen.getByRole('combobox', { name: 'Time' });
-    expect(time).toHaveValue('02:30 午後');
-    expect(screen.getByText('全 24 件')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(time).toHaveValue('02:30 午後');
+      expect(screen.getByText('全 24 件')).toBeInTheDocument();
+    });
     await userEvent.click(choice);
     expect(screen.getByText('選択肢がありません').closest('[lang]')).toHaveAttribute(
       'lang',
@@ -330,11 +336,13 @@ describe('ConfigProvider', () => {
 
     rerender(<View locale="ko-KR" />);
     expect(screen.getByRole('combobox', { name: 'Choice' })).toBe(choice);
-    expect(choice).toHaveAttribute('placeholder', '선택해 주세요');
-    expect(screen.getByText('선택 항목 없음').closest('[lang]')).toHaveAttribute('lang', 'ko-KR');
+    await waitFor(() => {
+      expect(choice).toHaveAttribute('placeholder', '선택해 주세요');
+      expect(screen.getByText('선택 항목 없음').closest('[lang]')).toHaveAttribute('lang', 'ko-KR');
+      expect(time).toHaveValue('02:30 오후');
+      expect(screen.getByText('총 24개')).toBeInTheDocument();
+    });
     expect(date).toHaveValue('2026-10-16');
-    expect(time).toHaveValue('02:30 오후');
-    expect(screen.getByText('총 24개')).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
     await userEvent.click(date);
     expect(screen.getByRole('button', { name: '오늘' })).toBeInTheDocument();
@@ -352,13 +360,15 @@ describe('ConfigProvider', () => {
     expect(time).toHaveValue('09:15 午前');
   });
   it.each([
-    ['ja-JP', '日付を選択', '全 24 件'],
-    ['ko-KR', '날짜 선택', '총 24개'],
+    ['zh-CN', undefined, '请选择日期', '共 24 条'],
+    ['en-US', undefined, 'Select a date', 'Total 24 items'],
+    ['ja-JP', { 'ja-JP': jaJP }, '日付を選択', '全 24 件'],
+    ['ko-KR', { 'ko-KR': koKR }, '날짜 선택', '총 24개'],
   ])(
-    'renders and hydrates built-in %s without custom resources',
-    async (locale, placeholder, total) => {
+    'renders and hydrates %s consistently for SSR',
+    async (locale, translations, placeholder, total) => {
       const app = (
-        <ConfigProvider locale={locale}>
+        <ConfigProvider locale={locale} translations={translations}>
           <DatePicker aria-label="Date" />
           <Pagination total={24} showTotal />
         </ConfigProvider>

@@ -73,7 +73,7 @@ pnpm build:lib
 pnpm --dir packages/react pack
 ```
 
-打包范围包含 `dist`、包 README 与第三方许可证说明。源码测试和文档不会进入 npm 包。
+打包范围包含 `dist`、`LICENSE`、包 README 与第三方许可证说明。源码测试和文档不会进入 npm 包。
 
 ## 文档内容边界
 

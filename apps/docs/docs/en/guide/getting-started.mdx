@@ -49,13 +49,17 @@ Import components directly from `@ifhover/leaf-ui` and add content and events:
 
 </ComponentExample>
 
-The root entry is the recommended default. Vite and Rsbuild / Rspack production builds retain styles for named imports and their internal dependencies on demand; component subpaths are optional. When bundling directly with the esbuild CLI, pass `--loader:.woff2=file` for the built-in font slices; esbuild also retains CSS traversed through the root entry, so subpaths such as `@ifhover/leaf-ui/button` can reduce stylesheet size.
+The root entry is the recommended default. Vite and Rsbuild / Rspack production builds retain styles for named imports and their internal dependencies on demand; component subpaths are optional. When bundling directly with the esbuild CLI, esbuild retains CSS traversed through the root entry, so subpaths such as `@ifhover/leaf-ui/button` can reduce stylesheet size.
 
-## Built-in Chinese font
+## Optional bundled Chinese font
 
-Leaf UI automatically includes local `unicode-range` subsets of Noto Sans SC with component styles, so no manual font import is required after installing and using components. If you need the font stylesheet standalone, you can also import `@ifhover/leaf-ui/fonts.css` directly.
+Component styles use the system font stack by default and do not bundle local font files unless requested. To ship self-hosted `unicode-range` subsets of Noto Sans SC for platforms such as Windows where the default Chinese system font lacks a `500` medium weight, import the optional stylesheet once at your application entry:
 
-The default font stack places `'Noto Sans SC Variable'` after `'PingFang SC'` and before `'Microsoft YaHei'`: Apple devices with `PingFang SC` match the system font first with zero font downloads, while environments such as Windows where the default Chinese system font lacks a `500` medium weight load only the local subsets needed for rendered characters to preserve the `400 / 500 / 700` weight hierarchy. Override `theme.fontFamily` on `ConfigProvider` if your application uses another font.
+```tsx
+import '@ifhover/leaf-ui/fonts.css';
+```
+
+The default font stack already places `'Noto Sans SC Variable'` after `'PingFang SC'` and before `'Microsoft YaHei'`, so no `theme.fontFamily` change is needed: Apple devices match `PingFang SC` with zero font downloads, while other platforms load only the local subsets needed for rendered characters to preserve the `400 / 500 / 700` weight hierarchy. Pass `--loader:.woff2=file` when bundling `@ifhover/leaf-ui/fonts.css` directly with the esbuild CLI. Override `theme.fontFamily` on `ConfigProvider` if your application uses another font.
 
 ## Next steps
 

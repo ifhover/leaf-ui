@@ -40,10 +40,10 @@ Leaf UI 的组件样式位于 `@layer leaf-ui`，提前声明层顺序可确保�
 
 在配置中加入 preset，`content` 按项目目录调整：
 
-```js title="tailwind.config.cjs"
-const leafPreset = require('@ifhover/leaf-ui/tailwind').default;
+```js title="tailwind.config.mjs"
+import leafPreset from '@ifhover/leaf-ui/tailwind';
 
-module.exports = {
+export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   presets: [leafPreset],
 };

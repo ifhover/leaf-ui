@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
@@ -272,13 +272,13 @@ describe('scoped JSON translations', () => {
       </ConfigProvider>,
     );
     await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
-    const dialog = screen.getByRole('alertdialog', { name: 'Decision' });
+    const dialog = await screen.findByRole('alertdialog', { name: 'Decision' });
     expect(within(dialog).getByRole('button', { name: '確認' })).toBeInTheDocument();
     await userEvent.click(within(dialog).getByRole('button', { name: 'キャンセル' }));
     await userEvent.click(screen.getByRole('button', { name: 'Message' }));
-    expect(screen.getByRole('button', { name: '閉じる' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: '閉じる' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Notification' }));
-    expect(screen.getAllByRole('button', { name: '閉じる' })).toHaveLength(2);
+    await waitFor(() => expect(screen.getAllByRole('button', { name: '閉じる' })).toHaveLength(2));
   });
   it('renders and hydrates per-request resources without sharing mutations', async () => {
     const element = (text: string) => (

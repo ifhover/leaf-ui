@@ -14,6 +14,7 @@
     <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-18%20%7C%2019-149eca?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React 18 and 19" /></a>
     <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-Ready-3178c6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript support" /></a>
     <a href="https://github.com/ifhover/leaf-ui/actions/workflows/quality.yml"><img src="https://img.shields.io/github/actions/workflow/status/ifhover/leaf-ui/quality.yml?branch=main&amp;style=flat-square&amp;logo=githubactions&amp;logoColor=white&amp;label=CI" alt="Component quality check status" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-1e964f?style=flat-square" alt="MIT License" /></a>
   </p>
 
   <p>
@@ -119,3 +120,7 @@ See [AI and Skills](https://ifhover.github.io/leaf-ui/en/guide/ai.html) for setu
 Share bugs and ideas through [Issues](https://github.com/ifhover/leaf-ui/issues), or open a [Pull Request](https://github.com/ifhover/leaf-ui/pulls).
 
 See the [development guide](./DEVELOPMENT.md) for local setup, project structure, and builds. Before changing components or user documentation, read the [development, versioning, and documentation workflow](./DEVELOPMENT-WORKFLOW.md).
+
+## 📄 License
+
+Licensed under the [MIT License](./LICENSE). See [packages/react/THIRD_PARTY.md](./packages/react/THIRD_PARTY.md) for third-party dependencies and bundled font licenses.

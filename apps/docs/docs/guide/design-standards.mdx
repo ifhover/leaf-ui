@@ -38,7 +38,7 @@ import { DataRegion } from '../../src/examples/design-standards/data-region';
 | 控件与普通标题     | 默认字重 500    | `--leaf-font-weight`；使用 Button、Card、Modal 与 Drawer 等组件默认值（Table `md` 表头使用 600，`sm` 使用 400）。 |
 | 强调文字与醒目标题 | 默认字重 700    | 强调整文或标题组件；标题使用 `--leaf-heading-weight`，不要把所有正文加粗。                                  |
 
-卡片或分区标题可用 CardTitle，页面与自定义容器文本直接使用原生语义标签并继承 `--leaf-font-family`、`--leaf-font-size` 与 `--leaf-line-height`；ConfigProvider 提供变量，不会自动把任意原生文本变成库的排版。默认字体栈以 Inter 开始，在系统字体 `PingFang SC` 之后内置并自动按需加载思源黑体（`Noto Sans SC Variable`）本地分片，并以 `Microsoft YaHei` 等作为回退；Apple 设备优先命中 `PingFang SC` 保持零下载，其他环境按渲染字符分片补齐字重，配置 `theme.fontFamily` 后继续继承，不另引入展示字体。
+卡片或分区标题可用 CardTitle，页面与自定义容器文本直接使用原生语义标签并继承 `--leaf-font-family`、`--leaf-font-size` 与 `--leaf-line-height`；ConfigProvider 提供变量，不会自动把任意原生文本变成库的排版。默认字体栈以 Inter 开始，在系统字体 `PingFang SC` 之后预留思源黑体（`Noto Sans SC Variable`）位置并以 `Microsoft YaHei` 等作为回退；默认不强制捆绑字体资源，显式导入 `@ifhover/leaf-ui/fonts.css` 时 Apple 设备仍优先命中 `PingFang SC` 保持零下载，其他环境按渲染字符分片补齐字重。配置 `theme.fontFamily` 后继续继承，不另引入展示字体。
 
 CardTitle 与 Card 标题的 `sm / md / lg` 默认分别为 14/20、16/22、18/24px，`sm / md` 使用常规控件字重（默认 500），`lg` 使用强标题字重（默认 700）。选择真实的 HTML 标题层级，不用较大的标题级别充当普通标签。
 

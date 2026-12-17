@@ -40,7 +40,7 @@ import { ThemePresets } from '../../src/examples/theming/presets';
 | `controlHeight` | `40`                      | 调整单行控件的基础高度，小、大尺寸同步变化。                           |
 | `fontSize`      | `14`                      | 设置组件基础字号。                                                     |
 | `lineHeight`    | `20`                      | 设置正文行高；数字默认为 px，`1`–`4` 保留旧倍率语义，也支持 CSS 长度。 |
-| `fontFamily`    | `'Inter, sans-serif'`     | 设置字体；默认已内置思源黑体本地分片，替换为其他字体时由应用加载对应字体文件。 |
+| `fontFamily`    | `'Inter, sans-serif'`     | 设置字体；如需离线思源黑体分片可显式导入 `@ifhover/leaf-ui/fonts.css`，其他自定义字体由应用自行加载。 |
 | `motion`        | `false`                   | 关闭当前区域的动效，保留正常操作。                                     |
 
 未设置的字段继承外层配置。默认使用浅色外观、10px 基础圆角、36px 基础控件高度、14px 字号和 20px 正文行高。

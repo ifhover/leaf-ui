@@ -14,6 +14,7 @@
     <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-18%20%7C%2019-149eca?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React 18 和 19" /></a>
     <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-Ready-3178c6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript 类型支持" /></a>
     <a href="https://github.com/ifhover/leaf-ui/actions/workflows/quality.yml"><img src="https://img.shields.io/github/actions/workflow/status/ifhover/leaf-ui/quality.yml?branch=main&amp;style=flat-square&amp;logo=githubactions&amp;logoColor=white&amp;label=CI" alt="组件质量检查状态" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-1e964f?style=flat-square" alt="MIT 开源协议" /></a>
   </p>
 
   <p>
@@ -119,3 +120,7 @@ npx skills add ifhover/leaf-ui --skill leaf-ui
 欢迎通过 [Issues](https://github.com/ifhover/leaf-ui/issues) 反馈问题与建议，或提交 [Pull Request](https://github.com/ifhover/leaf-ui/pulls)。
 
 本地开发、项目结构与构建说明见 [开发文档](./DEVELOPMENT.md)；提交组件或使用文档改动前，请阅读 [开发、版本与文档同步流程](./DEVELOPMENT-WORKFLOW.md)。
+
+## 📄 开源协议
+
+本项目基于 [MIT License](./LICENSE) 开源；第三方依赖与内置字体的许可证说明见 [packages/react/THIRD_PARTY.md](./packages/react/THIRD_PARTY.md)。

@@ -18,7 +18,7 @@ export default function App() {
 }
 ```
 
-Replace DatePicker with your application content to share the language across components and popups. The default is Simplified Chinese. See [ConfigProvider → Built-in languages](/en/components/config-provider#built-in-languages) for the full list and language tags.
+Replace DatePicker with your application content to share the language across components and popups. Simplified Chinese (`zh-CN`) and English (`en-US`) are bundled synchronously by default, while `zh-TW`, `ja-JP` and `ko-KR` are loaded on demand in the browser; for synchronous SSR or zero-flash first paint in those locales, import `@ifhover/leaf-ui/locales/<tag>.json` and pass it via `translations`. See [ConfigProvider → Built-in languages](/en/components/config-provider#built-in-languages) for the full list and language tags.
 
 ## Switch in your application
 

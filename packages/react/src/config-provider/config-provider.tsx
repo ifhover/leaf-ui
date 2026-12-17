@@ -1,12 +1,18 @@
-import { type HTMLAttributes, useContext, useMemo } from 'react';
+import { type HTMLAttributes, useContext, useEffect, useMemo, useState } from 'react';
 import { ConfirmScope } from '../confirm/provider';
 import { type LeafDensity, leafDensityVariables } from '../density';
 import { ImagePreviewScope } from '../image/provider';
 import { LoadingBarScope } from '../loadingbar/loadingbar';
-import { localeChain, mergeTranslations, resolveTranslations } from '../locales/resolve';
+import {
+  getPendingBuiltinLocales,
+  loadBuiltinLocale,
+  localeChain,
+  mergeTranslations,
+  resolveTranslations,
+} from '../locales/resolve';
 import type { LeafTranslations } from '../locales/types';
 import { MessageScope } from '../message/provider';
-import { NotificationScope } from '../notification/notification';
+import { NotificationScope } from '../notification/provider';
 import { type LeafTheme, leafThemeVariables, mergeLeafTheme } from '../theme';
 import {
   ComponentDefaultsContext,
@@ -68,9 +74,22 @@ export function ConfigProvider({
     () => mergeTranslations(parent.translations, translations),
     [parent.translations, translations],
   );
+  const [localeRevision, setLocaleRevision] = useState(0);
+  const pendingLocales = getPendingBuiltinLocales(languages, resources);
+  const pendingKey = pendingLocales.join(',');
+  useEffect(() => {
+    if (!pendingKey) return;
+    let active = true;
+    void Promise.all(pendingKey.split(',').map((tag) => loadBuiltinLocale(tag))).then((loaded) => {
+      if (active && loaded.some(Boolean)) setLocaleRevision((revision) => revision + 1);
+    });
+    return () => {
+      active = false;
+    };
+  }, [pendingKey]);
   const text = useMemo(
     () =>
-      languages === parent.localeChain && resources === parent.translations
+      localeRevision === 0 && languages === parent.localeChain && resources === parent.translations
         ? {
             messages: parent.messages,
             messageLocales: parent.messageLocales,
@@ -78,6 +97,7 @@ export function ConfigProvider({
           }
         : resolveTranslations(languages, resources),
     [
+      localeRevision,
       languages,
       resources,
       parent.localeChain,

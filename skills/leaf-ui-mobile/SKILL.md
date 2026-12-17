@@ -3,7 +3,7 @@ name: leaf-ui-mobile
 description: Build, review and fix mobile H5 React interfaces using @ifhover/leaf-ui-mobile. Enforces Leaf UI Mobile visual hierarchy, touch ergonomics, safe-area rules, progressive backdrop blur and anti-patterns alongside live API/template retrieval.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   source: https://github.com/ifhover/leaf-ui
 ---
 
@@ -37,11 +37,12 @@ Build mobile H5 interfaces with `@ifhover/leaf-ui-mobile` on demand, grounded in
 
 | Use Case | Primary Components | Key Composition Notes |
 | --- | --- | --- |
-| **Settings & Data Entry** | `Form`, `FormGroup`, `FormItem`, `Input`, `TextArea`, `Switch`, `CheckList`, `Selector`, `ImageUploader` | Gray page + `Form surface="white"`, `align="right"`, concise labels; whole-row click for `FormItem` & avatar upload. |
-| **Top Bars & Filtering** | `NavBar`, `Tabs`, `SearchBar`, `FilterBar`, `FilterBarTags`, `Tag` | Borderless `NavBar`/`Tabs`; `NavBar` supports scroll-driven `backgroundOpacity` / `titleOpacity`; `FilterBar` keeps right clear button fixed. |
+| **Settings & Data Entry** | `Form`, `FormGroup`, `FormItem`, `Input`, `TextArea`, `Switch`, `Checkbox`, `CheckboxGroup`, `CheckList`, `Selector`, `ImageUploader` | Gray page + `Form surface="white"`, `align="right"`, concise labels; whole-row click for `FormItem` & avatar upload; `Checkbox` supports `indeterminate` & `CheckboxGroup`. |
+| **Top Bars, Switching & Filtering** | `NavBar`, `Tabs`, `Segmented`, `SearchBar`, `FilterBar`, `FilterBarTags`, `Tag` | Borderless `NavBar`/`Tabs`; `NavBar` supports scroll-driven `backgroundOpacity` / `titleOpacity`; `Segmented` for compact view toggles (`block` for equal width); `FilterBar` keeps right clear button fixed. |
 | **Scrollable Feeds & Lists** | `PullToRefresh`, `InfiniteScroll`, `Tabs`, `Tag` | Keep fixed headers/`Tabs`/`FilterBar` outside; wrap only list items + `InfiniteScroll` in `PullToRefresh`; disable `InfiniteScroll` while refreshing. |
-| **Pickers & Bottom Sheets** | `Picker`, `PickerView`, `DatePicker`, `DatePickerView`, `Calendar`, `Popup`, `ActionSheet` | Opaque loading panel + auto `Result` empty state in `Picker`; `ActionSheet` auto-triggered by `ImageUploader` item taps. |
-| **Feedback & Media Preview** | `Toast`, `Confirm`, `Result`, `ImagePreview`, `Button` | Mount `Mobile*Provider` hooks for imperative calls; horizontal buttons only in `Confirm`; pill `Button` with fading loading text. |
+| **Content Display & Progress** | `Avatar`, `Collapse`, `CollapsePanel`, `Steps`, `NoticeBar` | `Avatar` handles fallback (`fallback`/`icon`/initials); `Collapse` defaults to inset `surface="white"` (`accordion` optional); `Steps` supports `horizontal`/`vertical` timelines; `NoticeBar` supports semantic `tone`, `closable` & `expandable`. |
+| **Pickers & Bottom Sheets** | `Picker`, `PickerView`, `DatePicker`, `DatePickerView`, `Calendar`, `CalendarView`, `Popup`, `ActionSheet` | Opaque loading panel + auto `Result` empty state in `Picker`; `ActionSheet` auto-triggered by `ImageUploader` item taps. |
+| **Feedback, Loading & Media** | `Toast`, `Confirm`, `Result`, `Skeleton`, `SkeletonParagraph`, `SpinLoading`, `ImagePreview`, `Button` | Mount `Mobile*Provider` hooks for imperative calls; horizontal buttons only in `Confirm`; use `Skeleton` (`loading`) for placeholders and `SpinLoading` for spinners; pill `Button` with fading loading text. |
 | **Bottom Navigation & Bars** | `TabBar`, `ActionBar` | Built-in `--leaf-m-safe-area-bottom` insets (`safeArea={false}` when nested inside a padded `Popup`). |
 
 ## Hard Rules & Anti-Patterns

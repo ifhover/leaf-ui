@@ -1,23 +1,25 @@
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
+import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { compileStringAsync } from 'sass-embedded';
 
 const root = path.resolve(import.meta.dirname, '..');
-const require = createRequire(import.meta.url);
-const common = [
-  "@use 'styles/tokens';",
-  "@use 'shared/floating';",
-  "@use 'button/button';",
-  "@use 'scrollbar/scrollbar';",
-];
-const dependencies = {
+const source = path.join(root, 'src');
+const esm = path.join(root, 'dist/esm');
+const output = path.join(esm, 'styles');
+const componentStylesDir = path.join(output, 'components');
+
+const availableSlices = new Set(
+  (await readdir(componentStylesDir))
+    .filter((file) => file.endsWith('.css'))
+    .map((file) => file.slice(0, -4)),
+);
+
+// 显式视觉依赖补充，确保通过 ./<component>/style.css 手动管理 CSS 时样式完整
+const explicitDependencies = {
   inputnumber: ['input'],
   autocomplete: ['input', 'select'],
-  datepicker: ['timepicker'],
-  datetimepicker: ['datepicker', 'timepicker'],
-  daterangepicker: ['datepicker', 'timepicker', 'timerangepicker', 'tabs'],
+  datepicker: ['timepicker', 'shared-calendar'],
+  datetimepicker: ['datepicker', 'timepicker', 'shared-calendar'],
+  daterangepicker: ['datepicker', 'timepicker', 'timerangepicker', 'tabs', 'shared-calendar'],
   timepicker: ['datepicker'],
   timerangepicker: ['datepicker', 'timepicker'],
   treeselect: ['select', 'tree'],
@@ -26,17 +28,17 @@ const dependencies = {
   cascader: ['input', 'checkbox', 'scrollbar'],
   colorpicker: ['input', 'inputnumber', 'slider', 'tooltip', 'tabs'],
   form: [],
-  modal: ['scrollbar', 'tabs'],
+  modal: ['scrollbar', 'tabs', 'shared-dialog-sections'],
   confirm: ['modal', 'alert'],
-  drawer: ['modal', 'tabs'],
+  drawer: ['modal', 'tabs', 'shared-dialog-sections'],
   message: ['alert'],
   notification: ['alert'],
   filelist: ['image', 'modal'],
   upload: ['filelist'],
-  transfer: ['checkbox', 'input', 'pagination'],
+  transfer: ['checkbox', 'input', 'pagination', 'virtuallist'],
   pagination: ['select', 'inputnumber'],
   table: ['button', 'loading', 'result', 'scrollbar', 'checkbox', 'radio', 'pagination'],
-  virtuallist: ['result'],
+  virtuallist: ['result', 'scrollbar'],
   configprovider: ['message', 'confirm', 'notification', 'loadingbar', 'image'],
   'config-provider': ['message', 'confirm', 'notification', 'loadingbar', 'image'],
   tag: ['checkbox'],
@@ -47,22 +49,53 @@ const dependencies = {
   menu: ['dropdown', 'tooltip'],
   card: ['skeleton', 'tabs'],
 };
-const resolveStyles = (name, visited = new Set()) => {
+
+const graph = new Map();
+async function dependenciesOf(file) {
+  if (graph.has(file)) return graph.get(file);
+  const code = await readFile(file, 'utf8');
+  const modules = [...code.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*)['"](\.[^'"]+)['"]/g)].map(
+    (match) => path.resolve(path.dirname(file), match[1]),
+  );
+  graph.set(file, modules);
+  return modules;
+}
+
+async function slicesFromGraph(name) {
+  const visited = new Set();
+  const slices = new Set();
+  const entry = path.join(esm, name, 'index.js');
+  try {
+    if (!(await stat(entry)).isFile()) return slices;
+  } catch (error) {
+    if (error.code === 'ENOENT') return slices;
+    throw error;
+  }
+  const pending = [entry];
+  for (const file of pending) {
+    if (visited.has(file)) continue;
+    visited.add(file);
+    const folder = path.relative(esm, file).split(path.sep)[0];
+    if (availableSlices.has(folder)) {
+      if (folder === 'modal' || folder === 'drawer') slices.add('shared-dialog-sections');
+      slices.add(folder);
+    }
+    if (file === path.join(esm, 'shared/calendar.js')) slices.add('shared-calendar');
+    if (file === path.join(esm, 'shared/clear-button.js')) slices.add('shared-clear');
+    if (file === path.join(esm, 'shared/selection-content.js')) slices.add('shared-selection');
+    if (file === path.join(esm, 'shared/date-input.js')) slices.add('datepicker');
+    for (const dependency of await dependenciesOf(file)) pending.push(dependency);
+  }
+  return slices;
+}
+
+const resolveExplicit = (name, visited = new Set()) => {
   if (visited.has(name)) return visited;
   visited.add(name);
-  for (const dependency of dependencies[name] ?? []) resolveStyles(dependency, visited);
+  for (const dependency of explicitDependencies[name] ?? []) resolveExplicit(dependency, visited);
   return visited;
 };
-const source = path.join(root, 'src');
-const recipes = new Set(
-  (await readFile(path.join(source, 'color-recipes.ts'), 'utf8')).match(/--leaf-color-[\w-]+/gu),
-);
-const prunePalette = (css) => {
-  const used = new Set([...css.matchAll(/var\((--leaf-color-[\w-]+)/gu)].map((match) => match[1]));
-  return css.replace(/(--leaf-color-[\w-]+):[^;{}]+;/gu, (declaration, key) =>
-    recipes.has(key) && !used.has(key) ? '' : declaration,
-  );
-};
+
 const manifest = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 const directories = [
   ...new Set(
@@ -72,50 +105,44 @@ const directories = [
       .filter(Boolean),
   ),
 ];
-const hasStyle = async (name) => {
+
+const hasOwnStyle = async (name) => {
   try {
     return (await stat(path.join(source, name, `${name}.scss`))).isFile();
   } catch {
     return false;
   }
 };
+
+await mkdir(output, { recursive: true });
 let count = 0;
 for (const name of directories) {
-  const modules = new Set(
-    common.map((module) =>
-      module === "@use 'shared/floating';" && (name === 'button' || name === 'dropdown')
-        ? "@use 'shared/floating' with ($include-field-styles: false);"
-        : module,
-    ),
-  );
-  for (const component of resolveStyles(name))
-    if (await hasStyle(component)) modules.add(`@use '${component}/${component}';`);
-  if (
-    [...resolveStyles(name)].some((component) => ['datepicker', 'timepicker'].includes(component))
-  )
-    modules.add("@use 'shared/calendar';");
-  const compiled = await compileStringAsync([...modules].join('\n'), {
-    style: 'compressed',
-    loadPaths: [source, path.join(root, 'node_modules'), path.join(root, '../../node_modules')],
-    importers: [
-      {
-        findFileUrl(url) {
-          if (url.startsWith('.')) return null;
-          try {
-            return pathToFileURL(require.resolve(url));
-          } catch {
-            return null;
-          }
-        },
-      },
-    ],
-  });
-  const output = path.join(root, 'dist/esm/styles');
-  await mkdir(output, { recursive: true });
-  await writeFile(
-    path.join(output, `${name}.css`),
-    `@import '../../fonts/noto-sans-sc.css';\n${prunePalette(compiled.css)}`,
-  );
+  // 复用到已编译的 foundation.css 与 components/*.css 切片，避免将 61 份独立入口重复全量编译进发布包
+  const slices = new Set(['button', 'scrollbar']);
+  for (const slice of await slicesFromGraph(name)) slices.add(slice);
+  for (const dep of resolveExplicit(name)) {
+    if (availableSlices.has(dep)) slices.add(dep);
+    if (dep === 'modal' || dep === 'drawer') slices.add('shared-dialog-sections');
+    for (const transitive of await slicesFromGraph(dep)) slices.add(transitive);
+  }
+  if ((await hasOwnStyle(name)) && availableSlices.has(name)) slices.add(name);
+
+  // 保持稳定的层叠顺序：共享切片 -> 依赖组件 -> 当前组件自身
+  const ordered = [...slices]
+    .filter((slice) => availableSlices.has(slice))
+    .sort((a, b) => {
+      if (a === name) return 1;
+      if (b === name) return -1;
+      const aShared = a.startsWith('shared-') ? 0 : 1;
+      const bShared = b.startsWith('shared-') ? 0 : 1;
+      return aShared - bShared || a.localeCompare(b);
+    });
+
+  const lines = [
+    "@import './foundation.css';",
+    ...ordered.map((slice) => `@import './components/${slice}.css';`),
+  ];
+  await writeFile(path.join(output, `${name}.css`), `${lines.join('\n')}\n`);
   count++;
 }
-console.log(`Built ${count} standalone component styles, including their visual dependencies.`);
+console.log(`Built ${count} lightweight @import component style entries.`);

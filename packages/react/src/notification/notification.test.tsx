@@ -17,13 +17,13 @@ it('exposes danger as the canonical feedback method and keeps error compatible',
   await act(async () => {
     notification?.danger({ title: 'Danger notification', duration: 0 });
   });
-  expect(screen.getByRole('alert')).toHaveClass('leaf-notification--danger');
+  expect(await screen.findByRole('alert')).toHaveClass('leaf-notification--danger');
   act(() => notification?.close());
   await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
   await act(async () => {
     notification?.error({ title: 'Legacy error notification', duration: 0 });
   });
-  expect(screen.getByRole('alert')).toHaveClass('leaf-notification--danger');
+  expect(await screen.findByRole('alert')).toHaveClass('leaf-notification--danger');
 });
 
 it('inherits scoped theme appearance, direction, lang, and density tokens from caller config', async () => {
@@ -47,7 +47,7 @@ it('inherits scoped theme appearance, direction, lang, and density tokens from c
   await act(async () => {
     notification?.info({ title: 'Scoped notice', duration: 0 });
   });
-  const slot = screen.getByRole('status').closest<HTMLElement>('.leaf-notification-slot');
+  const slot = (await screen.findByRole('status')).closest<HTMLElement>('.leaf-notification-slot');
   expect(slot).toHaveAttribute('data-leaf-theme', 'dark');
   expect(slot).toHaveAttribute('dir', 'rtl');
   expect(slot).toHaveAttribute('lang', 'ar-EG');

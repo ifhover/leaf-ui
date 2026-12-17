@@ -66,80 +66,77 @@ for (const [subpath, targets] of Object.entries(manifest.exports)) {
       assert.ok(licenseInfo.isFile() && licenseInfo.size > 0, `${subpath}: missing LICENSE file`);
     } else if (subpath.endsWith('.css')) {
       const styles = await readFile(file, 'utf8');
-      const shared =
-        subpath === './styles.css'
-          ? await readFile(new URL('dist/esm/styles/foundation.css', packageRoot), 'utf8')
-          : styles;
+      const usesFoundationImport = styles.includes("@import './foundation.css';");
+      const shared = usesFoundationImport
+        ? await readFile(new URL('dist/esm/styles/foundation.css', packageRoot), 'utf8')
+        : styles;
       assert.ok(shared.includes('--leaf-control-height'), `${subpath} includes shared tokens`);
       assert.match(shared, /@layer\s+leaf-ui\b/, `${subpath} wraps styles in @layer leaf-ui`);
       assert.ok(!styles.includes('@use'), `${subpath} is compiled CSS`);
+      assert.ok(
+        !styles.includes('noto-sans-sc.css'),
+        `${subpath} keeps built-in Noto Sans SC fonts opt-in`,
+      );
     }
     continue;
   }
-  for (const format of ['import', 'require']) {
-    for (const target of Object.values(targets[format]))
-      assert.ok((await stat(new URL(target, packageRoot))).isFile(), `${subpath}: ${target}`);
+  assert.equal(targets.require, undefined, `${subpath} must be ESM-only (no require export)`);
+  assert.equal(
+    targets.browser?.require,
+    undefined,
+    `${subpath} must be ESM-only (no browser.require export)`,
+  );
+  for (const target of Object.values(targets.import))
+    assert.ok((await stat(new URL(target, packageRoot))).isFile(), `${subpath}: ${target}`);
+  if (targets.browser?.import) {
+    for (const target of Object.values(targets.browser.import))
+      assert.ok(
+        (await stat(new URL(target, packageRoot))).isFile(),
+        `${subpath} browser: ${target}`,
+      );
   }
   const specifier = `@ifhover/leaf-ui${subpath.slice(1)}`;
-  const imports = await import(specifier),
-    requires = require(specifier);
+  const imports = await import(specifier);
   assertPublicExports(imports, `${subpath} ESM`);
-  assertPublicExports(requires, `${subpath} CommonJS`);
-  assert.deepEqual(
-    Object.keys(imports).sort(),
-    Object.keys(requires)
-      .filter((name) => name !== '__esModule')
-      .sort(),
-    `${subpath} ESM/CJS agree`,
-  );
-  for (const target of [targets.import.types, targets.require.types]) {
-    const code = await readFile(new URL(target, packageRoot), 'utf8');
-    assert.ok(!code.includes('.scss'), `${subpath} declarations have no SCSS dependency`);
-  }
+  const code = await readFile(new URL(targets.import.types, packageRoot), 'utf8');
+  assert.ok(!code.includes('.scss'), `${subpath} declarations have no SCSS dependency`);
   subpathCount++;
 }
+assert.equal(entry.require, undefined, 'Root export must be ESM-only');
 for (const relativePath of [
   entry.import.types,
   entry.import.default,
-  entry.require.types,
-  entry.require.default,
+  entry.browser.import.default,
   manifest.exports['./styles.css'],
 ]) {
   assert.ok((await stat(new URL(relativePath, packageRoot))).isFile(), relativePath);
 }
 const esm = await import('@ifhover/leaf-ui');
-const cjs = require('@ifhover/leaf-ui');
 const tailwindPreset = (await import('@ifhover/leaf-ui/tailwind')).default;
 assert.equal(tailwindPreset.theme.extend.spacing['leaf-control'], 'var(--leaf-control-height)');
-assert.equal(
-  tailwindPreset.theme.extend.colors['leaf-primary'],
-  require('@ifhover/leaf-ui/tailwind').default.theme.extend.colors['leaf-primary'],
-  'Tailwind preset agrees in ESM and CommonJS',
-);
+const localePacks = {};
 for (const tag of ['en-US', 'zh-CN', 'zh-TW', 'ja-JP', 'ko-KR']) {
   const resource = require(`@ifhover/leaf-ui/locales/${tag}.json`);
   const source = JSON.parse(
     await readFile(new URL(`src/locales/${tag}.json`, packageRoot), 'utf8'),
   );
   assert.deepEqual(resource, source, `${tag}: published JSON matches runtime source`);
+  localePacks[tag] = resource;
 }
-for (const [format, api] of [
-  ['ESM', esm],
-  ['CommonJS', cjs],
+for (const [locale, translations, placeholder, total] of [
+  ['zh-CN', undefined, '请选择日期', '共 24 条'],
+  ['en-US', undefined, 'Select a date', 'Total 24 items'],
+  ['ja-JP', { 'ja-JP': localePacks['ja-JP'] }, '日付を選択', '全 24 件'],
+  ['ko-KR', { 'ko-KR': localePacks['ko-KR'] }, '날짜 선택', '총 24개'],
 ]) {
-  for (const [locale, placeholder, total] of [
-    ['ja-JP', '日付を選択', '全 24 件'],
-    ['ko-KR', '날짜 선택', '총 24개'],
-  ]) {
-    const html = renderToStaticMarkup(
-      createElement(api.ConfigProvider, { locale }, [
-        createElement(api.DatePicker, { key: 'date' }),
-        createElement(api.Pagination, { key: 'pages', total: 24, showTotal: true }),
-      ]),
-    );
-    assert.ok(html.includes(placeholder), `${format}: ${locale} built-in date text`);
-    assert.ok(html.includes(total), `${format}: ${locale} formatted total`);
-  }
+  const html = renderToStaticMarkup(
+    createElement(esm.ConfigProvider, { locale, translations }, [
+      createElement(esm.DatePicker, { key: 'date' }),
+      createElement(esm.Pagination, { key: 'pages', total: 24, showTotal: true }),
+    ]),
+  );
+  assert.ok(html.includes(placeholder), `ESM: ${locale} date text`);
+  assert.ok(html.includes(total), `ESM: ${locale} formatted total`);
 }
 const localeCheck = execFileSync(
   process.execPath,
@@ -151,7 +148,6 @@ const localeCheck = execFileSync(
 );
 assert.match(localeCheck, /Translation valid/);
 assertPublicExports(esm, 'Root ESM');
-assertPublicExports(cjs, 'Root CommonJS');
 const components = [
   ['LinkButton', { href: '/guide' }, 'Guide', /<a/],
   ['LinkButton', {}, 'Action', /<button/],
@@ -334,10 +330,7 @@ const components = [
     /leaf-form-list/,
   ],
 ];
-for (const [format, api] of [
-  ['ESM', esm],
-  ['CommonJS', cjs],
-]) {
+for (const [format, api] of [['ESM', esm]]) {
   for (const [name, props, children, expected, hasClass = true] of components) {
     assert.ok(api[name], `${format} must export ${name}`);
     const markup = renderToStaticMarkup(
@@ -454,10 +447,7 @@ for (const [format, api] of [
   assert.match(themed, /--leaf-radius:8px/);
   assert.match(themed, /--leaf-control-height:38px/);
   assert.match(themed, /--leaf-control-height-lg:48px/);
-  const configEntry =
-    format === 'ESM'
-      ? await import('@ifhover/leaf-ui/config-provider')
-      : require('@ifhover/leaf-ui/config-provider');
+  const configEntry = await import('@ifhover/leaf-ui/config-provider');
   const theme = {
     tokens: { borderWidth: 2, controlShadow: '2px 2px 0 #222', surfaceShadow: '4px 4px 0 #222' },
     components: { Button: { borderWidth: 2, hover: { background: '#eee' } } },
@@ -480,8 +470,7 @@ for (const [format, api] of [
   assert.match(html, /--leaf-component-button-hover-shadow:none/);
   assert.doesNotMatch(html, /<style|\[object Object\]/u);
   assert.equal(JSON.stringify(theme), themeSnapshot, `${format}: theme stays pure`);
-  const buttonEntry =
-    format === 'ESM' ? await import('@ifhover/leaf-ui/button') : require('@ifhover/leaf-ui/button');
+  const buttonEntry = await import('@ifhover/leaf-ui/button');
   const defaults = renderToStaticMarkup(
     createElement(
       api.ConfigProvider,
@@ -513,10 +502,8 @@ for (const [format, api] of [
   assert.doesNotMatch(resetDefaults, /disabled=""/);
   for (const name of ['ButtonControl', 'InputControl', 'SelectControl', 'ModalBase'])
     assert.ok(!(name in api), `${name} must remain internal`);
-  const inputEntry =
-    format === 'ESM' ? await import('@ifhover/leaf-ui/input') : require('@ifhover/leaf-ui/input');
-  const selectEntry =
-    format === 'ESM' ? await import('@ifhover/leaf-ui/select') : require('@ifhover/leaf-ui/select');
+  const inputEntry = await import('@ifhover/leaf-ui/input');
+  const selectEntry = await import('@ifhover/leaf-ui/select');
   assert.ok(
     !('ButtonControl' in buttonEntry),
     'Button subpath must not expose its internal control',
@@ -623,11 +610,12 @@ const buttonStandaloneCss = await readFile(
   new URL(manifest.exports['./button/style.css'], packageRoot),
   'utf8',
 );
-assert.match(
-  buttonStandaloneCss,
-  /@layer\s+leaf-ui\.tokens\s*,\s*leaf-ui\.primitives\s*,\s*leaf-ui\.floating\s*;/,
+assert.match(buttonStandaloneCss, /@import ['"]\.\/foundation\.css['"]/);
+assert.match(buttonStandaloneCss, /@import ['"]\.\/components\/button\.css['"]/);
+assert.ok(
+  !buttonStandaloneCss.includes('noto-sans-sc.css'),
+  'button/style.css does not force-import noto-sans-sc.css',
 );
-assert.match(buttonStandaloneCss, /@layer\s+leaf-ui\.floating\s*\{\s*\.leaf-floating\b/);
 const tooltipComponentCss = await readFile(
   new URL('dist/esm/styles/components/tooltip.css', packageRoot),
   'utf8',
@@ -686,7 +674,6 @@ for (const name of [
   'Typography',
 ]) {
   assert.ok(!(name in esm), `${name} is no longer exported from ESM`);
-  assert.ok(!(name in cjs), `${name} is no longer exported from CommonJS`);
 }
 for (const subpath of [
   './segmented',
@@ -776,39 +763,34 @@ for (const name of [
 }
 assert.ok(!css.includes('@use'), 'Published CSS must be compiled from SCSS');
 const esmCode = await readFile(new URL(entry.import.default, packageRoot), 'utf8');
-const cjsCode = await readFile(new URL(entry.require.default, packageRoot), 'utf8');
 assert.match(esmCode, /^\s*["']use client["'];/, 'ESM must preserve the Next.js client boundary');
-assert.match(
-  cjsCode,
-  /^\s*["']use client["'];/,
-  'CommonJS must preserve the Next.js client boundary',
-);
-async function compiledModules(format) {
-  const root = new URL(`dist/${format}/`, packageRoot);
+let cjsExists = true;
+try {
+  await stat(new URL('dist/cjs', packageRoot));
+} catch (error) {
+  if (error.code === 'ENOENT') cjsExists = false;
+  else throw error;
+}
+assert.equal(cjsExists, false, 'dist/cjs must not be published in ESM-only builds');
+async function compiledModules() {
+  const root = new URL('dist/esm/', packageRoot);
   const files = await readdir(root, { recursive: true });
   return (
     await Promise.all(
       files
-        .filter((file) => file.endsWith(format === 'esm' ? '.js' : '.cjs'))
+        .filter((file) => file.endsWith('.js'))
         .map((file) => readFile(new URL(file.replaceAll('\\', '/'), root), 'utf8')),
     )
   ).join('\n');
 }
-const esmModules = await compiledModules('esm');
-const cjsModules = await compiledModules('cjs');
+const esmModules = await compiledModules();
 assert.ok(esmModules.includes('from "react"'), 'ESM must keep React external');
-assert.ok(cjsModules.includes('require("react")'), 'CommonJS must keep React external');
 assert.ok(esmModules.includes('from "lucide-react"'), 'Lucide must remain an external dependency');
-assert.ok(cjsModules.includes('require("lucide-react")'), 'CommonJS must keep Lucide external');
 for (const dependency of ['react-dom', '@floating-ui/react-dom', 'tabbable']) {
   assert.ok(esmModules.includes(`from "${dependency}"`), `ESM must keep ${dependency} external`);
-  assert.ok(
-    cjsModules.includes(`require("${dependency}")`),
-    `CommonJS must keep ${dependency} external`,
-  );
 }
 console.log(
-  'All component exports, ESM/CommonJS rendering, declarations, compiled SCSS and dependencies verified.',
+  'All component exports, ESM SSR rendering, declarations, compiled SCSS and dependencies verified.',
 );
 assert.equal(manifest.peerDependencies['@tanstack/react-table'], undefined);
 assert.equal(manifest.peerDependenciesMeta, undefined);
@@ -817,28 +799,24 @@ assert.equal(
   undefined,
   'Legacy TanStack table subpath must be removed',
 );
-for (const api of [esm, cjs]) {
-  assert.equal(typeof api.Table, 'function', 'Root barrel must export Table');
-  for (const name of [
-    'DataTable',
-    'useDataTable',
-    'useDataTableSelection',
-    'TableHeader',
-    'TableBody',
-    'TableFooter',
-    'TableRow',
-    'TableCell',
-    'TableColumnHeader',
-    'TableCaption',
-  ])
-    assert.ok(!(name in api), `${name} must not remain in the root API`);
-}
+assert.equal(typeof esm.Table, 'function', 'Root barrel must export Table');
+for (const name of [
+  'DataTable',
+  'useDataTable',
+  'useDataTableSelection',
+  'TableHeader',
+  'TableBody',
+  'TableFooter',
+  'TableRow',
+  'TableCell',
+  'TableColumnHeader',
+  'TableCaption',
+])
+  assert.ok(!(name in esm), `${name} must not remain in the root API`);
 const tableEntry = await import('@ifhover/leaf-ui/table');
-const commonJsTableEntry = require('@ifhover/leaf-ui/table');
 assert.equal(tableEntry.Table, esm.Table, 'Table subpath shares the same Table as root');
-assert.equal(commonJsTableEntry.Table, cjs.Table, 'CommonJS table subpath shares root Table');
 assertPublicExports(tableEntry, 'Table ESM');
-for (const api of [esm, cjs, tableEntry, commonJsTableEntry]) {
+for (const api of [esm, tableEntry]) {
   assert.match(
     renderToStaticMarkup(
       createElement(api.Table, {
@@ -852,10 +830,19 @@ for (const api of [esm, cjs, tableEntry, commonJsTableEntry]) {
     /Alice/,
   );
 }
-const tableCss = await readFile(
-  new URL(manifest.exports['./table/style.css'], packageRoot),
-  'utf8',
-);
+const tableStyleBundle = await build({
+  stdin: {
+    contents: "import '@ifhover/leaf-ui/table/style.css';",
+    resolveDir: fileURLToPath(packageRoot),
+  },
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  outfile: 'table-style.js',
+  write: false,
+});
+const tableCss =
+  tableStyleBundle.outputFiles.find((file) => file.path.endsWith('.css'))?.text ?? '';
 for (const name of ['table', 'checkbox', 'radio', 'input', 'pagination'])
   assert.ok(tableCss.includes(`.leaf-${name}`), `Table CSS includes ${name}`);
 assert.ok(!tableCss.includes('.leaf-popover'), 'Table styles exclude unrelated popover styles');
@@ -863,24 +850,41 @@ assert.ok(!tableCss.includes('.leaf-color-picker'), 'Table styles must remain sc
 console.log('Package root:', fileURLToPath(packageRoot));
 console.log(`Verified ${subpathCount} public JS subpaths and every CSS export.`);
 
-for (const [format, extension] of [
-  ['esm', 'js'],
-  ['cjs', 'cjs'],
-]) {
-  const implementation = `dist/${format}/button/button.${extension}`;
-  const browserImplementation = `dist/${format}/browser/modules/button/button.${extension}`;
-  const originalMap = JSON.parse(
-    await readFile(new URL(`${implementation}.map`, packageRoot), 'utf8'),
-  );
-  const browserMap = JSON.parse(
-    await readFile(new URL(`${browserImplementation}.map`, packageRoot), 'utf8'),
-  );
-  assert.equal(
-    browserMap.mappings.split(';').length,
-    originalMap.mappings.split(';').length + 2,
-    `${format}: source maps account for both automatic CSS imports`,
-  );
-}
+const implementation = 'dist/esm/button/button.js';
+const browserImplementation = 'dist/esm/browser/modules/button/button.js';
+const originalMap = JSON.parse(
+  await readFile(new URL(`${implementation}.map`, packageRoot), 'utf8'),
+);
+const browserMap = JSON.parse(
+  await readFile(new URL(`${browserImplementation}.map`, packageRoot), 'utf8'),
+);
+assert.equal(
+  browserMap.mappings.split(';').length,
+  originalMap.mappings.split(';').length + 2,
+  'esm: source maps account for both automatic CSS imports',
+);
+
+const modalCssSlice = await readFile(
+  new URL('dist/esm/styles/components/modal.css', packageRoot),
+  'utf8',
+);
+const drawerCssSlice = await readFile(
+  new URL('dist/esm/styles/components/drawer.css', packageRoot),
+  'utf8',
+);
+const sharedDialogSectionsCss = await readFile(
+  new URL('dist/esm/styles/components/shared-dialog-sections.css', packageRoot),
+  'utf8',
+);
+assert.ok(
+  sharedDialogSectionsCss.includes('.leaf-dialog-tabs') &&
+    sharedDialogSectionsCss.includes('.leaf-modal__content'),
+  'shared-dialog-sections.css owns shared modal/drawer section rules',
+);
+assert.ok(
+  !modalCssSlice.includes('.leaf-dialog-tabs{') && !drawerCssSlice.includes('.leaf-dialog-tabs{'),
+  'modal.css and drawer.css do not duplicate shared-dialog-sections rules',
+);
 
 for (const [specifier, expected, excluded] of [
   ['button', ['button'], ['button-group', 'link-button', 'dropdown', 'table', 'modal', 'input']],
@@ -915,28 +919,25 @@ for (const [specifier, expected, excluded] of [
     assert.ok(!styles.includes(`.leaf-${name}`), `${specifier} excludes ${name}`);
   if (specifier === 'button') {
     assert.ok(
-      styles.includes('@font-face') && styles.includes('Noto Sans SC Variable'),
-      'button automatic styles must load built-in Noto Sans SC @font-face rules',
+      !styles.includes('@font-face'),
+      'button automatic styles must keep built-in Noto Sans SC fonts opt-in',
     );
-    assert.ok(
-      result.outputFiles.filter((file) => file.path.endsWith('.woff2')).length > 1,
-      'button automatic styles must emit woff2 font slices',
+    assert.equal(
+      result.outputFiles.filter((file) => file.path.endsWith('.woff2')).length,
+      0,
+      'button automatic styles must not emit woff2 font slices by default',
     );
   }
 }
 
-// 校验默认基础样式、全量样式及独立组件样式均自动引入内置字体，并保持字体栈顺序
+// 校验默认基础样式、全量样式及独立组件样式均不强制引入内置字体，同时保留字体栈顺序
 assert.ok(
-  foundationCss.includes("@import '../../fonts/noto-sans-sc.css';"),
-  'foundation.css must import built-in noto-sans-sc.css by default',
+  !foundationCss.includes('noto-sans-sc.css'),
+  'foundation.css must not force-import noto-sans-sc.css by default',
 );
 assert.ok(
-  css.startsWith("@import '../../fonts/noto-sans-sc.css';"),
-  'styles/all.css (dist/esm/styles/index.css) must start with built-in noto-sans-sc.css import',
-);
-assert.ok(
-  buttonStandaloneCss.startsWith("@import '../../fonts/noto-sans-sc.css';"),
-  'button/style.css must start with built-in noto-sans-sc.css import',
+  !css.includes('noto-sans-sc.css'),
+  'styles/all.css (dist/esm/styles/index.css) must not force-import noto-sans-sc.css by default',
 );
 assert.match(
   foundationCss,
@@ -962,33 +963,6 @@ const bundledFontCss =
 const bundledWoff2Files = fontBundle.outputFiles.filter((file) => file.path.endsWith('.woff2'));
 assert.ok(bundledFontCss.includes('@font-face'), 'fonts.css bundle emits @font-face rules');
 assert.ok(bundledWoff2Files.length > 1, 'fonts.css bundle emits woff2 slice assets');
-const commonJsBrowser = await build({
-  stdin: {
-    contents: "module.exports = require('@ifhover/leaf-ui/button');",
-    resolveDir: fileURLToPath(packageRoot),
-  },
-  bundle: true,
-  format: 'cjs',
-  platform: 'browser',
-  outfile: 'cjs-browser.js',
-  write: false,
-  loader: { '.woff2': 'file' },
-  external: ['react', 'react-dom', 'react/*', 'react-dom/*'],
-});
-assert.ok(
-  commonJsBrowser.outputFiles.some(
-    (file) =>
-      file.path.endsWith('.css') &&
-      file.text.includes('.leaf-button') &&
-      file.text.includes('@font-face') &&
-      file.text.includes('Noto Sans SC Variable') &&
-      /--leaf-control-height:\s*36px/.test(file.text),
-  ),
-);
-assert.ok(
-  commonJsBrowser.outputFiles.filter((file) => file.path.endsWith('.woff2')).length > 1,
-  'CommonJS browser entry emits woff2 font slices',
-);
 console.log(
-  'Verified automatic browser CSS, scoped visual dependencies and CSS-free Node SSR entries.',
+  'Verified automatic ESM browser CSS, opt-in fonts, scoped visual dependencies and CSS-free Node SSR entries.',
 );

@@ -570,7 +570,7 @@ describe('ConfigProvider component defaults', () => {
       </ConfigProvider>,
     );
     await userEvent.click(screen.getByRole('button', { name: 'Request' }));
-    const dialog = screen.getByRole('alertdialog', { name: 'Delete item' });
+    const dialog = await screen.findByRole('alertdialog', { name: 'Delete item' });
     expect(dialog).toHaveStyle({ width: '340px' });
     expect(screen.queryByText('Modal only')).toBeNull();
     expect(within(dialog).getByRole('button', { name: '确定' })).toBeEnabled();

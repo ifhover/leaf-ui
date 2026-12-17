@@ -25,19 +25,6 @@ export default defineConfig({
       banner: { js: '"use client";' },
       output: { distPath: { root: 'dist/esm' } },
     },
-    {
-      format: 'cjs',
-      bundle: false,
-      syntax: 'es2022',
-      source: {
-        entry: {
-          index: sourceFiles,
-        },
-      },
-      dts: { abortOnError: true, autoExtension: true },
-      banner: { js: '"use client";' },
-      output: { distPath: { root: 'dist/cjs' } },
-    },
   ],
   output: {
     filename: { css: 'index.css' },

@@ -7,6 +7,24 @@ footer: false
 
 记录每个 npm 版本的新增功能、体验改进与问题修复。
 
+## 0.28.0 - 2026-12-17
+
+### 新增功能
+
+- `@ifhover/leaf-ui-mobile`（`0.4.0`）：新增按组件自动样式与独立样式入口，浏览器导入组件时按需加载基础令牌与对应组件 CSS（同时提供 `./<component>/style.css` 与 `./styles/foundation.css`，并继续保留全量 `@ifhover/leaf-ui-mobile/style.css` 兼容）。
+
+### 改进与修复
+
+- **大幅缩减消费端打包与 npm 发布包体积**：抽取 `Modal` 与 `Drawer` 重复编译的 `dialog-sections` 共享样式切片；将 59 份 `./<component>/style.css` 改为基于 `foundation.css` 与 `components/*.css` 的轻量 `@import` 组合文件，使 `@ifhover/leaf-ui` 解压体积缩减近一半。
+- **`ConfigProvider` 命令式浮层宿主与扩展语言包按需懒加载**：`Confirm`、`Message` 与 `Notification` 宿主改为首次触发或使用对应 hook 的区域按需懒加载；`zh-TW`、`ja-JP`、`ko-KR` 语言包改为按需动态加载，显著降低仅挂载 `ConfigProvider` 的首屏 JS 与 CSS 体积。
+- **文档站与开源许可完善**：文档站全局搜索改用 Leaf UI `Modal` / `Input` 实现并补充搜索模型单测；为仓库与双端组件包补齐 MIT `LICENSE` 与包元数据；更新 `@ifhover/leaf-ui-mobile` Agent Skill 至 `1.2.0` 覆盖新增移动端组件。
+
+### 破坏性变更与迁移说明
+
+- **转为纯 ESM 分发（移除 CommonJS）**：`@ifhover/leaf-ui`（`0.28.0`）与 `@ifhover/leaf-ui-mobile`（`0.4.0`）不再发布 `dist/cjs` 与 `exports` 中的 `require` 条件入口。在 Node 脚本或 Tailwind 配置中使用时请改用 ESM `import`（例如 `import leafPreset from '@ifhover/leaf-ui/tailwind'`）。
+- **内置思源黑体改为显式可选引入**：`@ifhover/leaf-ui` 的默认基础样式、全量样式与独立组件样式不再自动引入思源黑体分片（默认优先使用系统字体栈，单组件 CSS 减少约 93 KB 与 4.29 MB 字体资源）。默认字体栈仍保留 `'Noto Sans SC Variable'` 顺序；如需离线自带思源黑体，请在应用入口显式添加 `import '@ifhover/leaf-ui/fonts.css'`。
+- **非中英内置语言包 SSR 需显式传入**：`ConfigProvider` 默认同步内置 `zh-CN` 与 `en-US`；`zh-TW`、`ja-JP`、`ko-KR` 在浏览器端首次使用时自动按需加载。若在 SSR 或首帧需要零闪烁同步渲染这三种语言，请从 `@ifhover/leaf-ui/locales/<tag>.json` 导入并通过 `translations={{ [tag]: pack }}` 传入。
+
 ## 0.27.0 - 2026-12-13
 
 ### 新增功能

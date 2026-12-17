@@ -1,9 +1,12 @@
 import { type ReactNode, useContext, useState, useSyncExternalStore } from 'react';
-import { ComponentDefaultsContext } from '../config-provider/component-defaults';
-import { useLeafConfig } from '../config-provider/context';
-import { ScopedPortal } from '../shared/scoped-portal';
-import { MessageItem } from './item';
+import { createLazyModule } from '../shared/lazy-module';
 import { createMessageStore, emptyMessages, MessageContext, type MessageStore } from './store';
+
+const useMessageHostModule = createLazyModule(() => import('./host'));
+
+export function preloadMessageHost() {
+  void useMessageHostModule.preload();
+}
 
 export interface MessageProviderProps {
   children?: ReactNode;
@@ -27,28 +30,9 @@ export function MessageScope({ children }: MessageProviderProps) {
 }
 
 export function MessageHost({ store }: { store: MessageStore }) {
-  const config = useLeafConfig();
   const entries = useSyncExternalStore(store.subscribe, store.getSnapshot, () => emptyMessages);
-  if (!entries.length) return null;
-  const zIndex = Math.max(
-    ...entries.map(
-      (entry) =>
-        entry.config?.theme.tokens?.messageZIndex ?? config.theme.tokens?.messageZIndex ?? 1200,
-    ),
-  );
-  return (
-    <ScopedPortal>
-      <div className="leaf-message-region" style={{ zIndex }}>
-        {entries.map((entry) => (
-          <ComponentDefaultsContext.Provider key={entry.key} value={entry.components ?? {}}>
-            <MessageItem
-              entry={entry}
-              close={() => store.close(entry.key)}
-              remove={() => store.remove(entry.key)}
-            />
-          </ComponentDefaultsContext.Provider>
-        ))}
-      </div>
-    </ScopedPortal>
-  );
+  const hostModule = useMessageHostModule(entries.length > 0);
+  if (!entries.length || !hostModule) return null;
+  const Renderer = hostModule.default;
+  return <Renderer store={store} entries={entries} />;
 }

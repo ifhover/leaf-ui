@@ -1,4 +1,3 @@
-import { CircleX } from 'lucide-react';
 import {
   type ReactNode,
   useContext,
@@ -11,13 +10,11 @@ import {
 } from 'react';
 import {
   ComponentDefaultsContext,
-  type LeafComponentDefaults,
   mergeComponentProps,
 } from '../config-provider/component-defaults';
-import { ConfigContext, type LeafConfig, useLeafConfig } from '../config-provider/context';
-import { leafThemeVariables } from '../theme';
+import { useLeafConfig } from '../config-provider/context';
+import { createLazyModule } from '../shared/lazy-module';
 import type { ConfirmOptions } from './confirm';
-import { ConfirmDialog } from './confirm';
 import {
   type ConfirmApi,
   ConfirmContext,
@@ -26,26 +23,7 @@ import {
   emptyConfirmations,
 } from './store';
 
-function createFailureConfirmOptions(
-  reason: unknown,
-  request: { config: LeafConfig; components?: LeafComponentDefaults },
-): ConfirmOptions {
-  const detail = reason instanceof Error ? reason.message : reason != null ? String(reason) : '';
-  const message = detail.trim();
-  const defaults = request.components?.Confirm;
-  return {
-    className: defaults?.className,
-    style: defaults?.style,
-    width: defaults?.width,
-    initialFocus: defaults?.initialFocus,
-    returnFocus: defaults?.returnFocus,
-    type: 'danger',
-    icon: <CircleX aria-hidden="true" />,
-    title: request.config.messages.result.error,
-    children: message || undefined,
-    showCancel: false,
-  };
-}
+const useConfirmHostModule = createLazyModule(() => import('./host'));
 
 export interface ConfirmProviderProps {
   children?: ReactNode;
@@ -69,34 +47,10 @@ function ConfirmHost({ store }: { store: ConfirmStore }) {
     () => emptyConfirmations,
   );
   const request = requests[0];
-  if (!request) return null;
-  return (
-    <ConfigContext.Provider value={request.config}>
-      <ComponentDefaultsContext.Provider value={request.components ?? {}}>
-        <div
-          className="leaf-confirm-scope"
-          lang={request.config.locale}
-          data-leaf-theme={request.config.theme.appearance}
-          style={leafThemeVariables(request.config.theme)}
-        >
-          <ConfirmDialog
-            key={request.id}
-            {...request.options}
-            open={request.open}
-            onConfirm={async () => {
-              await request.options.onConfirm?.();
-              store.close(request.id, true);
-            }}
-            onConfirmError={(reason) =>
-              store.fail(request.id, createFailureConfirmOptions(reason, request))
-            }
-            onClose={() => store.close(request.id, false)}
-            afterClose={() => store.remove(request.id)}
-          />
-        </div>
-      </ComponentDefaultsContext.Provider>
-    </ConfigContext.Provider>
-  );
+  const hostModule = useConfirmHostModule(Boolean(request));
+  if (!request || !hostModule) return null;
+  const Renderer = hostModule.default;
+  return <Renderer store={store} request={request} />;
 }
 export function useConfirm(): ConfirmApi {
   const store = useContext(ConfirmContext);
@@ -108,6 +62,10 @@ export function useConfirm(): ConfirmApi {
   currentConfig.current = config;
   const active = useRef(true);
   const scope = useId();
+  // 仅在使用 useConfirm 的区域预热弹窗宿主，避免仅挂载 ConfigProvider 时在首屏加载 Modal/Alert 样式与脚本。
+  useEffect(() => {
+    void useConfirmHostModule.preload();
+  }, []);
   useEffect(
     () => store?.updateScope(scope, config, components),
     [store, scope, config, components],

@@ -28,19 +28,21 @@ describe('Async components and lifecycle', () => {
       result.current.info({ key: 'a', title: 'Uploading', duration: 0 });
       result.current.success({ key: 'b', title: 'Other', duration: 0 });
     });
-    expect(screen.getAllByRole('status')).toHaveLength(2);
+    expect(await screen.findAllByRole('status')).toHaveLength(2);
     act(() => result.current.success({ key: 'a', title: 'Uploaded', duration: 0 }));
     expect(screen.queryByText('Uploading')).toBeNull();
-    expect(screen.getAllByRole('status')).toHaveLength(2);
+    expect(await screen.findAllByRole('status')).toHaveLength(2);
     act(() => result.current.close('a'));
     await waitFor(() => expect(screen.queryByText('Uploaded')).toBeNull());
     expect(screen.getByText('Other')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
   });
-  it('pauses notification expiry while hovered, then resumes the remaining duration', () => {
+  it('pauses notification expiry while hovered, then resumes the remaining duration', async () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useNotification(), { wrapper });
-    act(() => result.current.info({ title: 'Read me', duration: 2 }));
+    await act(async () => {
+      result.current.info({ title: 'Read me', duration: 2 });
+    });
     act(() => vi.advanceTimersByTime(500));
     fireEvent.pointerEnter(screen.getByRole('status'));
     act(() => vi.advanceTimersByTime(5000));

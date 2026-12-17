@@ -2,15 +2,6 @@ import './component-filter.scss';
 import { Input } from '@ifhover/leaf-ui';
 import { Search } from 'lucide-react';
 
-export function matchesComponentQuery(query: string, text: string) {
-  const normalize = (value: string) => value.toLowerCase().replace(/[\s_-]+/g, '');
-  const normalizedText = normalize(text);
-  return query
-    .trim()
-    .split(/\s+/)
-    .every((word) => normalizedText.includes(normalize(word)));
-}
-
 export function ComponentFilter({
   value,
   onChange,

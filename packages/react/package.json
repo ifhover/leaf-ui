@@ -1,7 +1,8 @@
 {
   "name": "@ifhover/leaf-ui",
-  "version": "0.27.0",
+  "version": "0.28.0",
   "description": "A lightweight React component library with CSS variable theming.",
+  "license": "MIT",
   "homepage": "https://ifhover.github.io/leaf-ui/",
   "repository": {
     "type": "git",
@@ -20,7 +21,7 @@
     "css-variables"
   ],
   "type": "module",
-  "main": "./dist/cjs/index.cjs",
+  "main": "./dist/esm/index.js",
   "module": "./dist/esm/index.js",
   "types": "./dist/esm/index.d.ts",
   "exports": {
@@ -29,19 +30,11 @@
         "import": {
           "types": "./dist/esm/index.d.ts",
           "default": "./dist/esm/browser/index.js"
-        },
-        "require": {
-          "types": "./dist/cjs/index.d.cts",
-          "default": "./dist/cjs/browser/index.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/index.d.ts",
         "default": "./dist/esm/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/index.d.cts",
-        "default": "./dist/cjs/index.cjs"
       }
     },
     "./alert": {
@@ -49,19 +42,11 @@
         "import": {
           "types": "./dist/esm/alert/index.d.ts",
           "default": "./dist/esm/browser/alert.js"
-        },
-        "require": {
-          "types": "./dist/cjs/alert/index.d.cts",
-          "default": "./dist/cjs/browser/alert.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/alert/index.d.ts",
         "default": "./dist/esm/alert/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/alert/index.d.cts",
-        "default": "./dist/cjs/alert/index.cjs"
       }
     },
     "./alert/style.css": "./dist/esm/styles/alert.css",
@@ -70,19 +55,11 @@
         "import": {
           "types": "./dist/esm/autocomplete/index.d.ts",
           "default": "./dist/esm/browser/autocomplete.js"
-        },
-        "require": {
-          "types": "./dist/cjs/autocomplete/index.d.cts",
-          "default": "./dist/cjs/browser/autocomplete.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/autocomplete/index.d.ts",
         "default": "./dist/esm/autocomplete/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/autocomplete/index.d.cts",
-        "default": "./dist/cjs/autocomplete/index.cjs"
       }
     },
     "./auto-complete/style.css": "./dist/esm/styles/autocomplete.css",
@@ -91,19 +68,11 @@
         "import": {
           "types": "./dist/esm/avatar/index.d.ts",
           "default": "./dist/esm/browser/avatar.js"
-        },
-        "require": {
-          "types": "./dist/cjs/avatar/index.d.cts",
-          "default": "./dist/cjs/browser/avatar.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/avatar/index.d.ts",
         "default": "./dist/esm/avatar/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/avatar/index.d.cts",
-        "default": "./dist/cjs/avatar/index.cjs"
       }
     },
     "./avatar/style.css": "./dist/esm/styles/avatar.css",
@@ -112,19 +81,11 @@
         "import": {
           "types": "./dist/esm/badge/index.d.ts",
           "default": "./dist/esm/browser/badge.js"
-        },
-        "require": {
-          "types": "./dist/cjs/badge/index.d.cts",
-          "default": "./dist/cjs/browser/badge.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/badge/index.d.ts",
         "default": "./dist/esm/badge/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/badge/index.d.cts",
-        "default": "./dist/cjs/badge/index.cjs"
       }
     },
     "./badge/style.css": "./dist/esm/styles/badge.css",
@@ -133,19 +94,11 @@
         "import": {
           "types": "./dist/esm/breadcrumb/index.d.ts",
           "default": "./dist/esm/browser/breadcrumb.js"
-        },
-        "require": {
-          "types": "./dist/cjs/breadcrumb/index.d.cts",
-          "default": "./dist/cjs/browser/breadcrumb.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/breadcrumb/index.d.ts",
         "default": "./dist/esm/breadcrumb/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/breadcrumb/index.d.cts",
-        "default": "./dist/cjs/breadcrumb/index.cjs"
       }
     },
     "./breadcrumb/style.css": "./dist/esm/styles/breadcrumb.css",
@@ -154,19 +107,11 @@
         "import": {
           "types": "./dist/esm/button/index.d.ts",
           "default": "./dist/esm/browser/button.js"
-        },
-        "require": {
-          "types": "./dist/cjs/button/index.d.cts",
-          "default": "./dist/cjs/browser/button.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/button/index.d.ts",
         "default": "./dist/esm/button/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/button/index.d.cts",
-        "default": "./dist/cjs/button/index.cjs"
       }
     },
     "./button/style.css": "./dist/esm/styles/button.css",
@@ -175,19 +120,11 @@
         "import": {
           "types": "./dist/esm/buttongroup/index.d.ts",
           "default": "./dist/esm/browser/buttongroup.js"
-        },
-        "require": {
-          "types": "./dist/cjs/buttongroup/index.d.cts",
-          "default": "./dist/cjs/browser/buttongroup.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/buttongroup/index.d.ts",
         "default": "./dist/esm/buttongroup/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/buttongroup/index.d.cts",
-        "default": "./dist/cjs/buttongroup/index.cjs"
       }
     },
     "./button-group/style.css": "./dist/esm/styles/buttongroup.css",
@@ -196,19 +133,11 @@
         "import": {
           "types": "./dist/esm/calendar/index.d.ts",
           "default": "./dist/esm/browser/calendar.js"
-        },
-        "require": {
-          "types": "./dist/cjs/calendar/index.d.cts",
-          "default": "./dist/cjs/browser/calendar.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/calendar/index.d.ts",
         "default": "./dist/esm/calendar/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/calendar/index.d.cts",
-        "default": "./dist/cjs/calendar/index.cjs"
       }
     },
     "./calendar/style.css": "./dist/esm/styles/calendar.css",
@@ -217,19 +146,11 @@
         "import": {
           "types": "./dist/esm/card/index.d.ts",
           "default": "./dist/esm/browser/card.js"
-        },
-        "require": {
-          "types": "./dist/cjs/card/index.d.cts",
-          "default": "./dist/cjs/browser/card.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/card/index.d.ts",
         "default": "./dist/esm/card/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/card/index.d.cts",
-        "default": "./dist/cjs/card/index.cjs"
       }
     },
     "./card/style.css": "./dist/esm/styles/card.css",
@@ -238,19 +159,11 @@
         "import": {
           "types": "./dist/esm/cascader/index.d.ts",
           "default": "./dist/esm/browser/cascader.js"
-        },
-        "require": {
-          "types": "./dist/cjs/cascader/index.d.cts",
-          "default": "./dist/cjs/browser/cascader.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/cascader/index.d.ts",
         "default": "./dist/esm/cascader/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/cascader/index.d.cts",
-        "default": "./dist/cjs/cascader/index.cjs"
       }
     },
     "./cascader/style.css": "./dist/esm/styles/cascader.css",
@@ -259,19 +172,11 @@
         "import": {
           "types": "./dist/esm/checkbox/index.d.ts",
           "default": "./dist/esm/browser/checkbox.js"
-        },
-        "require": {
-          "types": "./dist/cjs/checkbox/index.d.cts",
-          "default": "./dist/cjs/browser/checkbox.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/checkbox/index.d.ts",
         "default": "./dist/esm/checkbox/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/checkbox/index.d.cts",
-        "default": "./dist/cjs/checkbox/index.cjs"
       }
     },
     "./checkbox/style.css": "./dist/esm/styles/checkbox.css",
@@ -280,19 +185,11 @@
         "import": {
           "types": "./dist/esm/collapse/index.d.ts",
           "default": "./dist/esm/browser/collapse.js"
-        },
-        "require": {
-          "types": "./dist/cjs/collapse/index.d.cts",
-          "default": "./dist/cjs/browser/collapse.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/collapse/index.d.ts",
         "default": "./dist/esm/collapse/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/collapse/index.d.cts",
-        "default": "./dist/cjs/collapse/index.cjs"
       }
     },
     "./collapse/style.css": "./dist/esm/styles/collapse.css",
@@ -301,19 +198,11 @@
         "import": {
           "types": "./dist/esm/colorpicker/index.d.ts",
           "default": "./dist/esm/browser/colorpicker.js"
-        },
-        "require": {
-          "types": "./dist/cjs/colorpicker/index.d.cts",
-          "default": "./dist/cjs/browser/colorpicker.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/colorpicker/index.d.ts",
         "default": "./dist/esm/colorpicker/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/colorpicker/index.d.cts",
-        "default": "./dist/cjs/colorpicker/index.cjs"
       }
     },
     "./color-picker/style.css": "./dist/esm/styles/colorpicker.css",
@@ -322,19 +211,11 @@
         "import": {
           "types": "./dist/esm/config-provider/index.d.ts",
           "default": "./dist/esm/browser/config-provider.js"
-        },
-        "require": {
-          "types": "./dist/cjs/config-provider/index.d.cts",
-          "default": "./dist/cjs/browser/config-provider.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/config-provider/index.d.ts",
         "default": "./dist/esm/config-provider/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/config-provider/index.d.cts",
-        "default": "./dist/cjs/config-provider/index.cjs"
       }
     },
     "./config-provider/style.css": "./dist/esm/styles/config-provider.css",
@@ -343,19 +224,11 @@
         "import": {
           "types": "./dist/esm/confirm/index.d.ts",
           "default": "./dist/esm/browser/confirm.js"
-        },
-        "require": {
-          "types": "./dist/cjs/confirm/index.d.cts",
-          "default": "./dist/cjs/browser/confirm.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/confirm/index.d.ts",
         "default": "./dist/esm/confirm/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/confirm/index.d.cts",
-        "default": "./dist/cjs/confirm/index.cjs"
       }
     },
     "./confirm/style.css": "./dist/esm/styles/confirm.css",
@@ -364,19 +237,11 @@
         "import": {
           "types": "./dist/esm/datepicker/index.d.ts",
           "default": "./dist/esm/browser/datepicker.js"
-        },
-        "require": {
-          "types": "./dist/cjs/datepicker/index.d.cts",
-          "default": "./dist/cjs/browser/datepicker.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/datepicker/index.d.ts",
         "default": "./dist/esm/datepicker/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/datepicker/index.d.cts",
-        "default": "./dist/cjs/datepicker/index.cjs"
       }
     },
     "./date-picker/style.css": "./dist/esm/styles/datepicker.css",
@@ -385,19 +250,11 @@
         "import": {
           "types": "./dist/esm/daterangepicker/index.d.ts",
           "default": "./dist/esm/browser/daterangepicker.js"
-        },
-        "require": {
-          "types": "./dist/cjs/daterangepicker/index.d.cts",
-          "default": "./dist/cjs/browser/daterangepicker.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/daterangepicker/index.d.ts",
         "default": "./dist/esm/daterangepicker/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/daterangepicker/index.d.cts",
-        "default": "./dist/cjs/daterangepicker/index.cjs"
       }
     },
     "./date-range-picker/style.css": "./dist/esm/styles/daterangepicker.css",
@@ -406,19 +263,11 @@
         "import": {
           "types": "./dist/esm/descriptions/index.d.ts",
           "default": "./dist/esm/browser/descriptions.js"
-        },
-        "require": {
-          "types": "./dist/cjs/descriptions/index.d.cts",
-          "default": "./dist/cjs/browser/descriptions.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/descriptions/index.d.ts",
         "default": "./dist/esm/descriptions/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/descriptions/index.d.cts",
-        "default": "./dist/cjs/descriptions/index.cjs"
       }
     },
     "./descriptions/style.css": "./dist/esm/styles/descriptions.css",
@@ -427,19 +276,11 @@
         "import": {
           "types": "./dist/esm/divider/index.d.ts",
           "default": "./dist/esm/browser/divider.js"
-        },
-        "require": {
-          "types": "./dist/cjs/divider/index.d.cts",
-          "default": "./dist/cjs/browser/divider.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/divider/index.d.ts",
         "default": "./dist/esm/divider/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/divider/index.d.cts",
-        "default": "./dist/cjs/divider/index.cjs"
       }
     },
     "./divider/style.css": "./dist/esm/styles/divider.css",
@@ -448,19 +289,11 @@
         "import": {
           "types": "./dist/esm/drawer/index.d.ts",
           "default": "./dist/esm/browser/drawer.js"
-        },
-        "require": {
-          "types": "./dist/cjs/drawer/index.d.cts",
-          "default": "./dist/cjs/browser/drawer.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/drawer/index.d.ts",
         "default": "./dist/esm/drawer/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/drawer/index.d.cts",
-        "default": "./dist/cjs/drawer/index.cjs"
       }
     },
     "./drawer/style.css": "./dist/esm/styles/drawer.css",
@@ -469,19 +302,11 @@
         "import": {
           "types": "./dist/esm/dropdown/index.d.ts",
           "default": "./dist/esm/browser/dropdown.js"
-        },
-        "require": {
-          "types": "./dist/cjs/dropdown/index.d.cts",
-          "default": "./dist/cjs/browser/dropdown.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/dropdown/index.d.ts",
         "default": "./dist/esm/dropdown/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/dropdown/index.d.cts",
-        "default": "./dist/cjs/dropdown/index.cjs"
       }
     },
     "./dropdown/style.css": "./dist/esm/styles/dropdown.css",
@@ -490,19 +315,11 @@
         "import": {
           "types": "./dist/esm/filelist/index.d.ts",
           "default": "./dist/esm/browser/filelist.js"
-        },
-        "require": {
-          "types": "./dist/cjs/filelist/index.d.cts",
-          "default": "./dist/cjs/browser/filelist.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/filelist/index.d.ts",
         "default": "./dist/esm/filelist/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/filelist/index.d.cts",
-        "default": "./dist/cjs/filelist/index.cjs"
       }
     },
     "./file-list/style.css": "./dist/esm/styles/filelist.css",
@@ -511,19 +328,11 @@
         "import": {
           "types": "./dist/esm/form/index.d.ts",
           "default": "./dist/esm/browser/form.js"
-        },
-        "require": {
-          "types": "./dist/cjs/form/index.d.cts",
-          "default": "./dist/cjs/browser/form.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/form/index.d.ts",
         "default": "./dist/esm/form/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/form/index.d.cts",
-        "default": "./dist/cjs/form/index.cjs"
       }
     },
     "./form/style.css": "./dist/esm/styles/form.css",
@@ -532,19 +341,11 @@
         "import": {
           "types": "./dist/esm/image/index.d.ts",
           "default": "./dist/esm/browser/image.js"
-        },
-        "require": {
-          "types": "./dist/cjs/image/index.d.cts",
-          "default": "./dist/cjs/browser/image.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/image/index.d.ts",
         "default": "./dist/esm/image/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/image/index.d.cts",
-        "default": "./dist/cjs/image/index.cjs"
       }
     },
     "./image/style.css": "./dist/esm/styles/image.css",
@@ -553,19 +354,11 @@
         "import": {
           "types": "./dist/esm/input/index.d.ts",
           "default": "./dist/esm/browser/input.js"
-        },
-        "require": {
-          "types": "./dist/cjs/input/index.d.cts",
-          "default": "./dist/cjs/browser/input.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/input/index.d.ts",
         "default": "./dist/esm/input/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/input/index.d.cts",
-        "default": "./dist/cjs/input/index.cjs"
       }
     },
     "./input-number": {
@@ -573,19 +366,11 @@
         "import": {
           "types": "./dist/esm/inputnumber/index.d.ts",
           "default": "./dist/esm/browser/inputnumber.js"
-        },
-        "require": {
-          "types": "./dist/cjs/inputnumber/index.d.cts",
-          "default": "./dist/cjs/browser/inputnumber.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/inputnumber/index.d.ts",
         "default": "./dist/esm/inputnumber/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/inputnumber/index.d.cts",
-        "default": "./dist/cjs/inputnumber/index.cjs"
       }
     },
     "./input-number/style.css": "./dist/esm/styles/inputnumber.css",
@@ -594,19 +379,11 @@
         "import": {
           "types": "./dist/esm/inputotp/index.d.ts",
           "default": "./dist/esm/browser/inputotp.js"
-        },
-        "require": {
-          "types": "./dist/cjs/inputotp/index.d.cts",
-          "default": "./dist/cjs/browser/inputotp.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/inputotp/index.d.ts",
         "default": "./dist/esm/inputotp/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/inputotp/index.d.cts",
-        "default": "./dist/cjs/inputotp/index.cjs"
       }
     },
     "./input-otp/style.css": "./dist/esm/styles/inputotp.css",
@@ -616,19 +393,11 @@
         "import": {
           "types": "./dist/esm/linkbutton/index.d.ts",
           "default": "./dist/esm/browser/linkbutton.js"
-        },
-        "require": {
-          "types": "./dist/cjs/linkbutton/index.d.cts",
-          "default": "./dist/cjs/browser/linkbutton.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/linkbutton/index.d.ts",
         "default": "./dist/esm/linkbutton/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/linkbutton/index.d.cts",
-        "default": "./dist/cjs/linkbutton/index.cjs"
       }
     },
     "./link-button/style.css": "./dist/esm/styles/linkbutton.css",
@@ -637,19 +406,11 @@
         "import": {
           "types": "./dist/esm/loading/index.d.ts",
           "default": "./dist/esm/browser/loading.js"
-        },
-        "require": {
-          "types": "./dist/cjs/loading/index.d.cts",
-          "default": "./dist/cjs/browser/loading.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/loading/index.d.ts",
         "default": "./dist/esm/loading/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/loading/index.d.cts",
-        "default": "./dist/cjs/loading/index.cjs"
       }
     },
     "./loading-bar": {
@@ -657,19 +418,11 @@
         "import": {
           "types": "./dist/esm/loadingbar/index.d.ts",
           "default": "./dist/esm/browser/loadingbar.js"
-        },
-        "require": {
-          "types": "./dist/cjs/loadingbar/index.d.cts",
-          "default": "./dist/cjs/browser/loadingbar.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/loadingbar/index.d.ts",
         "default": "./dist/esm/loadingbar/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/loadingbar/index.d.cts",
-        "default": "./dist/cjs/loadingbar/index.cjs"
       }
     },
     "./loading-bar/style.css": "./dist/esm/styles/loadingbar.css",
@@ -679,19 +432,11 @@
         "import": {
           "types": "./dist/esm/menu/index.d.ts",
           "default": "./dist/esm/browser/menu.js"
-        },
-        "require": {
-          "types": "./dist/cjs/menu/index.d.cts",
-          "default": "./dist/cjs/browser/menu.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/menu/index.d.ts",
         "default": "./dist/esm/menu/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/menu/index.d.cts",
-        "default": "./dist/cjs/menu/index.cjs"
       }
     },
     "./menu/style.css": "./dist/esm/styles/menu.css",
@@ -700,19 +445,11 @@
         "import": {
           "types": "./dist/esm/message/index.d.ts",
           "default": "./dist/esm/browser/message.js"
-        },
-        "require": {
-          "types": "./dist/cjs/message/index.d.cts",
-          "default": "./dist/cjs/browser/message.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/message/index.d.ts",
         "default": "./dist/esm/message/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/message/index.d.cts",
-        "default": "./dist/cjs/message/index.cjs"
       }
     },
     "./message/style.css": "./dist/esm/styles/message.css",
@@ -721,19 +458,11 @@
         "import": {
           "types": "./dist/esm/modal/index.d.ts",
           "default": "./dist/esm/browser/modal.js"
-        },
-        "require": {
-          "types": "./dist/cjs/modal/index.d.cts",
-          "default": "./dist/cjs/browser/modal.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/modal/index.d.ts",
         "default": "./dist/esm/modal/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/modal/index.d.cts",
-        "default": "./dist/cjs/modal/index.cjs"
       }
     },
     "./modal/style.css": "./dist/esm/styles/modal.css",
@@ -742,19 +471,11 @@
         "import": {
           "types": "./dist/esm/notification/index.d.ts",
           "default": "./dist/esm/browser/notification.js"
-        },
-        "require": {
-          "types": "./dist/cjs/notification/index.d.cts",
-          "default": "./dist/cjs/browser/notification.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/notification/index.d.ts",
         "default": "./dist/esm/notification/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/notification/index.d.cts",
-        "default": "./dist/cjs/notification/index.cjs"
       }
     },
     "./notification/style.css": "./dist/esm/styles/notification.css",
@@ -764,19 +485,11 @@
         "import": {
           "types": "./dist/esm/pagination/index.d.ts",
           "default": "./dist/esm/browser/pagination.js"
-        },
-        "require": {
-          "types": "./dist/cjs/pagination/index.d.cts",
-          "default": "./dist/cjs/browser/pagination.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/pagination/index.d.ts",
         "default": "./dist/esm/pagination/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/pagination/index.d.cts",
-        "default": "./dist/cjs/pagination/index.cjs"
       }
     },
     "./pagination/style.css": "./dist/esm/styles/pagination.css",
@@ -785,19 +498,11 @@
         "import": {
           "types": "./dist/esm/popconfirm/index.d.ts",
           "default": "./dist/esm/browser/popconfirm.js"
-        },
-        "require": {
-          "types": "./dist/cjs/popconfirm/index.d.cts",
-          "default": "./dist/cjs/browser/popconfirm.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/popconfirm/index.d.ts",
         "default": "./dist/esm/popconfirm/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/popconfirm/index.d.cts",
-        "default": "./dist/cjs/popconfirm/index.cjs"
       }
     },
     "./popconfirm/style.css": "./dist/esm/styles/popconfirm.css",
@@ -806,19 +511,11 @@
         "import": {
           "types": "./dist/esm/popover/index.d.ts",
           "default": "./dist/esm/browser/popover.js"
-        },
-        "require": {
-          "types": "./dist/cjs/popover/index.d.cts",
-          "default": "./dist/cjs/browser/popover.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/popover/index.d.ts",
         "default": "./dist/esm/popover/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/popover/index.d.cts",
-        "default": "./dist/cjs/popover/index.cjs"
       }
     },
     "./popover/style.css": "./dist/esm/styles/popover.css",
@@ -827,19 +524,11 @@
         "import": {
           "types": "./dist/esm/progress/index.d.ts",
           "default": "./dist/esm/browser/progress.js"
-        },
-        "require": {
-          "types": "./dist/cjs/progress/index.d.cts",
-          "default": "./dist/cjs/browser/progress.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/progress/index.d.ts",
         "default": "./dist/esm/progress/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/progress/index.d.cts",
-        "default": "./dist/cjs/progress/index.cjs"
       }
     },
     "./progress/style.css": "./dist/esm/styles/progress.css",
@@ -848,19 +537,11 @@
         "import": {
           "types": "./dist/esm/radio/index.d.ts",
           "default": "./dist/esm/browser/radio.js"
-        },
-        "require": {
-          "types": "./dist/cjs/radio/index.d.cts",
-          "default": "./dist/cjs/browser/radio.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/radio/index.d.ts",
         "default": "./dist/esm/radio/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/radio/index.d.cts",
-        "default": "./dist/cjs/radio/index.cjs"
       }
     },
     "./radio/style.css": "./dist/esm/styles/radio.css",
@@ -869,19 +550,11 @@
         "import": {
           "types": "./dist/esm/rate/index.d.ts",
           "default": "./dist/esm/browser/rate.js"
-        },
-        "require": {
-          "types": "./dist/cjs/rate/index.d.cts",
-          "default": "./dist/cjs/browser/rate.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/rate/index.d.ts",
         "default": "./dist/esm/rate/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/rate/index.d.cts",
-        "default": "./dist/cjs/rate/index.cjs"
       }
     },
     "./rate/style.css": "./dist/esm/styles/rate.css",
@@ -890,19 +563,11 @@
         "import": {
           "types": "./dist/esm/result/index.d.ts",
           "default": "./dist/esm/browser/result.js"
-        },
-        "require": {
-          "types": "./dist/cjs/result/index.d.cts",
-          "default": "./dist/cjs/browser/result.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/result/index.d.ts",
         "default": "./dist/esm/result/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/result/index.d.cts",
-        "default": "./dist/cjs/result/index.cjs"
       }
     },
     "./result/style.css": "./dist/esm/styles/result.css",
@@ -911,19 +576,11 @@
         "import": {
           "types": "./dist/esm/scrollbar/index.d.ts",
           "default": "./dist/esm/browser/scrollbar.js"
-        },
-        "require": {
-          "types": "./dist/cjs/scrollbar/index.d.cts",
-          "default": "./dist/cjs/browser/scrollbar.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/scrollbar/index.d.ts",
         "default": "./dist/esm/scrollbar/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/scrollbar/index.d.cts",
-        "default": "./dist/cjs/scrollbar/index.cjs"
       }
     },
     "./scrollbar/style.css": "./dist/esm/styles/scrollbar.css",
@@ -932,19 +589,11 @@
         "import": {
           "types": "./dist/esm/select/index.d.ts",
           "default": "./dist/esm/browser/select.js"
-        },
-        "require": {
-          "types": "./dist/cjs/select/index.d.cts",
-          "default": "./dist/cjs/browser/select.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/select/index.d.ts",
         "default": "./dist/esm/select/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/select/index.d.cts",
-        "default": "./dist/cjs/select/index.cjs"
       }
     },
     "./select/style.css": "./dist/esm/styles/select.css",
@@ -953,19 +602,11 @@
         "import": {
           "types": "./dist/esm/skeleton/index.d.ts",
           "default": "./dist/esm/browser/skeleton.js"
-        },
-        "require": {
-          "types": "./dist/cjs/skeleton/index.d.cts",
-          "default": "./dist/cjs/browser/skeleton.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/skeleton/index.d.ts",
         "default": "./dist/esm/skeleton/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/skeleton/index.d.cts",
-        "default": "./dist/cjs/skeleton/index.cjs"
       }
     },
     "./skeleton/style.css": "./dist/esm/styles/skeleton.css",
@@ -974,19 +615,11 @@
         "import": {
           "types": "./dist/esm/slider/index.d.ts",
           "default": "./dist/esm/browser/slider.js"
-        },
-        "require": {
-          "types": "./dist/cjs/slider/index.d.cts",
-          "default": "./dist/cjs/browser/slider.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/slider/index.d.ts",
         "default": "./dist/esm/slider/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/slider/index.d.cts",
-        "default": "./dist/cjs/slider/index.cjs"
       }
     },
     "./slider/style.css": "./dist/esm/styles/slider.css",
@@ -995,19 +628,11 @@
         "import": {
           "types": "./dist/esm/splitter/index.d.ts",
           "default": "./dist/esm/browser/splitter.js"
-        },
-        "require": {
-          "types": "./dist/cjs/splitter/index.d.cts",
-          "default": "./dist/cjs/browser/splitter.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/splitter/index.d.ts",
         "default": "./dist/esm/splitter/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/splitter/index.d.cts",
-        "default": "./dist/cjs/splitter/index.cjs"
       }
     },
     "./splitter/style.css": "./dist/esm/styles/splitter.css",
@@ -1016,19 +641,11 @@
         "import": {
           "types": "./dist/esm/steps/index.d.ts",
           "default": "./dist/esm/browser/steps.js"
-        },
-        "require": {
-          "types": "./dist/cjs/steps/index.d.cts",
-          "default": "./dist/cjs/browser/steps.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/steps/index.d.ts",
         "default": "./dist/esm/steps/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/steps/index.d.cts",
-        "default": "./dist/cjs/steps/index.cjs"
       }
     },
     "./steps/style.css": "./dist/esm/styles/steps.css",
@@ -1038,19 +655,11 @@
         "import": {
           "types": "./dist/esm/switch/index.d.ts",
           "default": "./dist/esm/browser/switch.js"
-        },
-        "require": {
-          "types": "./dist/cjs/switch/index.d.cts",
-          "default": "./dist/cjs/browser/switch.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/switch/index.d.ts",
         "default": "./dist/esm/switch/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/switch/index.d.cts",
-        "default": "./dist/cjs/switch/index.cjs"
       }
     },
     "./switch/style.css": "./dist/esm/styles/switch.css",
@@ -1059,19 +668,11 @@
         "import": {
           "types": "./dist/esm/table/index.d.ts",
           "default": "./dist/esm/browser/table.js"
-        },
-        "require": {
-          "types": "./dist/cjs/table/index.d.cts",
-          "default": "./dist/cjs/browser/table.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/table/index.d.ts",
         "default": "./dist/esm/table/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/table/index.d.cts",
-        "default": "./dist/cjs/table/index.cjs"
       }
     },
     "./table/style.css": "./dist/esm/styles/table.css",
@@ -1080,19 +681,11 @@
         "import": {
           "types": "./dist/esm/tabs/index.d.ts",
           "default": "./dist/esm/browser/tabs.js"
-        },
-        "require": {
-          "types": "./dist/cjs/tabs/index.d.cts",
-          "default": "./dist/cjs/browser/tabs.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/tabs/index.d.ts",
         "default": "./dist/esm/tabs/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/tabs/index.d.cts",
-        "default": "./dist/cjs/tabs/index.cjs"
       }
     },
     "./tabs/style.css": "./dist/esm/styles/tabs.css",
@@ -1101,19 +694,11 @@
         "import": {
           "types": "./dist/esm/tag/index.d.ts",
           "default": "./dist/esm/browser/tag.js"
-        },
-        "require": {
-          "types": "./dist/cjs/tag/index.d.cts",
-          "default": "./dist/cjs/browser/tag.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/tag/index.d.ts",
         "default": "./dist/esm/tag/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/tag/index.d.cts",
-        "default": "./dist/cjs/tag/index.cjs"
       }
     },
     "./tag/style.css": "./dist/esm/styles/tag.css",
@@ -1122,19 +707,11 @@
         "import": {
           "types": "./dist/esm/textarea/index.d.ts",
           "default": "./dist/esm/browser/textarea.js"
-        },
-        "require": {
-          "types": "./dist/cjs/textarea/index.d.cts",
-          "default": "./dist/cjs/browser/textarea.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/textarea/index.d.ts",
         "default": "./dist/esm/textarea/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/textarea/index.d.cts",
-        "default": "./dist/cjs/textarea/index.cjs"
       }
     },
     "./textarea/style.css": "./dist/esm/styles/textarea.css",
@@ -1143,19 +720,11 @@
         "import": {
           "types": "./dist/esm/tooltip/index.d.ts",
           "default": "./dist/esm/browser/tooltip.js"
-        },
-        "require": {
-          "types": "./dist/cjs/tooltip/index.d.cts",
-          "default": "./dist/cjs/browser/tooltip.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/tooltip/index.d.ts",
         "default": "./dist/esm/tooltip/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/tooltip/index.d.cts",
-        "default": "./dist/cjs/tooltip/index.cjs"
       }
     },
     "./tooltip/style.css": "./dist/esm/styles/tooltip.css",
@@ -1164,19 +733,11 @@
         "import": {
           "types": "./dist/esm/transfer/index.d.ts",
           "default": "./dist/esm/browser/transfer.js"
-        },
-        "require": {
-          "types": "./dist/cjs/transfer/index.d.cts",
-          "default": "./dist/cjs/browser/transfer.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/transfer/index.d.ts",
         "default": "./dist/esm/transfer/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/transfer/index.d.cts",
-        "default": "./dist/cjs/transfer/index.cjs"
       }
     },
     "./transfer/style.css": "./dist/esm/styles/transfer.css",
@@ -1185,19 +746,11 @@
         "import": {
           "types": "./dist/esm/tree/index.d.ts",
           "default": "./dist/esm/browser/tree.js"
-        },
-        "require": {
-          "types": "./dist/cjs/tree/index.d.cts",
-          "default": "./dist/cjs/browser/tree.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/tree/index.d.ts",
         "default": "./dist/esm/tree/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/tree/index.d.cts",
-        "default": "./dist/cjs/tree/index.cjs"
       }
     },
     "./tree-select": {
@@ -1205,19 +758,11 @@
         "import": {
           "types": "./dist/esm/treeselect/index.d.ts",
           "default": "./dist/esm/browser/treeselect.js"
-        },
-        "require": {
-          "types": "./dist/cjs/treeselect/index.d.cts",
-          "default": "./dist/cjs/browser/treeselect.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/treeselect/index.d.ts",
         "default": "./dist/esm/treeselect/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/treeselect/index.d.cts",
-        "default": "./dist/cjs/treeselect/index.cjs"
       }
     },
     "./tree-select/style.css": "./dist/esm/styles/treeselect.css",
@@ -1227,19 +772,11 @@
         "import": {
           "types": "./dist/esm/upload/index.d.ts",
           "default": "./dist/esm/browser/upload.js"
-        },
-        "require": {
-          "types": "./dist/cjs/upload/index.d.cts",
-          "default": "./dist/cjs/browser/upload.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/upload/index.d.ts",
         "default": "./dist/esm/upload/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/upload/index.d.cts",
-        "default": "./dist/cjs/upload/index.cjs"
       }
     },
     "./upload/style.css": "./dist/esm/styles/upload.css",
@@ -1248,19 +785,11 @@
         "import": {
           "types": "./dist/esm/virtuallist/index.d.ts",
           "default": "./dist/esm/browser/virtuallist.js"
-        },
-        "require": {
-          "types": "./dist/cjs/virtuallist/index.d.cts",
-          "default": "./dist/cjs/browser/virtuallist.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/virtuallist/index.d.ts",
         "default": "./dist/esm/virtuallist/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/virtuallist/index.d.cts",
-        "default": "./dist/cjs/virtuallist/index.cjs"
       }
     },
     "./virtual-list/style.css": "./dist/esm/styles/virtuallist.css",
@@ -1269,10 +798,6 @@
       "import": {
         "types": "./dist/esm/tailwind.d.ts",
         "default": "./dist/esm/tailwind.js"
-      },
-      "require": {
-        "types": "./dist/cjs/tailwind.d.cts",
-        "default": "./dist/cjs/tailwind.cjs"
       }
     },
     "./tailwind.css": "./dist/tailwind.css",
@@ -1282,19 +807,11 @@
         "import": {
           "types": "./dist/esm/flex/index.d.ts",
           "default": "./dist/esm/browser/flex.js"
-        },
-        "require": {
-          "types": "./dist/cjs/flex/index.d.cts",
-          "default": "./dist/cjs/browser/flex.cjs"
         }
       },
       "import": {
         "types": "./dist/esm/flex/index.d.ts",
         "default": "./dist/esm/flex/index.js"
-      },
-      "require": {
-        "types": "./dist/cjs/flex/index.d.cts",
-        "default": "./dist/cjs/flex/index.cjs"
       }
     },
     "./flex/style.css": "./dist/esm/styles/flex.css",
@@ -1310,6 +827,7 @@
   },
   "files": [
     "dist",
+    "LICENSE",
     "README.md",
     "THIRD_PARTY.md"
   ],
@@ -1317,7 +835,7 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "node scripts/generate-palette.mjs --check && node scripts/generate-locale.mjs --check && rslib build && node scripts/build-tailwind.mjs && node scripts/build-fonts.mjs && node scripts/build-locales.mjs && node scripts/build-component-styles.mjs && node scripts/build-browser-entries.mjs",
+    "build": "node scripts/generate-palette.mjs --check && node scripts/generate-locale.mjs --check && rslib build && node scripts/build-tailwind.mjs && node scripts/build-fonts.mjs && node scripts/build-locales.mjs && node scripts/build-browser-entries.mjs && node scripts/build-component-styles.mjs",
     "generate:locale": "node scripts/generate-locale.mjs && biome format --write src/locales/zh-TW.json src/locales/schema.json src/locales/messages.ts",
     "generate:palette": "node scripts/generate-palette.mjs",
     "dev": "rslib build --watch",

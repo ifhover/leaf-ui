@@ -155,3 +155,7 @@ Avatar, Card, Collapse and Tree organize content; Divider separates it. Result p
 ## Icons
 
 When importing icons in your app, add lucide-react as an app dependency (for example, pnpm add lucide-react). Leaf UI uses named imports from lucide-react for its internal icons. Import icons directly from lucide-react for button and input decoration; no private icon paths or runtime full-library icon loader is needed.
+
+## License
+
+MIT © [ifhover](https://github.com/ifhover/leaf-ui). See `LICENSE` for details and `THIRD_PARTY.md` for third-party and bundled font licenses.

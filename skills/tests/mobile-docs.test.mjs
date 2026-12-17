@@ -331,10 +331,39 @@ test('mobile queryDocs supports list, api, guide, template and guards malicious 
 test('leaf-ui-mobile SKILL.md metadata and progressive design references are complete and non-empty', async () => {
   const skillDir = path.join(repositoryRoot, 'skills/leaf-ui-mobile');
   const skillMd = await readFile(path.join(skillDir, 'SKILL.md'), 'utf8');
-  assert.match(skillMd, /^\s*version:\s*"1\.1\.0"/m);
+  assert.match(skillMd, /^\s*version:\s*"1\.2\.0"/m);
   for (const rel of ['references/design-guidelines.md', 'references/patterns.md']) {
     assert.ok(skillMd.includes(rel), `SKILL.md 应引用 ${rel}`);
     const refContent = await readFile(path.join(skillDir, rel), 'utf8');
     assert.ok(refContent.trim().length > 200, `${rel} 内容不能为空`);
+  }
+
+  // 校验 Component Selection Matrix 覆盖所有非 shared 公开组件模块，防止发版后静态选型表漂移
+  const matrixMatch = skillMd.match(/## Component Selection Matrix\r?\n([\s\S]*?)(?=\r?\n##\s|$)/);
+  assert.ok(matrixMatch, 'SKILL.md 应包含 Component Selection Matrix 章节');
+  const matrixSection = matrixMatch[1];
+
+  const mobileExports = await publicMobileApi(repositoryRoot);
+  const exportedNames = new Set(
+    mobileExports.filter((entry) => entry.kind === 'export').map((entry) => entry.name),
+  );
+  const componentModules = [
+    ...new Set(
+      mobileExports
+        .map((entry) => entry.module)
+        .filter((modulePath) => !modulePath.startsWith('./shared/')),
+    ),
+  ];
+  for (const modulePath of componentModules) {
+    const slug = modulePath.replace(/^\.\//, '').replace(/\/index$/, '');
+    const componentName = slug
+      .split('-')
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join('');
+    assert.ok(exportedNames.has(componentName), `模块 ${modulePath} 应导出主组件 ${componentName}`);
+    assert.ok(
+      matrixSection.includes(`\`${componentName}\``),
+      `SKILL.md 的 Component Selection Matrix 缺少组件 ${componentName}`,
+    );
   }
 });

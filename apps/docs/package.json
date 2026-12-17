@@ -2,6 +2,7 @@
   "name": "@leaf-ui/docs",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "node scripts/sync-locales.mjs && rspress dev --host 127.0.0.1 --port 3000",

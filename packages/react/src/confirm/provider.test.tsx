@@ -34,9 +34,10 @@ describe('Managed confirmations', () => {
       firstResult = first?.confirm({ title: 'First', children: 'First content' });
       secondResult = second?.confirm({ title: 'Second' });
     });
+    expect(await screen.findByRole('alertdialog', { name: 'First' })).toHaveClass(
+      'leaf-confirm--default',
+    );
     expect(screen.getAllByRole('alertdialog')).toHaveLength(1);
-    expect(screen.getByRole('alertdialog')).toHaveAccessibleName('First');
-    expect(screen.getByRole('alertdialog')).toHaveClass('leaf-confirm--default');
     expect(renders).toHaveBeenCalledTimes(before);
     const mask = screen.getByRole('alertdialog').closest('.leaf-modal-mask');
     if (mask instanceof HTMLElement) mask.style.transitionDuration = '160ms';
@@ -46,7 +47,7 @@ describe('Managed confirmations', () => {
     expect(screen.queryByText('Second')).toBeNull();
     if (mask) fireEvent.transitionEnd(mask, { propertyName: 'opacity' });
     expect(await screen.findByRole('alertdialog', { name: 'Second' })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: '确定' }));
+    fireEvent.click(await screen.findByRole('button', { name: '确定' }));
     await expect(secondResult).resolves.toBe(true);
   });
 
@@ -80,7 +81,7 @@ describe('Managed confirmations', () => {
       secondAnswer = result.current.confirm({ title: 'Next step', onConfirm: submit });
     });
 
-    const firstDialog = screen.getByRole('alertdialog', { name: 'Save' });
+    const firstDialog = await screen.findByRole('alertdialog', { name: 'Save' });
     const firstMask = firstDialog.closest('.leaf-modal-mask');
     if (firstMask instanceof HTMLElement) firstMask.style.transitionDuration = '160ms';
 
@@ -143,7 +144,7 @@ describe('Managed confirmations', () => {
           }),
       });
     });
-    const dialog = screen.getByRole('alertdialog', { name: 'Save' });
+    const dialog = await screen.findByRole('alertdialog', { name: 'Save' });
     const mask = dialog.closest('.leaf-modal-mask');
     if (mask instanceof HTMLElement) mask.style.transitionDuration = '160ms';
     fireEvent.click(within(dialog).getByRole('button', { name: 'OK' }));
@@ -176,7 +177,7 @@ describe('Managed confirmations', () => {
       answer = api?.confirm({ title: 'Scoped' });
     });
     const original = api;
-    expect(screen.getByRole('button', { name: 'OK' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'OK' })).toBeInTheDocument();
     const scope = document.querySelector('.leaf-confirm-scope') as HTMLElement;
     expect(scope.style.getPropertyValue('--leaf-radius')).toBe('4px');
     expect(scope.style.getPropertyValue('--leaf-color-primary')).toBe('#7654c6');
@@ -222,7 +223,7 @@ describe('Managed confirmations', () => {
       queued = first?.confirm({ title: 'Queued' });
       other = second?.confirm({ title: 'Other' });
     });
-    fireEvent.click(screen.getByRole('button', { name: '确定' }));
+    fireEvent.click(await screen.findByRole('button', { name: '确定' }));
     rerender(app(false));
     await expect(active).resolves.toBe(false);
     await expect(queued).resolves.toBe(false);
@@ -230,7 +231,7 @@ describe('Managed confirmations', () => {
     expect(await screen.findByRole('alertdialog', { name: 'Other' })).toBeInTheDocument();
     await act(async () => finish());
     expect(screen.getByRole('alertdialog')).toHaveAccessibleName('Other');
-    fireEvent.click(screen.getByRole('button', { name: '确定' }));
+    fireEvent.click(await screen.findByRole('button', { name: '确定' }));
     await expect(other).resolves.toBe(true);
   });
 
@@ -267,7 +268,7 @@ describe('Managed confirmations', () => {
     await expect(active).resolves.toBe(false);
     await expect(queued).resolves.toBe(false);
     await expect(first?.confirm({ title: 'Late' })).resolves.toBe(false);
-    const dialog = screen.getByRole('alertdialog', { name: 'Second root' });
+    const dialog = await screen.findByRole('alertdialog', { name: 'Second root' });
     fireEvent.click(within(dialog).getByRole('button', { name: '取消' }));
     await expect(other).resolves.toBe(false);
   });
@@ -304,7 +305,7 @@ describe('Managed confirmations', () => {
       expect(recover).not.toHaveBeenCalled();
       expect(container.querySelector('button')).toBe(trigger);
       if (trigger) fireEvent.click(trigger);
-      expect(screen.getByRole('alertdialog')).toHaveAccessibleName('Hydrated');
+      expect(await screen.findByRole('alertdialog', { name: 'Hydrated' })).toBeInTheDocument();
     } finally {
       await act(async () => root.unmount());
       container.remove();

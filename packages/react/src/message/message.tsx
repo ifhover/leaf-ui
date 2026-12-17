@@ -4,6 +4,7 @@ import { useLeafConfig } from '../config-provider/context';
 import type { FeedbackTypeInput } from '../shared/feedback';
 import { ScopedPortal } from '../shared/scoped-portal';
 import { MessageItem } from './item';
+import { preloadMessageHost } from './provider';
 import { MessageContext } from './store';
 
 export interface MessageOptions {
@@ -62,6 +63,9 @@ export function useMessage(): { message: MessageApi } {
       ),
     [store, scope],
   );
+  useEffect(() => {
+    preloadMessageHost();
+  }, []);
   useEffect(() => {
     store?.updateScope(scope, config, components);
   }, [store, scope, config, components]);

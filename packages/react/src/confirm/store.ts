@@ -6,7 +6,7 @@ import type { ConfirmOptions } from './confirm';
 export interface ConfirmApi {
   confirm: (options: ConfirmOptions) => Promise<boolean>;
 }
-interface ConfirmRequest {
+export interface ConfirmRequest {
   id: number;
   options: ConfirmOptions;
   scope: string;

@@ -2,6 +2,7 @@
   "name": "@leaf-ui/docs-mobile",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "rspress dev --host 0.0.0.0 --port 3001",

@@ -18,12 +18,11 @@ npm install @ifhover/leaf-ui-mobile
 
 ## 引入样式与组件
 
-### 全量引入样式
+### 自动按需加载样式（推荐）
 
-在应用入口文件（如 `main.tsx`）引入全局样式后，即可从主包或子路径导入组件：
+现代打包器（Vite、Rsbuild / Rspack 等）在浏览器端从主包或组件子路径导入组件时，会自动按需加载基础令牌与对应组件 CSS，无需手动引入全量样式：
 
 ```tsx
-import '@ifhover/leaf-ui-mobile/style.css';
 import { Button, NavBar } from '@ifhover/leaf-ui-mobile';
 
 export function App() {
@@ -36,6 +35,19 @@ export function App() {
     </>
   );
 }
+```
+
+### 手动引入样式
+
+若需显式控制样式加载顺序，可在应用入口引入全量样式，或按组件引入轻量切片样式：
+
+```tsx
+// 全量样式
+import '@ifhover/leaf-ui-mobile/style.css';
+
+// 或按组件引入
+import '@ifhover/leaf-ui-mobile/button/style.css';
+import '@ifhover/leaf-ui-mobile/picker/style.css';
 ```
 
 ### CSS 层级与样式覆写

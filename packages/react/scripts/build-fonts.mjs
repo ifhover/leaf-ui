@@ -69,28 +69,6 @@ const headerComment = [
 await writeFile(path.join(distFontsDir, 'noto-sans-sc.css'), `${headerComment}${cssContent}`);
 await copyFile(licenseSource, path.join(distFontsDir, 'LICENSE'));
 
-// 让全量样式入口 ./styles/all.css (dist/esm/styles/index.css) 也在顶部自动引入内置字体
-const allStylesPath = path.join(root, 'dist/esm/styles/index.css');
-const fontImportLine = "@import '../../fonts/noto-sans-sc.css';";
-try {
-  const allStylesCss = await readFile(allStylesPath, 'utf8');
-  if (!allStylesCss.startsWith(fontImportLine)) {
-    await writeFile(allStylesPath, `${fontImportLine}\n${allStylesCss}`);
-    const allStylesMapPath = `${allStylesPath}.map`;
-    try {
-      const sourceMap = JSON.parse(await readFile(allStylesMapPath, 'utf8'));
-      if (typeof sourceMap.mappings === 'string') {
-        sourceMap.mappings = `;${sourceMap.mappings}`;
-        await writeFile(allStylesMapPath, JSON.stringify(sourceMap));
-      }
-    } catch (error) {
-      if (error.code !== 'ENOENT') throw error;
-    }
-  }
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
-
 console.log(
-  `Built ${referencedFiles.length} Noto Sans SC font slices (${totalBytes} bytes) to dist/fonts.`,
+  `Built ${referencedFiles.length} optional Noto Sans SC font slices (${totalBytes} bytes) to dist/fonts.`,
 );
