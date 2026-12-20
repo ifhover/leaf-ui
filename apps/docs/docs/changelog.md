@@ -7,6 +7,12 @@ footer: false
 
 记录每个 npm 版本的新增功能、体验改进与问题修复。
 
+## 0.28.1 - 2026-12-20
+
+### 许可协议变更
+
+- **统一更换为 `MITNC-1.0` 许可协议**：将仓库、`@ifhover/leaf-ui`（`0.28.1`）、`@ifhover/leaf-ui-mobile`（`0.4.1`）以及双端 Agent Skills（`leaf-ui` `2.0.1`、`leaf-ui-mobile` `1.2.1`）的许可协议由 MIT 更换为 `MIT + NO CLAUDE License (MITNC-1.0)`（`LicenseRef-MITNC-1.0`），并同步更新各包 `LICENSE`、`package.json` 元数据与说明文档；第三方依赖及内置字体原有许可证保持不变。
+
 ## 0.28.0 - 2026-12-17
 
 ### 新增功能

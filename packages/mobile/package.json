@@ -1,8 +1,8 @@
 {
   "name": "@ifhover/leaf-ui-mobile",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Leaf UI mobile React components with progressive backdrop blur and CSS variable theming.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://ifhover.github.io/leaf-ui/mobile/",
   "repository": {
     "type": "git",

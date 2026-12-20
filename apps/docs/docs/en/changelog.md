@@ -7,6 +7,12 @@ footer: false
 
 Features, improvements and fixes included in each npm release.
 
+## 0.28.1 - 2026-12-20
+
+### License changes
+
+- **Switched to the `MITNC-1.0` license**: Updated the repository, `@ifhover/leaf-ui` (`0.28.1`), `@ifhover/leaf-ui-mobile` (`0.4.1`), and both Agent Skills (`leaf-ui` `2.0.1`, `leaf-ui-mobile` `1.2.1`) from MIT to the `MIT + NO CLAUDE License (MITNC-1.0)` (`LicenseRef-MITNC-1.0`), along with `LICENSE` files, `package.json` metadata, and README notices. Existing licenses for third-party dependencies and bundled fonts remain unchanged.
+
 ## 0.28.0 - 2026-12-17
 
 ### Features

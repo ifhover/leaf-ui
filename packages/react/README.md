@@ -158,4 +158,4 @@ When importing icons in your app, add lucide-react as an app dependency (for exa
 
 ## License
 
-MIT © [ifhover](https://github.com/ifhover/leaf-ui). See `LICENSE` for details and `THIRD_PARTY.md` for third-party and bundled font licenses.
+MITNC-1.0 © [ifhover](https://github.com/ifhover/leaf-ui). See `LICENSE` for details and `THIRD_PARTY.md` for third-party and bundled font licenses.

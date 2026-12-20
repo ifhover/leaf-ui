@@ -331,7 +331,7 @@ test('mobile queryDocs supports list, api, guide, template and guards malicious 
 test('leaf-ui-mobile SKILL.md metadata and progressive design references are complete and non-empty', async () => {
   const skillDir = path.join(repositoryRoot, 'skills/leaf-ui-mobile');
   const skillMd = await readFile(path.join(skillDir, 'SKILL.md'), 'utf8');
-  assert.match(skillMd, /^\s*version:\s*"1\.2\.0"/m);
+  assert.match(skillMd, /^\s*version:\s*"1\.2\.1"/m);
   for (const rel of ['references/design-guidelines.md', 'references/patterns.md']) {
     assert.ok(skillMd.includes(rel), `SKILL.md 应引用 ${rel}`);
     const refContent = await readFile(path.join(skillDir, rel), 'utf8');

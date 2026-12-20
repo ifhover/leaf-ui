@@ -1,9 +1,9 @@
 ---
 name: leaf-ui-mobile
 description: Build, review and fix mobile H5 React interfaces using @ifhover/leaf-ui-mobile. Enforces Leaf UI Mobile visual hierarchy, touch ergonomics, safe-area rules, progressive backdrop blur and anti-patterns alongside live API/template retrieval.
-license: MIT
+license: LicenseRef-MITNC-1.0
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   source: https://github.com/ifhover/leaf-ui
 ---
 

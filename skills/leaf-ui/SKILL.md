@@ -1,9 +1,9 @@
 ---
 name: leaf-ui
 description: Build, review and fix desktop React web interfaces using @ifhover/leaf-ui (or legacy @sudden3/leaf-ui). Use when a project uses Leaf UI components, forms, themes, overlays or SSR. Always retrieves the latest APIs, types and examples directly from the Leaf UI documentation site on demand.
-license: MIT
+license: LicenseRef-MITNC-1.0
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   source: https://github.com/ifhover/leaf-ui
 ---
 
