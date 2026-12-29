@@ -19,7 +19,7 @@
     );
     --leaf-button-group-item-padding-x: 12px;
     --leaf-button-group-item-gap: 6px;
-    --leaf-button-group-item-icon-size: 20px;
+    --leaf-button-group-item-icon-size: 16px;
     --leaf-button-group-divider-color: var(
       --leaf-component-button-group-border-color,
       var(--leaf-frame-border-color, var(--leaf-color-border))
@@ -42,7 +42,7 @@
       --leaf-current-radius: var(--leaf-radius-sm);
       --leaf-button-group-item-padding-x: 10px;
       --leaf-button-group-item-gap: 4px;
-      --leaf-button-group-item-icon-size: 14px;
+      --leaf-button-group-item-icon-size: 12px;
     }
 
     &--sm {
@@ -54,7 +54,7 @@
       --leaf-current-radius: var(--leaf-control-radius-sm);
       --leaf-button-group-item-padding-x: 10px;
       --leaf-button-group-item-gap: 4px;
-      --leaf-button-group-item-icon-size: 18px;
+      --leaf-button-group-item-icon-size: 14px;
     }
 
     &__item {
@@ -168,7 +168,7 @@
         --leaf-current-radius: var(--leaf-radius-sm);
         --leaf-button-group-item-padding-x: 10px;
         --leaf-button-group-item-gap: 4px;
-        --leaf-button-group-item-icon-size: 14px;
+        --leaf-button-group-item-icon-size: 12px;
         line-height: max(1px, calc(var(--leaf-line-height) - 4px));
       }
 
@@ -182,7 +182,7 @@
         --leaf-current-radius: var(--leaf-control-radius-sm);
         --leaf-button-group-item-padding-x: 10px;
         --leaf-button-group-item-gap: 4px;
-        --leaf-button-group-item-icon-size: 18px;
+        --leaf-button-group-item-icon-size: 14px;
       }
     }
 

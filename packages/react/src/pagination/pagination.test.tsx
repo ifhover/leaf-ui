@@ -31,7 +31,7 @@ describe('Pagination', () => {
     await userEvent.click(next);
     expect(change).toHaveBeenLastCalledWith(2, 10);
     const active = screen.getByRole('button', { name: 'Page 2' });
-    expect(active).toHaveClass('leaf-button--solid');
+    expect(active).toHaveClass('leaf-button--text');
     expect(active).toHaveAttribute('aria-current', 'page');
     expect(active).toBeDisabled();
     expect(document.querySelector('.leaf-pagination__indicator')).toBeNull();
@@ -344,7 +344,7 @@ describe('Pagination', () => {
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   });
 
-  it('renders icon-only previous/next buttons and unclickable solid current page in ghost variant', async () => {
+  it('renders icon-only previous/next buttons and unclickable neutral current page in ghost variant', async () => {
     const change = vi.fn();
     render(
       <ConfigProvider locale="en-US">
@@ -358,7 +358,7 @@ describe('Pagination', () => {
     expect(prev).toHaveTextContent('');
     expect(next).toHaveClass('leaf-button--icon-sm', 'leaf-button--text');
     expect(next).toHaveTextContent('');
-    expect(active).toHaveClass('leaf-button--sm', 'leaf-button--solid');
+    expect(active).toHaveClass('leaf-button--sm', 'leaf-button--text');
     expect(active).toHaveAttribute('aria-current', 'page');
     expect(active).toBeDisabled();
     await userEvent.click(active);

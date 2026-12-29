@@ -328,14 +328,14 @@ describe('component padding geometry', () => {
   it('derives harmonic control and surface radii when borderRadius changes', () => {
     expect(leafThemeVariables({ borderRadius: 10 })).toEqual({
       '--leaf-radius': '10px',
-      '--leaf-radius-sm': 'max(0px, calc(var(--leaf-radius) - 6px))',
+      '--leaf-radius-sm': 'max(0px, calc(var(--leaf-radius) - 4px))',
       '--leaf-control-radius-sm': 'max(0px, calc(var(--leaf-radius) - 2px))',
       '--leaf-control-radius-lg': 'calc(var(--leaf-radius) + min(var(--leaf-radius), 2px))',
       '--leaf-radius-popup': 'calc(var(--leaf-radius) + min(var(--leaf-radius), 4px))',
-      '--leaf-radius-md': 'calc(var(--leaf-radius) + min(var(--leaf-radius), 6px))',
-      '--leaf-radius-lg': 'calc(var(--leaf-radius) + min(var(--leaf-radius), 10px))',
-      '--leaf-radius-xl': 'calc(var(--leaf-radius) + min(var(--leaf-radius) * 1.4, 14px))',
-      '--leaf-choice-radius': 'max(0px, calc(var(--leaf-radius) - 6px))',
+      '--leaf-radius-md': 'calc(var(--leaf-radius) + min(var(--leaf-radius), 4px))',
+      '--leaf-radius-lg': 'calc(var(--leaf-radius) + min(var(--leaf-radius), 6px))',
+      '--leaf-radius-xl': 'calc(var(--leaf-radius) + min(var(--leaf-radius), 8px))',
+      '--leaf-choice-radius': 'max(0px, calc(var(--leaf-radius) - 4px))',
     });
     expect(leafThemeVariables({ borderRadius: 0 })['--leaf-radius']).toBe('0px');
   });

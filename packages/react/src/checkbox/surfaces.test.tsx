@@ -41,13 +41,12 @@ describe('rich checkbox choices', () => {
     }
   });
 
-  it('clicks the whole card, separates its accessible name and description, and retains the native ref', async () => {
+  it('clicks the whole label, separates its accessible name and description, and retains the native ref', async () => {
     const ref = createRef<HTMLInputElement>();
     const change = vi.fn();
     render(
       <Checkbox
         ref={ref}
-        variant="card"
         description="Read messages only"
         extra="Recommended"
         icon={<span>Mail icon</span>}
@@ -85,80 +84,123 @@ describe('rich checkbox choices', () => {
     );
   });
 
-  it.each(['plain', 'card', 'list'] as const)(
-    'allows selecting all or clearing all and preserves required validation and native reset in the %s variant',
-    async (variant) => {
-      const { container } = render(
-        <form>
-          <CheckboxGroup
-            legend="Services"
-            name="services"
-            variant={variant}
-            required
-            defaultValue={['mail']}
-            options={[
-              { value: 'mail', label: 'Mail', description: 'Messages' },
-              { value: 'drive', label: 'Drive', description: 'Files' },
-              { value: 'chat', label: 'Chat', description: 'Discussions' },
-              { value: 'blocked', label: 'Blocked', disabled: true },
-            ]}
-          />
-        </form>,
-      );
-      const group = within(screen.getByRole('group', { name: 'Services' }));
-      const form = container.querySelector('form') as HTMLFormElement;
-      expect(new FormData(form).getAll('services')).toEqual(['mail']);
-      await userEvent.click(group.getByText('Files'));
-      await userEvent.click(group.getByText('Discussions'));
-      expect(group.getByRole('checkbox', { name: 'Chat' })).toBeChecked();
-      expect(new FormData(form).getAll('services')).toEqual(['mail', 'drive', 'chat']);
-      for (const name of ['Mail', 'Drive', 'Chat']) {
-        expect(group.getByRole('checkbox', { name })).not.toHaveAttribute('aria-disabled');
-        await userEvent.click(group.getByRole('checkbox', { name }));
-      }
-      expect(new FormData(form).getAll('services')).toEqual([]);
-      expect(form.checkValidity()).toBe(false);
-      fireEvent.reset(form);
-      await waitFor(() => expect(group.getByRole('checkbox', { name: 'Mail' })).toBeChecked());
-      await waitFor(() => expect(group.getByRole('checkbox', { name: 'Drive' })).not.toBeChecked());
-      expect(group.getByRole('checkbox', { name: 'Blocked' })).toBeDisabled();
-      expect(form.checkValidity()).toBe(true);
-      await userEvent.click(group.getByText('Messages'));
-      expect(form.checkValidity()).toBe(false);
-    },
-  );
-
-  it('supports fixed and responsive card columns via --leaf-choice-columns', () => {
-    vi.stubGlobal('matchMedia', (query: string) => ({
-      matches: query.includes('0px') || query.includes('576px'),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    }));
-    try {
-      const { container, rerender } = render(
+  it('preserves required validation and native reset when selecting all and clearing all', async () => {
+    const { container } = render(
+      <form>
         <CheckboxGroup
-          legend="Channels"
-          variant="card"
-          columns={2}
-          options={['Email', 'SMS', 'Push']}
-        />,
-      );
-      const group = container.querySelector<HTMLElement>('.leaf-checkbox-group');
-      expect(group).toHaveAttribute('data-columns', '2');
-      expect(group?.style.getPropertyValue('--leaf-choice-columns')).toBe('2');
-
-      rerender(
-        <CheckboxGroup
-          legend="Channels"
-          variant="card"
-          columns={{ xs: 1, sm: 2, lg: 4 }}
-          options={['Email', 'SMS', 'Push']}
-        />,
-      );
-      expect(group).toHaveAttribute('data-columns', '2');
-      expect(group?.style.getPropertyValue('--leaf-choice-columns')).toBe('2');
-    } finally {
-      vi.unstubAllGlobals();
+          legend="Services"
+          name="services"
+          required
+          defaultValue={['mail']}
+          options={[
+            { value: 'mail', label: 'Mail', description: 'Messages' },
+            { value: 'drive', label: 'Drive', description: 'Files' },
+            { value: 'chat', label: 'Chat', description: 'Discussions' },
+            { value: 'blocked', label: 'Blocked', disabled: true },
+          ]}
+        />
+      </form>,
+    );
+    const group = within(screen.getByRole('group', { name: 'Services' }));
+    const form = container.querySelector('form') as HTMLFormElement;
+    expect(new FormData(form).getAll('services')).toEqual(['mail']);
+    await userEvent.click(group.getByText('Files'));
+    await userEvent.click(group.getByText('Discussions'));
+    expect(group.getByRole('checkbox', { name: 'Chat' })).toBeChecked();
+    expect(new FormData(form).getAll('services')).toEqual(['mail', 'drive', 'chat']);
+    for (const name of ['Mail', 'Drive', 'Chat']) {
+      expect(group.getByRole('checkbox', { name })).not.toHaveAttribute('aria-disabled');
+      await userEvent.click(group.getByRole('checkbox', { name }));
     }
+    expect(new FormData(form).getAll('services')).toEqual([]);
+    expect(form.checkValidity()).toBe(false);
+    fireEvent.reset(form);
+    await waitFor(() => expect(group.getByRole('checkbox', { name: 'Mail' })).toBeChecked());
+    await waitFor(() => expect(group.getByRole('checkbox', { name: 'Drive' })).not.toBeChecked());
+    expect(group.getByRole('checkbox', { name: 'Blocked' })).toBeDisabled();
+    expect(form.checkValidity()).toBe(true);
+    await userEvent.click(group.getByText('Messages'));
+    expect(form.checkValidity()).toBe(false);
+  });
+  it('keeps a native input when a custom layout omits the indicator', async () => {
+    const { container } = render(
+      <form>
+        <Checkbox
+          name="digest"
+          defaultChecked
+          render={({ checked, label }) => (
+            <strong>
+              {label} {checked ? 'On' : 'Off'}
+            </strong>
+          )}
+        >
+          Mail
+        </Checkbox>
+      </form>,
+    );
+    const input = screen.getByRole('checkbox', { name: 'Mail' });
+    expect(screen.getByText('Mail On')).toBeInTheDocument();
+    await userEvent.click(screen.getByText('Mail On'));
+    expect(input).not.toBeChecked();
+    expect(screen.getByText('Mail Off')).toBeInTheDocument();
+    container.querySelector('form')?.reset();
+    await waitFor(() => expect(screen.getByText('Mail On')).toBeInTheDocument());
+  });
+  it('keeps the native selection when changing layouts and mounts each slot once', async () => {
+    const { rerender } = render(<Checkbox>Mail</Checkbox>);
+    const input = screen.getByRole('checkbox', { name: 'Mail' });
+    await userEvent.click(input);
+    rerender(
+      <Checkbox
+        description={<em>Weekly digest</em>}
+        extra="Optional"
+        render={({ label, checked, indicator, description, extra }) => (
+          <span>
+            {indicator}
+            {label} {checked && 'enabled'}
+            {description}
+            {extra}
+          </span>
+        )}
+      >
+        Mail
+      </Checkbox>,
+    );
+    expect(screen.getByRole('checkbox', { name: 'Mail' })).toBe(input);
+    expect(input).toBeChecked();
+    expect(input).toHaveAccessibleDescription('Weekly digest Optional');
+    expect(screen.getByText('Mail enabled')).toBeInTheDocument();
+    await userEvent.click(screen.getByText('Weekly digest'));
+    expect(input).not.toBeChecked();
+    expect(screen.getByText('Optional')).toBeVisible();
+  });
+  it('exposes mixed state, rendered indicator, and disabled group choices', async () => {
+    render(
+      <>
+        <Checkbox
+          indeterminate
+          renderIndicator={({ indeterminate }) => (indeterminate ? 'Mixed' : 'All')}
+        >
+          Select
+        </Checkbox>
+        <CheckboxGroup
+          options={['Mail', { label: 'Other', value: 'other', disabled: true }]}
+          render={({ indicator, label }) => (
+            <span>
+              {label}
+              {indicator}
+            </span>
+          )}
+          renderIndicator={({ disabled, checked }) =>
+            disabled ? 'Locked' : checked ? 'Added' : 'Add'
+          }
+        />
+      </>,
+    );
+    expect(screen.getByText('Mixed')).toBeInTheDocument();
+    expect(screen.getByText('Locked')).toBeInTheDocument();
+    await userEvent.click(screen.getByText('Add'));
+    expect(screen.getByRole('checkbox', { name: 'Mail' })).toBeChecked();
+    expect(screen.getByText('Added')).toBeInTheDocument();
   });
 });

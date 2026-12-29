@@ -1,7 +1,7 @@
 import { type FieldsetHTMLAttributes, type ReactNode, useId, useRef } from 'react';
 import { useComponentProps } from '../config-provider/component-defaults';
 import { FieldScope, useFormField } from '../form/form';
-import { type ChoiceColumns, useChoiceColumns } from '../shared/choice-columns';
+import type { ChoiceIndicatorContext, ChoiceRenderContext } from '../shared/choice';
 import { classes } from '../shared/classes';
 import { FormValue, useFieldValue } from '../shared/field';
 import type { ControlSize } from '../shared/types';
@@ -22,11 +22,10 @@ export interface CheckboxGroupProps
   onChange?: (values: string[]) => void;
   legend?: ReactNode;
   size?: ControlSize;
-  variant?: 'plain' | 'card' | 'list';
+  render?: (context: ChoiceRenderContext) => ReactNode;
+  renderIndicator?: (context: ChoiceIndicatorContext) => ReactNode;
   required?: boolean;
   direction?: 'horizontal' | 'vertical';
-  /** Number of columns in card layout, or responsive breakpoint map. */
-  columns?: ChoiceColumns;
 }
 export function CheckboxGroup(rawProps: CheckboxGroupProps) {
   const {
@@ -36,9 +35,9 @@ export function CheckboxGroup(rawProps: CheckboxGroupProps) {
     onChange,
     legend,
     size,
-    variant = 'plain',
+    render,
+    renderIndicator,
     direction = 'horizontal',
-    columns,
     name,
     form,
     required,
@@ -52,22 +51,15 @@ export function CheckboxGroup(rawProps: CheckboxGroupProps) {
   const disabled = disabledProp || field?.disabled;
   const trigger = useRef<HTMLInputElement>(null);
   const [current, setCurrent] = useFieldValue(value, defaultValue, trigger, form);
-  const { resolvedColumns, styleVars } = useChoiceColumns(columns);
   const items: CheckboxOption[] = options.map((option) =>
     typeof option === 'string' ? { value: option, label: option } : option,
   );
   return (
     <fieldset
       {...props}
-      style={styleVars ? { ...styleVars, ...style } : style}
-      data-columns={resolvedColumns}
+      style={style}
       disabled={disabled}
-      className={classes(
-        'leaf-checkbox-group',
-        `leaf-checkbox-group--${direction}`,
-        `leaf-checkbox-group--${variant}`,
-        className,
-      )}
+      className={classes('leaf-checkbox-group', `leaf-checkbox-group--${direction}`, className)}
       aria-describedby={
         [props['aria-describedby'], field?.descriptionId].filter(Boolean).join(' ') || undefined
       }
@@ -83,7 +75,8 @@ export function CheckboxGroup(rawProps: CheckboxGroupProps) {
                 id={index === 0 ? (field?.id ?? `${id}-${index}`) : `${id}-${index}`}
                 ref={index === 0 ? trigger : undefined}
                 size={size}
-                variant={variant === 'card' ? 'card' : 'plain'}
+                render={render}
+                renderIndicator={renderIndicator}
                 description={item.description}
                 icon={item.icon}
                 extra={item.extra}

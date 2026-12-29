@@ -3,6 +3,7 @@ import { TableBasic } from '../../../src/examples/en/table/basic';
 import { TableSimple } from '../../../src/examples/en/table/simple';
 import { TableStriped } from '../../../src/examples/en/table/striped';
 import { TableSizes } from '../../../src/examples/en/table/sizes';
+import { TableFiltering } from '../../../src/examples/en/table/filtering';
 import { TableSorting } from '../../../src/examples/en/table/sorting';
 import { TableSelection } from '../../../src/examples/en/table/selection';
 import { TableExpansion } from '../../../src/examples/en/table/expansion';
@@ -86,6 +87,20 @@ Set `sorter: true` on a column for built-in comparison, or pass a custom `(a, b)
 <ComponentExample exampleId="sorting" preview={<TableSorting />} fileName="sorting.tsx" width="100%">
 
 ```tsx lineNumbers file="../../../src/examples/en/table/sorting.tsx"
+
+```
+
+</ComponentExample>
+
+### Column filters
+
+Set `filters: true` on a column with a `dataIndex`. The table collects unique nonblank strings and finite numbers from all supplied rows, including nested rows, before local pagination. The Team column uses the built-in filter panel. For ranges or server pagination, pass an explicit option list as in the Projects column.
+
+Click the funnel, select values, and click **OK**. A row must match at least one value in each filtered column. **Reset** clears just that column. Set `filterMultiple: false` for single selection. Search appears above eight options. For server filtering, set `manualFiltering` and fetch rows in `onFilterChange`.
+
+<ComponentExample exampleId="filtering" preview={<TableFiltering />} fileName="filtering.tsx" width="100%">
+
+```tsx lineNumbers file="../../../src/examples/en/table/filtering.tsx"
 
 ```
 
@@ -229,7 +244,7 @@ Configure data, columns, row interactions, and presentation options.
 | `size` | `'sm' \| 'md'` | `'md'` | Presentation size. |
 | `bordered` | `boolean` | `false` | Show outer border and cell grid lines. |
 | `headerSplit` | `boolean` | `true` | Show short vertical split dividers between non-bordered column headers. |
-| `headerFontWeight` | `400 \| 500 \| 600 \| 700` | 600 for md, 400 for sm | Override column header font weight. |
+| `headerFontWeight` | `400 \| 500 \| 600 \| 700` | Control weight (500 by default) | Override column header font weight. |
 | `striped` | `boolean` | `false` | Show alternating row backgrounds. |
 | `rowSelection` | [`TableRowSelection`](#tablerowselection)`<TData>` | — | Row selection options (multiple or single). |
 | `expandable` | [`TableExpandable`](#tableexpandable)`<TData>` | — | Expandable detail row and tree row options. |
@@ -239,7 +254,7 @@ Configure data, columns, row interactions, and presentation options.
 | `onSortChange` | `(sorter: `[`TableSorterState`](#tablesorterstate)` \| null, sorters: `[`TableSorterState`](#tablesorterstate)`[]) => void` | — | Called when sorting changes with the primary sorter and full sorter list. |
 | `multiSort` | `boolean` | `false` | Allow Shift+clicking column headers to layer multiple sorters. |
 | `manualSorting` | `boolean` | `false` | Server-side sorting mode; tracks sorting state without reordering data locally. |
-| `pagination` | `boolean \| `[`TablePaginationProps`](#tablepagination-api) | `true` | Pagination visibility or options; see <a href="pagination.html#pagination-api" target="_blank" rel="noopener noreferrer">Pagination API</a>. Set false to disable pagination. |
+| `pagination` | `boolean \| `[`TablePaginationProps`](#tablepagination-api) | `true` | Automatic pagination hides a single page at the default page size. Pass an options object for explicit controls. See <a href="pagination.html#pagination-api" target="_blank" rel="noopener noreferrer">Pagination API</a>. Set false to disable pagination. |
 | `manualPagination` | `boolean` | — | Skip local page slicing for server pagination; enabled automatically when pagination.total is negative or exceeds data.length. |
 | `resizable` | `boolean` | `false` | Show resize handles for eligible columns. |
 | `onColumnResize` | `(columnKey: string, width: number) => void` | — | Called when a column is resized via pointer or keyboard. |
@@ -253,10 +268,16 @@ Configure data, columns, row interactions, and presentation options.
 | `getRowLabel` | `(record: TData, index: number) => string` | — | Accessible row-action name; defaults to the resolved row key. |
 | `onRow` | `(record: TData, index: number) => `[`TableRowProps`](#tablerow-api) | — | Customize data row native attributes, events, and selection appearance. |
 | `tableRef` | `Ref<HTMLTableElement>` | — | Native table DOM ref. |
+| `filters` | `Readonly<Record<string, readonly (string \| number)[]>>` | — | Controlled filter values keyed by column key. Each entry holds an array of strings or numbers. |
+| `defaultFilters` | `Readonly<Record<string, readonly (string \| number)[]>>` | — | Initial uncontrolled filter values. |
+| `onFilterChange` | `(filters: Readonly<Record<string, readonly (string \| number)[]>>, columnKey: string) => void` | — | Receives all filters and the changed column key after applying or resetting a filter. |
+| `manualFiltering` | `boolean` | `false` | Delegate filtering to an external data source and show filter state in the header. |
 
 `aria-label` / `aria-labelledby` apply to the inner native table; other div attributes apply to the wrapper.
 
 - <a id="tablekey"></a><a id="tablerowkey"></a>`TableRowKey<TData>`: a required string/number field name or `(record: TData, index: number) => TableKey` function (`TableKey = string | number`); must resolve to a stable unique identifier rather than array indices.
+- <a id="tablefilters"></a>`TableFilters` maps each column key to an array of string or numeric values.
+- <a id="tablefilteroption"></a>`TableFilterOption` contains `{ label: string; value: string | number }`.
 - <a id="tablesortorder"></a><a id="tablesorterstate"></a>`TableSorterState`: `{ columnKey: string; order: 'asc' | 'desc' }`; `TableSortOrder` is `'asc' | 'desc' | null`.
 - <a id="tablerow-api"></a>`TableRowProps` (returned by `onRow`): supports native `tr` attributes and events, plus `selected?: boolean` for selected-row styling.
 - <a id="tablecell-api"></a><a id="tableheadercell-api"></a>`TableCellProps` / `TableHeaderCellProps` (returned by `onCell` / `onHeaderCell`): support native `td` / `th` attributes, events, and `colSpan` / `rowSpan` (a `0` span omits the cell), plus `align` (`'start' | 'center' | 'end'`).
@@ -282,6 +303,9 @@ Configure column heading, value path, rendering, sorting, pinning, ellipsis, and
 | `ellipsis` | `boolean` | `false` | Truncate overflowing cell content onto a single line; automatically enables fixed layout. |
 | `sorter` | `boolean \| ((a: TData, b: TData) => number)` | — | Enable sorting; true uses default comparison or pass a custom comparator. |
 | `sortDirections` | `readonly ('asc' \| 'desc')[]` | `['asc', 'desc']` | Order cycle for toggling sort direction. |
+| `filters` | `boolean \| readonly `[`TableFilterOption`](#tablefilteroption)`[]` | — | Set to true to derive unique options from dataIndex, or provide an array of label and value pairs. |
+| `filterMultiple` | `boolean` | `true` | Allow multiple values in this column. |
+| `onFilter` | `(value: string \| number, record: TData) => boolean` | — | Test a record against an option. Defaults to strict equality with the dataIndex value. |
 | `resizable` | `boolean` | `true` | Control whether this column can be resized when table resizable is enabled. |
 | `className` | `string` | — | Cell class name. |
 | `headerClassName` | `string` | — | Header cell class name. |

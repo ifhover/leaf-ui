@@ -42,9 +42,9 @@
     "--leaf-color-primary",
     "--leaf-color-primary-active",
     "--leaf-color-primary-alpha-20",
-    "--leaf-color-primary-alpha-4",
     "--leaf-color-primary-border",
     "--leaf-color-primary-hover",
+    "--leaf-color-primary-ink",
     "--leaf-color-primary-link-active",
     "--leaf-color-primary-link-hover",
     "--leaf-color-primary-soft",
@@ -71,7 +71,6 @@
   ],
   "recipeFormulas": {
     "--leaf-color-primary-alpha-20": ["primary", "alpha", 20],
-    "--leaf-color-primary-alpha-4": ["primary", "alpha", 4],
     "--leaf-color-surface-alpha-55": ["surface", "alpha", 55],
     "--leaf-color-surface-alpha-90": ["surface", "alpha", 90],
     "--leaf-color-text-subtle-alpha-9": ["text-subtle", "alpha", 9],
@@ -428,9 +427,29 @@
     "button/button.scss": {
       "mixFormulas": [
         {
-          "expression": "color-mix(in srgb,var(--leaf-color-primary)16%,var(--leaf-color-primary-soft-hover))",
+          "expression": "color-mix(in srgb,var(--leaf-color-primary-soft-hover)25%,var(--leaf-button-base-background))",
           "count": 1,
-          "reason": "Ghost button pressed state mixes 16% primary into primary-soft-hover so press deepens cleanly without adding a separate primary-soft-active token."
+          "reason": "Subtle ghost hover relative to the actual resting fill."
+        },
+        {
+          "expression": "color-mix(in srgb,var(--leaf-color-primary-soft-hover)50%,var(--leaf-button-base-background))",
+          "count": 1,
+          "reason": "Ghost press stays halfway to the stronger soft hover surface."
+        },
+        {
+          "expression": "color-mix(in srgb,var(--leaf-color-text)12%,var(--leaf-color-border-hover))",
+          "count": 1,
+          "reason": "The pressed outline deepens the neutral hover edge."
+        },
+        {
+          "expression": "color-mix(in srgb,var(--leaf-color-text)3%,var(--leaf-button-base-background))",
+          "count": 1,
+          "reason": "Outline hover adapts to both light and dark resting fills."
+        },
+        {
+          "expression": "color-mix(in srgb,var(--leaf-color-text)7%,var(--leaf-button-base-background))",
+          "count": 1,
+          "reason": "Outline press increases neutral feedback without adding a brand accent."
         }
       ]
     },
@@ -461,19 +480,22 @@
         }
       ]
     },
-    "menu/menu.scss": {
+    "steps/steps.scss": {
       "mixFormulas": [
         {
-          "expression": "color-mix(in srgb,var(--leaf-color-primary)5%,transparent)",
+          "expression": "color-mix(in srgb,var(--leaf-color-danger)70%,var(--leaf-color-warning))",
           "count": 1,
-          "reason": "User-requested lighter primary Menu selection uses a 5% translucent theme-color layer; this local persistent-selection recipe is not a shared option role or a new global token."
-        }
-      ],
-      "derivedTokenUsages": [
+          "reason": "The orange-red completion accent follows the regional warm palette."
+        },
         {
-          "expression": "var(--leaf-color-primary-alpha-4)",
+          "expression": "color-mix(in srgb,var(--leaf-steps-finish-color)12%,var(--leaf-color-surface))",
           "count": 1,
-          "reason": "Primary Menu press clears its persistent layer and uses a lighter transient feedback layer."
+          "reason": "Completed nodes keep the check mark stronger than their tinted surface."
+        },
+        {
+          "expression": "color-mix(in srgb,var(--leaf-steps-finish-color)45%,var(--leaf-color-border))",
+          "count": 1,
+          "reason": "Completed connectors carry less emphasis than their nodes."
         }
       ]
     },

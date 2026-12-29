@@ -347,17 +347,15 @@ describe('theme color derivation', () => {
         if (borderFamilies.has(family))
           expect(roles.values[`--leaf-color-${family}-border`]).toBe(shades[borderStep]);
         else expect(roles.values[`--leaf-color-${family}-border`]).toBeUndefined();
-        if (family !== 'primary') {
-          const inkKey = `--leaf-color-${family}-ink` as const;
-          const ink = roles.values[inkKey];
-          expect(roles.sources[inkKey]).toBeTruthy();
-          for (const bg of [
-            roles.values['--leaf-color-surface'],
-            roles.values['--leaf-color-surface-muted'],
-            roles.values[`--leaf-color-${family}-soft`],
-          ])
-            expect(readability(ink ?? '', bg ?? '')).toBeGreaterThanOrEqual(4.5);
-        }
+        const inkKey = `--leaf-color-${family}-ink` as const;
+        const ink = roles.values[inkKey];
+        expect(roles.sources[inkKey]).toBeTruthy();
+        for (const bg of [
+          roles.values['--leaf-color-surface'],
+          roles.values['--leaf-color-surface-muted'],
+          roles.values[`--leaf-color-${family}-soft`],
+        ])
+          expect(readability(ink ?? '', bg ?? '')).toBeGreaterThanOrEqual(4.5);
       }
     }
   });
@@ -449,7 +447,7 @@ describe('theme color derivation', () => {
   it('emits only optical percentage recipes with consumers instead of a legacy matrix', () => {
     for (const appearance of ['light', 'dark'] as const) {
       const values = deriveColors(appearance);
-      expect(Object.keys(colorRecipes)).toHaveLength(6);
+      expect(Object.keys(colorRecipes)).toHaveLength(5);
       for (const [key, [first, second, ratio]] of Object.entries(colorRecipes)) {
         expect(values[key as keyof typeof values]).toBe(
           mixColors(
@@ -519,7 +517,7 @@ describe('theme color derivation', () => {
       }
     }
   });
-  it('matches Ant Design link and Tabs palette steps for brand, danger and neutral seeds', () => {
+  it('keeps readable interaction steps and corrects low contrast link states', () => {
     // Fixtures from @ant-design/colors@7.2.1: palette steps 4, 5 and 7.
     const fixtures = [
       ['#1677ff', '#69b1ff', '#4096ff', '#0958d9'],
@@ -534,9 +532,20 @@ describe('theme color derivation', () => {
     for (const appearance of ['light', 'dark'] as const) {
       for (const [seed, linkHover, tabHover, active] of fixtures) {
         const values = deriveColors(appearance, { primary: seed, danger: seed });
-        expect(values['--leaf-color-primary-link-hover']).toBe(linkHover);
+        for (const [state, candidate] of [
+          ['hover', linkHover],
+          ['active', active],
+        ] as const) {
+          const actual = values[`--leaf-color-primary-link-${state}`] ?? '';
+          const surfaces = [
+            values['--leaf-color-surface'] ?? '',
+            values['--leaf-color-surface-muted'] ?? '',
+          ];
+          if (surfaces.every((bg) => readability(candidate, bg) >= 4.5))
+            expect(actual).toBe(candidate);
+          for (const bg of surfaces) expect(readability(actual, bg)).toBeGreaterThanOrEqual(4.5);
+        }
         expect(values['--leaf-color-primary-hover']).toBe(tabHover);
-        expect(values['--leaf-color-primary-link-active']).toBe(active);
         expect(values['--leaf-color-danger-hover']).toBe(tabHover);
       }
     }

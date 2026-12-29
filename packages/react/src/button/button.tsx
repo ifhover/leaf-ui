@@ -25,7 +25,7 @@ const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLa
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Visual style. @default 'outline' */
   variant?: ButtonVariant;
-  /** 按钮尺寸或纯图标正方形尺寸。 @default 'md' (36px) */
+  /** 按钮尺寸或纯图标正方形尺寸。 @default 'md' (34px) */
   size?: ButtonSize;
   /** @deprecated 改用 `variant="danger"`，传入时统一回退为危险按钮外观。 */
   danger?: boolean;

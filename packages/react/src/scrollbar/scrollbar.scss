@@ -16,8 +16,8 @@
     // Track metrics mirror trackMetrics in scrollbar.tsx.
     --leaf-scrollbar-inset: 4px;
     --leaf-scrollbar-thickness: 8px;
-    --leaf-scrollbar-thumb-opacity: 0.45;
-    --leaf-scrollbar-thumb-active-opacity: 0.75;
+    --leaf-scrollbar-thumb-opacity: 0.3;
+    --leaf-scrollbar-thumb-active-opacity: 0.44;
 
     &[data-persistent] {
       --leaf-scrollbar-gutter: calc(
@@ -35,8 +35,8 @@
     &--sm {
       --leaf-scrollbar-inset: 2px;
       --leaf-scrollbar-thickness: 6px;
-      --leaf-scrollbar-thumb-opacity: 0.3;
-      --leaf-scrollbar-thumb-active-opacity: 0.55;
+      --leaf-scrollbar-thumb-opacity: 0.24;
+      --leaf-scrollbar-thumb-active-opacity: 0.38;
     }
 
     &--external {
@@ -75,7 +75,7 @@
       z-index: 4;
       opacity: 0;
       pointer-events: none;
-      transition: var(--leaf-action-transition);
+      transition: opacity var(--leaf-motion-color) var(--leaf-motion-easing);
       &--vertical {
         inset-inline-end: var(--leaf-scrollbar-inset);
         width: var(--leaf-scrollbar-thickness);
@@ -92,7 +92,8 @@
       box-sizing: border-box;
       width: 100%;
       height: 100%;
-      border: 1px solid transparent;
+      // Narrow the painted thumb while preserving the track's hit area and gutter.
+      border: 2px solid transparent;
       border-radius: 999px;
       background: var(--leaf-color-text-muted);
       background-clip: padding-box;
@@ -100,13 +101,17 @@
       pointer-events: none;
       transition: var(--leaf-action-transition);
     }
+    &--sm > &__bar > &__thumb {
+      border-inline-end-width: 1px;
+      border-block-end-width: 1px;
+    }
     &__bar--horizontal &__thumb {
       left: 0;
       right: auto;
     }
     &__bar:hover &__thumb,
     &__bar:focus-within &__thumb,
-    &[data-dragging] &__thumb {
+    &[data-dragging] > &__bar > &__thumb {
       opacity: var(--leaf-scrollbar-thumb-active-opacity);
     }
     &__control {
@@ -117,7 +122,6 @@
       padding: 0;
       margin: 0;
       opacity: 0;
-      cursor: pointer;
       touch-action: none;
     }
     &__bar:has(:focus-visible) {
@@ -127,12 +131,10 @@
     &__viewport:focus:not(:focus-visible) {
       outline: none;
     }
-    &:hover > &__bar,
-    &:focus-within > &__bar,
+    &:not([data-mouse-outside]):is(:hover, :focus-within, [data-scrolling]) > &__bar,
+    &[data-dragging] > &__bar,
     &[data-scrollbar='always'] > &__bar,
-    &[data-persistent] > &__bar,
-    &[data-scrolling] > &__bar,
-    &[data-dragging] > &__bar {
+    &[data-persistent] > &__bar {
       opacity: 1;
       pointer-events: auto;
     }

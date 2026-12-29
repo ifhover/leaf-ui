@@ -20,7 +20,7 @@
     @include softened-frame-color(table, var(--leaf-table-surface));
     --leaf-table-header-split: var(--leaf-table-border-color);
     --leaf-table-divider: var(--leaf-table-border-color);
-    --leaf-table-padding-block: 16px;
+    --leaf-table-padding-block: 12px;
     --leaf-table-padding-inline: 16px;
     --leaf-table-heading-gap: var(--leaf-table-padding-block);
     --leaf-table-edge-start: var(
@@ -70,7 +70,7 @@
     }
 
     &--md {
-      --leaf-table-padding-block: 16px;
+      --leaf-table-padding-block: 12px;
       --leaf-table-padding-inline: 16px;
     }
 
@@ -248,7 +248,7 @@
       position: relative;
       padding-block: var(--leaf-table-heading-gap);
       font-size: inherit;
-      font-weight: var(--leaf-table-header-font-weight, 600);
+      font-weight: var(--leaf-table-header-font-weight, var(--leaf-font-weight));
       line-height: inherit;
       background: var(--leaf-table-header-background);
       border-block-end: var(--leaf-table-border-width) solid var(--leaf-table-divider);
@@ -285,11 +285,81 @@
       }
     }
 
-    &--sm &__column-header {
-      font-weight: var(--leaf-table-header-font-weight, 400);
+    &__filter {
+      // 置于排序按钮铺满表头的点击层上方。
+      position: relative;
+      z-index: 1;
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      height: 22px;
+      width: 22px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--leaf-radius-sm);
+      color: var(--leaf-color-text-muted);
+      background: transparent;
+      cursor: pointer;
+      @include action-transition;
+      &:hover:not(:disabled),
+      &[aria-expanded='true'] {
+        background: var(--leaf-color-option-hover);
+        color: var(--leaf-color-text);
+      }
+      &[data-filtered] {
+        color: var(--leaf-color-primary);
+      }
+      &:focus-visible {
+        @include focus-ring;
+      }
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
     }
-
+    &__filter-popup {
+      --leaf-component-popover-padding: var(--leaf-spacing-sm);
+      --leaf-component-popover-radius: var(--leaf-radius-popup);
+    }
+    &__filter-panel,
+    &__filter-options {
+      display: flex;
+      flex-direction: column;
+    }
+    &__filter-panel {
+      width: max-content;
+      min-width: min(144px, 75vw);
+      max-width: min(256px, 75vw);
+      gap: var(--leaf-density-option-padding);
+      --leaf-field-width: 100%;
+      &:has(> .leaf-input) {
+        width: min(208px, 75vw);
+      }
+    }
+    &__filter-options {
+      min-inline-size: 0;
+      margin: 0;
+      border: 0;
+      padding: 0;
+      gap: 2px;
+      max-height: min(240px, 40vh);
+      overflow: auto;
+      overflow-wrap: anywhere;
+      > :is(.leaf-checkbox, .leaf-radio) {
+        @include choice-option-size(var(--leaf-density-option-height));
+        flex: none;
+        padding-inline: var(--leaf-spacing-xs);
+      }
+    }
+    &__filter-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--leaf-spacing-sm);
+      border-top: 1px solid var(--leaf-color-divider);
+      padding-top: var(--leaf-density-option-padding);
+    }
     &__sort {
+      min-width: 0;
       display: flex;
       width: 100%;
       align-items: center;
@@ -588,7 +658,7 @@
       max-width: 100%;
       padding: calc(var(--leaf-table-padding-block) / 2) var(--leaf-table-edge-end)
         calc(var(--leaf-table-padding-block) / 2) var(--leaf-table-edge-start);
-      font-weight: var(--leaf-table-header-font-weight, 600);
+      font-weight: var(--leaf-table-header-font-weight, var(--leaf-font-weight));
       text-align: start;
     }
 
@@ -623,6 +693,10 @@
       justify-content: flex-end;
       gap: var(--leaf-component-table-gap, 12px);
       margin-block-start: 16px;
+    }
+
+    &__pagination-bar:empty {
+      display: none;
     }
 
     &__pagination {

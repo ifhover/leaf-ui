@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { Radio, RadioGroup } from './radio';
 
 const options = [
@@ -59,45 +59,44 @@ describe('RadioGroup', () => {
     await userEvent.click(screen.getByRole('radio', { name: '深色' }));
     expect(screen.getByRole('radio', { name: '浅色' })).toBeChecked();
   });
-  it.each(['card', 'list'] as const)(
-    'keeps native arrow keys and descriptions in %s choices',
-    async (variant) => {
-      render(
-        <form aria-label="Preferences">
-          <RadioGroup
-            variant={variant}
-            name="appearance"
-            label="Appearance"
-            defaultValue="light"
-            options={[
-              {
-                label: 'Light',
-                value: 'light',
-                description: 'Bright surface',
-                icon: <span>Sun icon</span>,
-              },
-              { label: 'Dark', value: 'dark', description: 'Dim surface', extra: 'Recommended' },
-              { label: 'Custom', value: 'custom', disabled: true },
-            ]}
-          />
-        </form>,
-      );
-      const light = screen.getByRole('radio', { name: 'Light' });
-      const dark = screen.getByRole('radio', { name: 'Dark' });
-      expect(dark).toHaveAccessibleDescription('Dim surface Recommended');
-      await userEvent.tab();
-      expect(light).toHaveFocus();
-      await userEvent.keyboard('{ArrowRight}');
-      expect(dark).toBeChecked();
-      expect(new FormData(screen.getByRole('form') as HTMLFormElement).get('appearance')).toBe(
-        'dark',
-      );
-      await userEvent.keyboard('{ArrowRight}');
-      expect(light).toBeChecked();
-      await userEvent.click(screen.getByText('Dim surface'));
-      expect(dark).toBeChecked();
-    },
-  );
+  it('keeps native arrow keys and descriptions with custom indicators', async () => {
+    render(
+      <form aria-label="Preferences">
+        <RadioGroup
+          renderIndicator={({ checked }) => (checked ? 'Active' : 'Inactive')}
+          name="appearance"
+          label="Appearance"
+          defaultValue="light"
+          options={[
+            {
+              label: 'Light',
+              value: 'light',
+              description: 'Bright surface',
+              icon: <span>Sun icon</span>,
+            },
+            { label: 'Dark', value: 'dark', description: 'Dim surface', extra: 'Recommended' },
+            { label: 'Custom', value: 'custom', disabled: true },
+          ]}
+        />
+      </form>,
+    );
+    const light = screen.getByRole('radio', { name: 'Light' });
+    const dark = screen.getByRole('radio', { name: 'Dark' });
+    expect(dark).toHaveAccessibleDescription('Dim surface Recommended');
+    await userEvent.tab();
+    expect(light).toHaveFocus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(dark).toBeChecked();
+    expect(screen.getByText('Active')).toBeInTheDocument();
+    expect(dark.closest('label')).toHaveTextContent('Active');
+    expect(new FormData(screen.getByRole('form') as HTMLFormElement).get('appearance')).toBe(
+      'dark',
+    );
+    await userEvent.keyboard('{ArrowRight}');
+    expect(light).toBeChecked();
+    await userEvent.click(screen.getByText('Dim surface'));
+    expect(dark).toBeChecked();
+  });
 
   it('supports description on standalone Radio and plain RadioGroup options', async () => {
     render(
@@ -123,52 +122,34 @@ describe('RadioGroup', () => {
 
     const digest = screen.getByRole('radio', { name: 'Digest' });
     expect(digest).toHaveAccessibleDescription('Batch once per day');
-    expect(digest.closest('label')).toHaveClass('leaf-radio--described', 'leaf-radio--plain');
+    expect(digest.closest('label')).toHaveClass('leaf-radio--described');
     await userEvent.click(screen.getByText('Batch once per day'));
     expect(digest).toBeChecked();
   });
-
-  it('applies --leaf-choice-columns for fixed and responsive card grid columns', () => {
-    vi.stubGlobal('matchMedia', (query: string) => ({
-      matches:
-        query.includes('(min-width: 0px)') ||
-        query.includes('(min-width: 576px)') ||
-        query.includes('(min-width: 768px)'),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    }));
-    try {
-      const { container, rerender } = render(
-        <RadioGroup
-          label="Plans"
-          variant="card"
-          columns={3}
-          options={[
-            { label: 'Basic', value: 'basic' },
-            { label: 'Pro', value: 'pro' },
-            { label: 'Team', value: 'team' },
-          ]}
-        />,
-      );
-      const group = container.querySelector<HTMLElement>('.leaf-radio-group');
-      expect(group).toHaveAttribute('data-columns', '3');
-      expect(group?.style.getPropertyValue('--leaf-choice-columns')).toBe('3');
-
-      rerender(
-        <RadioGroup
-          label="Plans"
-          variant="card"
-          columns={{ xs: 1, md: 2, xl: 4 }}
-          options={[
-            { label: 'Basic', value: 'basic' },
-            { label: 'Pro', value: 'pro' },
-          ]}
-        />,
-      );
-      expect(group).toHaveAttribute('data-columns', '2');
-      expect(group?.style.getPropertyValue('--leaf-choice-columns')).toBe('2');
-    } finally {
-      vi.unstubAllGlobals();
-    }
+  it('synchronizes custom content across standalone radios with the same name', async () => {
+    const display = ({
+      label,
+      indicator,
+      checked,
+    }: import('../shared/choice').ChoiceRenderContext) => (
+      <span>
+        {label} {checked ? 'yes' : 'no'}
+        {indicator}
+      </span>
+    );
+    render(
+      <>
+        <Radio name="plan" value="a" defaultChecked render={display}>
+          A
+        </Radio>
+        <Radio name="plan" value="b" render={display}>
+          B
+        </Radio>
+      </>,
+    );
+    await userEvent.click(screen.getByText('B no'));
+    expect(screen.getByText('A no')).toBeInTheDocument();
+    expect(screen.getByText('B yes')).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'B' })).toBeChecked();
   });
 });

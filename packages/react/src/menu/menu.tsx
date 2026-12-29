@@ -76,7 +76,8 @@ export interface MenuItem {
 }
 export interface MenuProps extends Omit<HTMLAttributes<HTMLElement>, 'onSelect'> {
   items: readonly MenuItem[];
-  variant?: 'neutral' | 'raised' | 'primary';
+  /** 应用于折叠子菜单及其嵌套浮层的类名。 */
+  popupClassName?: string;
   selectedKey?: string;
   defaultSelectedKey?: string;
   onSelect?: (key: string, item: MenuItem) => void;
@@ -139,7 +140,7 @@ export function Menu(rawProps: MenuProps) {
     onOpenChange,
     collapsed = false,
     embedded = false,
-    variant = 'neutral',
+    popupClassName,
     itemRender,
     linkRender,
     itemClassName,
@@ -292,7 +293,7 @@ export function Menu(rawProps: MenuProps) {
               navigation={{
                 selectedKey: selected,
                 title: collapsed ? item.label : undefined,
-                variant,
+
                 renderLink: linkRender
                   ? (entry, link) => linkRender(getOriginal(entry), link)
                   : undefined,
@@ -307,6 +308,7 @@ export function Menu(rawProps: MenuProps) {
                   : undefined,
               }}
               popupWidth={208}
+              popupClassName={popupClassName}
               popupStyle={collapsedPopupStyle}
               popupPlacement={direction === 'rtl' ? 'left-start' : 'right-start'}
               open={expanded}
@@ -385,7 +387,7 @@ export function Menu(rawProps: MenuProps) {
       ref={root}
       className={classes(
         'leaf-menu',
-        `leaf-menu--${variant}`,
+
         collapsed && 'leaf-menu--collapsed',
         embedded && 'leaf-menu--embedded',
         className,

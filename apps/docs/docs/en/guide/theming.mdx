@@ -43,7 +43,7 @@ These fields all belong inside `theme`. Set only what you want to change.
 | `fontFamily`    | `'Inter, sans-serif'`     | Set the font family; import `@ifhover/leaf-ui/fonts.css` optionally for self-hosted Noto Sans SC subsets, while other custom fonts are loaded by your application. |
 | `motion`        | `false`                   | Disable regional animations while keeping interactions available.                                                            |
 
-Unspecified fields inherit the outer configuration. Defaults are light appearance, a 10px base radius, 36px base control height, 14px font size and a 20px body line height.
+Unspecified fields inherit the outer configuration. Defaults are light appearance, an 8px base radius, 34px base control height, 14px font size and a 20px body line height.
 
 See [LeafTheme](/en/components/config-provider#leaftheme) for all theme fields. For individual text colors, backgrounds or sizes, use [LeafThemeTokens](/en/api/theme-tokens#leafthemetokens).
 
@@ -149,7 +149,7 @@ For one control, prefer its `size="sm"` or `size="lg"` prop. To make an entire r
 </ConfigProvider>
 ```
 
-`density` is a sibling of `theme`. It defaults to `'comfortable'`. The `'compact'` preset tightens control, form and popup spacing and changes the base control height from 36px to 32px without reducing text size.
+`density` is a sibling of `theme`. It defaults to `'comfortable'`. The `'compact'` preset tightens control, form and popup spacing and changes the base control height from 34px to 32px without reducing text size.
 
 Set `theme.controlHeight` when you need an explicit height; it overrides the density preset. For example, `controlHeight: 40` produces 36px / 40px / 44px controls. See [ConfigProvider](/en/components/config-provider#base-height) for a size comparison.
 
@@ -253,7 +253,7 @@ ConfigProvider exposes `--leaf-*` CSS variables within its region. Your own cont
 | `--leaf-color-<family>-soft` / `-soft-hover`                             | Soft semantic surfaces and hover feedback fills.                                                                                      |
 | `--leaf-color-primary-hover` / `-active`, `--leaf-color-danger-hover` / `-active`   | Interactive hover and active fills for primary and danger controls.                                                                   |
 | `--leaf-color-{primary,danger,warning}-border`                           | Semantic border roles.                                                                                                                |
-| `--leaf-color-{success,danger,warning,info}-ink`                         | Readable semantic text on ordinary surfaces and soft fills (built-in primary displays consume `--leaf-color-primary` directly).        |
+| `--leaf-color-{primary,success,danger,warning,info}-ink` | Readable text for each family on regular and soft surfaces. |
 | `--leaf-color-on-primary` / `on-success` / `on-danger` / `on-warning` / `on-info` | Content colors on solid fills.                                                                                             |
 | `--leaf-color-text` / `--leaf-color-text-muted` / `--leaf-color-text-subtle` | Primary, muted and subtle text colors.                                                                                           |
 | `--leaf-color-surface` / `--leaf-color-surface-muted` / `--leaf-color-surface-raised` | Content, muted canvas and raised surfaces.                                                                          |

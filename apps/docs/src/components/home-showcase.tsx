@@ -210,7 +210,6 @@ function WorkspaceShowcase() {
           </div>
         </div>
         <Menu
-          variant="raised"
           selectedKey={selectedNav}
           onSelect={(key) => setSelectedNav(key)}
           aria-label={t('工作台导航', 'Workspace navigation')}

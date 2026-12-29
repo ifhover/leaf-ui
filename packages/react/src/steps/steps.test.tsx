@@ -69,7 +69,7 @@ describe('Steps', () => {
     expect(frames).toEqual([{ opacity: 0.45 }, { opacity: 1 }]);
   });
 
-  it('supports labelPlacement="vertical", warning/skipped statuses, and primary variant while keeping neutral default', () => {
+  it('supports labelPlacement="vertical", warning/skipped statuses, and primary variant with separate default styling', () => {
     const { container, rerender } = render(
       <Steps
         current={1}

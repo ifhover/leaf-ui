@@ -7,6 +7,27 @@ footer: false
 
 Features, improvements and fixes included in each npm release.
 
+## 0.29.0 - 2026-12-30
+
+### Features and improvements
+
+- **Table column filters**. Set `filters` on a column to open a filter panel from its header. Filters support multiple selections, controlled state, custom matching, and server-side filtering.
+- **Custom Radio and Checkbox rendering**. Use `render` on a single option or a group to arrange the label, description, and selection indicator. Use `renderIndicator` to replace just the indicator. Hovering an option highlights its outline in the primary color.
+- Button, ButtonGroupItem, and LinkButton icons now measure 12, 14, or 16px depending on size. Outline buttons use neutral hover and pressed colors, and ghost buttons use lighter backgrounds. Selected line Tabs use the primary color for both labels and counts.
+- Steps uses red-orange for completed steps and the primary color for the current step. The `variant="neutral"` and `variant="primary"` options remain available.
+- Scrollbar thumbs are thinner and lighter, darken on hover or drag, and stay visible while dragging outside the container. They fade out on release. Set `scrollbar="always"` or `persistent` for continuous visibility.
+- Updated the documentation navigation, sidebar, component examples, and design resources.
+
+### Migration notes
+
+- **Radio, Checkbox, and their groups** removed `variant`, the card grid `columns` prop, and the `ChoiceColumns` and `ChoiceBreakpoint` types. Remove these props from components and ConfigProvider defaults. Place the `indicator` provided by `render` in your layout and define grid columns in CSS.
+- **Menu** removed `variant` and the `raised` and `primary` presets. Remove `components.Menu.variant` as well. To style selected items, pass the same class to `className` and `popupClassName` and set `--leaf-menu-selected-color`, `--leaf-menu-selected-background`, `--leaf-menu-selected-border`, and `--leaf-menu-selected-shadow` on it. The former `--leaf-color-primary-alpha-4` variable has been removed.
+- Default control height changed from 36px to 34px. Compact controls are 32px tall. The base radius changed from 10px to 8px, with 12px for regular cards and 16px for dialogs and drawers. Adjust fixed layouts using `theme.controlHeight`, `theme.borderRadius`, or component theme overrides.
+- **Table** single-line rows changed from 55px to 47px at regular density and measure 39px at compact density. Update custom virtual row estimates. Headers use weight 500 by default. Set `headerFontWeight` to 600 or 400 to restore the previous weights. Default pagination hides on a single page. Use `pagination={{ hideOnSinglePage: false }}` to keep it visible. Pagination marks the current page with a neutral fill and bold text.
+- **Card** uses a border by default. Pass `shadow` to restore the light shadow. Explicit theme shadows take precedence, and `shadow={false}` disables the shadow.
+- **Modal and Confirm** now reserve at least 80px above the dialog, up from 24px, and 24px below it. This reduces maximum height by 56px to leave room for a single-line Message.
+- The new `--leaf-color-primary-ink` variable supplies readable brand text for LinkButton, ghost buttons, and primary status labels. Link interaction colors account for surface contrast. Solid fills use the base primary color. Use component theme overrides to specify text colors.
+
 ## 0.28.1 - 2026-12-20
 
 ### License changes

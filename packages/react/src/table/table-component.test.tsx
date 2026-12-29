@@ -417,6 +417,142 @@ describe('Table component', () => {
     expect(unpinnedCell?.querySelector('.leaf-table__row-content')).toBeNull();
   });
 
+  it('applies draft filters before pagination, combines columns and resets one at a time', async () => {
+    const columns: TableColumn<Member>[] = [
+      { title: 'Name', dataIndex: 'name' },
+      {
+        title: 'Role',
+        dataIndex: 'role',
+        sorter: true,
+        filters: [
+          { label: 'Engineer', value: 'Engineer' },
+          { label: 'Designer', value: 'Designer' },
+        ],
+      },
+      {
+        title: 'City',
+        dataIndex: ['meta', 'city'],
+        filterMultiple: false,
+        filters: [
+          { label: 'Shanghai', value: 'Shanghai' },
+          { label: 'Hangzhou', value: 'Hangzhou' },
+        ],
+      },
+    ];
+    const onSortChange = vi.fn();
+    const onFilterChange = vi.fn();
+    render(
+      <ConfigProvider locale="en-US">
+        <Table
+          data={members}
+          columns={columns}
+          rowKey="id"
+          pagination={{ defaultPageSize: 2, defaultCurrent: 2 }}
+          onSortChange={onSortChange}
+          onFilterChange={onFilterChange}
+        />
+      </ConfigProvider>,
+    );
+    const open = async (column: string) => {
+      await userEvent.click(screen.getByRole('button', { name: `Filter column: ${column}` }));
+      return within(await screen.findByRole('dialog', { name: `Filter column: ${column}` }));
+    };
+    const role = await open('Role');
+    await userEvent.click(role.getByRole('checkbox', { name: 'Engineer' }));
+    expect(bodyFirstColumnTexts()).toEqual(['Charlie', 'Dana']);
+    await userEvent.click(role.getByRole('button', { name: 'OK' }));
+    expect(onSortChange).not.toHaveBeenCalled();
+    expect(bodyFirstColumnTexts()).toEqual(['Alice', 'Dana']);
+    const city = await open('City');
+    await userEvent.click(city.getByRole('radio', { name: 'Hangzhou' }));
+    await userEvent.click(city.getByRole('button', { name: 'OK' }));
+    expect(bodyFirstColumnTexts()).toEqual(['Dana']);
+    const reset = await open('City');
+    await userEvent.click(reset.getByRole('button', { name: 'Reset' }));
+    expect(bodyFirstColumnTexts()).toEqual(['Alice', 'Dana']);
+    expect(onFilterChange).toHaveBeenLastCalledWith({ role: ['Engineer'] }, 'meta.city');
+  });
+
+  it('derives distinct options across pages and keeps a removed selection clearable', async () => {
+    const view = (data: Member[]) => (
+      <ConfigProvider locale="en-US">
+        <Table
+          data={data}
+          rowKey="id"
+          columns={[
+            { title: 'Name', dataIndex: 'name' },
+            { title: 'Role', dataIndex: 'role', filters: true },
+          ]}
+          pagination={{ defaultPageSize: 2 }}
+        />
+      </ConfigProvider>
+    );
+    const { rerender } = render(view(members));
+    const open = async () => {
+      await userEvent.click(screen.getByRole('button', { name: 'Filter column: Role' }));
+      return within(await screen.findByRole('dialog', { name: 'Filter column: Role' }));
+    };
+    const options = await open();
+    expect(options.getAllByRole('checkbox')).toHaveLength(3);
+    await userEvent.click(options.getByRole('checkbox', { name: 'Manager' }));
+    await userEvent.click(options.getByRole('button', { name: 'OK' }));
+    expect(bodyFirstColumnTexts()).toEqual(['Charlie']);
+
+    rerender(view(members.slice(0, 2)));
+    const updated = await open();
+    expect(updated.getByRole('checkbox', { name: 'Manager' })).toBeChecked();
+    await userEvent.click(updated.getByRole('button', { name: 'Reset' }));
+    expect(bodyFirstColumnTexts()).toEqual(['Alice', 'Bob']);
+  });
+
+  it('supports controlled remote filtering without discarding server rows', async () => {
+    const change = vi.fn();
+    render(
+      <ConfigProvider locale="en-US">
+        <Table
+          data={members}
+          rowKey="id"
+          manualFiltering
+          filters={{ age: [30] }}
+          onFilterChange={change}
+          columns={[{ title: 'Age', dataIndex: 'age', filters: [{ label: '30', value: 30 }] }]}
+        />
+      </ConfigProvider>,
+    );
+    expect(bodyFirstColumnTexts()).toHaveLength(4);
+    const trigger = screen.getByRole('button', { name: 'Filter column: Age' });
+    await userEvent.click(trigger);
+    await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(change).toHaveBeenCalledWith({}, 'age');
+    expect(trigger).toHaveAttribute('data-filtered');
+  });
+
+  it('hides automatic single-page controls and respects explicit pagination', () => {
+    const props = { data: members, columns: baseColumns, rowKey: 'id' as const };
+    const { rerender } = render(<Table {...props} />);
+    expect(screen.queryByRole('navigation')).toBeNull();
+    rerender(<Table {...props} pagination={{ showTotal: true }} />);
+    expect(screen.getByRole('navigation')).toBeInTheDocument();
+    rerender(<Table {...props} pagination={{ hideOnSinglePage: true }} />);
+    expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
+  it('keeps the page size selector available when a larger page fits all records', async () => {
+    const rows = Array.from({ length: 11 }, (_, id) => ({ id }));
+    render(
+      <ConfigProvider locale="en-US">
+        <Table data={rows} columns={[{ title: 'ID', dataIndex: 'id' }]} rowKey="id" />
+      </ConfigProvider>,
+    );
+    expect(bodyFirstColumnTexts()).toHaveLength(10);
+    await userEvent.click(screen.getByRole('combobox', { name: 'Page size' }));
+    await userEvent.click(screen.getByRole('option', { name: '20 / page' }));
+    expect(bodyFirstColumnTexts()).toHaveLength(11);
+    await userEvent.click(screen.getByRole('combobox', { name: 'Page size' }));
+    await userEvent.click(screen.getByRole('option', { name: '10 / page' }));
+    expect(bodyFirstColumnTexts()).toHaveLength(10);
+  });
+
   it('supports local pagination, server pagination, and unknown-total icon pagination', async () => {
     const onPageChange = vi.fn();
     const { rerender } = render(

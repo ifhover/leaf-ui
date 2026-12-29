@@ -1,18 +1,15 @@
 import './docs-sidebar.scss';
-import { useLocation, useSidebarDynamic, withBase } from '@rspress/core/runtime';
-import { Link, SidebarList } from '@rspress/core/theme-original';
+import { useLocation, useSidebarDynamic } from '@rspress/core/runtime';
+import { SidebarList } from '@rspress/core/theme-original';
 import { useRef, useState } from 'react';
 import { componentCatalog } from './component-catalog';
 import { ComponentFilter } from './component-filter';
-import { useDocsSearch } from './docs-search';
 import { filterComponentSidebar } from './docs-search-model';
 import { useDocsLocale } from './i18n';
-import { SearchButton } from './search-button';
 
 export function DocsSidebar() {
-  const { t, url } = useDocsLocale();
+  const { t } = useDocsLocale();
   const { pathname } = useLocation();
-  const { setFocused } = useDocsSearch();
   const isComponents = /\/components(?:\/|$)/.test(pathname);
   const [sidebar, setSidebar] = useSidebarDynamic();
   const [query, setQuery] = useState('');
@@ -21,21 +18,6 @@ export function DocsSidebar() {
 
   return (
     <div className="leaf-doc-sidebar">
-      <div className="leaf-doc-sidebar__header">
-        <div className="leaf-doc-sidebar__brand">
-          <Link
-            href={url('/')}
-            className="leaf-doc-sidebar__logo"
-            aria-label={t('Leaf UI 首页', 'Leaf UI home')}
-          >
-            <img src={withBase('/leaf.svg')} width={24} height={24} alt="" data-no-zoom />
-            <span className="leaf-doc-sidebar__wordmark">Leaf UI</span>
-          </Link>
-        </div>
-      </div>
-      <div className="leaf-doc-sidebar__search">
-        <SearchButton setFocused={setFocused} />
-      </div>
       {isComponents && (
         <div className="leaf-doc-sidebar__filter">
           <ComponentFilter
@@ -44,7 +26,7 @@ export function DocsSidebar() {
               setQuery(value);
               if (body.current) body.current.scrollTop = 0;
             }}
-            label={t('过滤组件菜单', 'Filter component menu')}
+            label={t('筛选组件', 'Filter components')}
           />
         </div>
       )}

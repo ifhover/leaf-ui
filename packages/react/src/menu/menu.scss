@@ -1,50 +1,6 @@
 @use '../styles/mixins' as mixins;
 @use '../styles/geometry' as geometry;
 
-// Each appearance supplies a complete state palette; row geometry stays shared.
-@mixin appearance($variant) {
-  @if $variant == neutral {
-    --leaf-menu-unselected-color: #{mixins.neutral-option-color()};
-    --leaf-menu-unselected-label-color: currentColor;
-    --leaf-menu-canvas: var(--leaf-color-surface);
-    --leaf-menu-hover-color: var(--leaf-menu-unselected-color);
-    --leaf-menu-hover-opacity: 1;
-    --leaf-menu-neutral-background: var(--leaf-color-surface-muted);
-    --leaf-menu-hover-background: #{mixins.choice-option-background()};
-    --leaf-menu-selected-color: currentColor;
-    --leaf-menu-selected-background: var(--leaf-menu-neutral-background);
-    --leaf-menu-active-background: var(--leaf-menu-neutral-background);
-    --leaf-menu-selected-border: 0px solid transparent;
-    --leaf-menu-selected-shadow: none;
-    --leaf-menu-entry-duration: var(--leaf-motion-fast);
-    --leaf-menu-exit-duration: var(--leaf-motion-fast);
-  } @else {
-    --leaf-menu-hover-opacity: 0;
-    --leaf-menu-hover-color: currentColor;
-    --leaf-menu-active-background: #{mixins.choice-option-background()};
-    --leaf-menu-entry-duration: calc(var(--leaf-motion-duration) * 1.2);
-    --leaf-menu-exit-duration: 0s;
-    @if $variant == raised {
-      --leaf-menu-canvas: var(--leaf-color-surface-muted);
-      --leaf-menu-selected-background: var(--leaf-color-surface);
-      --leaf-menu-selected-border: 1px solid var(--leaf-color-border);
-      --leaf-menu-selected-shadow: var(--leaf-shadow-xs);
-    }
-    @if $variant == primary {
-      --leaf-menu-unselected-label-color: var(--leaf-component-menu-color, var(--leaf-color-text));
-      --leaf-menu-hover-color: var(--leaf-color-primary);
-      --leaf-menu-hover-background: transparent;
-      --leaf-menu-selected-color: var(--leaf-color-primary);
-      --leaf-menu-selected-background: color-mix(
-        in srgb,
-        var(--leaf-color-primary) 5%,
-        transparent
-      );
-      --leaf-menu-active-background: var(--leaf-color-primary-alpha-4);
-    }
-  }
-}
-
 @mixin row-feedback {
   color: var(--leaf-menu-item-color, var(--leaf-menu-unselected-color));
   font-weight: var(--leaf-font-weight);
@@ -129,15 +85,20 @@
   .leaf-menu,
   .leaf-menu__popup {
     @include mixins.danger-soft-feedback-family;
-    @include appearance(neutral);
-  }
-  .leaf-menu--raised,
-  .leaf-menu__popup--raised {
-    @include appearance(raised);
-  }
-  .leaf-menu--primary,
-  .leaf-menu__popup--primary {
-    @include appearance(primary);
+    --leaf-menu-unselected-color: #{mixins.neutral-option-color()};
+    --leaf-menu-unselected-label-color: currentColor;
+    --leaf-menu-canvas: var(--leaf-color-surface);
+    --leaf-menu-hover-color: var(--leaf-menu-unselected-color);
+    --leaf-menu-hover-opacity: 1;
+    --leaf-menu-neutral-background: var(--leaf-color-surface-muted);
+    --leaf-menu-hover-background: #{mixins.choice-option-background()};
+    --leaf-menu-selected-color: currentColor;
+    --leaf-menu-selected-background: var(--leaf-menu-neutral-background);
+    --leaf-menu-active-background: var(--leaf-menu-neutral-background);
+    --leaf-menu-selected-border: 0px solid transparent;
+    --leaf-menu-selected-shadow: none;
+    --leaf-menu-entry-duration: var(--leaf-motion-fast);
+    --leaf-menu-exit-duration: var(--leaf-motion-fast);
   }
   .leaf-menu__submenu,
   .leaf-menu__popup {

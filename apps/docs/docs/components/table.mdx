@@ -3,6 +3,7 @@ import { TableBasic } from '../../src/examples/table/basic';
 import { TableSimple } from '../../src/examples/table/simple';
 import { TableStriped } from '../../src/examples/table/striped';
 import { TableSizes } from '../../src/examples/table/sizes';
+import { TableFiltering } from '../../src/examples/table/filtering';
 import { TableSorting } from '../../src/examples/table/sorting';
 import { TableSelection } from '../../src/examples/table/selection';
 import { TableExpansion } from '../../src/examples/table/expansion';
@@ -86,6 +87,20 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 <ComponentExample exampleId="sorting" preview={<TableSorting />} fileName="sorting.tsx" width="100%">
 
 ```tsx lineNumbers file="../../src/examples/table/sorting.tsx"
+
+```
+
+</ComponentExample>
+
+### 列筛选
+
+给设置了 `dataIndex` 的列加上 `filters: true`，即可使用示例中「团队」列的筛选浮层。表格在本地分页前，从传入的全部记录和子行中提取非空字符串和有限数字，按首次出现的顺序去重。按区间筛选或使用服务端分页时，可以像「项目数」列一样传入完整选项数组。
+
+点击漏斗，勾选后点「确定」生效。同一列匹配任一选项，各列条件同时生效。「重置」只清空当前列。设置 `filterMultiple: false` 启用单选。超过 8 个选项时可搜索。服务端筛选使用 `manualFiltering`，在 `onFilterChange` 中请求数据。
+
+<ComponentExample exampleId="filtering" preview={<TableFiltering />} fileName="filtering.tsx" width="100%">
+
+```tsx lineNumbers file="../../src/examples/table/filtering.tsx"
 
 ```
 
@@ -229,7 +244,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 | `size` | `'sm' \| 'md'` | `'md'` | 展示尺寸。 |
 | `bordered` | `boolean` | `false` | 显示外边框和单元格网格线。 |
 | `headerSplit` | `boolean` | `true` | 是否在非全边框模式下显示表头列间短竖分隔线。 |
-| `headerFontWeight` | `400 \| 500 \| 600 \| 700` | md 为 600，sm 为 400 | 覆盖表头单元格字重。 |
+| `headerFontWeight` | `400 \| 500 \| 600 \| 700` | 控件字重（默认 500） | 覆盖表头单元格字重。 |
 | `striped` | `boolean` | `false` | 开启斑马条纹交替背景。 |
 | `rowSelection` | [`TableRowSelection`](#tablerowselection)`<TData>` | — | 行选择配置（多选或单选）。 |
 | `expandable` | [`TableExpandable`](#tableexpandable)`<TData>` | — | 展开详情行与树形子行配置。 |
@@ -239,7 +254,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 | `onSortChange` | `(sorter: `[`TableSorterState`](#tablesorterstate)` \| null, sorters: `[`TableSorterState`](#tablesorterstate)`[]) => void` | — | 排序变化回调，返回主排序与完整排序列表。 |
 | `multiSort` | `boolean` | `false` | 允许按住 Shift 点击列头叠加多列排序。 |
 | `manualSorting` | `boolean` | `false` | 服务端排序模式，开启后仅维护排序状态，不在本地重排数据。 |
-| `pagination` | `boolean \| `[`TablePaginationProps`](#tablepagination-api) | `true` | 分页开关或配置，参见 <a href="pagination.html#pagination-api" target="_blank" rel="noopener noreferrer">Pagination API</a>；设为 false 时关闭分页。 |
+| `pagination` | `boolean \| `[`TablePaginationProps`](#tablepagination-api) | `true` | 自动分页在默认每页条数下隐藏单页控件。传入对象时按配置显示，参见 <a href="pagination.html#pagination-api" target="_blank" rel="noopener noreferrer">Pagination API</a>；设为 false 时关闭分页。 |
 | `manualPagination` | `boolean` | — | 由外部控制分页，不在本地切分 data；当 pagination.total 小于 0 或大于数据长度时自动启用。 |
 | `resizable` | `boolean` | `false` | 展示可调整列宽的拖拽手柄。 |
 | `onColumnResize` | `(columnKey: string, width: number) => void` | — | 列宽拖拽或键盘调整回调。 |
@@ -253,10 +268,16 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 | `getRowLabel` | `(record: TData, index: number) => string` | — | 行操作的可访问名称；默认使用解析后的行 key。 |
 | `onRow` | `(record: TData, index: number) => `[`TableRowProps`](#tablerow-api) | — | 自定义数据行原生属性、事件与选中样式。 |
 | `tableRef` | `Ref<HTMLTableElement>` | — | 原生表格 DOM ref。 |
+| `filters` | `Readonly<Record<string, readonly (string \| number)[]>>` | — | 按列 key 控制筛选值，每列对应一组字符串或数字。 |
+| `defaultFilters` | `Readonly<Record<string, readonly (string \| number)[]>>` | — | 非受控的初始筛选值。 |
+| `onFilterChange` | `(filters: Readonly<Record<string, readonly (string \| number)[]>>, columnKey: string) => void` | — | 确认或重置后返回全部筛选值和发生变化的列 key。 |
+| `manualFiltering` | `boolean` | `false` | 由外部数据源筛选，表格负责展示筛选状态。 |
 
 `aria-label` / `aria-labelledby` 应用于内部原生表格，其余原生属性传递给外层容器。
 
 - <a id="tablekey"></a><a id="tablerowkey"></a>`TableRowKey<TData>`：非可选的字符串 / 数字字段名，或 `(record: TData, index: number) => TableKey` 函数（`TableKey = string | number`）；必须解析为稳定且唯一的标识，避免使用数组索引。
+- <a id="tablefilters"></a>`TableFilters` 按列 key 保存选中值数组，数组项为字符串或数字。
+- <a id="tablefilteroption"></a>`TableFilterOption` 为 `{ label: string; value: string | number }`。
 - <a id="tablesortorder"></a><a id="tablesorterstate"></a>`TableSorterState`：`{ columnKey: string; order: 'asc' | 'desc' }`；`TableSortOrder` 为 `'asc' | 'desc' | null`。
 - <a id="tablerow-api"></a>`TableRowProps`（`onRow` 返回值）：支持原生 `tr` 属性与事件，额外支持 `selected?: boolean` 设置选中行样式。
 - <a id="tablecell-api"></a><a id="tableheadercell-api"></a>`TableCellProps` / `TableHeaderCellProps`（`onCell` / `onHeaderCell` 返回值）：支持原生 `td` / `th` 属性、事件与 `colSpan` / `rowSpan`（为 `0` 时省略单元格），额外支持 `align`（`'start' | 'center' | 'end'`）。
@@ -282,6 +303,9 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 | `ellipsis` | `boolean` | `false` | 开启单行省略截断，自动切换为固定列宽布局。 |
 | `sorter` | `boolean \| ((a: TData, b: TData) => number)` | — | 启用排序；true 使用默认比较，也可传入自定义比较函数。 |
 | `sortDirections` | `readonly ('asc' \| 'desc')[]` | `['asc', 'desc']` | 排序顺序循环。 |
+| `filters` | `boolean \| readonly `[`TableFilterOption`](#tablefilteroption)`[]` | — | 设为 true 从 dataIndex 自动提取去重选项，或传入含 label 和 value 的选项数组。 |
+| `filterMultiple` | `boolean` | `true` | 允许同一列选择多项。 |
+| `onFilter` | `(value: string \| number, record: TData) => boolean` | — | 判断记录是否匹配某项，默认严格比较 dataIndex 对应值。 |
 | `resizable` | `boolean` | `true` | 表格开启 resizable 时控制该列是否允许调整宽度。 |
 | `className` | `string` | — | 数据单元格类名。 |
 | `headerClassName` | `string` | — | 表头单元格类名。 |

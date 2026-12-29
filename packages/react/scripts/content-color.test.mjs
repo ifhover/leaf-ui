@@ -113,23 +113,20 @@ test('headers use semibold typography and sm/md size-dependent padding', async (
   assert.equal(table('.leaf-table')['line-height'], '1.5714285714');
   assert.equal(
     table('.leaf-table__column-header')['font-weight'],
-    'var(--leaf-table-header-font-weight,600)',
+    'var(--leaf-table-header-font-weight,var(--leaf-font-weight))',
   );
-  assert.equal(
-    table('.leaf-table--sm .leaf-table__column-header')['font-weight'],
-    'var(--leaf-table-header-font-weight,400)',
-  );
+  assert.throws(() => table('.leaf-table--sm .leaf-table__column-header'), /missing compiled rule/);
   assert.equal(
     table('.leaf-table__column-header')['padding-block'],
     'var(--leaf-table-heading-gap)',
   );
   assert.equal(table('.leaf-table')['font-variant-numeric'], 'tabular-nums');
   assert.equal(table('.leaf-table')['--leaf-table-heading-gap'], 'var(--leaf-table-padding-block)');
-  assert.equal(table('.leaf-table')['--leaf-table-padding-block'], '16px');
+  assert.equal(table('.leaf-table')['--leaf-table-padding-block'], '12px');
   assert.equal(table('.leaf-table')['--leaf-table-padding-inline'], '16px');
   assert.equal(table('.leaf-table--sm')['--leaf-table-padding-block'], '8px');
   assert.equal(table('.leaf-table--sm')['--leaf-table-padding-inline'], '12px');
-  assert.equal(table('.leaf-table--md')['--leaf-table-padding-block'], '16px');
+  assert.equal(table('.leaf-table--md')['--leaf-table-padding-block'], '12px');
   assert.equal(table('.leaf-table--md')['--leaf-table-padding-inline'], '16px');
   assert.throws(() => table('.leaf-table--lg'), /missing compiled rule/);
 });

@@ -194,7 +194,7 @@ export function PaginationControl({
               ))}
             <ButtonControl
               size={size}
-              variant={number === page ? 'solid' : variant === 'outline' ? 'outline' : 'text'}
+              variant={number === page || variant === 'ghost' ? 'text' : 'outline'}
               type="button"
               aria-label={format('pagination.pageLabel', { page: number })}
               aria-current={number === page ? 'page' : undefined}

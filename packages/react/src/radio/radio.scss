@@ -5,7 +5,7 @@ $selected-border: var(--leaf-component-radio-border-color, var(--leaf-color-prim
 @layer leaf-ui {
   .leaf-radio {
     @include mixins.choice(radio, $selected-border);
-    @include choice-surfaces.item(radio, $selected-border);
+    @include choice-surfaces.item(radio);
     &__input {
       border-radius: 50%;
       box-shadow: var(--leaf-shadow-xs);
@@ -26,6 +26,7 @@ $selected-border: var(--leaf-component-radio-border-color, var(--leaf-color-prim
       background: var(--leaf-color-on-primary);
       pointer-events: none;
     }
+    &__input[data-checked] ~ &__mark,
     &__input:checked ~ &__mark {
       opacity: 1;
       clip-path: circle(75% at 50% 50%);
@@ -53,7 +54,6 @@ $selected-border: var(--leaf-component-radio-border-color, var(--leaf-color-prim
       flex-direction: column;
       align-items: flex-start;
     }
-    @include choice-surfaces.group(radio);
   }
 
   .leaf-radio {

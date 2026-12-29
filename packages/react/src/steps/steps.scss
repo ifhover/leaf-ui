@@ -14,6 +14,13 @@
     --leaf-steps-icon-half: 12px;
     --leaf-steps-title-offset: 2px;
     --leaf-steps-gap: 10px;
+    --leaf-steps-finish-color: color-mix(
+      in srgb,
+      var(--leaf-color-danger) 70%,
+      var(--leaf-color-warning)
+    );
+    --leaf-steps-process-color: var(--leaf-color-primary);
+    --leaf-steps-process-foreground: var(--leaf-color-on-primary);
     &__item {
       display: grid;
       grid-template-columns: auto minmax(12px, 1fr);
@@ -38,7 +45,7 @@
       background: var(--leaf-color-border);
     }
     &__item:not(:last-child)::after {
-      background: var(--leaf-color-text);
+      background: color-mix(in srgb, var(--leaf-steps-finish-color) 45%, var(--leaf-color-border));
       transform: scaleX(0);
       transform-origin: left;
       transition: transform var(--leaf-motion-slow) var(--leaf-motion-easing);
@@ -79,7 +86,7 @@
       justify-content: center;
       width: var(--leaf-steps-icon-size);
       height: var(--leaf-steps-icon-size);
-      border: 1px solid var(--leaf-color-border);
+      border: 0;
       border-radius: 50%;
       background: var(--leaf-color-surface-muted);
       color: var(--leaf-color-text-muted);
@@ -103,34 +110,23 @@
       font-size: var(--leaf-font-size-sm);
     }
     [data-status='process'] &__icon {
-      background: var(--leaf-color-surface);
-      border-color: var(--leaf-color-text);
-      color: var(--leaf-color-text);
-      border-width: 2px;
+      background: var(--leaf-steps-process-color);
+      color: var(--leaf-steps-process-foreground);
     }
     [data-status='process'] &__title {
       font-weight: var(--leaf-font-weight);
     }
     [data-status='finish'] &__icon {
-      background: var(--leaf-color-text);
-      border-color: var(--leaf-color-text);
-      color: var(--leaf-color-surface);
+      color: var(--leaf-steps-finish-color);
+      background: color-mix(in srgb, var(--leaf-steps-finish-color) 12%, var(--leaf-color-surface));
     }
     [data-status='warning'] &__icon {
-      border-color: var(--leaf-color-warning);
-      color: var(--leaf-color-warning);
-      background: var(--leaf-color-surface);
+      color: var(--leaf-color-warning-ink);
+      background: var(--leaf-color-warning-soft);
     }
     [data-status='error'] &__icon {
-      border-color: var(--leaf-color-danger);
-      color: var(--leaf-color-danger);
-      background: var(--leaf-color-surface);
-    }
-    [data-status='skipped'] &__icon {
-      border-style: dashed;
-      border-color: var(--leaf-color-border);
-      background: var(--leaf-color-surface);
-      color: var(--leaf-color-text-muted);
+      color: var(--leaf-color-danger-ink);
+      background: var(--leaf-color-danger-soft);
     }
     [data-status='wait'] &__title,
     [data-status='skipped'] &__title {
@@ -209,23 +205,13 @@
         padding-inline-end: 0;
       }
     }
+    &--neutral {
+      --leaf-steps-finish-color: var(--leaf-color-text);
+      --leaf-steps-process-color: var(--leaf-color-text);
+      --leaf-steps-process-foreground: var(--leaf-color-surface);
+    }
     &--primary {
-      .leaf-steps__item:not(:last-child)::after {
-        background: var(--leaf-color-primary);
-      }
-      [data-status='process'] .leaf-steps__icon {
-        border-color: var(--leaf-color-primary);
-        color: var(--leaf-color-primary);
-        background: var(--leaf-color-surface);
-      }
-      [data-status='finish'] .leaf-steps__icon {
-        background: var(--leaf-color-primary);
-        border-color: var(--leaf-color-primary);
-        color: var(--leaf-color-on-primary);
-      }
-      .leaf-steps__icon > .leaf-steps__progress {
-        stroke: var(--leaf-color-primary);
-      }
+      --leaf-steps-finish-color: var(--leaf-color-primary);
     }
   }
   @media (max-width: 520px) {
@@ -280,13 +266,11 @@
   .leaf-steps--dot [data-status='skipped'] .leaf-steps__icon {
     background: transparent;
   }
-  .leaf-steps--dot [data-status='process'] .leaf-steps__icon,
-  .leaf-steps--dot [data-status='finish'] .leaf-steps__icon {
-    color: var(--leaf-color-text);
+  .leaf-steps--dot [data-status='process'] .leaf-steps__icon {
+    color: var(--leaf-steps-process-color);
   }
-  .leaf-steps--dot.leaf-steps--primary [data-status='process'] .leaf-steps__icon,
-  .leaf-steps--dot.leaf-steps--primary [data-status='finish'] .leaf-steps__icon {
-    color: var(--leaf-color-primary);
+  .leaf-steps--dot [data-status='finish'] .leaf-steps__icon {
+    color: var(--leaf-steps-finish-color);
   }
   .leaf-steps--dot [data-status='warning'] .leaf-steps__icon {
     color: var(--leaf-color-warning);
@@ -304,7 +288,7 @@
     width: calc(100% + 8px);
     height: calc(100% + 8px);
     fill: none;
-    stroke: var(--leaf-color-text);
+    stroke: var(--leaf-steps-process-color);
     stroke-width: 2;
     transform: rotate(-90deg);
     pointer-events: none;
@@ -348,7 +332,7 @@
       background: CanvasText;
     }
     .leaf-steps__icon {
-      border-color: CanvasText;
+      border: 1px solid CanvasText;
     }
     .leaf-steps [data-status='process'] .leaf-steps__icon,
     .leaf-steps [data-status='warning'] .leaf-steps__icon,

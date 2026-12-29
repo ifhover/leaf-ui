@@ -143,25 +143,6 @@ export function SourceLink() {
   );
 }
 
-/** 桌面文档阅读栏内的清爽单行顶部栏，仅在左右分栏模式下展示。 */
-export function DocTopBar() {
-  const { t } = useDocsLocale();
-
-  return (
-    <div className="leaf-doc-topbar">
-      <nav className="leaf-doc-topbar__nav" aria-label={t('文档分区导航', 'Section navigation')}>
-        <NavigationLinks />
-      </nav>
-      <div className="leaf-doc-topbar__tools">
-        <ThemeColorSwitcher />
-        <LanguageSwitcher />
-        <SwitchAppearance />
-        <SourceLink />
-      </div>
-    </div>
-  );
-}
-
 export function DocsNav({
   beforeNavTitle,
   navTitle,

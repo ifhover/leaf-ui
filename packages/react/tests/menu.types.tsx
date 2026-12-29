@@ -3,13 +3,13 @@ import { Menu as SubpathMenu } from '../src/menu';
 
 export function menuTypeContracts() {
   const items = [{ key: 'home', label: 'Home' }];
-  const neutral = <Menu items={items} variant="neutral" />;
-  const raised = <SubpathMenu items={items} variant="raised" />;
-  const primary: MenuProps = { items, variant: 'primary' };
-  const defaults: LeafComponentDefaults = { Menu: { variant: 'neutral' } };
-  // @ts-expect-error The non-default appearance is now named neutral.
-  const invalidMenu = <Menu items={items} variant="default" />;
-  // @ts-expect-error Regional defaults use the renamed appearance too.
-  const invalidDefaults: LeafComponentDefaults = { Menu: { variant: 'default' } };
-  return { neutral, raised, primary, defaults, invalidMenu, invalidDefaults };
+  const inline = <Menu items={items} />;
+  const collapsed = <SubpathMenu items={items} collapsed popupClassName="sidebar-popup" />;
+  const props: MenuProps = { items, className: 'sidebar', popupClassName: 'sidebar-popup' };
+  const defaults: LeafComponentDefaults = { Menu: { popupClassName: 'sidebar-popup' } };
+  // @ts-expect-error Menu uses class names for custom selection styles.
+  const invalidMenu = <Menu items={items} variant="raised" />;
+  // @ts-expect-error Regional defaults also omit the removed variant.
+  const invalidDefaults: LeafComponentDefaults = { Menu: { variant: 'primary' } };
+  return { inline, collapsed, props, defaults, invalidMenu, invalidDefaults };
 }

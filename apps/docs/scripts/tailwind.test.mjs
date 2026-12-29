@@ -46,10 +46,7 @@ test('Tailwind exposes active semantic usage roles and omits pruned scale steps'
     for (const role of ['soft', 'soft-hover'])
       assert.equal(tokens.colors[`leaf-${family}-${role}`], `var(--leaf-color-${family}-${role})`);
     assert.equal(tokens.colors[`leaf-${family}-soft-active`], undefined);
-    assert.equal(
-      tokens.colors[`leaf-${family}-ink`],
-      family === 'primary' ? undefined : `var(--leaf-color-${family}-ink)`,
-    );
+    assert.equal(tokens.colors[`leaf-${family}-ink`], `var(--leaf-color-${family}-ink)`);
     assert.equal(
       tokens.colors[`leaf-${family}-border`],
       borderFamilies.has(family) ? `var(--leaf-color-${family}-border)` : undefined,

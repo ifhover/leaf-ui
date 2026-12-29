@@ -233,6 +233,8 @@
   },
   "table": {
     "table": "Table",
+    "filterColumn": "Filter column: {label}",
+    "resetFilter": "Reset",
     "scrollArea": "Scroll area",
     "loadError": "Unable to load data. Please try again.",
     "resizeColumn": "Resize column: {label}",

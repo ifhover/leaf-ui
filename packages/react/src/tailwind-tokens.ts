@@ -5,7 +5,7 @@ const semanticRoles = Object.fromEntries(
     [`leaf-on-${family}`, `var(--leaf-color-on-${family})`],
     [`leaf-${family}-soft`, `var(--leaf-color-${family}-soft)`],
     [`leaf-${family}-soft-hover`, `var(--leaf-color-${family}-soft-hover)`],
-    ...(family === 'primary' ? [] : [[`leaf-${family}-ink`, `var(--leaf-color-${family}-ink)`]]),
+    [`leaf-${family}-ink`, `var(--leaf-color-${family}-ink)`],
     ...(borderFamilies.has(family)
       ? [[`leaf-${family}-border`, `var(--leaf-color-${family}-border)`]]
       : []),

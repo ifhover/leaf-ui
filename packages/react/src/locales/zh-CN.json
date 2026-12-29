@@ -233,6 +233,8 @@
   },
   "table": {
     "table": "表格",
+    "filterColumn": "筛选列: {label}",
+    "resetFilter": "重置",
     "scrollArea": "滚动区域",
     "loadError": "加载失败，请重试",
     "resizeColumn": "调整列宽: {label}",

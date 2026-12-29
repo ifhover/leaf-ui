@@ -17,7 +17,7 @@
     --leaf-button-hover-border: var(--leaf-button-base-border);
     --leaf-button-hover-color: var(--leaf-button-base-color);
     --leaf-button-active-shadow: var(--leaf-button-base-shadow);
-    --leaf-button-icon-size: 20px;
+    --leaf-button-icon-size: 16px;
     --leaf-button-gap: 6px;
     --leaf-button-padding-x: 11px;
     --leaf-button-icon-padding-x: 7px;
@@ -199,37 +199,45 @@
       --leaf-button-rest-border: var(--leaf-color-border);
       --leaf-button-rest-shadow: var(--leaf-shadow-control);
 
-      // 参考 Ant Design 默认按钮：静止带轻底阴影，悬停边框与文字转为主色悬停态，按下后边框与文字变深。
-      --leaf-button-hover-color: var(
-        --leaf-component-button-color,
-        var(--leaf-color-primary-hover)
+      --leaf-button-hover-color: var(--leaf-button-base-color);
+      --leaf-button-active-color: var(--leaf-button-base-color);
+      --leaf-button-hover-background: color-mix(
+        in srgb,
+        var(--leaf-color-text) 3%,
+        var(--leaf-button-base-background)
       );
-      --leaf-button-hover-background: var(--leaf-button-base-background);
+      --leaf-button-active-background: color-mix(
+        in srgb,
+        var(--leaf-color-text) 7%,
+        var(--leaf-button-base-background)
+      );
       --leaf-button-hover-border: var(
         --leaf-component-button-border-color,
-        var(--leaf-frame-border-color, var(--leaf-color-primary-hover))
+        var(--leaf-frame-border-color, var(--leaf-color-border-hover))
       );
-      --leaf-button-active-color: var(
-        --leaf-component-button-color,
-        var(--leaf-color-primary-link-active)
-      );
-      --leaf-button-active-background: var(--leaf-button-base-background);
       --leaf-button-active-border: var(
         --leaf-component-button-border-color,
-        var(--leaf-frame-border-color, var(--leaf-color-primary-link-active))
+        var(
+          --leaf-frame-border-color,
+          color-mix(in srgb, var(--leaf-color-text) 12%, var(--leaf-color-border-hover))
+        )
       );
     }
     &:is(&--ghost) {
       // 参考 BoardUI 浅主题底无边框按钮：浅主色底配主题文字，悬停与按下逐级加深，不跟随常规外框。
       --leaf-button-frame-border: var(--leaf-button-rest-border);
-      --leaf-button-rest-color: var(--leaf-color-primary);
+      --leaf-button-rest-color: var(--leaf-color-primary-ink);
       --leaf-button-rest-background: var(--leaf-color-primary-soft);
 
-      --leaf-button-hover-background: var(--leaf-color-primary-soft-hover);
+      --leaf-button-hover-background: color-mix(
+        in srgb,
+        var(--leaf-color-primary-soft-hover) 25%,
+        var(--leaf-button-base-background)
+      );
       --leaf-button-active-background: color-mix(
         in srgb,
-        var(--leaf-color-primary) 16%,
-        var(--leaf-color-primary-soft-hover)
+        var(--leaf-color-primary-soft-hover) 50%,
+        var(--leaf-button-base-background)
       );
     }
     &:is(&--text) {
@@ -348,7 +356,7 @@
     --leaf-current-font-size: max(1px, calc(var(--leaf-font-size) - 2px));
     --leaf-current-radius: var(--leaf-radius-sm);
     line-height: max(1px, calc(var(--leaf-line-height) - 4px));
-    --leaf-button-icon-size: 14px;
+    --leaf-button-icon-size: 12px;
     --leaf-button-gap: 4px;
     --leaf-button-padding-x: 9px;
     --leaf-button-icon-padding-x: 7px;
@@ -361,7 +369,7 @@
     );
     --leaf-current-font-size: var(--leaf-font-size-sm);
     --leaf-current-radius: var(--leaf-control-radius-sm);
-    --leaf-button-icon-size: 18px;
+    --leaf-button-icon-size: 14px;
     --leaf-button-gap: 4px;
     --leaf-button-padding-x: 9px;
     --leaf-button-icon-padding-x: 7px;
@@ -375,7 +383,7 @@
     );
     --leaf-current-font-size: var(--leaf-font-size-lg);
     --leaf-current-radius: var(--leaf-control-radius-lg);
-    --leaf-button-icon-size: 20px;
+    --leaf-button-icon-size: 16px;
     --leaf-button-gap: 6px;
     --leaf-button-padding-x: 13px;
     --leaf-button-icon-padding-x: 9px;

@@ -33,7 +33,13 @@ export type { CardProps, CardTabsProps, CardTitleProps } from './card';
 export { Card, CardTitle } from './card';
 export type { CascaderFieldNames, CascaderOption, CascaderProps } from './cascader';
 export { Cascader, mapCascaderOptions } from './cascader';
-export type { CheckboxGroupProps, CheckboxOption, CheckboxProps } from './checkbox';
+export type {
+  CheckboxGroupProps,
+  CheckboxOption,
+  CheckboxProps,
+  ChoiceIndicatorContext,
+  ChoiceRenderContext,
+} from './checkbox';
 export { Checkbox, CheckboxGroup } from './checkbox';
 export type {
   CollapseIndicator,
@@ -170,7 +176,6 @@ export type {
   SelectProps,
 } from './select';
 export { Select } from './select';
-export type { ChoiceBreakpoint, ChoiceColumns } from './shared/choice-columns';
 export type { DateFormat, DatePreset } from './shared/date-format';
 export type { DialogFocusOptions, FocusTarget } from './shared/dialog';
 export type { PopupOptions } from './shared/floating';
@@ -208,6 +213,8 @@ export type {
   TableCellProps,
   TableColumn,
   TableExpandable,
+  TableFilterOption,
+  TableFilters,
   TableHeaderCellProps,
   TableKey,
   TablePaginationProps,

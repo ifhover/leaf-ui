@@ -2,8 +2,8 @@ import { ComponentExample } from '../../src/components/component-example';
 import { RadioBasic } from '../../src/examples/radio/basic';
 import { RadioControlled } from '../../src/examples/radio/controlled';
 import { RadioVertical } from '../../src/examples/radio/vertical';
-import { RadioCards } from '../../src/examples/radio/surfaces';
-import { RadioList } from '../../src/examples/radio/list';
+import { RadioLayout } from '../../src/examples/radio/layout';
+import { RadioIndicator } from '../../src/examples/radio/indicator';
 
 export const leafDoc = { component: 'Radio', primaryApi: 'RadioProps' };
 
@@ -55,25 +55,25 @@ export const leafDoc = { component: 'Radio', primaryApi: 'RadioProps' };
 
 <a id="进阶用法"></a>
 
-### 卡片选项
+### 自定义布局
 
-设置 `variant="card"` 将选项展示为可点击卡片，可搭配图标与描述；通过 `columns` 指定固定列数或响应式断点映射。
+单个选项和选项组都支持 `render`。把 `indicator` 放在 `label` 后面即可将默认选择图标移到右侧。整项可点击，渲染内容请使用非交互元素。
 
-<ComponentExample exampleId="surfaces" preview={<RadioCards />} fileName="surfaces.tsx">
+<ComponentExample exampleId="layout" preview={<RadioLayout />} fileName="layout.tsx" width="fit-content">
 
-```tsx lineNumbers file="../../src/examples/radio/surfaces.tsx"
+```tsx lineNumbers file="../../src/examples/radio/layout.tsx"
 
 ```
 
 </ComponentExample>
 
-### 成组选项
+### 自定义选择图标
 
-使用 `variant="list"` 展示成组列表。`extra` 只放非交互状态，不放按钮或链接。
+用 `renderIndicator` 替换选择图标。使用 `currentColor` 的图标会在悬停和选中时使用主题色。`icon` 用于选项旁的装饰图标。
 
-<ComponentExample exampleId="list" preview={<RadioList />} fileName="list.tsx">
+<ComponentExample exampleId="indicator" preview={<RadioIndicator />} fileName="indicator.tsx" width="fit-content">
 
-```tsx lineNumbers file="../../src/examples/radio/list.tsx"
+```tsx lineNumbers file="../../src/examples/radio/indicator.tsx"
 
 ```
 
@@ -91,6 +91,9 @@ export const leafDoc = { component: 'Radio', primaryApi: 'RadioProps' };
 
 ### Radio API
 
+- <a id="choiceindicatorcontext"></a>`ChoiceIndicatorContext` 提供 `checked`、`indeterminate`、`disabled` 和字符串 `value`。单选的 `indeterminate` 始终为 `false`。
+- <a id="choicerendercontext"></a>`ChoiceRenderContext` 还提供 `indicator`、`label`、`description`、`icon` 和 `extra`。
+
 配置单个单选框的选中状态、提交值和禁用状态。
 
 单个 `Radio` 支持原生 radio 属性。`className` 和 `style` 作用于标签容器。
@@ -98,7 +101,8 @@ export const leafDoc = { component: 'Radio', primaryApi: 'RadioProps' };
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 单选框尺寸 |
-| `variant` | `'plain' \| 'card'` | `'plain'` | 普通选项或整块可点击的卡片选项。 |
+| `render` | `(context: `[`ChoiceRenderContext`](checkbox#choicerendercontext)`) => ReactNode` | — | 自定义选项内容，按需放置 indicator、label、description、icon 与 extra。 |
+| `renderIndicator` | `(context: `[`ChoiceIndicatorContext`](checkbox#choiceindicatorcontext)`) => ReactNode` | — | 根据 checked、indeterminate、disabled 和 value 自定义选择图标。 |
 | `description` | `ReactNode` | — | 补充说明。 |
 | `icon` | `ReactNode` | — | 图标内容。 |
 | `extra` | `ReactNode` | — | 补充状态文字或标签；不要放置交互控件。 |
@@ -124,9 +128,9 @@ export const leafDoc = { component: 'Radio', primaryApi: 'RadioProps' };
 | `name` | `string` | 自动生成 | 同组的字段名；提交表单时建议指定 |
 | `label` | `ReactNode` | — | 分组名称 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 同组控件尺寸 |
-| `variant` | `'plain' \| 'card' \| 'list'` | `'plain'` | 普通排列、卡片网格或带分隔线的成组列表。 |
+| `render` | `(context: `[`ChoiceRenderContext`](checkbox#choicerendercontext)`) => ReactNode` | — | 自定义选项内容，按需放置 indicator、label、description、icon 与 extra。 |
+| `renderIndicator` | `(context: `[`ChoiceIndicatorContext`](checkbox#choiceindicatorcontext)`) => ReactNode` | — | 根据 checked、indeterminate、disabled 和 value 自定义选择图标。 |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | 排列方向 |
-| `columns` | `number \| Partial<Record<ChoiceBreakpoint, number>>` | — | 卡片网格（variant="card"）的列数或响应式断点配置。 |
 | `required` | `boolean` | `false` | 要求整体值非空，复合控件只校验一次。 |
 | `onChange` | `ChangeEventHandler<HTMLInputElement>` | — | 从 `event.target.value` 读取所选值 |
 | `disabled` | `boolean` | `false` | 禁用交互。 |

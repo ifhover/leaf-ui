@@ -597,7 +597,7 @@ const foundationCss = await readFile(
   new URL('dist/esm/styles/foundation.css', packageRoot),
   'utf8',
 );
-assert.match(foundationCss, /--leaf-control-height:\s*36px/);
+assert.match(foundationCss, /--leaf-control-height:\s*34px/);
 assert.match(foundationCss, /--leaf-font-size:\s*14px/);
 assert.match(foundationCss, /@layer\s+leaf-ui\b/);
 assert.match(
@@ -640,7 +640,7 @@ assert.match(baseCss, /components\/modal\.css/);
 assert.ok(!baseCss.includes('.leaf-table'), 'Base styles do not include ordinary component styles');
 const css = await readFile(new URL(manifest.exports['./styles/all.css'], packageRoot), 'utf8');
 assert.match(css, /@layer\s+leaf-ui\b/);
-assert.match(css, /--leaf-control-height:\s*36px/);
+assert.match(css, /--leaf-control-height:\s*34px/);
 assert.match(css, /--leaf-color-danger/);
 assert.doesNotMatch(
   css,
@@ -845,7 +845,7 @@ const tableCss =
   tableStyleBundle.outputFiles.find((file) => file.path.endsWith('.css'))?.text ?? '';
 for (const name of ['table', 'checkbox', 'radio', 'input', 'pagination'])
   assert.ok(tableCss.includes(`.leaf-${name}`), `Table CSS includes ${name}`);
-assert.ok(!tableCss.includes('.leaf-popover'), 'Table styles exclude unrelated popover styles');
+assert.ok(tableCss.includes('.leaf-popover'), 'Table styles include the column filter popover');
 assert.ok(!tableCss.includes('.leaf-color-picker'), 'Table styles must remain scoped');
 console.log('Package root:', fileURLToPath(packageRoot));
 console.log(`Verified ${subpathCount} public JS subpaths and every CSS export.`);
@@ -910,7 +910,7 @@ for (const [specifier, expected, excluded] of [
   const styles = result.outputFiles.find((file) => file.path.endsWith('.css'))?.text ?? '';
   assert.match(
     styles,
-    /--leaf-control-height:\s*36px/,
+    /--leaf-control-height:\s*34px/,
     `${specifier} automatically loads theme defaults`,
   );
   for (const name of expected)

@@ -27,19 +27,26 @@
         padding: 0 8px;
       }
     }
-    // 当前选中页统一使用 Button solid 样式，不可点击且悬停时鼠标指针与视觉状态均保持静止。
+    // 当前选中页使用中性选中面，不可点击且悬停时鼠标指针与视觉状态均保持静止。
     & > .leaf-pagination__entry > .leaf-button[aria-current='page'] {
       &,
       &:disabled,
       &:hover,
       &:active,
       &:focus-visible {
-        color: var(--leaf-button-base-color);
-        background: var(--leaf-button-base-background);
-        border-color: var(--leaf-button-base-border);
-        box-shadow: var(--leaf-button-base-shadow);
+        color: var(--leaf-component-pagination-color, var(--leaf-color-text));
+        font-weight: var(--leaf-heading-weight);
+        background: var(--leaf-color-surface-muted);
+        border-color: transparent;
+        box-shadow: none;
         opacity: 1;
         cursor: default;
+        @media (forced-colors: active) {
+          background: Highlight;
+          border-color: Highlight;
+          color: HighlightText;
+          forced-color-adjust: none;
+        }
       }
     }
     &[data-disabled] > .leaf-pagination__entry > .leaf-button[aria-current='page']:disabled {
@@ -113,14 +120,5 @@
   .leaf-pagination[dir='rtl'] .leaf-pagination__nav > svg,
   .leaf-pagination[dir='rtl'] .leaf-pagination__jump > svg {
     transform: rotate(180deg);
-  }
-
-  @media (forced-colors: active) {
-    .leaf-pagination__entry > .leaf-button[aria-current='page'] {
-      background: Highlight;
-      border-color: Highlight;
-      color: HighlightText;
-      forced-color-adjust: none;
-    }
   }
 }

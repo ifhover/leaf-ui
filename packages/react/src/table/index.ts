@@ -2,6 +2,8 @@ export type {
   TableCellProps,
   TableColumn,
   TableExpandable,
+  TableFilterOption,
+  TableFilters,
   TableHeaderCellProps,
   TableKey,
   TablePaginationProps,

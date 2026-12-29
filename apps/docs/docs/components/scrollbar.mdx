@@ -42,7 +42,7 @@ export const leafDoc = { component: 'Scrollbar', primaryApi: 'ScrollbarProps' };
 
 ### 显示方式
 
-`hidden` 仅隐藏滚动条，不禁用内容滚动。
+默认的 `auto` 模式下，鼠标移入时滚动条淡入，移出时淡出。按住滑块拖出容器时，滚动条会保持可见，松手后淡出。键盘聚焦或触屏滚动时也会显示滚动条。`hidden` 隐藏滚动条，内容仍可滚动。
 
 <ComponentExample exampleId="visibility" preview={<ScrollbarVisibility />} fileName="visibility.tsx" width={600}>
 

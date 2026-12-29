@@ -395,8 +395,19 @@ export function ComponentShowcase() {
       <div className="leaf-component-scene__column leaf-component-scene__column--plans">
         <RadioGroup
           aria-label={t('工作空间方案', 'Workspace plan')}
-          variant="card"
           direction="vertical"
+          render={({ indicator, label, description, extra, icon }) => (
+            <>
+              {icon}
+              <span>
+                {label}
+                <br />
+                <small>{description}</small>
+              </span>
+              {extra}
+              {indicator}
+            </>
+          )}
           value={plan}
           onChange={(event) => setPlan(event.target.value)}
           options={[

@@ -55,7 +55,7 @@ export const leafDoc = { component: 'Steps', primaryApi: 'StepsProps' };
 
 ### 居中标签与主题色
 
-设置 `labelPlacement="vertical"` 可在横向步骤中使标题居中位于节点下方；传入 `variant="primary"` 使用主题色点亮已完成与当前步骤。
+设置 `labelPlacement="vertical"` 可将标题居中放在节点下方。默认已完成步骤使用橙红色，当前步骤使用主题色。设置 `variant="primary"` 可让两者都使用主题色。
 
 <ComponentExample exampleId="label-placement" preview={<StepsLabelPlacement />} fileName="label-placement.tsx">
 
@@ -123,7 +123,7 @@ export const leafDoc = { component: 'Steps', primaryApi: 'StepsProps' };
 | `status` | `'process' \| 'finish' \| 'warning' \| 'error'` | `'process'` | 当前步骤状态 |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | 排列方向 |
 | `labelPlacement` | `'horizontal' \| 'vertical'` | `'horizontal'` | 横向排列时标签的放置位置；vertical 将标签居中放在步骤圆点下方。 |
-| `variant` | `'neutral' \| 'primary'` | `'neutral'` | 步骤条配色外观；默认 neutral 保持黑白灰层级，primary 使用主题色点亮已完成与当前步骤。 |
+| `variant` | `'default' \| 'neutral' \| 'primary'` | `'default'` | 默认橙红色表示已完成，主题色表示当前步骤。neutral 使用灰阶，primary 统一使用主题色。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 步骤尺寸 |
 | `loading` | `boolean` | `false` | 当前步骤展示加载图标 |
 | `onChange` | `(current: number) => void` | — | 设置后可点击步骤 |

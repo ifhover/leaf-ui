@@ -43,7 +43,7 @@ import { ThemePresets } from '../../src/examples/theming/presets';
 | `fontFamily`    | `'Inter, sans-serif'`     | 设置字体；如需离线思源黑体分片可显式导入 `@ifhover/leaf-ui/fonts.css`，其他自定义字体由应用自行加载。 |
 | `motion`        | `false`                   | 关闭当前区域的动效，保留正常操作。                                     |
 
-未设置的字段继承外层配置。默认使用浅色外观、10px 基础圆角、36px 基础控件高度、14px 字号和 20px 正文行高。
+未设置的字段继承外层配置。默认使用浅色外观、8px 基础圆角、34px 基础控件高度、14px 字号和 20px 正文行高。
 
 完整参数见 [LeafTheme](/components/config-provider#leaftheme)。需要单独调整文字色、背景色或某个尺寸时，再查阅 [LeafThemeTokens](/api/theme-tokens#leafthemetokens)。
 
@@ -149,7 +149,7 @@ export function AppTheme() {
 </ConfigProvider>
 ```
 
-`density` 与 `theme` 同级。默认值为 `'comfortable'`；`'compact'` 会同时收紧控件、表单和浮层的间距，基础控件高度从 36px 调整为 32px，字号保持不变。
+`density` 与 `theme` 同级。默认值为 `'comfortable'`；`'compact'` 会同时收紧控件、表单和浮层的间距，基础控件高度从 34px 调整为 32px，字号保持不变。
 
 需要指定高度时再设置 `theme.controlHeight`，它优先于密度预设。例如 `controlHeight: 40` 会生成 36px / 40px / 44px 三种控件高度。尺寸对比见 [ConfigProvider](/components/config-provider#基础高度)。
 
@@ -253,7 +253,7 @@ ConfigProvider 会在它包裹的区域提供 `--leaf-*` CSS 变量。业务内�
 | `--leaf-color-<family>-soft` / `-soft-hover`                          | 各语义的柔和背景及悬停浅底反馈。                                                       |
 | `--leaf-color-primary-hover` / `-active`、`--leaf-color-danger-hover` / `-active` | 主要与危险操作的悬停/按下交互底色。 |
 | `--leaf-color-{primary,danger,warning}-border`                        | 对应语义的边框角色。                                                                   |
-| `--leaf-color-{success,danger,warning,info}-ink`                      | 各状态语义在普通表面与浅底上的可读文字色（主色文字直接使用 `--leaf-color-primary`）。  |
+| `--leaf-color-{primary,success,danger,warning,info}-ink` | 各语义在普通表面与浅底上的可读文字色。 |
 | `--leaf-color-on-primary` / `on-success` / `on-danger` / `on-warning` / `on-info` | 各实色背景上的内容色。                                                     |
 | `--leaf-color-text` / `--leaf-color-text-muted` / `--leaf-color-text-subtle` | 正文、次要与弱化文字色。                                                        |
 | `--leaf-color-surface` / `--leaf-color-surface-muted` / `--leaf-color-surface-raised` | 内容背景、柔和底板与浮起表面。                                           |

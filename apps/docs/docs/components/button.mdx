@@ -36,7 +36,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 ### 按钮外观
 
-通过 `variant` 选择外观：默认描边（`outline`）、实底（`solid`）、浅底（`ghost`）或危险（`danger`）。默认 `outline` 带轻微底部阴影，悬停时边框与文字转为主色悬停态、按下后进一步变深；实底（`solid`）带轻量底部阴影，悬停切换主色悬停态、按下加深；`ghost` 采用浅主题底配主题色文字；行内链接与文字跳转请使用独立的 [LinkButton](/components/link-button)，组合操作与选中工具栏请使用 [ButtonGroup](/components/button-group)。
+用 `variant` 选择按钮外观，默认值为 `outline`。行内跳转用 [LinkButton](/components/link-button)，组合操作用 [ButtonGroup](/components/button-group)。
 
 <ComponentExample exampleId="variants" preview={<ButtonVariants />} fileName="variants.tsx" width="fit-content">
 
@@ -48,7 +48,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 ### 尺寸
 
-通过 `size` 设置尺寸，提供 `xs`、`sm`、`md` 三档，默认为 `md`（36px 基准高度）。
+通过 `size` 设置尺寸，提供 `xs`、`sm`、`md` 三档，默认为 `md`（34px 基准高度）。
 
 <ComponentExample exampleId="sizes" preview={<ButtonSizes />} fileName="sizes.tsx" width="fit-content">
 

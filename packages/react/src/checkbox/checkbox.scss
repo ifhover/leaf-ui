@@ -4,7 +4,7 @@
 @layer leaf-ui {
   .leaf-checkbox {
     @include mixins.choice(checkbox, $supports-indeterminate: true);
-    @include choice-surfaces.item(checkbox, $supports-indeterminate: true);
+    @include choice-surfaces.item(checkbox);
     &__input {
       border-radius: var(--leaf-choice-radius, 5px);
       box-shadow: var(--leaf-shadow-xs);
@@ -32,10 +32,16 @@
         transition: stroke-dashoffset var(--leaf-motion-duration) var(--leaf-motion-easing);
       }
     }
+    &__input[data-checked]:not([data-indeterminate]) ~ &__mark--check,
+    &__input[data-indeterminate] ~ &__mark--mixed,
     &__input:checked:not(:indeterminate) ~ &__mark--check,
     &__input:indeterminate ~ &__mark--mixed {
       opacity: 1;
     }
+    &__input[data-checked]:not([data-indeterminate]) ~ &__mark--check polyline,
+    &__input[data-checked]:not([data-indeterminate]) ~ &__mark--check path,
+    &__input[data-indeterminate] ~ &__mark--mixed line,
+    &__input[data-indeterminate] ~ &__mark--mixed path,
     &__input:checked:not(:indeterminate) ~ &__mark--check polyline,
     &__input:checked:not(:indeterminate) ~ &__mark--check path,
     &__input:indeterminate ~ &__mark--mixed line,
@@ -66,7 +72,6 @@
       flex-direction: column;
       align-items: flex-start;
     }
-    @include choice-surfaces.group(checkbox);
   }
 
   .leaf-checkbox {

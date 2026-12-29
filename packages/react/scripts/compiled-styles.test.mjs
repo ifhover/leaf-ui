@@ -63,7 +63,7 @@ test('button styles shrink padding only on the icon side with rtl mirroring and 
   const base = styles('.leaf-button');
   assert.equal(base['--leaf-button-padding-x'], '11px');
   assert.equal(base['--leaf-button-icon-padding-x'], '7px');
-  assert.equal(base['--leaf-button-icon-size'], '20px');
+  assert.equal(base['--leaf-button-icon-size'], '16px');
   assert.equal(base['--leaf-button-gap'], '6px');
   assert.equal(base['--leaf-button-padding-inline-start'], 'var(--leaf-button-padding-x)');
   assert.equal(base['--leaf-button-padding-inline-end'], 'var(--leaf-button-padding-x)');
@@ -74,14 +74,14 @@ test('button styles shrink padding only on the icon side with rtl mirroring and 
   const xs = styles('.leaf-button--xs');
   assert.equal(xs['--leaf-button-padding-x'], '9px');
   assert.equal(xs['--leaf-button-icon-padding-x'], '7px');
-  assert.equal(xs['--leaf-button-icon-size'], '14px');
+  assert.equal(xs['--leaf-button-icon-size'], '12px');
   assert.equal(xs['--leaf-button-gap'], '4px');
   assert.equal(xs['--leaf-current-radius'], 'var(--leaf-radius-sm)');
   assert.equal(styles('.leaf-button--icon-xs').padding, '0px');
   const small = styles('.leaf-button--sm');
   assert.equal(small['--leaf-button-padding-x'], '9px');
   assert.equal(small['--leaf-button-icon-padding-x'], '7px');
-  assert.equal(small['--leaf-button-icon-size'], '18px');
+  assert.equal(small['--leaf-button-icon-size'], '14px');
   assert.equal(small['--leaf-button-gap'], '4px');
   assert.equal(
     styles('.leaf-button:where(:dir(rtl))').padding,
@@ -123,9 +123,9 @@ test('button styles shrink padding only on the icon side with rtl mirroring and 
 
   const linkStyles = await compiledStyles('linkbutton/linkbutton.scss');
   assert.equal(linkStyles('.leaf-link-button').padding, '0px');
-  assert.equal(linkStyles('.leaf-link-button')['--leaf-link-button-icon-size'], '20px');
-  assert.equal(linkStyles('.leaf-link-button--sm')['--leaf-link-button-icon-size'], '18px');
-  assert.equal(linkStyles('.leaf-link-button--xs')['--leaf-link-button-icon-size'], '14px');
+  assert.equal(linkStyles('.leaf-link-button')['--leaf-link-button-icon-size'], '16px');
+  assert.equal(linkStyles('.leaf-link-button--sm')['--leaf-link-button-icon-size'], '14px');
+  assert.equal(linkStyles('.leaf-link-button--xs')['--leaf-link-button-icon-size'], '12px');
   assert.throws(
     () => linkStyles('.leaf-link-button--lg'),
     /missing compiled rule \.leaf-link-button--lg/,
@@ -147,7 +147,7 @@ test('attached button group carries outer frame, selection states and filled spl
   const xsGroup = styles('.leaf-button-group--xs');
   assert.equal(xsGroup['--leaf-button-group-item-padding-x'], '10px');
   assert.equal(xsGroup['--leaf-button-group-item-gap'], '4px');
-  assert.equal(xsGroup['--leaf-button-group-item-icon-size'], '14px');
+  assert.equal(xsGroup['--leaf-button-group-item-icon-size'], '12px');
   assert.throws(
     () => styles('.leaf-button-group--lg'),
     /missing compiled rule \.leaf-button-group--lg/,
@@ -536,7 +536,7 @@ test('loading compiles standalone animation variants, color overrides, and reduc
   assert.equal(pulseRing['border-radius'], '50%');
 });
 
-test('pagination uses icon-only nav controls and keeps solid active page static and unclickable', async () => {
+test('pagination uses icon-only nav controls and keeps the neutral active page static and unclickable', async () => {
   const styles = await compiledStyles('pagination/pagination.scss');
   assert.throws(
     () => styles('.leaf-pagination > .leaf-button.leaf-pagination__nav'),
@@ -562,10 +562,11 @@ test('pagination uses icon-only nav controls and keeps solid active page static 
   const active = styles(
     '.leaf-pagination > .leaf-pagination__entry > .leaf-button[aria-current=page]',
   );
-  assert.equal(active.color, 'var(--leaf-button-base-color)');
-  assert.equal(active.background, 'var(--leaf-button-base-background)');
-  assert.equal(active['border-color'], 'var(--leaf-button-base-border)');
-  assert.equal(active['box-shadow'], 'var(--leaf-button-base-shadow)');
+  assert.equal(active.color, 'var(--leaf-component-pagination-color,var(--leaf-color-text))');
+  assert.equal(active['font-weight'], 'var(--leaf-heading-weight)');
+  assert.equal(active.background, 'var(--leaf-color-surface-muted)');
+  assert.equal(active['border-color'], 'transparent');
+  assert.equal(active['box-shadow'], 'none');
   assert.equal(active.opacity, '1');
   assert.equal(active.cursor, 'default');
   assert.equal(active.translate, undefined);

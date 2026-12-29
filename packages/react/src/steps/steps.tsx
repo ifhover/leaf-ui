@@ -23,7 +23,7 @@ export interface StepsProps extends Omit<HTMLAttributes<HTMLOListElement>, 'onCh
   status?: 'process' | 'finish' | 'warning' | 'error';
   direction?: 'horizontal' | 'vertical';
   labelPlacement?: 'horizontal' | 'vertical';
-  variant?: 'neutral' | 'primary';
+  variant?: 'default' | 'neutral' | 'primary';
   size?: ControlSize;
   loading?: boolean;
   onChange?: (current: number) => void;
@@ -38,7 +38,7 @@ export function Steps(rawProps: StepsProps) {
     status = 'process',
     direction = 'horizontal',
     labelPlacement = 'horizontal',
-    variant = 'neutral',
+    variant = 'default',
     size = 'md',
     loading = false,
     onChange,
@@ -89,7 +89,7 @@ export function Steps(rawProps: StepsProps) {
         `leaf-steps--${direction}`,
         `leaf-steps--${size}`,
         direction === 'horizontal' && labelPlacement === 'vertical' && 'leaf-steps--label-vertical',
-        variant === 'primary' && 'leaf-steps--primary',
+        variant !== 'default' && `leaf-steps--${variant}`,
         progressDot && 'leaf-steps--dot',
         className,
       )}

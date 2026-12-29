@@ -71,7 +71,7 @@ const flatten = (items: readonly DropdownItem[]): DropdownItem[] =>
 interface NavigationMenu {
   selectedKey?: string;
   title?: ReactNode;
-  variant?: 'neutral' | 'raised' | 'primary';
+
   renderLink?: (item: DropdownItem, link: ReactNode) => ReactNode;
   renderItem?: (item: DropdownItem, content: ReactNode) => ReactNode;
   getItemClassName?: (item: DropdownItem) => string | undefined;
@@ -457,7 +457,7 @@ function MenuPanel({
           'leaf-dropdown',
           !navigation && `leaf-dropdown--${size}`,
           navigation && 'leaf-menu__popup',
-          navigation && `leaf-menu__popup--${navigation.variant ?? 'neutral'}`,
+
           popupClassName,
         )}
         position={position}
@@ -609,7 +609,7 @@ function MenuPanel({
             navigation
               ? {
                   selectedKey: navigation.selectedKey,
-                  variant: navigation.variant,
+
                   renderLink: navigation.renderLink,
                   renderItem: navigation.renderItem,
                   getItemClassName: navigation.getItemClassName,
@@ -629,6 +629,7 @@ function MenuPanel({
           }}
           onPointerLeave={onPointerLeave}
           getPopupContainer={getPopupContainer}
+          popupClassName={navigation ? popupClassName : undefined}
           itemRender={itemRender}
           maxWidth={maxWidth}
           width={navigation ? width : undefined}

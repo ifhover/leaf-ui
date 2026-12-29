@@ -134,7 +134,7 @@
     );
     --leaf-current-font-size: var(--leaf-component-#{$component}-font-size, var(--leaf-font-size));
   } @else {
-    --leaf-current-control-height: var(--leaf-control-height, 36px);
+    --leaf-current-control-height: var(--leaf-control-height, 34px);
     --leaf-current-font-size: var(--leaf-font-size);
   }
   @if $with-radius {
@@ -149,7 +149,7 @@
       );
       --leaf-current-font-size: var(--leaf-font-size-sm);
     } @else {
-      --leaf-current-control-height: var(--leaf-control-height-sm, 32px);
+      --leaf-current-control-height: var(--leaf-control-height-sm, 30px);
       --leaf-current-font-size: var(--leaf-font-size-sm, 13px);
     }
     @if $with-radius {
@@ -165,7 +165,7 @@
       );
       --leaf-current-font-size: var(--leaf-font-size-lg);
     } @else {
-      --leaf-current-control-height: var(--leaf-control-height-lg, 40px);
+      --leaf-current-control-height: var(--leaf-control-height-lg, 38px);
       --leaf-current-font-size: var(--leaf-font-size-lg, 16px);
     }
     @if $with-radius {
@@ -198,10 +198,10 @@
   --leaf-danger-soft-active-background: var(--leaf-color-danger-soft-hover);
 }
 
-// Base status colors paint primary indicators and text; other semantic text uses contrast-aware ink roles.
+// Status text uses contrast-aware ink. Indicators and solid fills keep their base colors.
 @mixin status-ink-family($tone) {
   @if $tone == primary {
-    --leaf-status-ink: var(--leaf-color-primary);
+    --leaf-status-ink: var(--leaf-color-primary-ink);
   } @else if $tone == success {
     --leaf-status-ink: var(--leaf-color-success-ink);
   } @else if $tone == warning {
@@ -644,12 +644,15 @@
 
     @if $supports-indeterminate {
       &:checked,
-      &:indeterminate {
+      &[data-checked],
+      &:indeterminate,
+      &[data-indeterminate] {
         border-color: $checked-border;
         background: var(--leaf-color-primary);
       }
     } @else {
-      &:checked {
+      &:checked,
+      &[data-checked] {
         border-color: $checked-border;
         background: var(--leaf-color-primary);
       }
@@ -675,7 +678,7 @@
 @mixin choice-states(
   $component,
   $checked-border: var(--leaf-frame-border-color, var(--leaf-color-primary)),
-  $feedback-border: var(--leaf-color-text-muted),
+  $feedback-border: var(--leaf-color-primary),
   $supports-indeterminate: false
 ) {
   @include choice-label-states($component);
@@ -695,13 +698,16 @@
     box-shadow: var(--leaf-choice-shadow);
     @if $supports-indeterminate {
       &:checked,
-      &:indeterminate {
+      &[data-checked],
+      &:indeterminate,
+      &[data-indeterminate] {
         --leaf-choice-background: var(--leaf-color-primary);
         --leaf-choice-border: #{$checked-border};
         --leaf-choice-hover-border: var(--leaf-choice-border);
       }
     } @else {
-      &:checked {
+      &:checked,
+      &[data-checked] {
         --leaf-choice-background: var(--leaf-color-primary);
         --leaf-choice-border: #{$checked-border};
         --leaf-choice-hover-border: var(--leaf-choice-border);
@@ -717,7 +723,8 @@
         var(--leaf-choice-shadow)
       );
     }
-    &:disabled {
+    &:disabled,
+    &[data-disabled] {
       --leaf-choice-background: var(--leaf-color-surface-muted);
       --leaf-choice-border: var(--leaf-color-border);
       @include state-paint(
@@ -730,12 +737,15 @@
       );
     }
     @if $supports-indeterminate {
+      &[data-disabled][data-checked],
       &:disabled:checked,
-      &:disabled:indeterminate {
+      &:disabled:indeterminate,
+      &[data-disabled][data-indeterminate] {
         --leaf-choice-background: var(--leaf-color-border);
         --leaf-choice-border: var(--leaf-color-border);
       }
     } @else {
+      &[data-disabled][data-checked],
       &:disabled:checked {
         --leaf-choice-background: var(--leaf-color-border);
         --leaf-choice-border: var(--leaf-color-border);

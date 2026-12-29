@@ -269,9 +269,21 @@ export const ScrollbarControl = forwardRef<HTMLDivElement, ScrollbarControlProps
       });
     }, [hidden, syncScrollDom]);
 
+    function setMouseOutside(outside: boolean) {
+      const container = root.current;
+      if (!container || container.hasAttribute('data-mouse-outside') === outside) return;
+      container.toggleAttribute('data-mouse-outside', outside);
+      if (outside) {
+        clearTimeout(timeout.current);
+        container.removeAttribute('data-scrolling');
+      }
+    }
+
     const reportScroll = useCallback(() => {
       if (hidden) return;
       scheduleScroll();
+      // Momentum and captured drags can continue scrolling after the mouse leaves.
+      if (root.current?.hasAttribute('data-mouse-outside')) return;
       root.current?.setAttribute('data-scrolling', 'true');
       clearTimeout(timeout.current);
       timeout.current = setTimeout(() => {
@@ -492,6 +504,16 @@ export const ScrollbarControl = forwardRef<HTMLDivElement, ScrollbarControlProps
               const active = drag.current;
               if (!active || active.pointerId !== event.pointerId || active.vertical !== vertical)
                 return;
+              // Pointer capture delays pointerleave until release.
+              if (event.pointerType === 'mouse' && root.current) {
+                const bounds = root.current.getBoundingClientRect();
+                setMouseOutside(
+                  event.clientX < bounds.left ||
+                    event.clientX >= bounds.right ||
+                    event.clientY < bounds.top ||
+                    event.clientY >= bounds.bottom,
+                );
+              }
               const latestMetrics = computeBarMetrics(
                 vertical,
                 metricsRef.current,
@@ -545,6 +567,22 @@ export const ScrollbarControl = forwardRef<HTMLDivElement, ScrollbarControlProps
         data-persistent={persistent && scrollbar !== 'hidden' && !externalViewport ? '' : undefined}
         data-orientation={orientation}
         data-dragging={dragging || undefined}
+        onPointerEnter={(event) => {
+          setMouseOutside(false);
+          props.onPointerEnter?.(event);
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === 'mouse') setMouseOutside(true);
+          props.onPointerLeave?.(event);
+        }}
+        onFocusCapture={(event) => {
+          if (event.target.matches(':focus-visible')) setMouseOutside(false);
+          props.onFocusCapture?.(event);
+        }}
+        onKeyDownCapture={(event) => {
+          setMouseOutside(false);
+          props.onKeyDownCapture?.(event);
+        }}
         style={{ height, maxHeight, ...style }}
       >
         {externalViewport ? (

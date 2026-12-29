@@ -233,6 +233,8 @@
   },
   "table": {
     "table": "表",
+    "filterColumn": "列を絞り込む: {label}",
+    "resetFilter": "リセット",
     "scrollArea": "スクロール領域",
     "loadError": "データを読み込めませんでした。もう一度お試しください。",
     "resizeColumn": "列「{label}」の幅を変更",

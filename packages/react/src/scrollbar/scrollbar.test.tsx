@@ -134,6 +134,36 @@ describe('Scrollbar', () => {
     expect(screen.getAllByRole('scrollbar')[0]).toHaveAttribute('aria-controls', 'projects');
   });
 
+  it('ends mouse scroll feedback on exit while momentum still updates the thumb', async () => {
+    const onPointerLeave = vi.fn();
+    const onScroll = vi.fn();
+    render(
+      <Scrollbar orientation="vertical" onPointerLeave={onPointerLeave} onScroll={onScroll}>
+        Items
+      </Scrollbar>,
+    );
+    const viewport = screen.getByRole('region');
+    const container = viewport.parentElement;
+    const bar = screen.getByRole('scrollbar');
+    fireEvent.pointerEnter(viewport, { pointerType: 'mouse' });
+    fireEvent.scroll(viewport);
+    expect(container).toHaveAttribute('data-scrolling');
+    fireEvent.pointerLeave(viewport, { pointerType: 'mouse' });
+    expect(onPointerLeave).toHaveBeenCalledOnce();
+    expect(container).not.toHaveAttribute('data-scrolling');
+
+    viewport.scrollTop = 120;
+    fireEvent.scroll(viewport);
+    expect(container).not.toHaveAttribute('data-scrolling');
+    expect(onScroll).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(bar).toHaveAttribute('aria-valuenow', '120'));
+
+    fireEvent.keyDown(bar, { key: 'ArrowDown' });
+    fireEvent.scroll(viewport);
+    expect(container).toHaveAttribute('data-scrolling');
+    expect(viewport.scrollTop).toBe(160);
+  });
+
   it('updates thumbs for native scrolling, keyboard commands and resize', async () => {
     const ref = createRef<HTMLDivElement>();
     render(

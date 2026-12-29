@@ -4,8 +4,8 @@ import { CheckboxGroupDemo } from '../../src/examples/checkbox/group';
 import { CheckboxDescriptions } from '../../src/examples/checkbox/description';
 import { CheckboxDisabled } from '../../src/examples/checkbox/disabled';
 import { CheckboxCheckAll } from '../../src/examples/checkbox/check-all';
-import { CheckboxCards } from '../../src/examples/checkbox/surfaces';
-import { CheckboxList } from '../../src/examples/checkbox/list';
+import { CheckboxLayout } from '../../src/examples/checkbox/layout';
+import { CheckboxIndicator } from '../../src/examples/checkbox/indicator';
 
 export const leafDoc = { component: 'Checkbox', primaryApi: 'CheckboxProps' };
 
@@ -81,27 +81,27 @@ export const leafDoc = { component: 'Checkbox', primaryApi: 'CheckboxProps' };
 
 </ComponentExample>
 
-### 卡片选项
+### 自定义布局
 
 <a id="进阶用法"></a>
 
-设置 `variant="card"` 将选项展示为可点击卡片，可搭配图标与描述；通过 `columns` 指定固定列数或响应式断点映射。
+单个选项和选项组都支持 `render`。把 `indicator` 放在 `label` 后面即可将默认选择图标移到右侧。整项可点击，渲染内容请使用非交互元素。
 
-<ComponentExample exampleId="surfaces" preview={<CheckboxCards />} fileName="surfaces.tsx">
+<ComponentExample exampleId="layout" preview={<CheckboxLayout />} fileName="layout.tsx" width="fit-content">
 
-```tsx lineNumbers file="../../src/examples/checkbox/surfaces.tsx"
+```tsx lineNumbers file="../../src/examples/checkbox/layout.tsx"
 
 ```
 
 </ComponentExample>
 
-### 成组选项
+### 自定义选择图标
 
-使用 `CheckboxGroup variant="list"` 展示成组列表。`extra` 只放状态标签等非交互内容，不放按钮或链接。
+用 `renderIndicator` 替换选择图标。使用 `currentColor` 的图标会在悬停和选中时使用主题色。`icon` 用于选项旁的装饰图标。
 
-<ComponentExample exampleId="list" preview={<CheckboxList />} fileName="list.tsx">
+<ComponentExample exampleId="indicator" preview={<CheckboxIndicator />} fileName="indicator.tsx" width="fit-content">
 
-```tsx lineNumbers file="../../src/examples/checkbox/list.tsx"
+```tsx lineNumbers file="../../src/examples/checkbox/indicator.tsx"
 
 ```
 
@@ -119,12 +119,16 @@ export const leafDoc = { component: 'Checkbox', primaryApi: 'CheckboxProps' };
 
 ### Checkbox API
 
+- <a id="choiceindicatorcontext"></a>`ChoiceIndicatorContext` 提供 `checked`、`indeterminate`、`disabled` 和字符串 `value`。单选的 `indeterminate` 始终为 `false`。
+- <a id="choicerendercontext"></a>`ChoiceRenderContext` 还提供 `indicator`、`label`、`description`、`icon` 和 `extra`。
+
 支持 `name`、`value`、`required`、`form` 等原生 checkbox 属性。没有文字标签时提供 `aria-label`；`className` 和 `style` 作用于标签容器。
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 复选框尺寸 |
-| `variant` | `'plain' \| 'card'` | `'plain'` | 普通选项或整块可点击的卡片选项。 |
+| `render` | `(context: `[`ChoiceRenderContext`](#choicerendercontext)`) => ReactNode` | — | 自定义选项内容，按需放置 indicator、label、description、icon 与 extra。 |
+| `renderIndicator` | `(context: `[`ChoiceIndicatorContext`](#choiceindicatorcontext)`) => ReactNode` | — | 根据 checked、indeterminate、disabled 和 value 自定义选择图标。 |
 | `description` | `ReactNode` | — | 补充说明。 |
 | `icon` | `ReactNode` | — | 图标内容。 |
 | `extra` | `ReactNode` | — | 补充状态文字或标签；不要放置交互控件。 |
@@ -148,10 +152,10 @@ export const leafDoc = { component: 'Checkbox', primaryApi: 'CheckboxProps' };
 | `onChange` | `(values: string[]) => void` | — | 值变化回调 |
 | `legend` | `ReactNode` | — | 字段组名称 |
 | `size` | `'sm' \| 'md' \| 'lg'` | — | 复选框尺寸。 |
-| `variant` | `'plain' \| 'card' \| 'list'` | `'plain'` | 普通排列、卡片网格或带分隔线的成组列表。 |
+| `render` | `(context: `[`ChoiceRenderContext`](#choicerendercontext)`) => ReactNode` | — | 自定义选项内容，按需放置 indicator、label、description、icon 与 extra。 |
+| `renderIndicator` | `(context: `[`ChoiceIndicatorContext`](#choiceindicatorcontext)`) => ReactNode` | — | 根据 checked、indeterminate、disabled 和 value 自定义选择图标。 |
 | `required` | `boolean` | — | 要求整体值非空，复合控件只校验一次。 |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | 选项的排列方向。 |
-| `columns` | `number \| Partial<Record<ChoiceBreakpoint, number>>` | — | 卡片网格（variant="card"）的列数或响应式断点配置。 |
 
 ### CheckboxOption API
 

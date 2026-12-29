@@ -8,100 +8,33 @@ import {
 } from 'react';
 import { useComponentProps } from '../config-provider/component-defaults';
 import { useFormField } from '../form/form';
-import { type ChoiceColumns, useChoiceColumns } from '../shared/choice-columns';
+import {
+  ChoiceControl,
+  type ChoiceIndicatorContext,
+  type ChoiceRenderContext,
+} from '../shared/choice';
 import { classes } from '../shared/classes';
 import type { ControlSize } from '../shared/types';
 export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'> {
   size?: ControlSize;
-  variant?: 'plain' | 'card';
+  render?: (context: ChoiceRenderContext) => ReactNode;
+  renderIndicator?: (context: ChoiceIndicatorContext) => ReactNode;
   description?: ReactNode;
   icon?: ReactNode;
   extra?: ReactNode;
 }
-export const RadioControl = forwardRef<HTMLInputElement, RadioProps>(function RadioControl(
-  {
-    size = 'md',
-    variant = 'plain',
-    description,
-    icon,
-    extra,
-    className,
-    style,
-    disabled: disabledProp,
-    children,
-    ...props
-  }: RadioProps,
-  ref,
-) {
-  const field = useFormField();
-  const id = useId();
-  const disabled = disabledProp || field?.disabled;
-  return (
-    <label
-      className={classes(
-        'leaf-radio',
-        `leaf-radio--${size}`,
-        `leaf-radio--${variant}`,
-        description != null && 'leaf-radio--described',
-        className,
-      )}
-      style={style}
-      data-disabled={disabled ? '' : undefined}
-    >
-      <span className="leaf-radio__control">
-        <input
-          {...props}
-          id={props.id ?? field?.id}
-          required={props.required ?? field?.required}
-          aria-labelledby={
-            props['aria-labelledby'] ??
-            (!props['aria-label'] && children != null ? `${id}-label` : undefined)
-          }
-          aria-describedby={
-            [
-              props['aria-describedby'],
-              field?.descriptionId,
-              description != null && `${id}-description`,
-              extra != null && `${id}-extra`,
-            ]
-              .filter(Boolean)
-              .join(' ') || undefined
-          }
-          aria-invalid={field?.error ? true : props['aria-invalid']}
-          ref={ref}
-          type="radio"
-          disabled={disabled}
-          className="leaf-radio__input"
-        />
-        <span className="leaf-radio__mark" />
-      </span>
-      {icon != null && (
-        <span className="leaf-radio__icon" aria-hidden="true">
-          {icon}
-        </span>
-      )}
-      {(children != null || description != null) && (
-        <span className="leaf-radio__copy">
-          {children != null && (
-            <span id={`${id}-label`} className="leaf-radio__label">
-              {children}
-            </span>
-          )}
-          {description != null && (
-            <span id={`${id}-description`} className="leaf-radio__description">
-              {description}
-            </span>
-          )}
-        </span>
-      )}
-      {extra != null && (
-        <span id={`${id}-extra`} className="leaf-radio__extra">
-          {extra}
-        </span>
-      )}
-    </label>
-  );
-});
+export const RadioControl = forwardRef<HTMLInputElement, RadioProps>(
+  function RadioControl(props, ref) {
+    return (
+      <ChoiceControl
+        {...props}
+        type="radio"
+        inputRef={ref}
+        marks={<span className="leaf-radio__mark" aria-hidden="true" />}
+      />
+    );
+  },
+);
 RadioControl.displayName = 'RadioControl';
 export interface RadioOption {
   label: ReactNode;
@@ -122,10 +55,9 @@ export interface RadioGroupProps
   name?: string;
   label?: ReactNode;
   size?: ControlSize;
-  variant?: 'plain' | 'card' | 'list';
+  render?: (context: ChoiceRenderContext) => ReactNode;
+  renderIndicator?: (context: ChoiceIndicatorContext) => ReactNode;
   direction?: 'horizontal' | 'vertical';
-  /** Number of columns in card layout, or responsive breakpoint map. */
-  columns?: ChoiceColumns;
   required?: boolean;
   onChange?: ChangeEventHandler<HTMLInputElement>;
 }
@@ -140,9 +72,9 @@ export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(funct
     name,
     label,
     size = 'md',
-    variant = 'plain',
+    render,
+    renderIndicator,
     direction = 'horizontal',
-    columns,
     required,
     onChange,
     disabled: disabledProp,
@@ -153,14 +85,12 @@ export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(funct
   const id = useId();
   const field = useFormField();
   const disabled = disabledProp || field?.disabled;
-  const { resolvedColumns, styleVars } = useChoiceColumns(columns);
   return (
     <fieldset
       {...props}
       ref={ref}
       id={props.id ?? field?.id}
-      style={styleVars ? { ...styleVars, ...style } : style}
-      data-columns={resolvedColumns}
+      style={style}
       aria-labelledby={props['aria-labelledby'] ?? (!label ? field?.labelId : undefined)}
       aria-describedby={
         [props['aria-describedby'], field?.descriptionId].filter(Boolean).join(' ') || undefined
@@ -168,12 +98,7 @@ export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(funct
       aria-invalid={field?.error ? true : props['aria-invalid']}
       tabIndex={-1}
       disabled={disabled}
-      className={classes(
-        'leaf-radio-group',
-        `leaf-radio-group--${direction}`,
-        `leaf-radio-group--${variant}`,
-        className,
-      )}
+      className={classes('leaf-radio-group', `leaf-radio-group--${direction}`, className)}
     >
       {label && <legend className="leaf-radio-group__legend">{label}</legend>}
       <div className="leaf-radio-group__options">
@@ -182,11 +107,13 @@ export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(funct
             key={option.value}
             id={`${props.id ?? field?.id ?? id}-${option.value}`}
             size={size}
-            variant={variant === 'card' ? 'card' : 'plain'}
+            render={render}
+            renderIndicator={renderIndicator}
             description={option.description}
             icon={option.icon}
             extra={option.extra}
             name={name ?? id}
+            form={props.form}
             value={option.value}
             disabled={disabled || option.disabled}
             required={required ?? field?.required}

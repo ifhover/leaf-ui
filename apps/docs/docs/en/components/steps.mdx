@@ -55,7 +55,7 @@ Set `direction="vertical"` to arrange the steps vertically.
 
 ### Centered labels and primary variant
 
-Set `labelPlacement="vertical"` to center labels below step icons in horizontal mode, and pass `variant="primary"` to highlight finished and active steps with the primary color.
+Set `labelPlacement="vertical"` to center labels below each node. Finished steps use orange-red and the current step uses the primary color. Set `variant="primary"` to use one accent for both.
 
 <ComponentExample exampleId="label-placement" preview={<StepsLabelPlacement />} fileName="label-placement.tsx">
 
@@ -123,7 +123,7 @@ Configure the current step, step data and layout.
 | `status` | `'process' \| 'finish' \| 'warning' \| 'error'` | `'process'` | Current step status |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction |
 | `labelPlacement` | `'horizontal' \| 'vertical'` | `'horizontal'` | Placement of step labels in horizontal direction; vertical centers labels below each step icon. |
-| `variant` | `'neutral' \| 'primary'` | `'neutral'` | Color variant; defaults to neutral monochrome hierarchy, while primary highlights finished and active steps with the primary color. |
+| `variant` | `'default' \| 'neutral' \| 'primary'` | `'default'` | Finished steps use orange-red and the current step uses the primary color. Choose neutral for grayscale or primary for a single accent. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Step size |
 | `loading` | `boolean` | `false` | Show a spinner for the current step |
 | `onChange` | `(current: number) => void` | — | Makes steps selectable |

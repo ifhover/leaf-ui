@@ -79,13 +79,13 @@ for (const [mode, density] of Object.entries(densityTokens)) {
 }
 tokens.foundation = {
   radiusSm: { $type: 'dimension', $value: { value: 4, unit: 'px' } },
-  controlRadiusSm: { $type: 'dimension', $value: { value: 8, unit: 'px' } },
-  radius: { $type: 'dimension', $value: { value: 10, unit: 'px' } },
-  controlRadiusLg: { $type: 'dimension', $value: { value: 12, unit: 'px' } },
-  radiusPopup: { $type: 'dimension', $value: { value: 14, unit: 'px' } },
-  radiusMd: { $type: 'dimension', $value: { value: 16, unit: 'px' } },
-  radiusLg: { $type: 'dimension', $value: { value: 20, unit: 'px' } },
-  radiusXl: { $type: 'dimension', $value: { value: 24, unit: 'px' } },
+  controlRadiusSm: { $type: 'dimension', $value: { value: 6, unit: 'px' } },
+  radius: { $type: 'dimension', $value: { value: 8, unit: 'px' } },
+  controlRadiusLg: { $type: 'dimension', $value: { value: 10, unit: 'px' } },
+  radiusPopup: { $type: 'dimension', $value: { value: 12, unit: 'px' } },
+  radiusMd: { $type: 'dimension', $value: { value: 12, unit: 'px' } },
+  radiusLg: { $type: 'dimension', $value: { value: 14, unit: 'px' } },
+  radiusXl: { $type: 'dimension', $value: { value: 16, unit: 'px' } },
   fontWeightNormal: { $type: 'fontWeight', $value: 400 },
   fontWeightMedium: { $type: 'fontWeight', $value: 500 },
   fontWeightStrong: { $type: 'fontWeight', $value: 700 },
@@ -199,7 +199,7 @@ for (const [mode, p] of Object.entries(palettes)) {
               ? p['primary-link-active']
               : state === 'Hover'
                 ? p['primary-link-hover']
-                : p.primary
+                : p['primary-ink']
             : p.text;
       const shadow = variant === 'outline' ? 'url(#button-outline-shadow)' : '';
       components += `<g id="button-${variant}-${state.toLowerCase()}" opacity="${state === 'Disabled' ? 0.45 : 1}">${rect(x, y, 136, controlHeight, bg, 8, border, shadow)}${text(x + 24, y + controlHeight / 2 + 5, state, 14, color, 500)}</g>`;

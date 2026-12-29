@@ -233,6 +233,8 @@
   },
   "table": {
     "table": "표",
+    "filterColumn": "열 필터: {label}",
+    "resetFilter": "초기화",
     "scrollArea": "스크롤 영역",
     "loadError": "데이터를 불러올 수 없습니다. 다시 시도해 주세요.",
     "resizeColumn": "{label} 열 너비 조절",

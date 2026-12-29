@@ -31,6 +31,7 @@ import { useText } from '../shared/use-text';
 
 const useTableVirtualModule = createLazyModule(() => import('./virtual-rows'));
 
+import { ColumnFilter } from './column-filter';
 import {
   type ColumnPinInfo,
   computePinLayout,
@@ -44,6 +45,8 @@ import { type InternalTableCellProps, TableControl as TableFrame } from './table
 import type {
   TableColumn,
   TableExpandable,
+  TableFilterOption,
+  TableFilters,
   TableKey,
   TablePaginationProps,
   TablePresentationProps,
@@ -59,6 +62,8 @@ export type {
   TableCellProps,
   TableColumn,
   TableExpandable,
+  TableFilterOption,
+  TableFilters,
   TableHeaderCellProps,
   TableKey,
   TablePaginationProps,
@@ -94,6 +99,14 @@ export interface TableProps<TData = Record<string, unknown>> extends TablePresen
   multiSort?: boolean;
   /** 服务端排序模式；开启后仅维护排序状态，不在本地重排数据。 */
   manualSorting?: boolean;
+  /** 按列 key 控制已生效的筛选值。 */
+  filters?: TableFilters;
+  /** 非受控初始筛选值。 */
+  defaultFilters?: TableFilters;
+  /** 确认或重置某列后返回全部条件与变更列。 */
+  onFilterChange?: (filters: TableFilters, columnKey: string) => void;
+  /** 将筛选交给服务端或上层数据源。 */
+  manualFiltering?: boolean;
   /** 服务端分页模式；开启后不在本地切分当前页数据。 */
   manualPagination?: boolean;
   /** 列宽拖拽或键盘调整回调。 */
@@ -282,6 +295,46 @@ function compareDefaultValues(a: unknown, b: unknown): number {
   if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
   if (typeof a === 'boolean' && typeof b === 'boolean') return Number(a) - Number(b);
   return String(a).localeCompare(String(b), undefined, { numeric: true });
+}
+
+function collectFilterOptions<TData>(
+  nodes: readonly TreeRowNode<TData>[],
+  dataIndex: TableColumn<TData>['dataIndex'],
+  selected: readonly TableKey[],
+): TableFilterOption[] {
+  const values = new Set<TableKey>();
+  const visit = (rows: readonly TreeRowNode<TData>[]) => {
+    for (const node of rows) {
+      const value = getCellValue(node.record, dataIndex);
+      if (
+        (typeof value === 'string' && value.trim()) ||
+        (typeof value === 'number' && Number.isFinite(value))
+      ) {
+        values.add(value);
+      }
+      if (node.children.length) visit(node.children);
+    }
+  };
+  visit(nodes);
+  // 数据刷新后仍允许用户取消之前选中的值。
+  for (const value of selected) values.add(value);
+  return Array.from(values, (value) => ({ label: String(value), value }));
+}
+
+function filterTreeNodes<TData>(
+  nodes: TreeRowNode<TData>[],
+  predicates: ((record: TData) => boolean)[],
+): TreeRowNode<TData>[] {
+  const result: TreeRowNode<TData>[] = [];
+  for (const node of nodes) {
+    const children = node.children.length
+      ? filterTreeNodes(node.children, predicates)
+      : node.children;
+    if (children.length || predicates.every((matches) => matches(node.record))) {
+      result.push(children === node.children ? node : { ...node, children });
+    }
+  }
+  return result;
 }
 
 function sortTreeNodes<TData>(
@@ -823,6 +876,10 @@ function TableRoot<TData = Record<string, unknown>>({
   onSortChange,
   multiSort = false,
   manualSorting = false,
+  filters,
+  defaultFilters,
+  onFilterChange,
+  manualFiltering = false,
   manualPagination,
   onColumnResize,
   getRowLabel,
@@ -856,24 +913,9 @@ function TableRoot<TData = Record<string, unknown>>({
   const tableSize: 'sm' | 'md' = size === 'sm' ? 'sm' : 'md';
   const effectiveMaxHeight = maxHeight ?? (virtual ? 400 : undefined);
 
-  // 列标准化与无障碍标签开发期提示
+  // 列标准化
   const columns = useMemo(() => normalizeColumns(rawColumns), [rawColumns]);
   const columnMap = useMemo(() => new Map(columns.map((item) => [item.key, item])), [columns]);
-
-  useEffect(() => {
-    for (const item of columns) {
-      if (
-        (item.column.sorter || (resizable && item.column.resizable !== false)) &&
-        typeof item.column.title !== 'string' &&
-        !item.column.label
-      ) {
-        warnDevelopment(
-          `column-header-label:${item.key}`,
-          `Table column "${item.key}" uses a non-string title without label; sorting and resizing controls need a plain-text label.`,
-        );
-      }
-    }
-  }, [columns, resizable]);
 
   // 数据树构建
   const childrenColumnName = String(expandable?.childrenColumnName ?? 'children');
@@ -893,10 +935,59 @@ function TableRoot<TData = Record<string, unknown>>({
   );
   const sortedColumnKeys = useMemo(() => new Set(sorters.map((item) => item.columnKey)), [sorters]);
 
-  // 本地排序
+  const [internalFilters, setInternalFilters] = useState<TableFilters>(defaultFilters ?? {});
+  const activeFilters = filters ?? internalFilters;
+  const filterOptions = useMemo(() => {
+    const options = new Map<string, readonly TableFilterOption[]>();
+    for (const { key, column } of columns) {
+      if (!column.filters) continue;
+      if (column.filters === true) {
+        if (column.dataIndex === undefined) continue;
+        const selected = Object.hasOwn(activeFilters, key) ? (activeFilters[key] ?? []) : [];
+        options.set(key, collectFilterOptions(roots, column.dataIndex, selected));
+      } else {
+        options.set(key, column.filters);
+      }
+    }
+    return options;
+  }, [activeFilters, columns, roots]);
+
+  useEffect(() => {
+    for (const item of columns) {
+      if (
+        (item.column.sorter ||
+          filterOptions.get(item.key)?.length ||
+          (resizable && item.column.resizable !== false)) &&
+        typeof item.column.title !== 'string' &&
+        !item.column.label
+      ) {
+        warnDevelopment(
+          `column-header-label:${item.key}`,
+          `Table column "${item.key}" uses a non-string title without label; sorting, filtering and resizing controls need a plain-text label.`,
+        );
+      }
+    }
+  }, [columns, filterOptions, resizable]);
+
+  const filteredRoots = useMemo(() => {
+    if (manualFiltering) return roots;
+    const predicates: ((record: TData) => boolean)[] = [];
+    for (const [key, values] of Object.entries(activeFilters)) {
+      const column = columnMap.get(key)?.column;
+      if (!column || !filterOptions.get(key)?.length || !values.length) continue;
+      const matches = column.onFilter;
+      predicates.push(
+        matches
+          ? (record) => values.some((value) => matches(value, record))
+          : (record) => values.includes(getCellValue(record, column.dataIndex) as TableKey),
+      );
+    }
+    return predicates.length ? filterTreeNodes(roots, predicates) : roots;
+  }, [manualFiltering, roots, activeFilters, columnMap, filterOptions]);
+
   const sortedRoots = useMemo(
-    () => (manualSorting ? roots : sortTreeNodes(roots, sorters, columnMap)),
-    [manualSorting, roots, sorters, columnMap],
+    () => (manualSorting ? filteredRoots : sortTreeNodes(filteredRoots, sorters, columnMap)),
+    [manualSorting, filteredRoots, sorters, columnMap],
   );
 
   // 分页状态与模式判定
@@ -905,7 +996,7 @@ function TableRoot<TData = Record<string, unknown>>({
   const explicitTotal = paginationConfig.total;
   const isManualPagination =
     manualPagination ??
-    (explicitTotal !== undefined && (explicitTotal < 0 || explicitTotal > sortedRoots.length));
+    (explicitTotal !== undefined && (explicitTotal < 0 || explicitTotal > roots.length));
 
   const [internalPage, setInternalPage] = useState<number>(() =>
     Math.max(1, Math.floor(paginationConfig.defaultCurrent ?? 1)),
@@ -914,7 +1005,10 @@ function TableRoot<TData = Record<string, unknown>>({
     Math.max(1, Math.floor(paginationConfig.defaultPageSize ?? DEFAULT_PAGE_SIZE)),
   );
   const pageSize = Math.max(1, Math.floor(paginationConfig.pageSize ?? internalPageSize));
-  const totalCount = explicitTotal !== undefined ? explicitTotal : sortedRoots.length;
+  const totalCount =
+    !isManualPagination && filteredRoots !== roots
+      ? filteredRoots.length
+      : (explicitTotal ?? sortedRoots.length);
   const totalPages =
     totalCount < 0 ? Number.MAX_SAFE_INTEGER : Math.max(1, Math.ceil(totalCount / pageSize));
   const rawCurrent = Math.max(1, Math.floor(paginationConfig.current ?? internalPage));
@@ -933,6 +1027,14 @@ function TableRoot<TData = Record<string, unknown>>({
     if (paginationConfig.current === undefined) setInternalPage(nextPage);
     if (paginationConfig.pageSize === undefined) setInternalPageSize(nextSize);
     paginationConfig.onChange?.(nextPage, nextSize);
+  };
+
+  const handleFilterChange = (key: string, values: readonly TableKey[]) => {
+    const next = { ...activeFilters, [key]: values };
+    if (!values.length) delete next[key];
+    if (filters === undefined) setInternalFilters(next);
+    onFilterChange?.(next, key);
+    if (paginationEnabled && currentPage !== 1) handlePaginationChange(1, pageSize);
   };
 
   // 当前页顶层数据行
@@ -1448,6 +1550,7 @@ function TableRoot<TData = Record<string, unknown>>({
                 {columns.map((item) => {
                   const { column, key } = item;
                   const customHeader = column.onHeaderCell?.(column);
+                  const options = filterOptions.get(key);
                   const sortInfo = sorterMap.get(key);
                   const sorted = sortInfo?.order ?? false;
                   const canSort = Boolean(column.sorter);
@@ -1513,6 +1616,18 @@ function TableRoot<TData = Record<string, unknown>>({
                         ) : (
                           column.title
                         )}
+                        {options?.length ? (
+                          <ColumnFilter
+                            label={getColumnLabel(item)}
+                            options={options}
+                            multiple={column.filterMultiple !== false}
+                            value={
+                              Object.hasOwn(activeFilters, key) ? (activeFilters[key] ?? []) : []
+                            }
+                            disabled={loading}
+                            onApply={(values) => handleFilterChange(key, values)}
+                          />
+                        ) : null}
                       </div>
                       {canResize && (
                         <ResizeHandle
@@ -1592,17 +1707,18 @@ function TableRoot<TData = Record<string, unknown>>({
             </TableFrame.Body>
           </TableFrame>
         </div>
-        {paginationEnabled && (
-          <TablePaginationBar
-            config={paginationConfig}
-            tableSize={tableSize}
-            loading={loading}
-            total={totalCount}
-            current={currentPage}
-            pageSize={pageSize}
-            onChange={handlePaginationChange}
-          />
-        )}
+        {paginationEnabled &&
+          (pagination !== true || totalPages > 1 || pageSize !== DEFAULT_PAGE_SIZE) && (
+            <TablePaginationBar
+              config={paginationConfig}
+              tableSize={tableSize}
+              loading={loading}
+              total={totalCount}
+              current={currentPage}
+              pageSize={pageSize}
+              onChange={handlePaginationChange}
+            />
+          )}
       </div>
     </FieldScope>
   );

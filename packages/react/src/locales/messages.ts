@@ -234,6 +234,8 @@ export interface LocaleMessages {
   };
   readonly table: {
     readonly table: string;
+    readonly filterColumn: string;
+    readonly resetFilter: string;
     readonly scrollArea: string;
     readonly loadError: string;
     readonly resizeColumn: string;

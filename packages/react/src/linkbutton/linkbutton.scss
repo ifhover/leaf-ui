@@ -5,8 +5,8 @@
   .leaf-link-button {
     --leaf-link-button-gap: 4px;
     --leaf-link-button-font-size: var(--leaf-font-size);
-    --leaf-link-button-icon-size: 20px;
-    --leaf-link-button-rest-color: var(--leaf-color-primary);
+    --leaf-link-button-icon-size: 16px;
+    --leaf-link-button-rest-color: var(--leaf-color-primary-ink);
     --leaf-link-button-hover-color: var(
       --leaf-color-primary-link-hover,
       var(--leaf-link-button-rest-color)
@@ -41,13 +41,13 @@
 
     &--xs {
       --leaf-link-button-font-size: max(1px, calc(var(--leaf-font-size) - 2px));
-      --leaf-link-button-icon-size: 14px;
+      --leaf-link-button-icon-size: 12px;
       line-height: max(1px, calc(var(--leaf-line-height) - 4px));
     }
 
     &--sm {
       --leaf-link-button-font-size: var(--leaf-font-size-sm);
-      --leaf-link-button-icon-size: 18px;
+      --leaf-link-button-icon-size: 14px;
       line-height: var(--leaf-line-height-sm);
     }
 

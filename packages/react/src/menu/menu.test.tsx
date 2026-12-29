@@ -23,24 +23,19 @@ const items: MenuItem[] = [
 ];
 
 describe('Menu transitions', () => {
-  it('uses neutral by default and allows regional and instance appearance overrides', () => {
-    const { rerender } = render(<Menu items={items} />);
-    expect(screen.getByRole('navigation')).toHaveClass('leaf-menu--neutral');
-    expect(renderToString(<Menu items={items} />)).toContain('leaf-menu--neutral');
-
-    rerender(
-      <ConfigProvider components={{ Menu: { variant: 'primary' } }}>
-        <Menu items={items} />
+  it('applies regional class names to navigation and collapsed items', async () => {
+    render(
+      <ConfigProvider
+        components={{ Menu: { className: 'sidebar', popupClassName: 'sidebar-popup' } }}
+      >
+        <Menu items={items} collapsed defaultSelectedKey="design" />
       </ConfigProvider>,
     );
-    expect(screen.getByRole('navigation')).toHaveClass('leaf-menu--primary');
-
-    rerender(
-      <ConfigProvider components={{ Menu: { variant: 'primary' } }}>
-        <Menu items={items} variant="raised" />
-      </ConfigProvider>,
-    );
-    expect(screen.getByRole('navigation')).toHaveClass('leaf-menu--raised');
+    expect(screen.getByRole('navigation')).toHaveClass('sidebar');
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Projects' }));
+    const selected = screen.getByRole('menuitem', { name: 'Design' });
+    expect(selected).toHaveAttribute('aria-current', 'page');
+    expect(selected.closest('.leaf-menu__popup')).toHaveClass('sidebar-popup');
   });
 
   it('renders item extra inline and in collapsed navigation without changing the item label', async () => {
@@ -65,28 +60,15 @@ describe('Menu transitions', () => {
     );
   });
 
-  it('inherits the raised variant and lets an instance use neutral without resetting selection', async () => {
-    const view = (variant?: 'neutral' | 'raised' | 'primary') => (
-      <ConfigProvider components={{ Menu: { variant: 'raised' } }}>
-        <Menu items={items} variant={variant} defaultSelectedKey="settings" />
-      </ConfigProvider>
-    );
-    const { rerender } = render(view());
-    expect(screen.getByRole('navigation')).toHaveClass('leaf-menu--raised');
-    expect(screen.getByRole('navigation')).not.toHaveAttribute('variant');
+  it('preserves selection when changing the menu class', async () => {
+    const { rerender } = render(<Menu items={items} className="one" />);
     await userEvent.click(screen.getByRole('menuitem', { name: 'Projects' }));
     await userEvent.click(screen.getByRole('menuitem', { name: 'Design' }));
-    rerender(view('primary'));
-    expect(screen.getByRole('navigation')).toHaveClass('leaf-menu--primary');
-    expect(screen.getByRole('navigation')).not.toHaveClass('leaf-menu--raised');
-    rerender(view('neutral'));
-    expect(screen.getByRole('navigation')).toHaveClass('leaf-menu--neutral');
-    expect(screen.getByRole('navigation')).not.toHaveClass('leaf-menu--raised');
+    rerender(<Menu items={items} className="two" />);
     expect(screen.getByRole('menuitem', { name: 'Design' })).toHaveAttribute(
       'aria-current',
       'page',
     );
-    expect(renderToString(<Menu items={items} variant="raised" />)).toContain('leaf-menu--raised');
   });
 
   it('retains opened content for closing transitions and skips closed items by keyboard', async () => {
@@ -153,43 +135,38 @@ describe('Menu transitions', () => {
     expect(screen.getByRole('menuitem', { name: 'Design' })).toBe(child);
   });
 
-  it.each(['neutral', 'raised', 'primary'] as const)(
-    'stages controlled %s transitions with mounted content before changing the target',
-    (variant) => {
-      const { container, rerender } = render(
-        <Menu items={items} variant={variant} openKeys={[]} />,
-      );
-      const panel = container.querySelector<HTMLElement>('.leaf-menu__submenu');
-      if (!panel) throw new Error('Missing submenu');
-      const bounds = panel.getBoundingClientRect();
-      const measurements: { open: boolean; hasChild: boolean }[] = [];
-      const measure = vi.spyOn(panel, 'getBoundingClientRect').mockImplementation(() => {
-        measurements.push({
-          open: panel.hasAttribute('data-open'),
-          hasChild: Boolean(panel.querySelector('[data-menu-key="design"]')),
-        });
-        return bounds;
+  it('stages controlled transitions with mounted content before changing the target', () => {
+    const { container, rerender } = render(<Menu items={items} openKeys={[]} />);
+    const panel = container.querySelector<HTMLElement>('.leaf-menu__submenu');
+    if (!panel) throw new Error('Missing submenu');
+    const bounds = panel.getBoundingClientRect();
+    const measurements: { open: boolean; hasChild: boolean }[] = [];
+    const measure = vi.spyOn(panel, 'getBoundingClientRect').mockImplementation(() => {
+      measurements.push({
+        open: panel.hasAttribute('data-open'),
+        hasChild: Boolean(panel.querySelector('[data-menu-key="design"]')),
       });
+      return bounds;
+    });
 
-      rerender(<Menu items={items} variant={variant} openKeys={['projects']} />);
-      const child = screen.getByRole('menuitem', { name: 'Design' });
-      expect(panel).toHaveAttribute('data-open', 'true');
-      expect(measurements).toEqual([{ open: false, hasChild: true }]);
+    rerender(<Menu items={items} openKeys={['projects']} />);
+    const child = screen.getByRole('menuitem', { name: 'Design' });
+    expect(panel).toHaveAttribute('data-open', 'true');
+    expect(measurements).toEqual([{ open: false, hasChild: true }]);
 
-      rerender(<Menu items={items} variant={variant} openKeys={[]} />);
-      expect(panel).not.toHaveAttribute('data-open');
-      expect(panel).toHaveAttribute('inert');
-      expect(child).toBeInTheDocument();
-      rerender(<Menu items={items} variant={variant} openKeys={['projects']} />);
-      expect(screen.getByRole('menuitem', { name: 'Design' })).toBe(child);
-      expect(measurements).toEqual([
-        { open: false, hasChild: true },
-        { open: true, hasChild: true },
-        { open: false, hasChild: true },
-      ]);
-      measure.mockRestore();
-    },
-  );
+    rerender(<Menu items={items} openKeys={[]} />);
+    expect(panel).not.toHaveAttribute('data-open');
+    expect(panel).toHaveAttribute('inert');
+    expect(child).toBeInTheDocument();
+    rerender(<Menu items={items} openKeys={['projects']} />);
+    expect(screen.getByRole('menuitem', { name: 'Design' })).toBe(child);
+    expect(measurements).toEqual([
+      { open: false, hasChild: true },
+      { open: true, hasChild: true },
+      { open: false, hasChild: true },
+    ]);
+    measure.mockRestore();
+  });
 });
 
 describe('Menu groups', () => {
@@ -322,24 +299,6 @@ describe('Menu groups', () => {
 });
 
 describe('Menu popup navigation', () => {
-  it('inherits the default neutral appearance in collapsed submenus', async () => {
-    render(<Menu items={items} collapsed defaultSelectedKey="design" />);
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Projects' }));
-    expect(
-      screen.getByRole('menuitem', { name: 'Design' }).closest('.leaf-menu__popup'),
-    ).toHaveClass('leaf-menu__popup--neutral');
-  });
-  it.each(['neutral', 'raised', 'primary'] as const)(
-    'keeps the %s appearance in collapsed submenus',
-    async (variant) => {
-      render(<Menu items={items} variant={variant} collapsed defaultSelectedKey="design" />);
-      await userEvent.click(screen.getByRole('menuitem', { name: 'Projects' }));
-      const selected = screen.getByRole('menuitem', { name: 'Design' });
-      expect(selected).toHaveAttribute('aria-current', 'page');
-      expect(selected.closest('.leaf-menu__popup')).toHaveClass(`leaf-menu__popup--${variant}`);
-    },
-  );
-
   it('keeps selected links and nested navigation in the collapsed popup', async () => {
     const onSelect = vi.fn();
     render(

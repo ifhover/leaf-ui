@@ -4,8 +4,8 @@ import { CheckboxGroupDemo } from '../../../src/examples/en/checkbox/group';
 import { CheckboxDescriptions } from '../../../src/examples/en/checkbox/description';
 import { CheckboxDisabled } from '../../../src/examples/en/checkbox/disabled';
 import { CheckboxCheckAll } from '../../../src/examples/en/checkbox/check-all';
-import { CheckboxCards } from '../../../src/examples/en/checkbox/surfaces';
-import { CheckboxList } from '../../../src/examples/en/checkbox/list';
+import { CheckboxLayout } from '../../../src/examples/en/checkbox/layout';
+import { CheckboxIndicator } from '../../../src/examples/en/checkbox/indicator';
 
 export const leafDoc = { component: 'Checkbox', primaryApi: 'CheckboxProps' };
 
@@ -81,27 +81,27 @@ With `disabled`, the checked state remains visible but cannot be changed by the 
 
 </ComponentExample>
 
-### Card choices
+### Custom layout
 
 <a id="advanced-usage"></a>
 
-Set `variant="card"` to render choices as clickable cards, optionally with icons and descriptions; pass `columns` for a fixed column count or responsive breakpoint map.
+Use `render` on a single choice or its group. Place `indicator` after `label` to move the built-in control to the right. The label handles clicks, so keep its contents non-interactive.
 
-<ComponentExample exampleId="surfaces" preview={<CheckboxCards />} fileName="surfaces.tsx">
+<ComponentExample exampleId="layout" preview={<CheckboxLayout />} fileName="layout.tsx" width="fit-content">
 
-```tsx lineNumbers file="../../../src/examples/en/checkbox/surfaces.tsx"
+```tsx lineNumbers file="../../../src/examples/en/checkbox/layout.tsx"
 
 ```
 
 </ComponentExample>
 
-### Grouped choices
+### Custom indicator
 
-Use `CheckboxGroup variant="list"` for a shared list. Keep `extra` to non-interactive content such as status tags, not buttons or links.
+Use `renderIndicator` to replace the selection icon. Icons using `currentColor` pick up the primary color on hover and selection. `icon` provides a decorative icon.
 
-<ComponentExample exampleId="list" preview={<CheckboxList />} fileName="list.tsx">
+<ComponentExample exampleId="indicator" preview={<CheckboxIndicator />} fileName="indicator.tsx" width="fit-content">
 
-```tsx lineNumbers file="../../../src/examples/en/checkbox/list.tsx"
+```tsx lineNumbers file="../../../src/examples/en/checkbox/indicator.tsx"
 
 ```
 
@@ -119,12 +119,16 @@ Uncontrolled fields return to `defaultChecked` or `defaultValue` on form reset. 
 
 ### Checkbox API
 
+- <a id="choiceindicatorcontext"></a>`ChoiceIndicatorContext` provides `checked`, `indeterminate`, `disabled` and the string `value`. Radio indicators always receive `indeterminate: false`.
+- <a id="choicerendercontext"></a>`ChoiceRenderContext` also includes `indicator`, `label`, `description`, `icon` and `extra`.
+
 Native checkbox attributes such as `name`, `value`, `required` and `form` are supported. Provide `aria-label` when there is no text label. `className` and `style` apply to the label container.
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
-| `variant` | `'plain' \| 'card'` | `'plain'` | Plain choice or a card with a full clickable surface. |
+| `render` | `(context: `[`ChoiceRenderContext`](#choicerendercontext)`) => ReactNode` | — | Render the choice content and place indicator, label, description, icon and extra. |
+| `renderIndicator` | `(context: `[`ChoiceIndicatorContext`](#choiceindicatorcontext)`) => ReactNode` | — | Render the selection indicator using checked, indeterminate, disabled and value. |
 | `description` | `ReactNode` | — | Additional description. |
 | `icon` | `ReactNode` | — | Icon content. |
 | `extra` | `ReactNode` | — | Supplementary status or tags; avoid interactive controls. |
@@ -148,10 +152,10 @@ Props for managing the options and values of a checkbox group.
 | `onChange` | `(values: string[]) => void` | — | Value change callback |
 | `legend` | `ReactNode` | — | Field group title |
 | `size` | `'sm' \| 'md' \| 'lg'` | — | Checkbox size. |
-| `variant` | `'plain' \| 'card' \| 'list'` | `'plain'` | Plain choices, a card grid or a list with shared borders and dividers. |
+| `render` | `(context: `[`ChoiceRenderContext`](#choicerendercontext)`) => ReactNode` | — | Render the choice content and place indicator, label, description, icon and extra. |
+| `renderIndicator` | `(context: `[`ChoiceIndicatorContext`](#choiceindicatorcontext)`) => ReactNode` | — | Render the selection indicator using checked, indeterminate, disabled and value. |
 | `required` | `boolean` | — | Require a non-empty value; compound controls validate once. |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction of the options. |
-| `columns` | `number \| Partial<Record<ChoiceBreakpoint, number>>` | — | Column count or responsive breakpoint map when variant="card". |
 
 ### CheckboxOption API
 

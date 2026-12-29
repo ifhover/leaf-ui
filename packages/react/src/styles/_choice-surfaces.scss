@@ -1,27 +1,6 @@
 @use './mixins';
 
-@mixin -control-title-align {
-  margin-block-start: max(0px, calc((var(--leaf-line-height) - 18px) / 2));
-}
-
-@mixin -card-hover-surface {
-  border-color: var(--leaf-color-border-hover);
-  background: var(--leaf-color-surface-muted);
-}
-
-@mixin -card-selected-surface($component, $checked-border) {
-  border-color: $checked-border;
-  background: var(--leaf-color-primary-soft);
-  .leaf-#{$component}__icon {
-    background: var(--leaf-color-surface);
-  }
-}
-
-@mixin item(
-  $component,
-  $checked-border: var(--leaf-color-primary),
-  $supports-indeterminate: false
-) {
+@mixin item($component) {
   &__copy {
     min-width: 0;
     display: flex;
@@ -59,147 +38,45 @@
     max-width: 45%;
     overflow-wrap: anywhere;
   }
-  &--described:not(.leaf-#{$component}--card) {
+  &--described {
     align-items: flex-start;
-    .leaf-#{$component}__control {
-      @include -control-title-align;
+    .leaf-#{$component}__control,
+    .leaf-#{$component}__indicator {
+      margin-block-start: max(0px, calc((var(--leaf-line-height) - 18px) / 2));
     }
   }
-  &--card {
-    width: 100%;
-    align-items: flex-start;
-    gap: var(--leaf-component-#{$component}-gap, 12px);
-    min-height: var(--leaf-current-control-height);
-    padding: var(--leaf-component-#{$component}-padding, 10px 12px);
-    border: var(--leaf-component-#{$component}-border-width, var(--leaf-border-width, 1px)) solid
-      var(
-        --leaf-component-#{$component}-border-color,
-        var(--leaf-frame-border-color, var(--leaf-color-border))
-      );
-    border-radius: var(
-      --leaf-component-#{$component}-radius,
-      var(--leaf-current-radius, var(--leaf-radius))
-    );
-    color: var(--leaf-component-#{$component}-color, var(--leaf-color-text));
-    background: var(--leaf-component-#{$component}-background, var(--leaf-color-surface));
-    box-shadow: var(--leaf-component-#{$component}-shadow, var(--leaf-surface-shadow, none));
-    transition: var(--leaf-field-transition);
-    .leaf-#{$component}__icon {
-      order: 1;
-      transition: var(--leaf-action-transition);
-    }
-    .leaf-#{$component}__copy {
-      flex: 1;
-      order: 2;
-    }
-    .leaf-#{$component}__extra {
-      order: 3;
-    }
-    .leaf-#{$component}__control {
-      order: 4;
-      @include -control-title-align;
-    }
-    @if $supports-indeterminate {
-      &:hover:not([data-disabled]):not(:has(.leaf-#{$component}__input:checked)):not(
-          :has(.leaf-#{$component}__input:indeterminate)
-        ) {
-        @include -card-hover-surface;
-      }
-      &:has(.leaf-#{$component}__input:checked),
-      &:has(.leaf-#{$component}__input:indeterminate) {
-        @include -card-selected-surface($component, $checked-border);
-      }
-    } @else {
-      &:hover:not([data-disabled]):not(:has(.leaf-#{$component}__input:checked)) {
-        @include -card-hover-surface;
-      }
-      &:has(.leaf-#{$component}__input:checked) {
-        @include -card-selected-surface($component, $checked-border);
-      }
-    }
-    &:has(.leaf-#{$component}__input:focus-visible) {
-      @include mixins.focus-ring;
-      .leaf-#{$component}__input {
-        outline: none;
-      }
+  &__indicator {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    color: var(--leaf-color-text-muted);
+    transition: var(--leaf-action-transition);
+  }
+  &:not([data-disabled]):is(
+      :hover,
+      :has(> .leaf-#{$component}__native > input:checked),
+      :has(> .leaf-#{$component}__native > input[type='checkbox']:indeterminate)
+    )
+    &__indicator {
+    color: var(--leaf-color-primary);
+  }
+  &:has(> .leaf-#{$component}__native > input:focus-visible) {
+    @include mixins.focus-ring;
+    border-radius: var(--leaf-radius-sm);
+  }
+  @media (forced-colors: none) {
+    &__native {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      clip-path: inset(50%);
     }
   }
   @media (forced-colors: active) {
-    &--card {
-      border-color: ButtonBorder;
-      @if $supports-indeterminate {
-        &:has(.leaf-#{$component}__input:checked),
-        &:has(.leaf-#{$component}__input:indeterminate) {
-          border-color: Highlight;
-        }
-      } @else {
-        &:has(.leaf-#{$component}__input:checked) {
-          border-color: Highlight;
-        }
-      }
-      &:has(.leaf-#{$component}__input:focus-visible) {
-        outline-color: Highlight;
-      }
-    }
-  }
-}
-
-@mixin group($component) {
-  &--card,
-  &--list {
-    width: 100%;
-    > legend {
-      @include mixins.section-label;
-      margin-block-end: 10px;
-    }
-    .leaf-#{$component}__copy {
-      flex: 1;
-    }
-  }
-  &--card &__options {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-    align-items: stretch;
-    gap: 12px;
-  }
-  &--card.leaf-#{$component}-group--vertical &__options {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  &--card[data-columns] &__options {
-    grid-template-columns: repeat(var(--leaf-choice-columns), minmax(0, 1fr));
-  }
-  &--list &__options {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    border: var(--leaf-component-#{$component}-border-width, var(--leaf-border-width, 1px)) solid
-      var(
-        --leaf-component-#{$component}-border-color,
-        var(--leaf-frame-border-color, var(--leaf-color-border))
-      );
-    border-radius: var(--leaf-component-#{$component}-radius, var(--leaf-radius));
-    background: var(--leaf-component-#{$component}-background, var(--leaf-color-surface));
-    > .leaf-#{$component} {
-      width: 100%;
-      min-width: 0;
-      padding: var(--leaf-component-#{$component}-padding, 12px 16px);
-      gap: var(--leaf-component-#{$component}-gap, 12px);
-      transition: var(--leaf-action-transition);
-      &:first-child {
-        border-start-start-radius: inherit;
-        border-start-end-radius: inherit;
-      }
-      &:last-child {
-        border-end-start-radius: inherit;
-        border-end-end-radius: inherit;
-      }
-      &:not(:first-child) {
-        border-block-start: 1px solid var(--leaf-color-divider);
-      }
-      &:hover:not([data-disabled]) {
-        background: var(--leaf-color-surface-muted);
-      }
+    &:has(> .leaf-#{$component}__native) &__control,
+    &__indicator {
+      display: none;
     }
   }
 }

@@ -7,6 +7,27 @@ footer: false
 
 记录每个 npm 版本的新增功能、体验改进与问题修复。
 
+## 0.29.0 - 2026-12-30
+
+### 新增与改进
+
+- **Table 列筛选**。配置列的 `filters` 后，用户可以在表头打开筛选面板。支持多选、受控筛选、自定义匹配和服务端筛选。
+- **Radio 和 Checkbox 自定义渲染**。单个选项和选项组都支持用 `render` 排列标签、说明和选择图标，也可以只用 `renderIndicator` 替换图标。悬停时选择框边框使用主题色。
+- Button、ButtonGroupItem 和 LinkButton 的图标按尺寸调整为 12 / 14 / 16px。描边按钮使用中性悬停和按下反馈，ghost 按钮的背景更浅。线形 Tabs 的选中文字与计数使用主题色。
+- Steps 默认以橙红色标记已完成步骤，以主题色标记当前步骤。可继续使用 `variant="neutral"` 和 `variant="primary"`。
+- Scrollbar 滑块更细、更浅，悬停或拖动时加深。拖出容器后滑块仍然可见，松手后淡出。可通过 `scrollbar="always"` 或 `persistent` 常驻显示。
+- 文档站调整了导航、侧栏和示例展示方式，同步更新了设计资源。
+
+### 迁移说明
+
+- **Radio、Checkbox 及其 Group** 移除了 `variant`、卡片网格 `columns` 以及 `ChoiceColumns` 和 `ChoiceBreakpoint` 类型。请清理组件和 ConfigProvider 默认参数中的旧配置。自定义布局时，使用 `render` 提供的 `indicator` 放置选择图标，使用 CSS 控制网格列数。
+- **Menu** 移除了 `variant` 以及 `raised`、`primary` 预设。请一并移除 `components.Menu.variant`。需要定制选中样式时，给 `className` 和 `popupClassName` 传入同一个类名，在该类中设置 `--leaf-menu-selected-color`、`--leaf-menu-selected-background`、`--leaf-menu-selected-border` 和 `--leaf-menu-selected-shadow`。旧的 `--leaf-color-primary-alpha-4` 已移除。
+- 默认控件高度从 36px 调整为 34px，紧凑模式为 32px。基础圆角从 10px 调整为 8px，普通卡片为 12px，对话框和抽屉为 16px。依赖固定尺寸的布局可通过 `theme.controlHeight`、`theme.borderRadius` 和组件主题配置调整。
+- **Table** 普通单行高度从 55px 调整为 47px，紧凑单行为 39px。使用自定义虚拟行高估值时请同步调整。表头默认字重为 500，可通过 `headerFontWeight` 设置为 600 或 400。默认分页只有一页时自动隐藏，如需始终显示，请传入 `pagination={{ hideOnSinglePage: false }}`。Pagination 当前页使用中性底色和加粗文字。
+- **Card** 默认用边框区分内容。传入 `shadow` 可恢复轻投影，显式配置的主题阴影优先，`shadow={false}` 可关闭阴影。
+- **Modal 和 Confirm** 的最小顶部间距从 24px 增至 80px，底部留出 24px，最大高度减少 56px，为顶部单行 Message 留出空间。
+- 品牌色文字新增 `--leaf-color-primary-ink`。LinkButton、ghost 按钮和主色状态标签使用可读文字色，链接交互色也会根据内容面调整对比度。实底继续使用主题基色。如需指定文字颜色，请使用组件主题配置。
+
 ## 0.28.1 - 2026-12-20
 
 ### 许可协议变更

@@ -69,7 +69,10 @@
     font: var(--leaf-component-card-font-size, var(--leaf-font-size))/var(--leaf-line-height)
       var(--leaf-font-family);
     transition: var(--leaf-field-transition);
-    @include resting-surface-shadow(card);
+    @include resting-surface-shadow(card, none);
+    &--shadowed {
+      @include resting-surface-shadow(card);
+    }
     &--bordered {
       border-color: var(
         --leaf-component-card-border-color,

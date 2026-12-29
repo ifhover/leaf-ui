@@ -238,6 +238,7 @@ export function resolveColorRoles(
       const key = colorVariable('primary');
       values[key] = neutralPrimary;
       sources[key] = darkSurface ? 'neutral-100' : 'neutral-900';
+      assign('primary-ink', neutralPrimary, sources[key] ?? 'neutral');
       assign('on-primary', neutralOnPrimary, darkSurface ? 'neutral-900' : 'white');
       assign(
         'primary-hover',
@@ -288,18 +289,16 @@ export function resolveColorRoles(
     assign(`${family}-soft-hover`, shades[softHoverStep], `${family}-${softHoverStep}`);
     if (borderFamilies.has(family))
       assign(`${family}-border`, shades[softHoverStep], `${family}-${softHoverStep}`);
-    if (family !== 'primary') {
-      const ink = chooseReadableColor(
-        family,
-        shades,
-        seed,
-        colorVariable(family),
-        darkSurface,
-        [surface, muted, values[colorVariable(`${family}-soft`)] ?? surface],
-        4.5,
-      );
-      assign(`${family}-ink`, ink.value, ink.source);
-    }
+    const ink = chooseReadableColor(
+      family,
+      shades,
+      seed,
+      colorVariable(family),
+      darkSurface,
+      [surface, muted, values[colorVariable(`${family}-soft`)] ?? surface],
+      4.5,
+    );
+    assign(`${family}-ink`, ink.value, ink.source);
     // Solid labels default to white; on*Color tokens are the only way to switch them.
     assign(`on-${family}`, solidForeground.white, 'white');
 
@@ -314,14 +313,23 @@ export function resolveColorRoles(
               state === 'active' ? solidForeground.black : solidForeground.white,
               90,
             ) ?? seed);
+        const linkSource = concreteOpaque(seed)
+          ? `antd-palette(primary, ${6 + linkOffset})`
+          : `mix(primary, ${state === 'active' ? 'black' : 'white'}, 90%)`;
+        const link = chooseReadableColor(
+          'primary',
+          shades,
+          linkValue,
+          linkSource,
+          darkSurface,
+          [surface, muted],
+          4.5,
+        );
+        const explicit = overrides[`primary-${state}`];
         assign(
           `primary-link-${state}`,
-          overrides[`primary-${state}`] ?? linkValue,
-          overrides[`primary-${state}`] !== undefined
-            ? colorVariable(`primary-${state}`)
-            : concreteOpaque(seed)
-              ? `antd-palette(primary, ${6 + linkOffset})`
-              : `mix(primary, ${state === 'active' ? 'black' : 'white'}, 90%)`,
+          explicit ?? link.value,
+          explicit !== undefined ? colorVariable(`primary-${state}`) : link.source,
         );
         const value =
           state === 'active'

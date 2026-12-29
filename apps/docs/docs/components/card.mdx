@@ -134,7 +134,7 @@ export const leafDoc = { component: 'Card', primaryApi: 'CardProps' };
 | `footer` | `ReactNode` | — | 底部内容或操作。 |
 | `loading` | `boolean` | `false` | 将正文和标签页内容替换为骨架屏；不会禁用标题、标签页或操作。 |
 | `bordered` | `boolean` | `true` | 显示外轮廓；设为 `false` 移除边框。 |
-| `shadow` | `boolean` | `true` | 显示卡片的静止阴影。 |
+| `shadow` | `boolean` | 默认跟随主题，无主题阴影时关闭 | 显示卡片的静止阴影。 |
 | `selected` | `boolean` | `false` | 标记选中外观，不提供选择交互；使用按钮或选择控件管理选中状态。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 卡片尺寸；内嵌标签页默认跟随此尺寸，其他子组件独立配置。 |
 | `padding` | `number \| string \| 'none' \| { header?: number \| string \| 'none'; body?: number \| string \| 'none'; footer?: number \| string \| 'none' }` | — | 整体或按 header / body / footer 分区覆盖内边距；数字按 px，'none' 为 0。 |

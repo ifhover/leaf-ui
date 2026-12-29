@@ -1,7 +1,6 @@
 import { ComponentExample } from '../../../src/components/component-example';
 import { MenuBasic } from '../../../src/examples/en/menu/basic';
 import { MenuGroups } from '../../../src/examples/en/menu/groups';
-import { MenuAppearance } from '../../../src/examples/en/menu/appearance';
 import { MenuCollapsed } from '../../../src/examples/en/menu/collapsed';
 import { MenuExtra } from '../../../src/examples/en/menu/extra';
 import { MenuControlled } from '../../../src/examples/en/menu/controlled';
@@ -18,6 +17,8 @@ Organize sidebar navigation with submenus and groups.
 ## Basic usage
 
 Define entries with `items` and add submenus with `children`.
+
+Set `className` and `popupClassName` to the same class to style inline and collapsed menus. Override `--leaf-menu-selected-color` and `--leaf-menu-selected-background` for an accent, or `--leaf-menu-selected-border` and `--leaf-menu-selected-shadow` for a raised item.
 
 <ComponentExample exampleId="basic" preview={<MenuBasic />} fileName="basic.tsx" width={240}>
 
@@ -37,17 +38,6 @@ Set `type: 'group'` and use `label` and `children` to define a group. Group titl
 <ComponentExample exampleId="groups" preview={<MenuGroups />} fileName="groups.tsx" width={240}>
 
 ```tsx lineNumbers file="../../../src/examples/en/menu/groups.tsx"
-```
-
-</ComponentExample>
-
-### Selection appearance
-
-The neutral appearance (`neutral`) is used by default for hover and selection; set `variant="raised"` for the raised appearance or `variant="primary"` for primary tinting. Each comparison uses the same menu entries.
-
-<ComponentExample exampleId="appearance" preview={<MenuAppearance />} fileName="appearance.tsx" width={240}>
-
-```tsx lineNumbers file="../../../src/examples/en/menu/appearance.tsx"
 ```
 
 </ComponentExample>
@@ -111,7 +101,7 @@ Menu component props.
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` | `readonly `[`MenuItem`](#menuitem-api)`[]` | Required | Items; keep keys unique and stable |
-| `variant` | `'neutral' \| 'raised' \| 'primary'` | `'neutral'` | Selection appearance: neutral (default), raised or primary. |
+| `popupClassName` | `string` | — | Class name for collapsed submenus and nested popups. |
 | `selectedKey` | `string` | — | Controlled selected key |
 | `defaultSelectedKey` | `string` | `''` | Initial selected key |
 | `onSelect` | `(key: string, item: `[`MenuItem`](#menuitem-api)`) => void` | — | Select an item |

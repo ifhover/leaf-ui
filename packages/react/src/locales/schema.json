@@ -884,6 +884,14 @@
           "type": "string",
           "description": "English: Table"
         },
+        "filterColumn": {
+          "type": "string",
+          "description": "English: Filter column: {label}"
+        },
+        "resetFilter": {
+          "type": "string",
+          "description": "English: Reset"
+        },
         "scrollArea": {
           "type": "string",
           "description": "English: Scroll area"

@@ -1,31 +1,21 @@
 import { Button, Flex } from '@ifhover/leaf-ui';
-import { Fragment } from 'react';
 
-const options = [
-  { value: 'outline', label: 'Outline', text: 'Save' },
-  { value: 'solid', label: 'Solid', text: 'Save' },
-  { value: 'ghost', label: 'Ghost', text: 'Save' },
-  { value: 'danger', label: 'Danger', text: 'Delete' },
+const variants = [
+  { variant: 'outline', text: 'Save' },
+  { variant: 'solid', text: 'Submit' },
+  { variant: 'ghost', text: 'Preview' },
+  { variant: 'danger', text: 'Delete' },
 ] as const;
 
 export function ButtonVariants() {
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-        gap: 16,
-        alignItems: 'center',
-      }}
-    >
-      {options.map(({ value, label, text }) => (
-        <Fragment key={value}>
-          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{label}</span>
-          <Flex align="center" wrap>
-            <Button variant={value}>{text}</Button>
-          </Flex>
-        </Fragment>
+    <Flex gap="lg" justify="center" wrap>
+      {variants.map(({ variant, text }) => (
+        <Flex key={variant} direction="column" align="center" gap="sm">
+          <Button variant={variant}>{text}</Button>
+          <code>variant="{variant}"</code>
+        </Flex>
       ))}
-    </div>
+    </Flex>
   );
 }

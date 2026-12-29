@@ -10,6 +10,13 @@ import type { PaginationProps } from '../pagination/pagination';
 
 export type TableKey = string | number;
 
+export type TableFilters = Readonly<Record<string, readonly TableKey[]>>;
+
+export interface TableFilterOption {
+  label: string;
+  value: TableKey;
+}
+
 export type TableSortOrder = 'asc' | 'desc' | null;
 
 export interface TableSorterState {
@@ -65,6 +72,12 @@ export interface TableColumn<TData = Record<string, unknown>> {
   sorter?: boolean | ((a: TData, b: TData) => number);
   /** 排序切换顺序，默认 ['asc', 'desc']。 */
   sortDirections?: readonly ('asc' | 'desc')[];
+  /** true 按 dataIndex 从全部已传入的记录提取选项，也可提供明确的选项列表。 */
+  filters?: boolean | readonly TableFilterOption[];
+  /** 同一列可勾选多个值。 */
+  filterMultiple?: boolean;
+  /** 默认按 dataIndex 取值并严格匹配。 */
+  onFilter?: (value: TableKey, record: TData) => boolean;
   /** 表格开启 resizable 时控制该列是否允许拖拽调整宽度，默认 true。 */
   resizable?: boolean;
   /** 数据单元格类名。 */
@@ -151,7 +164,7 @@ export interface TablePresentationProps
   bordered?: boolean;
   /** 是否在非全边框模式下显示表头列间短竖分隔线，默认 true。 */
   headerSplit?: boolean;
-  /** 表头字重（md 默认 600，sm 默认 400）。 */
+  /** 表头字重（跟随控件字重，默认 500）。 */
   headerFontWeight?: 400 | 500 | 600 | 700;
   /** 开启斑马条纹交替背景并隐藏行间横向分割线。 */
   striped?: boolean;
@@ -171,7 +184,7 @@ export interface TablePresentationProps
   resizable?: boolean;
   /** 开启行虚拟滚动。 */
   virtual?: boolean | TableVirtualOptions;
-  /** 分页开关或分页展示参数；直接展示本地数据时，false 同时关闭本地切页。 */
+  /** 自动分页在默认每页条数下隐藏单页控件，传入对象可显式配置，false 关闭分页。 */
   pagination?: boolean | TablePaginationProps;
   /** 原生 table DOM 引用。 */
   tableRef?: Ref<HTMLTableElement>;

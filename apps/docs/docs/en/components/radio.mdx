@@ -2,8 +2,8 @@ import { ComponentExample } from '../../../src/components/component-example';
 import { RadioBasic } from '../../../src/examples/en/radio/basic';
 import { RadioControlled } from '../../../src/examples/en/radio/controlled';
 import { RadioVertical } from '../../../src/examples/en/radio/vertical';
-import { RadioCards } from '../../../src/examples/en/radio/surfaces';
-import { RadioList } from '../../../src/examples/en/radio/list';
+import { RadioLayout } from '../../../src/examples/en/radio/layout';
+import { RadioIndicator } from '../../../src/examples/en/radio/indicator';
 
 export const leafDoc = { component: 'Radio', primaryApi: 'RadioProps' };
 
@@ -55,25 +55,25 @@ Set `direction="vertical"` for a vertical group. Plain options also support supp
 
 <a id="advanced-usage"></a>
 
-### Card choices
+### Custom layout
 
-Set `variant="card"` to render choices as clickable cards, optionally with icons and descriptions; pass `columns` for a fixed column count or responsive breakpoint map.
+Use `render` on a single choice or its group. Place `indicator` after `label` to move the built-in control to the right. The label handles clicks, so keep its contents non-interactive.
 
-<ComponentExample exampleId="surfaces" preview={<RadioCards />} fileName="surfaces.tsx">
+<ComponentExample exampleId="layout" preview={<RadioLayout />} fileName="layout.tsx" width="fit-content">
 
-```tsx lineNumbers file="../../../src/examples/en/radio/surfaces.tsx"
+```tsx lineNumbers file="../../../src/examples/en/radio/layout.tsx"
 
 ```
 
 </ComponentExample>
 
-### Grouped choices
+### Custom indicator
 
-Use `variant="list"` for a shared list. Keep `extra` to non-interactive status, not buttons or links.
+Use `renderIndicator` to replace the selection icon. Icons using `currentColor` pick up the primary color on hover and selection. `icon` provides a decorative icon.
 
-<ComponentExample exampleId="list" preview={<RadioList />} fileName="list.tsx">
+<ComponentExample exampleId="indicator" preview={<RadioIndicator />} fileName="indicator.tsx" width="fit-content">
 
-```tsx lineNumbers file="../../../src/examples/en/radio/list.tsx"
+```tsx lineNumbers file="../../../src/examples/en/radio/indicator.tsx"
 
 ```
 
@@ -91,6 +91,9 @@ Uncontrolled groups return to `defaultValue` on form reset. For controlled group
 
 ### Radio API
 
+- <a id="choiceindicatorcontext"></a>`ChoiceIndicatorContext` provides `checked`, `indeterminate`, `disabled` and the string `value`. Radio indicators always receive `indeterminate: false`.
+- <a id="choicerendercontext"></a>`ChoiceRenderContext` also includes `indicator`, `label`, `description`, `icon` and `extra`.
+
 Configure selection, submission value and disabled state for an individual radio.
 
 Individual `Radio` controls support native radio attributes. `className` and `style` apply to the label container.
@@ -98,7 +101,8 @@ Individual `Radio` controls support native radio attributes. `className` and `st
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
-| `variant` | `'plain' \| 'card'` | `'plain'` | Plain choice or a card with a full clickable surface. |
+| `render` | `(context: `[`ChoiceRenderContext`](checkbox#choicerendercontext)`) => ReactNode` | — | Render the choice content and place indicator, label, description, icon and extra. |
+| `renderIndicator` | `(context: `[`ChoiceIndicatorContext`](checkbox#choiceindicatorcontext)`) => ReactNode` | — | Render the selection indicator using checked, indeterminate, disabled and value. |
 | `description` | `ReactNode` | — | Supporting text below the option. |
 | `icon` | `ReactNode` | — | Leading icon content for the option. |
 | `extra` | `ReactNode` | — | Supplementary status or tags; avoid interactive controls. |
@@ -124,9 +128,9 @@ Manage the selected value and layout of a group of radio options.
 | `name` | `string` | Generated | Shared field name; specify it for form submission |
 | `label` | `ReactNode` | — | Group name |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
-| `variant` | `'plain' \| 'card' \| 'list'` | `'plain'` | Plain choices, a card grid or a list with shared borders and dividers. |
+| `render` | `(context: `[`ChoiceRenderContext`](checkbox#choicerendercontext)`) => ReactNode` | — | Render the choice content and place indicator, label, description, icon and extra. |
+| `renderIndicator` | `(context: `[`ChoiceIndicatorContext`](checkbox#choiceindicatorcontext)`) => ReactNode` | — | Render the selection indicator using checked, indeterminate, disabled and value. |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction |
-| `columns` | `number \| Partial<Record<ChoiceBreakpoint, number>>` | — | Column count or responsive breakpoint map when variant="card". |
 | `required` | `boolean` | `false` | Require a non-empty value; compound controls validate once. |
 | `onChange` | `ChangeEventHandler<HTMLInputElement>` | — | Read event.target.value |
 | `disabled` | `boolean` | `false` | Disable interaction. |

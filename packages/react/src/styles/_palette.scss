@@ -17,7 +17,6 @@
   --leaf-color-surface-muted: #f5f5f5;
   --leaf-color-border: #e5e5e5;
   --leaf-color-primary-alpha-20: rgba(0, 122, 255, 0.2);
-  --leaf-color-primary-alpha-4: rgba(0, 122, 255, 0.04);
   --leaf-color-surface-alpha-55: rgba(255, 255, 255, 0.55);
   --leaf-color-surface-alpha-90: rgba(255, 255, 255, 0.9);
   --leaf-color-text-subtle-alpha-9: rgba(116, 116, 116, 0.09);
@@ -30,9 +29,10 @@
   --leaf-color-primary-soft: #e6f2ff;
   --leaf-color-primary-soft-hover: #b3d7ff;
   --leaf-color-primary-border: #b3d7ff;
+  --leaf-color-primary-ink: #0055b3;
   --leaf-color-primary-link-active: #0062d9;
   --leaf-color-primary-active: #006ee6;
-  --leaf-color-primary-link-hover: #52b1ff;
+  --leaf-color-primary-link-hover: #0055b3;
   --leaf-color-primary-hover: #2997ff;
   --leaf-color-success-soft: #edf8e8;
   --leaf-color-success-soft-hover: #c9e9ba;
@@ -70,7 +70,6 @@
   --leaf-color-surface-muted: #262626;
   --leaf-color-border: #262626;
   --leaf-color-primary-alpha-20: rgba(0, 122, 255, 0.2);
-  --leaf-color-primary-alpha-4: rgba(0, 122, 255, 0.04);
   --leaf-color-surface-alpha-55: rgba(13, 13, 13, 0.55);
   --leaf-color-surface-alpha-90: rgba(13, 13, 13, 0.9);
   --leaf-color-text-subtle-alpha-9: rgba(125, 125, 125, 0.09);
@@ -83,7 +82,8 @@
   --leaf-color-primary-soft: #000c1a;
   --leaf-color-primary-soft-hover: #00254d;
   --leaf-color-primary-border: #00254d;
-  --leaf-color-primary-link-active: #0062d9;
+  --leaf-color-primary-ink: #4da2ff;
+  --leaf-color-primary-link-active: #4da2ff;
   --leaf-color-primary-active: #006ee6;
   --leaf-color-primary-link-hover: #52b1ff;
   --leaf-color-primary-hover: #2997ff;

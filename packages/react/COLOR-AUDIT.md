@@ -23,16 +23,16 @@ Snapshot: 0.9.0 development sources, generated from a static source scan. The ch
 | Color-scale step debt | 0 | 0 |
 | Field-family border debt | 0 | 0 |
 | Legal hardcoded-color exceptions | 40 | 54 |
-| Legal color-mix exceptions | 5 | 5 |
-| Reviewed derived-token exceptions | 3 | 3 |
+| Legal color-mix exceptions | 11 | 11 |
+| Reviewed derived-token exceptions | 2 | 2 |
 | Reviewed color-scale step exceptions | 0 | 0 |
 | Reviewed field-structure exceptions | 16 | 24 |
 
 Registered undefined-token risk occurrences: 0.
 
-Global color tokens: 51. Color recipes: 6. Field-family consumers: 9.
+Global color tokens: 51. Color recipes: 5. Field-family consumers: 9.
 
-Definition source counts (a token may have multiple sources): override 27, palette 50, recipe 6.
+Definition source counts (a token may have multiple sources): override 27, palette 50, recipe 5.
 
 ## Migration accounting
 
@@ -82,16 +82,16 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 
 | Token | Component files | Shared/infrastructure files | Occurrences |
 | --- | ---: | ---: | ---: |
-| `--leaf-color-border` | 24 | 3 | 56 |
-| `--leaf-color-border-hover` | 5 | 2 | 9 |
-| `--leaf-color-danger` | 7 | 1 | 10 |
+| `--leaf-color-border` | 23 | 2 | 55 |
+| `--leaf-color-border-hover` | 6 | 1 | 10 |
+| `--leaf-color-danger` | 7 | 1 | 9 |
 | `--leaf-color-danger-active` | 1 | 0 | 1 |
 | `--leaf-color-danger-border` | 1 | 1 | 4 |
 | `--leaf-color-danger-hover` | 1 | 0 | 1 |
-| `--leaf-color-danger-ink` | 7 | 1 | 12 |
-| `--leaf-color-danger-soft` | 0 | 1 | 2 |
+| `--leaf-color-danger-ink` | 8 | 1 | 13 |
+| `--leaf-color-danger-soft` | 1 | 1 | 3 |
 | `--leaf-color-danger-soft-hover` | 0 | 1 | 1 |
-| `--leaf-color-divider` | 15 | 5 | 31 |
+| `--leaf-color-divider` | 16 | 5 | 31 |
 | `--leaf-color-info` | 2 | 0 | 2 |
 | `--leaf-color-info-ink` | 0 | 1 | 1 |
 | `--leaf-color-info-soft` | 0 | 1 | 1 |
@@ -99,43 +99,42 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 | `--leaf-color-neutral` | 1 | 0 | 1 |
 | `--leaf-color-on-danger` | 3 | 1 | 4 |
 | `--leaf-color-on-info` | 2 | 1 | 3 |
-| `--leaf-color-on-primary` | 9 | 1 | 13 |
+| `--leaf-color-on-primary` | 10 | 1 | 14 |
 | `--leaf-color-on-success` | 1 | 1 | 2 |
 | `--leaf-color-on-warning` | 1 | 1 | 2 |
-| `--leaf-color-option-hover` | 9 | 3 | 22 |
-| `--leaf-color-primary` | 21 | 3 | 63 |
+| `--leaf-color-option-hover` | 10 | 3 | 23 |
+| `--leaf-color-primary` | 20 | 3 | 60 |
 | `--leaf-color-primary-active` | 4 | 0 | 6 |
 | `--leaf-color-primary-alpha-20` | 0 | 1 | 1 |
-| `--leaf-color-primary-alpha-4` | 1 | 0 | 1 |
 | `--leaf-color-primary-border` | 1 | 0 | 1 |
-| `--leaf-color-primary-hover` | 4 | 1 | 8 |
-| `--leaf-color-primary-link-active` | 3 | 0 | 4 |
-| `--leaf-color-primary-link-hover` | 1 | 0 | 1 |
-| `--leaf-color-primary-soft` | 4 | 2 | 9 |
+| `--leaf-color-primary-hover` | 3 | 1 | 5 |
+| `--leaf-color-primary-ink` | 2 | 1 | 3 |
+| `--leaf-color-primary-link-active` | 2 | 0 | 2 |
+| `--leaf-color-primary-link-hover` | 2 | 0 | 2 |
+| `--leaf-color-primary-soft` | 4 | 1 | 8 |
 | `--leaf-color-primary-soft-hover` | 2 | 1 | 4 |
 | `--leaf-color-success` | 2 | 0 | 4 |
 | `--leaf-color-success-ink` | 0 | 1 | 1 |
 | `--leaf-color-success-soft` | 0 | 1 | 1 |
 | `--leaf-color-success-soft-hover` | 0 | 0 | 0 |
-| `--leaf-color-surface` | 27 | 5 | 54 |
+| `--leaf-color-surface` | 27 | 4 | 49 |
 | `--leaf-color-surface-alpha-55` | 1 | 0 | 1 |
 | `--leaf-color-surface-alpha-90` | 0 | 0 | 0 |
-| `--leaf-color-surface-muted` | 19 | 4 | 44 |
+| `--leaf-color-surface-muted` | 20 | 4 | 42 |
 | `--leaf-color-surface-raised` | 4 | 2 | 6 |
-| `--leaf-color-text` | 42 | 4 | 100 |
-| `--leaf-color-text-muted` | 40 | 6 | 99 |
+| `--leaf-color-text` | 42 | 3 | 98 |
+| `--leaf-color-text-muted` | 40 | 6 | 101 |
 | `--leaf-color-text-subtle` | 12 | 1 | 17 |
 | `--leaf-color-text-subtle-alpha-9` | 1 | 0 | 1 |
-| `--leaf-color-warning` | 2 | 1 | 3 |
+| `--leaf-color-warning` | 3 | 1 | 5 |
 | `--leaf-color-warning-alpha-16` | 0 | 0 | 0 |
 | `--leaf-color-warning-border` | 0 | 1 | 1 |
-| `--leaf-color-warning-ink` | 0 | 1 | 1 |
-| `--leaf-color-warning-soft` | 0 | 1 | 1 |
+| `--leaf-color-warning-ink` | 1 | 1 | 2 |
+| `--leaf-color-warning-soft` | 1 | 1 | 2 |
 | `--leaf-color-warning-soft-hover` | 0 | 0 | 0 |
 
 ### Tokens with zero direct component consumers
 
-- `--leaf-color-danger-soft`
 - `--leaf-color-danger-soft-hover`
 - `--leaf-color-info-ink`
 - `--leaf-color-info-soft`
@@ -147,8 +146,6 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 - `--leaf-color-surface-alpha-90`
 - `--leaf-color-warning-alpha-16`
 - `--leaf-color-warning-border`
-- `--leaf-color-warning-ink`
-- `--leaf-color-warning-soft`
 - `--leaf-color-warning-soft-hover`
 
 ## Existing debt detail
@@ -167,7 +164,11 @@ These entries are controlled exceptions, not compliance claims. Their exact expr
 - fieldFamilyBorders: `border:0` x1 - Native inner control/action border reset or moving-highlight transparency; the outer field is painted by the shared field recipe.
 
 ### `button/button.scss`
-- mixFormulas: `color-mix(in srgb,var(--leaf-color-primary)16%,var(--leaf-color-primary-soft-hover))` x1 - Ghost button pressed state mixes 16% primary into primary-soft-hover so press deepens cleanly without adding a separate primary-soft-active token.
+- mixFormulas: `color-mix(in srgb,var(--leaf-color-primary-soft-hover)25%,var(--leaf-button-base-background))` x1 - Subtle ghost hover relative to the actual resting fill.
+- mixFormulas: `color-mix(in srgb,var(--leaf-color-primary-soft-hover)50%,var(--leaf-button-base-background))` x1 - Ghost press stays halfway to the stronger soft hover surface.
+- mixFormulas: `color-mix(in srgb,var(--leaf-color-text)12%,var(--leaf-color-border-hover))` x1 - The pressed outline deepens the neutral hover edge.
+- mixFormulas: `color-mix(in srgb,var(--leaf-color-text)3%,var(--leaf-button-base-background))` x1 - Outline hover adapts to both light and dark resting fills.
+- mixFormulas: `color-mix(in srgb,var(--leaf-color-text)7%,var(--leaf-button-base-background))` x1 - Outline press increases neutral feedback without adding a brand accent.
 
 ### `buttongroup/buttongroup.scss`
 - mixFormulas: `color-mix(in srgb,var(--leaf-button-on-color)32%,transparent)` x1 - Solid and danger split-action separators follow their own on-fill foreground; not an ordinary border or standalone action color.
@@ -233,10 +234,6 @@ These entries are controlled exceptions, not compliance claims. Their exact expr
 ### `loading/loading.scss`
 - derivedTokenUsages: `var(--leaf-color-surface-alpha-55)` x1 - A busy overlay allows the obscured content to remain visible; not an opaque surface or interactive option.
 
-### `menu/menu.scss`
-- mixFormulas: `color-mix(in srgb,var(--leaf-color-primary)5%,transparent)` x1 - User-requested lighter primary Menu selection uses a 5% translucent theme-color layer; this local persistent-selection recipe is not a shared option role or a new global token.
-- derivedTokenUsages: `var(--leaf-color-primary-alpha-4)` x1 - Primary Menu press clears its persistent layer and uses a lighter transient feedback layer.
-
 ### `progress/progress.scss`
 - hardcodedColors: `rgb(255 255 255/0.35)` x1 - The moving light band is a shine effect over the progress fill, not a foreground/background role.
 
@@ -253,6 +250,11 @@ These entries are controlled exceptions, not compliance claims. Their exact expr
 
 ### `skeleton/skeleton.scss`
 - derivedTokenUsages: `var(--leaf-color-text-subtle-alpha-9)` x1 - A moving skeleton highlight is an optical loading effect, not a readable text tier.
+
+### `steps/steps.scss`
+- mixFormulas: `color-mix(in srgb,var(--leaf-color-danger)70%,var(--leaf-color-warning))` x1 - The orange-red completion accent follows the regional warm palette.
+- mixFormulas: `color-mix(in srgb,var(--leaf-steps-finish-color)12%,var(--leaf-color-surface))` x1 - Completed nodes keep the check mark stronger than their tinted surface.
+- mixFormulas: `color-mix(in srgb,var(--leaf-steps-finish-color)45%,var(--leaf-color-border))` x1 - Completed connectors carry less emphasis than their nodes.
 
 ### `styles/tokens.scss`
 - hardcodedColors: `rgb(0 0 0/0.02)` x1 - Shared control resting bottom shadow (Ant Design button elevation); not a semantic fill or text color. Exact expressions and counts remain guarded.

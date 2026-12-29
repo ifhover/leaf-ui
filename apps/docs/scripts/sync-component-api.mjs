@@ -608,8 +608,8 @@ const tableHeightDescription = [
 const paginationReference =
   '<a href="pagination.html#pagination-api" target="_blank" rel="noopener noreferrer">Pagination API</a>';
 const tablePaginationDescription = [
-  `分页开关或配置，参见 ${paginationReference}；设为 false 时关闭分页。`,
-  `Pagination visibility or options; see ${paginationReference}. Set false to disable pagination.`,
+  `自动分页在默认每页条数下隐藏单页控件。传入对象时按配置显示，参见 ${paginationReference}；设为 false 时关闭分页。`,
+  `Automatic pagination hides a single page at the default page size. Pass an options object for explicit controls. See ${paginationReference}. Set false to disable pagination.`,
 ];
 const specificDefaults = {
   'FormFieldProps.controlAlign': ['继承 Form', 'Inherited from Form'],
@@ -673,7 +673,7 @@ const specificDefaults = {
   'TabsProps.divided': '`true`',
   'MenuProps.embedded': '`false`',
   'TableProps.headerSplit': '`true`',
-  'TableProps.headerFontWeight': ['md 为 600，sm 为 400', '600 for md, 400 for sm'],
+  'TableProps.headerFontWeight': ['控件字重（默认 500）', 'Control weight (500 by default)'],
   'DatePickerProps.value': '—',
   'DatePickerProps.needConfirm': '`picker === "datetime"`',
   'DatePickerProps.panelVariant': "`'plain'`",
@@ -710,7 +710,25 @@ const specificDefaults = {
   'LinkButtonProps.disabled': '`false`',
   'LinkButtonProps.loading': '`false`',
   'LeafTheme.primaryColor': "`'#007aff'`",
-  'LeafTheme.borderRadius': '`10`',
+  'LeafTheme.borderRadius': '`8`',
+  'CardProps.shadow': ['默认跟随主题，无主题阴影时关闭', 'Off unless provided by the theme'],
+  'LeafThemeTokens.choiceBorderRadius': [
+    '`基础圆角 − 4px`（默认 `4px`）',
+    '`Base − 4px` (default `4px`)',
+  ],
+  'LeafThemeTokens.borderRadiusSm': [
+    '`基础圆角 − 4px`（默认 `4px`）',
+    '`Base − 4px` (default `4px`)',
+  ],
+  'LeafThemeTokens.borderRadiusMd': [
+    '`基础圆角 + 4px`（默认 `12px`）',
+    '`Base + 4px` (default `12px`)',
+  ],
+  'LeafThemeTokens.borderRadiusLg': [
+    '`基础圆角 + 6px`（默认 `14px`）',
+    '`Base + 6px` (default `14px`)',
+  ],
+  'LeafTheme.controlHeight': '`34`',
   'ColorPickerProps.defaultValue': "`'#007aff'`",
   'LeafThemeTokens.neutralColor': '`#707070`',
   'LeafThemeTokens.successColor': '`#4bb418`',
@@ -757,6 +775,8 @@ const specificDefaults = {
   'TableColumn.minWidth': '`20`',
   'TableColumn.ellipsis': '`false`',
   'TableColumn.sortDirections': "`['asc', 'desc']`",
+  'TableProps.manualFiltering': '`false`',
+  'TableColumn.filterMultiple': '`true`',
   'TableColumn.resizable': '`true`',
   'TableRowSelection.type': "`'checkbox'`",
   'TableRowSelection.defaultSelectedRowKeys': '`[]`',
@@ -769,7 +789,7 @@ const specificDefaults = {
   'TablePaginationProps.showSizeChanger': '`true`',
   'TablePaginationProps.size': 'Table size',
   'StepsProps.labelPlacement': "`'horizontal'`",
-  'StepsProps.variant': "`'neutral'`",
+  'StepsProps.variant': "`'default'`",
 };
 function specificDefault(name, property, english) {
   const value = specificDefaults[`${name}.${property}`];
@@ -1827,9 +1847,9 @@ const specific = {
     'horizontal/settings 字段的标签列宽度；数字按像素处理，字符串接受 CSS 长度、百分比或 clamp() 等函数；可由 FormField.labelWidth 单独覆盖。',
     'Label-column width for horizontal/settings fields; numbers use pixels and strings accept CSS lengths, percentages, or functions such as clamp(). FormField.labelWidth can override individual fields.',
   ],
-  'MenuProps.variant': [
-    '选中项外观：中性（默认）、浮起或主题色。',
-    'Selection appearance: neutral (default), raised or primary.',
+  'MenuProps.popupClassName': [
+    '折叠子菜单及其嵌套浮层的类名。',
+    'Class name for collapsed submenus and nested popups.',
   ],
   'MenuProps.embedded': [
     '嵌入侧边栏等外层容器时使用，隐藏外框背景与内边距并自动居中折叠图标。',
@@ -1866,14 +1886,6 @@ const specific = {
   'TabsProps.prefix': [
     '标签栏起始位置的前置自定义内容。',
     'Custom prefix content rendered at the start of the tab bar.',
-  ],
-  'RadioGroupProps.columns': [
-    '卡片网格（variant="card"）的列数或响应式断点配置。',
-    'Column count or responsive breakpoint map when variant="card".',
-  ],
-  'CheckboxGroupProps.columns': [
-    '卡片网格（variant="card"）的列数或响应式断点配置。',
-    'Column count or responsive breakpoint map when variant="card".',
   ],
   'TableProps.headerSplit': [
     '是否在非全边框模式下显示表头列间短竖分隔线。',
@@ -2561,8 +2573,8 @@ const specific = {
     'Placement of step labels in horizontal direction; vertical centers labels below each step icon.',
   ],
   'StepsProps.variant': [
-    '步骤条配色外观；默认 neutral 保持黑白灰层级，primary 使用主题色点亮已完成与当前步骤。',
-    'Color variant; defaults to neutral monochrome hierarchy, while primary highlights finished and active steps with the primary color.',
+    '默认橙红色表示已完成，主题色表示当前步骤。neutral 使用灰阶，primary 统一使用主题色。',
+    'Finished steps use orange-red and the current step uses the primary color. Choose neutral for grayscale or primary for a single accent.',
   ],
   'TabsProps.size': ['标签尺寸。', 'Tab size.'],
   'BreadcrumbProps.maxItems': [
@@ -3396,22 +3408,24 @@ const specific = {
       [`${name}.popupMaxWidth`, choicePopupMaxWidth],
     ]),
   ),
-  'CheckboxProps.variant': [
-    '普通选项或整块可点击的卡片选项。',
-    'Plain choice or a card with a full clickable surface.',
-  ],
-  'RadioProps.variant': [
-    '普通选项或整块可点击的卡片选项。',
-    'Plain choice or a card with a full clickable surface.',
-  ],
-  'CheckboxGroupProps.variant': [
-    '普通排列、卡片网格或带分隔线的成组列表。',
-    'Plain choices, a card grid or a list with shared borders and dividers.',
-  ],
-  'RadioGroupProps.variant': [
-    '普通排列、卡片网格或带分隔线的成组列表。',
-    'Plain choices, a card grid or a list with shared borders and dividers.',
-  ],
+  ...Object.fromEntries(
+    ['CheckboxProps', 'CheckboxGroupProps', 'RadioProps', 'RadioGroupProps'].flatMap((name) => [
+      [
+        `${name}.render`,
+        [
+          '自定义选项内容，按需放置 indicator、label、description、icon 与 extra。',
+          'Render the choice content and place indicator, label, description, icon and extra.',
+        ],
+      ],
+      [
+        `${name}.renderIndicator`,
+        [
+          '根据 checked、indeterminate、disabled 和 value 自定义选择图标。',
+          'Render the selection indicator using checked, indeterminate, disabled and value.',
+        ],
+      ],
+    ]),
+  ),
   'AlertProps.variant': [
     'soft 使用状态底色；neutral 使用中性底色并保留语义图标颜色。',
     'Soft uses a semantic surface; neutral uses a neutral surface with a semantic icon.',
@@ -3498,6 +3512,19 @@ const specific = {
     '允许按住 Shift 点击列头叠加多列排序。',
     'Allow Shift+clicking column headers to layer multiple sorters.',
   ],
+  'TableProps.filters': [
+    '按列 key 控制筛选值，每列对应一组字符串或数字。',
+    'Controlled filter values keyed by column key. Each entry holds an array of strings or numbers.',
+  ],
+  'TableProps.defaultFilters': ['非受控的初始筛选值。', 'Initial uncontrolled filter values.'],
+  'TableProps.onFilterChange': [
+    '确认或重置后返回全部筛选值和发生变化的列 key。',
+    'Receives all filters and the changed column key after applying or resetting a filter.',
+  ],
+  'TableProps.manualFiltering': [
+    '由外部数据源筛选，表格负责展示筛选状态。',
+    'Delegate filtering to an external data source and show filter state in the header.',
+  ],
   'TableProps.manualSorting': [
     '服务端排序模式，开启后仅维护排序状态，不在本地重排数据。',
     'Server-side sorting mode; tracks sorting state without reordering data locally.',
@@ -3550,6 +3577,15 @@ const specific = {
     'Enable sorting; true uses default comparison or pass a custom comparator.',
   ],
   'TableColumn.sortDirections': ['排序顺序循环。', 'Order cycle for toggling sort direction.'],
+  'TableColumn.filters': [
+    '设为 true 从 dataIndex 自动提取去重选项，或传入含 label 和 value 的选项数组。',
+    'Set to true to derive unique options from dataIndex, or provide an array of label and value pairs.',
+  ],
+  'TableColumn.filterMultiple': ['允许同一列选择多项。', 'Allow multiple values in this column.'],
+  'TableColumn.onFilter': [
+    '判断记录是否匹配某项，默认严格比较 dataIndex 对应值。',
+    'Test a record against an option. Defaults to strict equality with the dataIndex value.',
+  ],
   'TableColumn.resizable': [
     '表格开启 resizable 时控制该列是否允许调整宽度。',
     'Control whether this column can be resized when table resizable is enabled.',
@@ -3725,8 +3761,8 @@ const specific = {
     'Global unified frame border color (`--leaf-frame-border-color`); when set, also outlines solid/danger buttons, switches, and muted tracks. Component and semantic state overrides take precedence.',
   ],
   'LeafTheme.borderRadius': [
-    '基础圆角；数字为 px，小标签按 −6px（默认 4px）、sm/lg 控件按 ±2px、选择浮层 +4px、内容面 +6px、气泡浮层 +10px、弹窗与抽屉 +14px 派生。',
-    'Base radius; numbers are px, deriving small tags (−6px, default 4px), sm/lg controls (±2px), choice popups (+4px), content surfaces (+6px), popovers (+10px), and dialogs/drawers (+14px).',
+    '基础圆角；数字为 px，小标签按 −4px、sm/lg 控件按 ±2px、选择浮层和内容面 +4px、气泡浮层 +6px、弹窗与抽屉 +8px 派生。',
+    'Base radius; numbers are px, deriving small labels (−4px), sm/lg controls (±2px), choice popups and content surfaces (+4px), popovers (+6px), and dialogs/drawers (+8px).',
   ],
   'LeafThemeTokens.onPrimaryColor': [
     '主题实底上的字色；默认白色，可手动设为 #000000。',
@@ -3881,11 +3917,15 @@ const specific = {
 };
 // These types are explained beside their consuming props instead of duplicating their tables.
 const inlineApiTypes = new Set([
+  'ChoiceIndicatorContext',
+  'ChoiceRenderContext',
   'TablePresentationProps',
   'TableKey',
   'TableRowKey',
   'TableSortOrder',
   'TableSorterState',
+  'TableFilters',
+  'TableFilterOption',
   'TableRowProps',
   'TableCellProps',
   'TableHeaderCellProps',
@@ -4022,11 +4062,7 @@ for (const [page, names] of byPage) {
         (page === 'components/drawer' && name === 'DrawerTabsProps') ||
         (page === 'components/link-button' &&
           (name === 'LinkButtonAnchorProps' || name === 'LinkButtonButtonProps')) ||
-        (page === 'guide/theming' &&
-          (name === 'SectionPadding' ||
-            name === 'ContainerPadding' ||
-            name === 'ChoiceBreakpoint' ||
-            name === 'ChoiceColumns'))
+        (page === 'guide/theming' && (name === 'SectionPadding' || name === 'ContainerPadding'))
       )
         continue;
       const props = schema.get(name);

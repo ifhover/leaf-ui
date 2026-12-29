@@ -31,8 +31,17 @@ const cases = {
   },
   table: {
     names: ['Table'],
-    include: ['table', 'scrollbar', 'loading', 'result', 'checkbox', 'pagination'],
-    exclude: ['color-picker', 'date-picker', 'popover'],
+    include: [
+      'table',
+      'scrollbar',
+      'loading',
+      'result',
+      'checkbox',
+      'pagination',
+      'popover',
+      'input',
+    ],
+    exclude: ['color-picker', 'date-picker'],
   },
   date: {
     names: ['DatePicker'],
@@ -262,7 +271,7 @@ for (const engine of ['rspack', 'vite']) {
     if (fixture.include.length) {
       assert.match(
         css,
-        /--leaf-control-height:\s*36px/,
+        /--leaf-control-height:\s*34px/,
         `${engine} ${name} includes theme defaults`,
       );
       assert.ok(css.includes('.leaf-floating'), `${engine} ${name} includes shared popup styles`);

@@ -134,7 +134,7 @@ Configuration for card headings, content regions, embedded tabs and loading stat
 | `footer` | `ReactNode` | — | Footer content or actions. |
 | `loading` | `boolean` | `false` | Replace body and tab-page content with skeletons; headings, tabs and actions remain enabled. |
 | `bordered` | `boolean` | `true` | Show the outer border; set to `false` to remove it. |
-| `shadow` | `boolean` | `true` | Show the card's resting shadow. |
+| `shadow` | `boolean` | Off unless provided by the theme | Show the card's resting shadow. |
 | `selected` | `boolean` | `false` | Mark the card as selected; use a button or selection control to manage selection. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Card size; embedded tabs follow it by default, while other children use their own sizes. |
 | `padding` | `number \| string \| 'none' \| { header?: number \| string \| 'none'; body?: number \| string \| 'none'; footer?: number \| string \| 'none' }` | — | Override card or section (`header`, `body`, `footer`) padding; numbers use pixels and `'none'` sets 0. |

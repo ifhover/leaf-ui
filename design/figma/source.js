@@ -142,7 +142,7 @@ async function importLeafResources() {
                   ? 'primary-link-active'
                   : state === 'hover'
                     ? 'primary-link-hover'
-                    : 'primary'
+                    : 'primary-ink'
                 : 'text',
           ),
         );

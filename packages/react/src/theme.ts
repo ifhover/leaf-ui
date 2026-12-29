@@ -338,16 +338,15 @@ export function leafThemeVariables(theme: LeafTheme): LeafThemeStyle {
   }
   if (theme.borderRadius !== undefined) {
     variables['--leaf-radius'] = length(theme.borderRadius);
-    variables['--leaf-radius-sm'] = 'max(0px, calc(var(--leaf-radius) - 6px))';
+    variables['--leaf-radius-sm'] = 'max(0px, calc(var(--leaf-radius) - 4px))';
     variables['--leaf-control-radius-sm'] = 'max(0px, calc(var(--leaf-radius) - 2px))';
     variables['--leaf-control-radius-lg'] =
       'calc(var(--leaf-radius) + min(var(--leaf-radius), 2px))';
     variables['--leaf-radius-popup'] = 'calc(var(--leaf-radius) + min(var(--leaf-radius), 4px))';
-    variables['--leaf-radius-md'] = 'calc(var(--leaf-radius) + min(var(--leaf-radius), 6px))';
-    variables['--leaf-radius-lg'] = 'calc(var(--leaf-radius) + min(var(--leaf-radius), 10px))';
-    variables['--leaf-radius-xl'] =
-      'calc(var(--leaf-radius) + min(var(--leaf-radius) * 1.4, 14px))';
-    variables['--leaf-choice-radius'] = 'max(0px, calc(var(--leaf-radius) - 6px))';
+    variables['--leaf-radius-md'] = 'calc(var(--leaf-radius) + min(var(--leaf-radius), 4px))';
+    variables['--leaf-radius-lg'] = 'calc(var(--leaf-radius) + min(var(--leaf-radius), 6px))';
+    variables['--leaf-radius-xl'] = 'calc(var(--leaf-radius) + min(var(--leaf-radius), 8px))';
+    variables['--leaf-choice-radius'] = 'max(0px, calc(var(--leaf-radius) - 4px))';
   }
   if (theme.controlHeight !== undefined) {
     variables['--leaf-control-height'] = length(theme.controlHeight);

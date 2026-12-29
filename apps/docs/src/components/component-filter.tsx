@@ -1,6 +1,6 @@
 import './component-filter.scss';
 import { Input } from '@ifhover/leaf-ui';
-import { Search } from 'lucide-react';
+import { ListFilter } from 'lucide-react';
 
 export function ComponentFilter({
   value,
@@ -18,7 +18,7 @@ export function ComponentFilter({
         type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        prefix={<Search size={16} />}
+        prefix={<ListFilter size={15} aria-hidden="true" />}
         allowClear
         aria-label={label}
         placeholder={label}

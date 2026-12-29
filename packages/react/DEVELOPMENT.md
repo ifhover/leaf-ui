@@ -26,7 +26,7 @@ pnpm dev
 
 ## 尺寸与样式约定
 
-**默认单行控件高度是 36px**。Button、Input、Select 及后续表单组件必须共用 --leaf-control-height；小、大尺寸共用 --leaf-control-height-sm / --leaf-control-height-lg（默认 32 / 40px）。不要在每个组件中重复建立不同的尺寸基准。
+**默认单行控件高度是 34px**。Button、Input、Select 及后续表单组件必须共用 --leaf-control-height；小、大尺寸共用 --leaf-control-height-sm / --leaf-control-height-lg（默认 30 / 38px）。不要在每个组件中重复建立不同的尺寸基准。
 
 公共 SCSS mixin 位于 src/styles/_mixins.scss，提供 control-size、field、choice 和 focus-ring。主题色、危险色、圆角、尺寸及动效使用 --leaf-* CSS 变量，SCSS 负责样式复用与组织。颜色遵守 [颜色系统规范](../../COLOR-SYSTEM.md)：组件优先使用共享用途角色，家族 recipe 只负责复用实现；派生公式集中维护并保证局部主题继承，不为组件自行增加近似比例色或颜色层。
 
@@ -94,7 +94,7 @@ DatePicker 与 DateRangePicker 通过 `picker` 统一日期、时间和日期时
 
 每次升版发布必须同步更新中英文更新记录。检查、发布和文档部署步骤见 [RELEASING.md](RELEASING.md)；`prepublishOnly` 会检查当前版本记录后再构建并验证包产物。尚未发布的兼容性变化写入 [待发布迁移](../../MIGRATION-PENDING.md)，不要散落在规范文件中。
 
-Button 外观为 `solid`、`outline`、`text`、`link`、`danger`（默认 `outline`），ButtonGroup 与按钮属性插槽使用相同公共类型。复合组件内部的无边框功能控件使用 `text` 外观；原生紧凑动作复用共享 text-action 配方，仅保留所属组件的尺寸与定位。
+Button 外观为 `solid`、`outline`、`ghost`、`danger`（默认 `outline`），ButtonGroup 与按钮属性插槽使用相同公共类型。复合组件内部的无边框功能控件使用 `text` 外观；原生紧凑动作复用共享 text-action 配方，仅保留所属组件的尺寸与定位。
 
 ## 扩展组件的实现
 
@@ -164,7 +164,7 @@ ConfigProvider 的 `components` 支持全部公开 UI 组件、公开的复合�
 - 上传操作、清除、搜索、翻页及弹窗操作等内部功能按钮默认使用 `type="button"`，不能被区域 `Button.type="submit"` 意外改为提交。定制内部操作通过所属组件公开参数完成，例如 Modal 的 `confirmButtonProps`；明确支持的 action props 仍可显式指定 submit。
 - 解析默认参数后仍执行组件约束：Form 强制禁用不能被 `disabled={false}` 解除，loading 阻止重复操作，readOnly 锁定业务值。复合字段按需用 `FieldScope` 隔离内部搜索和操作控件，避免误用父字段的 id、required 或 FormData 名称。
 
-公开入口与内部控件的分层可参考 [Button](src/button/button.tsx)，共享默认参数和状态归属可参考 [InputSearch](src/input/group.tsx) 与 [ButtonGroup](src/button/group.tsx)。不要让内部实现重新调用公开入口而隐式接入配置，也不要为了这项能力给全库增加 HOC、深合并或另一套状态管理。
+公开入口与内部控件的分层可参考 [Button](src/button/button.tsx)，共享默认参数和状态归属可参考 [InputSearch](src/input/group.tsx) 与 [ButtonGroup](src/buttongroup/buttongroup.tsx)。不要让内部实现重新调用公开入口而隐式接入配置，也不要为了这项能力给全库增加 HOC、深合并或另一套状态管理。
 
 ### Context 与生命周期
 
