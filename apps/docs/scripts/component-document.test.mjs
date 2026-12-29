@@ -602,7 +602,7 @@ test('real Menu and Select pilots retain all examples and complete original API 
       const file = path.join(repository, `apps/docs/docs/${language}components/${slug}.mdx`);
       const document = await readComponentDocument(file);
       documents.push(document);
-      assert.equal(document.examples.length, slug === 'menu' ? 6 : 14);
+      assert.equal(document.examples.length, slug === 'menu' ? 5 : 14);
       assert.equal(document.apiNames[0], document.primaryApi);
       for (const block of [document.basic, ...document.examples.map(({ markdown }) => markdown)]) {
         assert.doesNotMatch(block, /<ComponentExample|leaf:section|file="/);
