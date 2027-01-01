@@ -116,6 +116,14 @@ await fs.writeFile(
 );
 const escapeXml = (value) =>
   String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+// Keep the SVG and plugin paints together, outside the public theme tokens.
+for (const palette of Object.values(palettes)) {
+  const tintSurface = (percent) =>
+    rgbaToRgbString(parseColor(mixColors(palette.text, palette.surface, percent)));
+  palette['button-outline-hover-background'] = tintSurface(2);
+  palette['button-outline-active-background'] = tintSurface(4);
+  palette['button-text-hover-background'] = mixColors(palette['option-hover'], 'transparent', 50);
+}
 const text = (x, y, value, size = 14, color = 'text', weight = 400) =>
   `<text x="${x}" y="${y}" fill="${escapeXml(color)}" font-size="${size}" font-weight="${weight}">${escapeXml(value)}</text>`;
 const rect = (x, y, w, h, fill, radius = 8, stroke = 'none', filter = '') =>
@@ -166,42 +174,37 @@ for (const [mode, p] of Object.entries(palettes)) {
       14,
       p['text-muted'],
     );
-  let components = `<defs><filter id="button-outline-shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="1" stdDeviation="0.8" flood-color="#000000" flood-opacity="0.06"/></filter></defs>${text(32, 50, `Leaf UI / ${mode} component states`, 28, p.text, 700)}`;
+  let components = `<defs><filter id="button-outline-shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="0" flood-color="#000000" flood-opacity="0.02"/></filter></defs>${text(32, 50, `Leaf UI / ${mode} component states`, 28, p.text, 700)}`;
   const states = ['Default', 'Hover', 'Pressed', 'Disabled'];
   for (const [row, variant] of ['solid', 'outline', 'text', 'link'].entries()) {
     const y = 94 + row * 84;
     components += text(32, y + 24, variant, 14, p['text-muted']);
     for (const [col, state] of states.entries()) {
       const x = 160 + col * 160;
-      const bg =
-        variant === 'solid'
-          ? state === 'Pressed'
-            ? p['primary-active']
-            : p.primary
-          : variant === 'text' || variant === 'link'
-            ? variant === 'text' && (state === 'Hover' || state === 'Pressed')
-              ? p['option-hover']
-              : 'none'
-            : state === 'Pressed'
-              ? rgbaToRgbString(parseColor(mixColors(p.surface, p['surface-muted'], 50)))
-              : p.surface;
-      const border =
-        variant === 'outline'
-          ? state === 'Hover' || state === 'Pressed'
-            ? p['border-hover']
-            : p.border
-          : undefined;
-      const color =
-        variant === 'solid'
-          ? p['on-primary']
-          : variant === 'link'
-            ? state === 'Pressed'
-              ? p['primary-link-active']
-              : state === 'Hover'
-                ? p['primary-link-hover']
-                : p['primary-ink']
-            : p.text;
-      const shadow = variant === 'outline' ? 'url(#button-outline-shadow)' : '';
+      const hovering = state === 'Hover';
+      const pressed = state === 'Pressed';
+      const primary = pressed ? p['primary-active'] : hovering ? p['primary-hover'] : p.primary;
+      let bg = 'none';
+      let border;
+      let color = p.text;
+      if (variant === 'solid') {
+        bg = primary;
+        color = p['on-primary'];
+      } else if (variant === 'outline') {
+        bg = pressed
+          ? p['button-outline-active-background']
+          : hovering
+            ? p['button-outline-hover-background']
+            : p.surface;
+        border = pressed ? p['border-hover'] : p.border;
+      } else if (variant === 'text') {
+        if (hovering) bg = p['button-text-hover-background'];
+        if (pressed) bg = p['option-hover'];
+      } else if (variant === 'link') {
+        color = primary;
+      }
+      const shadow =
+        variant === 'outline' && !hovering && !pressed ? 'url(#button-outline-shadow)' : '';
       components += `<g id="button-${variant}-${state.toLowerCase()}" opacity="${state === 'Disabled' ? 0.45 : 1}">${rect(x, y, 136, controlHeight, bg, 8, border, shadow)}${text(x + 24, y + controlHeight / 2 + 5, state, 14, color, 500)}</g>`;
     }
   }

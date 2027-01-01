@@ -16,7 +16,7 @@ export const leafDoc = { component: 'Drawer', primaryApi: 'DrawerProps' };
 
 ## 基础用法
 
-通过 `title` 和 `description` 展示标题与下方说明，`onClose` 响应关闭请求并更新 `open`。没有 `title` 时，使用 `aria-label` 提供名称。
+没有标题时，用 `aria-label` 为抽屉命名。
 
 <ComponentExample exampleId="basic" preview={<DrawerBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -32,7 +32,7 @@ export const leafDoc = { component: 'Drawer', primaryApi: 'DrawerProps' };
 
 ### 展开方向与滑动手柄
 
-左右方向使用 `width`，上下方向使用 `height`。所有方向默认四周留白悬浮展示并使用圆角外观；`placement="bottom"` 时默认显示 `showSwipeHandle` 顶部拖拽条并支持向下滑动关闭，也可手动传入 `showSwipeHandle` 控制任意方向的显示。
+左右抽屉设置 `width`，上下抽屉设置 `height`。底部抽屉默认可向下滑动关闭。
 
 <ComponentExample exampleId="placement" preview={<DrawerPlacement />} fileName="placement.tsx" width="fit-content">
 
@@ -44,7 +44,7 @@ export const leafDoc = { component: 'Drawer', primaryApi: 'DrawerProps' };
 
 ### 底部提交
 
-通过按钮的 `form` 属性关联抽屉内的表单，保留原生校验；提交与关闭都由应用处理。`footer` 区域已内置操作按钮间距，可直接放置多个按钮；也可通过 `padding` 按整体或 `header` / `body` / `footer` 分区自定义内边距。
+用 `form` 将页脚提交按钮关联到抽屉内的表单，保留原生校验。
 
 <ComponentExample exampleId="sections" preview={<DrawerSections />} fileName="sections.tsx" width="fit-content">
 
@@ -56,7 +56,7 @@ export const leafDoc = { component: 'Drawer', primaryApi: 'DrawerProps' };
 
 ### 内嵌标签页
 
-通过 `tabs.items` 在抽屉顶部集成 `line` 标签页，有标题时位于标题下方，无标题时替代标题栏并将 `extra` 移至标签栏右侧。其他标签配置见 <a href="tabs.html#tabs-api" target="_blank" rel="noopener noreferrer">Tabs API</a>（新标签页打开）。
+省略标题时，标签栏会占用标题位置，`extra` 显示在右侧。详见 [Tabs API](./tabs#tabs-api)。
 
 <ComponentExample exampleId="tabs" preview={<DrawerTabs />} fileName="tabs.tsx" width="fit-content">
 
@@ -69,7 +69,7 @@ export const leafDoc = { component: 'Drawer', primaryApi: 'DrawerProps' };
 
 <a id="进阶用法"></a>
 
-启用 `resizable` 后，可拖动边缘，或聚焦分隔条后使用方向键调整。`minSize` 与 `maxSize` 限制 `onResize` 返回的调整值，实际可见尺寸仍受视口限制；修改 `width` 或 `height` 会重置手动调整值。
+可拖动边缘或聚焦分隔条后按方向键调整。实际尺寸受视口限制，修改 `width` 或 `height` 会重置手动调整。
 
 <ComponentExample exampleId="resize" preview={<DrawerResize />} fileName="resize.tsx" width="fit-content">
 
@@ -81,7 +81,7 @@ export const leafDoc = { component: 'Drawer', primaryApi: 'DrawerProps' };
 
 ### 嵌套推移
 
-在子抽屉上设置 `push`，打开时推移最近的父弹层；`true` 对应 40px，也可直接传入距离。Escape 仅关闭最上层抽屉，关闭后焦点回到对应触发按钮。父抽屉关闭时同时重置子抽屉的 `open`，避免下次打开时子层仍展开。
+Escape 只关闭最上层抽屉。关闭父抽屉时，同时重置子抽屉的 `open`，以免下次一起打开。
 
 <ComponentExample exampleId="nested" preview={<DrawerNested />} fileName="nested.tsx" width="fit-content">
 

@@ -7,11 +7,13 @@ import {
   ChevronRight,
   ChevronUp,
   CircleCheck,
+  CircleQuestionMark,
   File,
   Folder,
   Info,
   LoaderCircle,
-  Star,
+  TrendingUp,
+  Users,
   X,
 } from 'lucide-react';
 import { createElement } from 'react';
@@ -25,6 +27,8 @@ const icon = (component, x, y, color = '#1e964f', size = 14) =>
   `<g transform="translate(${x} ${y})">${renderToStaticMarkup(createElement(component, { size, color, strokeWidth: 1.8 }))}</g>`;
 const circle = (x, y, radius, color) =>
   `<circle cx="${x}" cy="${y}" r="${radius}" fill="${color}"/>`;
+const dataCardTrend =
+  'M115 91C124 89 125 70 135 74S145 76 151 78S157 85 165 80S178 62 185 68S195 77 204 65';
 const images = {
   avatar: [
     ['A', '#eaf4ed', 'var(--leaf-color-primary)'],
@@ -42,7 +46,8 @@ const images = {
     })
     .join(''),
   card:
-    rect(24, 14, 192, 100, '#fff', '#e5e5e5', 10) +
+    rect(0, 0, 240, 128, '#f5f5f5', 'none', 0) +
+    rect(24, 14, 192, 100, '#fff', 'none', 10) +
     text(38, 34, 'Project updates', '#0d0d0d', 10, 500) +
     text(38, 48, 'Keep everyone on the same page.', '#6c6c6c', 8) +
     rect(38, 60, 118, 5, '#eaeaea', 'none', 2) +
@@ -52,6 +57,20 @@ const images = {
     text(136, 102, 'Cancel', '#0d0d0d', 7.5) +
     rect(169, 91, 34, 16, '#1e964f', 'none', 4) +
     text(177, 102, 'Save', '#fff', 7.5),
+  'data-card':
+    rect(0, 0, 240, 128, '#f5f5f5', 'none', 0) +
+    rect(24, 8, 192, 112, '#fff', 'none', 10) +
+    rect(36, 23, 24, 24, '#1e964f', 'none', 6) +
+    icon(Users, 41, 28, 'var(--leaf-color-on-primary, white)', 14) +
+    text(68, 32, 'Active users', '#0d0d0d', 11, 500) +
+    text(68, 45, 'Last 7 days', '#6c6c6c', 8) +
+    icon(CircleQuestionMark, 190, 28, '#6c6c6c', 13) +
+    text(36, 85, '8,426', '#0d0d0d', 21, 500) +
+    text(36, 102, 'up 5.2%', 'var(--leaf-color-success-ink, #357e11)', 9, 500) +
+    icon(TrendingUp, 75, 93, 'var(--leaf-color-success-ink, #357e11)', 11) +
+    '<defs><linearGradient id="trend" x2="0" y2="1"><stop stop-color="#1e964f" stop-opacity=".2"/><stop offset="1" stop-color="#1e964f" stop-opacity="0"/></linearGradient></defs>' +
+    `<path d="${dataCardTrend}V106H115Z" fill="url(#trend)"/>` +
+    `<path d="${dataCardTrend}" stroke="#1e964f" stroke-width="1.4" stroke-linecap="round"/>`,
   divider:
     text(38, 30, 'Project details', '#68686f', 10) +
     '<path d="M25 58h52m84 0h54M25 95h190" stroke="#e5e5e8"/>' +
@@ -87,22 +106,13 @@ const images = {
     text(25, 86, '0', '#68686f', 9) +
     text(112, 86, '50', '#68686f', 9) +
     text(200, 86, '100', '#68686f', 9),
-  rate:
-    [0, 1, 2, 3, 4]
-      .map((i) => icon(Star, 32 + i * 37, 44, i < 4 ? '#ffc53d' : '#e5e5e8', 28))
-      .join('') + text(89, 96, '4 / 5 rating', '#68686f', 10),
   steps:
-    '<path d="M40 43h164" stroke="#e5e5e5"/><path d="M40 43h81" stroke="#0d0d0d"/>' +
-    circle(36, 43, 14, '#f5f5f5') +
-    icon(Check, 29, 36, '#0d0d0d') +
-    circle(120, 43, 14, '#0d0d0d') +
-    text(116, 47, '2', '#fafafa', 11) +
-    circle(204, 43, 14, '#f5f5f5') +
-    text(200, 47, '3', '#6c6c6c', 11) +
-    text(16, 78, 'Create', '#0d0d0d') +
-    text(101, 78, 'Review', '#0d0d0d', 10, 500) +
-    text(190, 78, 'Done', '#6c6c6c') +
-    text(82, 100, 'Your next step', '#6c6c6c', 9),
+    text(32, 58, 'Create', 'var(--leaf-color-primary)', 10, 500) +
+    text(103, 58, 'Review', 'var(--leaf-color-primary)', 10, 700) +
+    text(180, 58, 'Done', 'var(--leaf-color-text-muted)', 10, 500) +
+    rect(16, 71, 64, 4, 'var(--leaf-color-primary)', 'none', 2) +
+    rect(88, 71, 64, 4, 'var(--leaf-color-primary)', 'none', 2) +
+    rect(160, 71, 64, 4, 'var(--leaf-color-border-hover)', 'none', 2),
   breadcrumb:
     text(22, 53, 'Home', '#68686f') +
     icon(ChevronRight, 61, 43, '#68686f') +

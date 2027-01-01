@@ -91,11 +91,16 @@
       color: var(--leaf-color-danger-ink);
       font-size: var(--leaf-font-size-sm);
     }
-    > .leaf-file-list {
-      margin-top: 12px;
+    &__list:not(:empty) {
+      padding-top: 12px;
     }
     &--avatar {
       width: fit-content;
+      max-width: 100%;
+    }
+    &__avatar-frame {
+      position: relative;
+      width: 128px;
       max-width: 100%;
     }
     &__avatar {
@@ -105,8 +110,7 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      width: 128px;
-      max-width: 100%;
+      width: 100%;
       aspect-ratio: 1;
       padding: 0;
       overflow: hidden;
@@ -118,6 +122,9 @@
       font: inherit;
       cursor: pointer;
       transition: var(--leaf-field-transition);
+      &[data-uploading]:not([data-filled]) {
+        background: var(--leaf-color-primary);
+      }
       &[data-filled] {
         border: var(--leaf-border-width, 1px) solid var(--leaf-color-divider);
       }
@@ -145,6 +152,53 @@
         border-radius: inherit;
       }
     }
+    &[data-variant='muted'] {
+      --leaf-upload-fill: var(--leaf-component-upload-background, var(--leaf-color-surface-muted));
+      --leaf-upload-hover-fill: var(
+        --leaf-component-upload-background,
+        #{mixins.muted-field-hover-background()}
+      );
+      --leaf-upload-active-fill: var(
+        --leaf-component-upload-background,
+        #{mixins.muted-field-focus-background()}
+      );
+      --leaf-upload-border: var(
+        --leaf-component-upload-border-color,
+        var(--leaf-frame-border-color, transparent)
+      );
+      @media (forced-colors: active) {
+        --leaf-upload-border: ButtonText;
+      }
+    }
+    &[data-variant='muted'] &__trigger > .leaf-button {
+      --leaf-button-rest-background: var(--leaf-upload-fill);
+      --leaf-button-hover-background: var(--leaf-upload-hover-fill);
+      --leaf-button-active-background: var(--leaf-upload-active-fill);
+      --leaf-button-rest-shadow: var(--leaf-component-upload-shadow, none);
+      --leaf-button-frame-border: var(--leaf-upload-border);
+      --leaf-button-hover-border: var(--leaf-button-base-border);
+      --leaf-button-active-border: var(--leaf-button-base-border);
+    }
+    &[data-variant='muted'] &__dropzone,
+    &[data-variant='muted'] &__avatar {
+      border-color: var(--leaf-upload-border);
+      box-shadow: var(--leaf-component-upload-shadow, none);
+      &:not([data-uploading]) {
+        background: var(--leaf-upload-fill);
+      }
+      &:hover:not(:disabled) {
+        background: var(--leaf-upload-hover-fill);
+      }
+      &:is(:active, :focus-visible):not(:disabled) {
+        background: var(--leaf-upload-active-fill);
+      }
+    }
+    &[data-variant='muted'][data-dragging] &__dropzone:not(:disabled) {
+      background: var(--leaf-upload-active-fill);
+    }
+    &[data-variant='muted'] &__dropzone &__symbol {
+      background: var(--leaf-color-surface);
+    }
     &__avatar-overlay {
       @include mixins.overlay-family(spotlight);
       position: absolute;
@@ -158,22 +212,66 @@
       opacity: 0;
       transition: opacity var(--leaf-motion-duration) var(--leaf-motion-easing);
     }
-    &__avatar:hover:not(:disabled) &__avatar-overlay,
-    &__avatar:focus-visible &__avatar-overlay {
+    &__avatar-frame:not(:has(.leaf-upload__avatar-progress))
+      &__avatar:is(:hover, :focus-visible):not(:disabled)
+      &__avatar-overlay {
       opacity: 1;
     }
+    &__avatar-progress {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: var(--leaf-radius-md);
+      pointer-events: none;
+      &[aria-hidden='true'] {
+        opacity: 0;
+        transition: opacity var(--leaf-motion-duration) var(--leaf-motion-easing)
+          var(--leaf-motion-slow);
+      }
+    }
+    &__avatar-wave,
+    &__avatar-cover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    &__avatar-cover {
+      bottom: auto;
+      background: var(--leaf-color-surface-muted);
+    }
+    &__avatar-wave {
+      color: var(--leaf-color-surface-muted);
+      &:not([data-active]),
+      &[data-active] + .leaf-upload__avatar-cover {
+        visibility: hidden;
+      }
+    }
+    &__avatar-progress &__avatar-overlay {
+      align-content: center;
+      gap: 2px;
+      opacity: 1;
+      background:
+        radial-gradient(ellipse at center, var(--leaf-overlay-background), transparent 70%),
+        var(--leaf-overlay-background);
+      font-size: var(--leaf-font-size-sm);
+      font-variant-numeric: tabular-nums;
+      > bdi {
+        font-size: 20px;
+        line-height: 1.2;
+        font-weight: var(--leaf-font-weight);
+      }
+    }
     &__avatar-spinner {
-      animation: var(
-        --leaf-motion-animation,
-        leaf-spin calc(var(--leaf-motion-duration) * 4.5) linear infinite
-      );
+      animation: var(--leaf-motion-animation, leaf-spin var(--leaf-motion-spin) linear infinite);
     }
   }
   @media (forced-colors: active) {
     .leaf-upload__avatar {
       border: 1px dashed ButtonText;
     }
-    .leaf-upload__avatar-overlay {
+    .leaf-upload__avatar-overlay,
+    .leaf-upload__avatar-progress .leaf-upload__avatar-overlay {
       color: HighlightText;
       background: Highlight;
     }

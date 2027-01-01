@@ -15,8 +15,6 @@ Enter multiple lines of text, such as a message, description or note.
 
 ## Basic usage
 
-Edit multiline text in the textarea and provide an associated field label.
-
 <ComponentExample exampleId="basic" preview={<TextareaBasic />} fileName="basic.tsx" width={360}>
 
 ```tsx lineNumbers file="../../../src/examples/en/textarea/basic.tsx"
@@ -30,8 +28,6 @@ Edit multiline text in the textarea and provide an associated field label.
 
 ### States
 
-Use `readOnly`, `disabled` or a `FormField` error to communicate field state.
-
 <ComponentExample exampleId="states" preview={<TextareaStates />} fileName="states.tsx" width={360}>
 
 ```tsx lineNumbers file="../../../src/examples/en/textarea/states.tsx"
@@ -41,7 +37,7 @@ Use `readOnly`, `disabled` or a `FormField` error to communicate field state.
 
 ### Automatic height
 
-`autoSize` adjusts height to the content. Bound the row count with `minRows` and `maxRows`; additional content scrolls inside the textarea.
+After `maxRows`, text scrolls inside the field.
 
 <ComponentExample exampleId="auto-size" preview={<TextareaAutoHeight />} fileName="auto-size.tsx" width={360}>
 
@@ -51,8 +47,6 @@ Use `readOnly`, `disabled` or a `FormField` error to communicate field state.
 </ComponentExample>
 
 ### Character count
-
-Set `showCount` to display the count and `maxLength` to limit input length.
 
 <ComponentExample exampleId="count" preview={<TextareaCount />} fileName="count.tsx" width={360}>
 
@@ -64,8 +58,6 @@ Set `showCount` to display the count and `maxLength` to limit input length.
 <a id="advanced-usage"></a>
 
 ### Controlled input
-
-Manage content with `value` and `onChange`. The example derives its length hint from the current value.
 
 <ComponentExample exampleId="controlled" preview={<TextareaControlled />} fileName="controlled.tsx" width={360}>
 
@@ -89,15 +81,17 @@ Configure multiline text, length limits and input state.
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `status` | `'error' \| 'warning'` | — | Validation appearance |
-| `rows` | `number` | `3` | Initial visible rows |
 | `resize` | `'none' \| 'vertical' \| 'both'` | `'vertical'` | Allowed manual resizing direction |
-| `value` / `defaultValue` | `string \| number \| readonly string[]` | — | Controlled value / initial uncontrolled value |
-| `onChange` | `ChangeEventHandler<HTMLTextAreaElement>` | — | Read event.target.value |
-| `disabled` / `readOnly` | `boolean` | `false` | Disabled / read-only |
-| `ref` | `Ref<HTMLTextAreaElement>` | — | DOM reference |
-| `autoSize` | [`boolean \| TextareaAutoSize`](#textareaautosize-api) | `false` | Resize to content with optional row limits |
+| `autoSize` | `boolean \| `[`TextareaAutoSize`](#textareaautosize-api) | `false` | Resize to content with optional row limits |
 | `showCount` | `boolean \| ((value: string, maxLength?: number) => ReactNode)` | `false` | Display count or a custom renderer |
+| `value` | `string \| number \| readonly string[]` | — | Controlled value. |
+| `defaultValue` | `string \| number \| readonly string[]` | — | Initial value; uncontrolled fields support native form reset. |
+| `onChange` | `ChangeEventHandler<HTMLTextAreaElement>` | — | Called when the value changes. |
+| `disabled` | `boolean` | `false` | Disable interaction. |
+| `readOnly` | `boolean` | `false` | Lock the value against typing, selection, clearing and removal. |
+| `ref` | `Ref<HTMLTextAreaElement>` | — | DOM reference |
 
 ### TextareaAutoSize API
 

@@ -1,5 +1,6 @@
 import { ComponentExample } from '../../src/components/component-example';
 import { TableBasic } from '../../src/examples/table/basic';
+import { TableCard } from '../../src/examples/table/card';
 import { TableSimple } from '../../src/examples/table/simple';
 import { TableStriped } from '../../src/examples/table/striped';
 import { TableSizes } from '../../src/examples/table/sizes';
@@ -26,7 +27,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ## 基础用法
 
-传入 `data`、`columns` 和唯一标识 `rowKey`（请使用稳定的业务标识字段，避免使用数组索引）。默认开启本地分页，可通过 `pagination={false}` 关闭。
+`rowKey` 需要稳定且唯一，排序后也应指向同一条记录。表格默认在本地分页。
 
 <ComponentExample exampleId="basic" preview={<TableBasic />} fileName="basic.tsx" width="100%">
 
@@ -42,11 +43,21 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ## 示例
 
+### 卡片样式
+
+卡片分页栏默认显示总条数。
+
+<ComponentExample exampleId="card" preview={<TableCard />} previewSurface="muted" fileName="card.tsx" width="100%">
+
+```tsx lineNumbers file="../../src/examples/table/card.tsx"
+
+```
+
+</ComponentExample>
+
 ### 带边框
 
 <a id="简洁样式"></a>
-
-设置 `bordered` 显示外边框和单元格网格线。
 
 <ComponentExample exampleId="simple" preview={<TableSimple />} fileName="simple.tsx" width="100%">
 
@@ -58,8 +69,6 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 斑马条纹
 
-设置 `striped` 显示交替行背景。
-
 <ComponentExample exampleId="striped" preview={<TableStriped />} fileName="striped.tsx" width="100%">
 
 ```tsx lineNumbers file="../../src/examples/table/striped.tsx"
@@ -70,7 +79,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 不同尺寸
 
-通过 `size` 切换表格尺寸，支持 `md`（默认）和 `sm`，内部分页器会同步跟随。
+分页器跟随表格尺寸。
 
 <ComponentExample exampleId="sizes" preview={<TableSizes />} fileName="sizes.tsx" width="100%">
 
@@ -82,7 +91,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 排序
 
-在列定义中设置 `sorter: true` 启用默认比较，或传入自定义比较函数 `(a, b) => number`。开启 `multiSort` 后可按住 `Shift` 点击列头叠加多列排序。
+启用 `multiSort` 后，按住 Shift 点击列头可叠加排序。
 
 <ComponentExample exampleId="sorting" preview={<TableSorting />} fileName="sorting.tsx" width="100%">
 
@@ -94,9 +103,9 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 列筛选
 
-给设置了 `dataIndex` 的列加上 `filters: true`，即可使用示例中「团队」列的筛选浮层。表格在本地分页前，从传入的全部记录和子行中提取非空字符串和有限数字，按首次出现的顺序去重。按区间筛选或使用服务端分页时，可以像「项目数」列一样传入完整选项数组。
+`filters: true` 从本地分页前的数据和子行中提取不重复的非空字符串与有限数字。区间筛选或服务端分页时，请显式提供选项。
 
-点击漏斗，勾选后点「确定」生效。同一列匹配任一选项，各列条件同时生效。「重置」只清空当前列。设置 `filterMultiple: false` 启用单选。超过 8 个选项时可搜索。服务端筛选使用 `manualFiltering`，在 `onFilterChange` 中请求数据。
+同列条件满足任一项即可，不同列需同时满足。重置只清空当前列。服务端筛选用 `manualFiltering`，在 `onFilterChange` 中请求数据。
 
 <ComponentExample exampleId="filtering" preview={<TableFiltering />} fileName="filtering.tsx" width="100%">
 
@@ -108,7 +117,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 行选择
 
-通过 `rowSelection` 开启多选或单选（`type: 'radio'`）。表头全选仅作用于当前页，翻页时保留其他页已选项。
+表头全选只作用于当前页。翻页后保留其他页的选择。
 
 <ComponentExample exampleId="selection" preview={<TableSelection />} fileName="selection.tsx" width="100%">
 
@@ -120,8 +129,6 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 展开详情
 
-通过 `expandable.expandedRowRender` 渲染展开内容，并用 `rowExpandable` 控制哪些行允许展开。
-
 <ComponentExample exampleId="expansion" preview={<TableExpansion />} fileName="expansion.tsx" width="100%">
 
 ```tsx lineNumbers file="../../src/examples/table/expansion.tsx"
@@ -132,7 +139,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 空数据、加载和错误
 
-通过 `loading`、`emptyContent`、`error` 和 `onRetry` 处理加载、空数据和错误状态；默认空数据与错误态使用 [`Result`](./result) 渲染，也可直接传入自定义文案或任意 React 元素。
+默认空状态和错误提示使用 [Result](./result)，可替换为文字或自定义内容。
 
 <ComponentExample exampleId="states" preview={<TableStates />} fileName="states.tsx" width="100%">
 
@@ -146,7 +153,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 列宽分配
 
-通过 `width` 设置固定宽度，未设置宽度的列共享剩余空间；使用 `flex` 按权重分配空间，并配合 `minWidth`、`maxWidth` 与 `ellipsis` 控制宽度范围和单行省略。
+未指定宽度的列共享剩余空间，可用 `flex` 分配比例。
 
 <ComponentExample exampleId="sizing" preview={<TableSizing />} fileName="sizing.tsx" width="100%">
 
@@ -158,7 +165,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 固定列与列宽调整
 
-在列定义中设置 `fixed: 'left' | 'right'` 固定列，配合 `maxHeight` 固定表头并在内部滚动；设置 `resizable` 开启列宽拖拽（双击手柄重置宽度，支持键盘方向键），单列可通过 `resizable: false` 排除。
+双击调整手柄可恢复列宽。聚焦手柄后也能用方向键调整。
 
 <ComponentExample exampleId="columns" preview={<TableColumns />} fileName="columns.tsx" width="100%">
 
@@ -170,7 +177,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 树形数据
 
-数据包含 `children` 数组时自动展示为可展开的树形行，可通过 `expandable.indentSize` 调整缩进或 `childrenColumnName` 指定子节点字段。本地排序在各层级内分别执行，本地分页按顶层根行切分。
+本地排序在各层级分别执行，分页按顶层行计算。
 
 <ComponentExample exampleId="tree" preview={<TableTree />} fileName="tree.tsx" width="100%">
 
@@ -182,7 +189,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 行分组
 
-使用 `rowGroup` 按相邻行的分组键自动插入横跨全表的吸顶分组标题行。
+相同分组键的行需要相邻。
 
 <ComponentExample exampleId="row-group" preview={<TableRowGroupDemo />} fileName="row-group.tsx" width="100%">
 
@@ -194,7 +201,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 编辑单元格
 
-在列定义的 `render` 中渲染输入控件。编辑状态、输入校验与持久化由应用自行管理。
+编辑状态、校验和保存由应用管理。
 
 <ComponentExample exampleId="editable" preview={<TableEditable />} fileName="editable.tsx" width="100%">
 
@@ -206,7 +213,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 虚拟滚动
 
-大数据量场景下，通过 `virtual` 开启行虚拟滚动并提供估算行高，结合 `maxHeight` 限制视口高度并关闭分页。
+为虚拟列表设置可见高度，并提供估算行高。
 
 <ComponentExample exampleId="advanced" preview={<TableVirtual />} fileName="advanced.tsx" width="100%">
 
@@ -218,7 +225,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 ### 服务端排序与分页
 
-由应用控制排序与分页状态。设置 `manualSorting`、`manualPagination` 和 `pagination.total`，在回调中请求并更新当前页数据。
+服务端分页时，`pagination.total` 使用完整结果的总条数。
 
 <ComponentExample exampleId="server" preview={<TableServer />} fileName="server.tsx" width="100%">
 
@@ -242,6 +249,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 | `columns` | `readonly `[`TableColumn`](#tablecolumn)`<TData>[]` | 必填 | 列定义数组。 |
 | `rowKey` | [`TableRowKey`](#tablerowkey)`<TData>` | 必填 | 非可选的字符串或数字标识字段，或返回字符串 / 数字标识的函数。 |
 | `size` | `'sm' \| 'md'` | `'md'` | 展示尺寸。 |
+| `variant` | `'default' \| 'card'` | `'default'` | 表格外观。card 将表头、表体和分页栏放在同一张卡片中。 |
 | `bordered` | `boolean` | `false` | 显示外边框和单元格网格线。 |
 | `headerSplit` | `boolean` | `true` | 是否在非全边框模式下显示表头列间短竖分隔线。 |
 | `headerFontWeight` | `400 \| 500 \| 600 \| 700` | 控件字重（默认 500） | 覆盖表头单元格字重。 |
@@ -281,7 +289,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 - <a id="tablesortorder"></a><a id="tablesorterstate"></a>`TableSorterState`：`{ columnKey: string; order: 'asc' | 'desc' }`；`TableSortOrder` 为 `'asc' | 'desc' | null`。
 - <a id="tablerow-api"></a>`TableRowProps`（`onRow` 返回值）：支持原生 `tr` 属性与事件，额外支持 `selected?: boolean` 设置选中行样式。
 - <a id="tablecell-api"></a><a id="tableheadercell-api"></a>`TableCellProps` / `TableHeaderCellProps`（`onCell` / `onHeaderCell` 返回值）：支持原生 `td` / `th` 属性、事件与 `colSpan` / `rowSpan`（为 `0` 时省略单元格），额外支持 `align`（`'start' | 'center' | 'end'`）。
-- <a id="tablepresentation-api"></a>`TablePresentationProps`：可在 [ConfigProvider](config-provider#configprovider-api) 的 `components.Table` 中全局配置展示默认值（如 `size`、`bordered`、`striped`、`pagination` 等）。
+- <a id="tablepresentation-api"></a>`TablePresentationProps`：可在 [ConfigProvider](config-provider#configprovider-api) 的 `components.Table` 中全局配置展示默认值（如 `size`、`variant`、`bordered`、`striped`、`pagination` 等）。
 
 ### TableColumn
 
@@ -376,6 +384,7 @@ export const leafDoc = { component: 'Table', primaryApi: 'TableProps' };
 
 - 本地分页时 `total` 可省略（默认取顶层数据长度）；服务端分页传入实际总条数，未知总数时传入 `-1`。
 - 默认每页 `10` 条并开启 `showSizeChanger`；`size` 跟随表格尺寸（`md` 或 `sm`）。
+- `variant="card"` 的表格默认开启 `showTotal`，本地筛选后显示符合条件的顶层记录总数。
 - 总数未知（`total < 0`）时仅显示上一页、当前页码与下一页按钮，可通过 `hasNextPage` 控制下一页是否可用。
 
 | 属性 | 类型 | 默认值 | 说明 |

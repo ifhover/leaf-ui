@@ -1,20 +1,22 @@
 @use '../styles/mixins' as mixins;
 
 @layer leaf-ui {
-  // Calm ledger rows for lists and framed contact-sheet cards for media galleries.
-  // Icons rest in neutral ink; semantic color appears only on active upload or error states.
   .leaf-file-list {
     --leaf-file-radius: var(--leaf-component-file-list-radius, var(--leaf-radius-md));
-    --leaf-file-border: var(--leaf-component-file-list-border-width, var(--leaf-border-width, 1px));
+    --leaf-file-border: var(--leaf-component-file-list-border-width, 0px);
     --leaf-file-inner-radius: max(0px, calc(var(--leaf-file-radius) - var(--leaf-file-border)));
-    --leaf-file-surface: var(--leaf-component-file-list-background, var(--leaf-color-surface));
-    --leaf-file-hover: #{mixins.choice-option-background()};
-    --leaf-file-visual-size: 36px;
-    --leaf-file-visual-radius: max(0px, calc(var(--leaf-radius) - 2px));
-    --leaf-file-action-size: var(--leaf-control-height-sm);
-    --leaf-file-row-block: min(10px, var(--leaf-density-row-padding, 12px));
-    --leaf-file-row-inline: 14px;
-    --leaf-file-gap: 12px;
+    --leaf-file-frame: var(
+      --leaf-component-file-list-border-color,
+      var(--leaf-frame-border-color, var(--leaf-color-border))
+    );
+    --leaf-file-surface: var(
+      --leaf-component-file-list-background,
+      var(--leaf-container-item-surface, var(--leaf-color-surface-muted))
+    );
+    --leaf-file-inset: var(--leaf-container-surface, var(--leaf-color-surface));
+    --leaf-file-visual-size: 40px;
+    --leaf-file-action-size: max(28px, var(--leaf-control-height-sm));
+    --leaf-file-padding: var(--leaf-component-file-list-padding, var(--leaf-density-row-padding));
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
@@ -22,139 +24,124 @@
     color: var(--leaf-component-file-list-color, var(--leaf-color-text));
     font: var(--leaf-component-file-list-font-size, var(--leaf-font-size))/var(--leaf-line-height)
       var(--leaf-font-family);
+
     &__items {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--leaf-component-file-list-gap, var(--leaf-spacing-sm));
       margin: 0;
       padding: 0;
       list-style: none;
-      border: var(--leaf-file-border) solid
-        var(
-          --leaf-component-file-list-border-color,
-          var(--leaf-frame-border-color, var(--leaf-color-border))
-        );
-      box-shadow: var(--leaf-component-file-list-shadow, var(--leaf-surface-shadow, none));
-      border-radius: var(--leaf-file-radius);
-      background: var(--leaf-file-surface);
     }
     &__item {
       box-sizing: border-box;
-      position: relative;
       display: grid;
       grid-template-columns: var(--leaf-file-visual-size) minmax(0, 1fr);
-      column-gap: var(--leaf-file-gap);
+      column-gap: 12px;
       align-items: center;
       min-width: 0;
-      padding: var(
-        --leaf-component-file-list-padding,
-        var(--leaf-file-row-block) var(--leaf-file-row-inline)
-      );
-      transition: var(--leaf-field-transition);
-      &:first-child {
-        border-start-start-radius: var(--leaf-file-inner-radius);
-        border-start-end-radius: var(--leaf-file-inner-radius);
-      }
-      &:last-child {
-        border-end-start-radius: var(--leaf-file-inner-radius);
-        border-end-end-radius: var(--leaf-file-inner-radius);
-      }
-      // Inset divider aligns with the filename column, keeping the leading icon gutter clean.
-      & + &::before {
-        content: '';
-        position: absolute;
-        inset-block-start: 0;
-        inset-inline-start: calc(
-          var(--leaf-file-row-inline) + var(--leaf-file-visual-size) + var(--leaf-file-gap)
-        );
-        inset-inline-end: 0;
-        height: 1px;
-        background: var(--leaf-color-divider);
-        pointer-events: none;
-        transition: var(--leaf-action-transition);
-      }
-    }
-    &:not([data-disabled]) &__item {
-      &:is(:hover, :focus-within) {
-        background: var(--leaf-file-hover);
-      }
-      &:is(:hover, :focus-within)::before,
-      &:is(:hover, :focus-within) + .leaf-file-list__item::before {
-        opacity: 0;
-      }
+      padding: var(--leaf-file-padding);
+      border: var(--leaf-file-border) solid var(--leaf-file-frame);
+      border-radius: var(--leaf-file-radius);
+      background: var(--leaf-file-surface);
+      box-shadow: var(--leaf-component-file-list-shadow, var(--leaf-surface-shadow, none));
+      transition: var(--leaf-action-transition);
     }
     &__icon {
-      --leaf-file-accent: var(--leaf-color-text-muted);
-      position: relative;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
+      align-content: center;
       inline-size: var(--leaf-file-visual-size);
       block-size: var(--leaf-file-visual-size);
-      border: 1px solid var(--leaf-color-border);
-      border-radius: var(--leaf-file-visual-radius);
-      background: var(--leaf-color-surface-muted);
-      color: var(--leaf-file-accent);
       overflow: hidden;
-      &[data-thumbnail] {
-        border-color: transparent;
-      }
+      border-radius: var(--leaf-radius);
+      background: var(--leaf-file-inset);
+      color: var(--leaf-color-text-muted);
+      transition: var(--leaf-action-transition);
       img {
-        position: absolute;
-        inset: 0;
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
       }
-      // A hairline inside the thumbnail keeps light images from bleeding into the surface.
-      &[data-thumbnail]::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        border: 1px solid var(--leaf-color-border);
-        border-radius: inherit;
-        pointer-events: none;
+      &[data-thumbnail] {
+        display: block;
       }
     }
-    &__item[data-status='uploading'] &__icon:not([data-thumbnail]),
-    &__item[data-error] &__icon:not([data-thumbnail]) {
-      --leaf-file-accent: var(--leaf-status-ink);
-    }
-    &__item[data-status='uploading'] &__icon:not([data-thumbnail]) {
-      @include mixins.status-ink-family(primary);
-    }
-    &__item[data-error] &__icon:not([data-thumbnail]) {
-      @include mixins.status-label-family(danger);
-      background: var(--leaf-status-label-background);
-      border-color: var(--leaf-color-danger-border);
-    }
-    &__item[data-error] &__icon[data-thumbnail]::after {
-      border-color: var(--leaf-color-danger-border);
+    label#{&}__icon {
+      cursor: zoom-in;
     }
     &__glyph {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      position: relative;
+      font-size: 26px;
       > svg {
         display: block;
       }
     }
+    &__mark {
+      position: absolute;
+      left: 0;
+      bottom: 0.08em;
+      display: grid;
+      place-items: center;
+      width: 0.72em;
+      height: 0.56em;
+      border-radius: 0.13em;
+      background: var(--leaf-status-label-base);
+      color: var(--leaf-status-label-foreground);
+      line-height: 1;
+      b {
+        font-size: 0.29em;
+        letter-spacing: -0.025em;
+      }
+      &[data-format='pdf'],
+      &[data-format='video'] {
+        @include mixins.status-label-family(danger);
+      }
+      &[data-format='document'],
+      &[data-format='audio'] {
+        @include mixins.status-label-family(info);
+      }
+      &[data-format='sheet'],
+      &[data-format='image'] {
+        @include mixins.status-label-family(success);
+      }
+      &[data-format='presentation'],
+      &[data-format='archive'] {
+        @include mixins.status-label-family(warning);
+      }
+      &[data-format='code'] {
+        @include mixins.status-label-family(primary);
+      }
+      &[data-format='text'] {
+        background: var(--leaf-color-text-muted);
+        color: var(--leaf-file-inset);
+      }
+      &[data-format='video'] svg {
+        fill: currentColor;
+      }
+    }
     &__extension {
-      color: var(--leaf-color-text-muted);
+      max-width: 100%;
+      padding-inline: 8px;
+      box-sizing: border-box;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       font-size: 12px;
       font-weight: var(--leaf-font-weight);
-      line-height: 16px;
       letter-spacing: 0.04em;
     }
-    &__main {
+    &__main,
+    &__footer {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: var(--leaf-file-gap);
-      min-height: var(--leaf-file-visual-size);
+      flex-wrap: wrap;
+      gap: 4px 12px;
       min-width: 0;
     }
     &__details {
-      flex: 1 1 auto;
+      flex: 1 1 120px;
       min-width: 0;
     }
     &__name {
@@ -163,7 +150,6 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       font-weight: var(--leaf-font-weight);
-      line-height: var(--leaf-line-height);
     }
     &__item[data-status='cancelled'] &__name {
       color: var(--leaf-color-text-muted);
@@ -172,8 +158,7 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      column-gap: 6px;
-      row-gap: 2px;
+      gap: 2px 6px;
       min-width: 0;
       margin-top: 2px;
       color: var(--leaf-color-text-muted);
@@ -183,22 +168,19 @@
       > span {
         display: inline-flex;
         align-items: center;
-        white-space: nowrap;
+        min-width: 0;
+        overflow-wrap: anywhere;
       }
       > span + span::before {
         content: '';
         flex: none;
-        inline-size: 2.5px;
-        block-size: 2.5px;
+        inline-size: 3px;
+        block-size: 3px;
         margin-inline-end: 6px;
         border-radius: 50%;
         background: var(--leaf-color-text-muted);
         opacity: 0.45;
       }
-    }
-    &__type {
-      font-weight: var(--leaf-font-weight);
-      letter-spacing: 0.03em;
     }
     &__status {
       gap: 3px;
@@ -215,18 +197,26 @@
       }
       &[data-status='error'] {
         @include mixins.status-ink-family(danger);
+        white-space: nowrap;
       }
       &[data-status='uploading'] {
         @include mixins.status-ink-family(primary);
       }
     }
+    &__reason {
+      min-width: 0;
+      margin-inline-start: 3px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     &__actions {
-      flex: 0 0 auto;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       justify-content: flex-end;
       gap: 2px;
-      margin-inline-end: -4px;
+      max-width: 100%;
+      margin-inline-start: auto;
       &:empty {
         display: none;
       }
@@ -234,8 +224,8 @@
     &__action,
     &__actions > .leaf-button {
       --leaf-button-height: var(--leaf-file-action-size);
-      --leaf-button-radius: var(--leaf-radius-sm);
-      --leaf-button-icon-size: 15px;
+      --leaf-button-radius: var(--leaf-control-radius-sm);
+      --leaf-button-icon-size: 16px;
       box-sizing: border-box;
       display: inline-flex;
       align-items: center;
@@ -246,7 +236,7 @@
       min-height: var(--leaf-file-action-size);
       padding: 0;
       border: 1px solid transparent;
-      border-radius: var(--leaf-radius-sm);
+      border-radius: var(--leaf-control-radius-sm);
       text-decoration: none;
       vertical-align: middle;
       &[aria-disabled='true'] {
@@ -275,19 +265,64 @@
         --leaf-button-rest-color: var(--leaf-color-danger-ink);
       }
     }
+    &__item[data-progress] {
+      position: relative;
+      isolation: isolate;
+    }
+    &__item[data-progress] &__name,
+    &__item[data-progress] &__meta,
+    &__item[data-progress] &__error {
+      box-sizing: content-box;
+      width: fit-content;
+      max-width: 100%;
+      margin-inline: -4px;
+      padding-inline: 4px;
+      border-radius: var(--leaf-radius-sm);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
     &__progress {
-      grid-column: 2;
-      margin-top: 8px;
-      height: 3px;
-      border-radius: 999px;
-      background: var(--leaf-color-surface-muted);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
       overflow: hidden;
-      > span {
-        display: block;
-        height: 100%;
-        border-radius: inherit;
-        background: var(--leaf-color-primary);
-        transition: width var(--leaf-motion-duration) var(--leaf-motion-easing);
+      border-radius: var(--leaf-file-inner-radius);
+      pointer-events: none;
+      color: var(--leaf-color-primary);
+    }
+    &__progress[aria-hidden='true'] {
+      opacity: 0;
+      transition:
+        color var(--leaf-motion-fast) var(--leaf-motion-easing),
+        opacity var(--leaf-motion-slow) var(--leaf-motion-easing) var(--leaf-motion-duration);
+    }
+    &__item[data-status='done'] &__progress {
+      color: var(--leaf-color-success);
+    }
+    &__item[data-status='error'] &__progress {
+      color: var(--leaf-color-danger);
+    }
+    &__item[data-status='done'] &__fill {
+      transition: width var(--leaf-motion-duration) var(--leaf-motion-easing);
+    }
+    &__fill {
+      display: block;
+      height: 100%;
+      background: conic-gradient(at 3px 3px, transparent 75%, currentColor 75%) 0 0 / 4px 4px;
+      opacity: 0.18;
+    }
+    &__particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      color: inherit;
+      &:dir(rtl) {
+        transform: scaleX(-1);
+      }
+      &:not([data-active]),
+      &[data-active] + .leaf-file-list__fill {
+        visibility: hidden;
       }
     }
     &__error {
@@ -307,11 +342,7 @@
       flex-direction: column;
       gap: 8px;
       padding: 24px 16px;
-      border: var(--leaf-file-border) dashed
-        var(
-          --leaf-component-file-list-border-color,
-          var(--leaf-frame-border-color, var(--leaf-color-border))
-        );
+      border: var(--leaf-file-border) solid var(--leaf-file-frame);
       border-radius: var(--leaf-file-radius);
       background: var(--leaf-file-surface);
       text-align: center;
@@ -326,9 +357,8 @@
       justify-content: center;
       width: 36px;
       height: 36px;
-      border: 1px solid var(--leaf-color-border);
       border-radius: var(--leaf-radius);
-      background: var(--leaf-color-surface-muted);
+      background: var(--leaf-file-inset);
     }
     &__media-modal {
       video {
@@ -347,146 +377,69 @@
   }
 
   .leaf-file-list--picture {
-    --leaf-file-visual-size: 44px;
-    --leaf-file-visual-radius: var(--leaf-radius);
-  }
-
-  // Text lists present a compact single-line ledger in wide containers and stack cleanly when narrow.
-  @container leaf-file-list (min-width: 481px) {
-    .leaf-file-list--text {
-      --leaf-file-visual-size: 28px;
-      --leaf-file-row-block: min(8px, var(--leaf-density-row-padding, 12px));
-      .leaf-file-list__details {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      .leaf-file-list__name {
-        flex: 1 1 auto;
-        min-width: 0;
-      }
-      .leaf-file-list__meta {
-        flex: 0 0 auto;
-        flex-wrap: nowrap;
-        margin-top: 0;
-      }
+    --leaf-file-visual-size: 52px;
+    .leaf-file-list__glyph {
+      font-size: 32px;
     }
   }
 
-  // Contact-sheet cards: an inset 16:10 media stage, full-width filename, and aligned footer bar.
   .leaf-file-list--picture-card {
-    --leaf-file-card-inset: 6px;
-    --leaf-file-action-size: max(24px, calc(var(--leaf-control-height-sm) - 2px));
-    --leaf-file-media-radius: max(
-      0px,
-      calc(var(--leaf-file-radius) - var(--leaf-file-card-inset) - var(--leaf-file-border))
-    );
     .leaf-file-list__items {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 1fr));
-      gap: 12px;
-      border: 0;
-      box-shadow: none;
-      background: transparent;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 196px), 1fr));
+      gap: var(--leaf-component-file-list-gap, 12px);
     }
     .leaf-file-list__item {
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      padding: var(--leaf-file-card-inset);
-      border: var(--leaf-file-border) solid
-        var(
-          --leaf-component-file-list-border-color,
-          var(--leaf-frame-border-color, var(--leaf-color-border))
-        );
-      box-shadow: var(--leaf-component-file-list-shadow, var(--leaf-surface-shadow, none));
-      border-radius: var(--leaf-file-radius);
-      background: var(--leaf-file-surface);
-      & + .leaf-file-list__item::before {
-        display: none;
-      }
-    }
-    &:not([data-disabled]) .leaf-file-list__item:is(:hover, :focus-within) {
-      background: var(--leaf-file-surface);
-      border-color: var(
-        --leaf-component-file-list-border-color,
-        var(--leaf-frame-border-color, var(--leaf-color-border-hover))
-      );
+      padding: 0;
     }
     .leaf-file-list__icon {
       inline-size: 100%;
       block-size: auto;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 1;
+      background: var(--leaf-file-surface);
+      grid-template-columns: minmax(0, 1fr);
       gap: 6px;
-      border-radius: var(--leaf-file-media-radius);
-      &:not([data-thumbnail]) .leaf-file-list__glyph {
-        box-sizing: border-box;
-        width: 40px;
-        height: 44px;
-        border: 1px solid var(--leaf-color-border);
-        border-radius: var(--leaf-control-radius-sm);
-        background: var(--leaf-file-surface);
-        box-shadow: var(--leaf-shadow-xs);
-      }
+      border-radius: var(--leaf-file-inner-radius) var(--leaf-file-inner-radius) 0 0;
     }
-    .leaf-file-list__item[data-error]
-      .leaf-file-list__icon:not([data-thumbnail])
-      .leaf-file-list__glyph {
-      border-color: var(--leaf-color-danger-border);
+    .leaf-file-list__glyph {
+      font-size: 48px;
+    }
+    .leaf-file-list__item[data-progress] .leaf-file-list__details {
+      position: relative;
+    }
+    .leaf-file-list__progress {
+      border-radius: 0 0 var(--leaf-file-inner-radius) var(--leaf-file-inner-radius);
     }
     .leaf-file-list__details {
       display: flex;
       flex-direction: column;
       flex: 1 1 auto;
       gap: 4px;
-      box-sizing: border-box;
-      padding: 8px 6px 2px;
+      padding: var(--leaf-file-padding);
     }
     .leaf-file-list__footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      min-width: 0;
-      min-height: var(--leaf-file-action-size);
       margin-top: auto;
+      column-gap: 6px;
+      min-height: var(--leaf-file-action-size);
     }
-    .leaf-file-list__meta {
-      flex: 1 1 auto;
-      flex-wrap: nowrap;
-      margin-top: 0;
-      overflow: hidden;
-      > .leaf-file-list__status {
-        min-width: 0;
-        overflow: hidden;
-        > bdi {
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-      }
-    }
-    .leaf-file-list__actions {
-      margin-inline-start: auto;
-    }
-    .leaf-file-list__progress,
+    .leaf-file-list__meta,
     .leaf-file-list__error {
-      margin-top: 2px;
+      margin-top: 0;
     }
   }
 
-  @container leaf-file-list (max-width: 480px) {
-    .leaf-file-list {
-      --leaf-file-visual-size: 32px;
-      --leaf-file-action-size: max(30px, var(--leaf-control-height-sm));
-      --leaf-file-row-inline: 12px;
-      --leaf-file-gap: 10px;
+  @container leaf-file-list (max-width: 360px) {
+    .leaf-file-list__item {
+      --leaf-file-visual-size: 38px;
+      column-gap: 8px;
     }
-    .leaf-file-list--picture {
-      --leaf-file-visual-size: 40px;
+    .leaf-file-list--picture .leaf-file-list__item {
+      --leaf-file-visual-size: 44px;
     }
-    .leaf-file-list--picture-card .leaf-file-list__icon {
-      aspect-ratio: 16 / 9;
+    .leaf-file-list__main {
+      column-gap: 8px;
     }
   }
 
@@ -496,14 +449,17 @@
     .leaf-file-list__error {
       color: CanvasText;
     }
+    .leaf-file-list__item,
     .leaf-file-list__icon {
       border: 1px solid CanvasText;
     }
-    .leaf-file-list__progress {
-      border: 1px solid CanvasText;
-      > span {
-        background: Highlight;
-      }
+    .leaf-file-list__mark[data-format] {
+      color: Canvas;
+      background: CanvasText;
+    }
+    .leaf-file-list__particles,
+    .leaf-file-list__fill {
+      display: none;
     }
   }
 }

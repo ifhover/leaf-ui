@@ -1,6 +1,6 @@
 import { ComponentExample } from '../../../src/components/component-example';
 import { CardBasic } from '../../../src/examples/en/card/basic';
-import { CardSelected } from '../../../src/examples/en/card/selected';
+import { CardVariants } from '../../../src/examples/en/card/variants';
 import { CardSizes } from '../../../src/examples/en/card/sizes';
 import { CardStandaloneTitle } from '../../../src/examples/en/card/standalone-title';
 import { CardActions } from '../../../src/examples/en/card/actions';
@@ -18,9 +18,9 @@ Group related content and actions in a container.
 
 ## Basic usage
 
-Supply the card title through `title` and its content through `children`.
+The default card works well on a muted background.
 
-<ComponentExample exampleId="basic" preview={<CardBasic />} fileName="basic.tsx">
+<ComponentExample exampleId="basic" preview={<CardBasic />} previewSurface="muted" fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/card/basic.tsx"
 
@@ -32,13 +32,13 @@ Supply the card title through `title` and its content through `children`.
 
 ## Examples
 
-### Selected state
+### Appearance
 
-`selected` is visual only. Use a button or selection control to make a card selectable.
+On a white page, use a border or muted background to distinguish cards.
 
-<ComponentExample exampleId="selected" preview={<CardSelected />} fileName="selected.tsx">
+<ComponentExample exampleId="variants" preview={<CardVariants />} fileName="variants.tsx">
 
-```tsx lineNumbers file="../../../src/examples/en/card/selected.tsx"
+```tsx lineNumbers file="../../../src/examples/en/card/variants.tsx"
 
 ```
 
@@ -46,9 +46,9 @@ Supply the card title through `title` and its content through `children`.
 
 ### Sizes
 
-Embedded tabs follow the card's `size` unless overridden with `tabs.size`, and have the same height as standalone line Tabs of that size. Buttons and inputs inside the card use their own `size`.
+Tabs inherit the card size. Other controls use their own sizes.
 
-<ComponentExample exampleId="sizes" preview={<CardSizes />} fileName="sizes.tsx">
+<ComponentExample exampleId="sizes" preview={<CardSizes />} previewSurface="muted" fileName="sizes.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/card/sizes.tsx"
 
@@ -58,7 +58,7 @@ Embedded tabs follow the card's `size` unless overridden with `tabs.size`, and h
 
 ### Standalone title
 
-`CardTitle` can be used outside a card and renders `<h3>` by default. Use `level` to match the document hierarchy without changing its visual size.
+`CardTitle` renders an `<h3>` by default. `level` changes only the heading level.
 
 <ComponentExample exampleId="standalone-title" preview={<CardStandaloneTitle />} fileName="standalone-title.tsx">
 
@@ -70,9 +70,7 @@ Embedded tabs follow the card's `size` unless overridden with `tabs.size`, and h
 
 ### Heading and footer actions
 
-Place actions beside the title with `extra`, or below the content with `footer`. Use `padding` to override container or `header` / `body` / `footer` padding when needed.
-
-<ComponentExample exampleId="actions" preview={<CardActions />} fileName="actions.tsx">
+<ComponentExample exampleId="actions" preview={<CardActions />} previewSurface="muted" fileName="actions.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/card/actions.tsx"
 
@@ -82,9 +80,9 @@ Place actions beside the title with `extra`, or below the content with `footer`.
 
 ### Tabbed card
 
-Use `tabs.items` for tab pages. Provide `tabs['aria-label']` when the card has no title. Each item's `children` holds its page; omit item `children` when using the tab bar solely to switch state for Card's `children` below.
+Without a card title, name the tabs with `tabs['aria-label']`. Put per-tab content on each item and shared content in `Card`.
 
-<ComponentExample exampleId="tabs" preview={<CardTabs />} fileName="tabs.tsx">
+<ComponentExample exampleId="tabs" preview={<CardTabs />} previewSurface="muted" fileName="tabs.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/card/tabs.tsx"
 
@@ -94,9 +92,9 @@ Use `tabs.items` for tab pages. Provide `tabs['aria-label']` when the card has n
 
 ### Heading with tabs
 
-Control the active tab with `tabs.activeKey` and `tabs.onChange`. Visited pages retain input state by default; use `destroyInactive` to unmount them when leaving. See the <a href="tabs.html#tabs-api" target="_blank" rel="noopener noreferrer">Tabs API</a> (opens in a new tab) for other tab interactions.
+Visited tabs retain input by default. Set `destroyInactive` to unmount inactive content. See [Tabs API](./tabs#tabs-api).
 
-<ComponentExample exampleId="tabs-with-title" preview={<CardTabsWithTitle />} fileName="tabs-with-title.tsx">
+<ComponentExample exampleId="tabs-with-title" preview={<CardTabsWithTitle />} previewSurface="muted" fileName="tabs-with-title.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/card/tabs-with-title.tsx"
 
@@ -106,9 +104,9 @@ Control the active tab with `tabs.activeKey` and `tabs.onChange`. Visited pages 
 
 ### Loading state
 
-`loading` replaces the body and tab pages with skeletons. It does not disable headings, tabs or actions; the application must disable any actions that should be unavailable.
+Loading replaces the body and tab content. Disable any actions that should pause.
 
-<ComponentExample exampleId="loading" preview={<CardLoading />} fileName="loading.tsx">
+<ComponentExample exampleId="loading" preview={<CardLoading />} previewSurface="muted" fileName="loading.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/card/loading.tsx"
 
@@ -133,9 +131,9 @@ Configuration for card headings, content regions, embedded tabs and loading stat
 | `cover` | `ReactNode` | — | Top cover. |
 | `footer` | `ReactNode` | — | Footer content or actions. |
 | `loading` | `boolean` | `false` | Replace body and tab-page content with skeletons; headings, tabs and actions remain enabled. |
-| `bordered` | `boolean` | `true` | Show the outer border; set to `false` to remove it. |
+| `variant` | `'outline' \| 'plain' \| 'muted'` | `'plain'` | Card appearance. `outline` adds a border. `plain` and `muted` use borderless white and light gray backgrounds in the light theme. Both adapt to dark mode. |
+| `bordered` | `boolean` | `true` for `outline`, otherwise `false` | Override the border set by `variant`. |
 | `shadow` | `boolean` | Off unless provided by the theme | Show the card's resting shadow. |
-| `selected` | `boolean` | `false` | Mark the card as selected; use a button or selection control to manage selection. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Card size; embedded tabs follow it by default, while other children use their own sizes. |
 | `padding` | `number \| string \| 'none' \| { header?: number \| string \| 'none'; body?: number \| string \| 'none'; footer?: number \| string \| 'none' }` | — | Override card or section (`header`, `body`, `footer`) padding; numbers use pixels and `'none'` sets 0. |
 

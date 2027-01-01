@@ -31,9 +31,7 @@ Constrain the region with `height` or `maxHeight`. Provide an accessible name wi
 
 ### Horizontal scrolling
 
-Set `orientation="horizontal"` to provide a scrollbar for horizontal content.
-
-<ComponentExample exampleId="horizontal" preview={<ScrollbarHorizontal />} fileName="horizontal.tsx" width={600}>
+<ComponentExample exampleId="horizontal" previewSurface="muted" preview={<ScrollbarHorizontal />} fileName="horizontal.tsx" width={600}>
 
 ```tsx lineNumbers file="../../../src/examples/en/scrollbar/horizontal.tsx"
 ```
@@ -42,7 +40,7 @@ Set `orientation="horizontal"` to provide a scrollbar for horizontal content.
 
 ### Scrollbar visibility
 
-In the default `auto` mode, the scrollbar fades in when the pointer enters the container and fades out when it leaves. If you drag the thumb outside the container, the scrollbar stays visible until you release it. Keyboard focus or touch scrolling also reveals it. With `hidden`, the content remains scrollable.
+`hidden` hides the scrollbar while keeping the content scrollable.
 
 <ComponentExample exampleId="visibility" preview={<ScrollbarVisibility />} fileName="visibility.tsx" width={600}>
 
@@ -53,7 +51,7 @@ In the default `auto` mode, the scrollbar fades in when the pointer enters the c
 
 ### Overlay and reserved space
 
-`persistent` reserves space for the track. `scrollbar="always"` alone keeps an overlay visible; `hidden` does not reserve space.
+`persistent` reserves space for the scrollbar. With `scrollbar="always"` alone, it still overlays the content.
 
 <ComponentExample exampleId="persistent" preview={<ScrollbarPersistent />} fileName="persistent.tsx" width={600}>
 
@@ -63,8 +61,6 @@ In the default `auto` mode, the scrollbar fades in when the pointer enters the c
 </ComponentExample>
 
 ### Track sizes
-
-Use `size` to compare the default and small scrollbars.
 
 <ComponentExample exampleId="size" preview={<ScrollbarSize />} fileName="size.tsx" width={600}>
 

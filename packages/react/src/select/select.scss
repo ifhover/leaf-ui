@@ -102,7 +102,7 @@
       transform: rotate(180deg);
     }
     &__panel .leaf-floating__option {
-      @include mixins.choice-option(false, true);
+      @include mixins.choice-option($selected-background: var(--leaf-color-surface-muted));
       @include mixins.choice-option-size(
         var(--leaf-select-option-height, var(--leaf-density-option-height))
       );
@@ -133,10 +133,7 @@
       font-weight: 600;
     }
     &__spinner {
-      animation: var(
-        --leaf-motion-animation,
-        leaf-spin calc(var(--leaf-motion-duration) * 4) linear infinite
-      );
+      animation: var(--leaf-motion-animation, leaf-spin var(--leaf-motion-spin) linear infinite);
       animation-play-state: var(--leaf-motion-play-state);
     }
     &[data-open] &__arrow > .leaf-select__spinner {
@@ -148,7 +145,7 @@
         var(--leaf-select-end-padding),
         var(--leaf-density-field-padding)
       );
-      &:has(.leaf-selection__tag) {
+      &:has([data-selection-item], [data-selection-overflow]) {
         padding-inline-start: var(
           --leaf-component-select-padding-left,
           var(--leaf-selection-block-padding)

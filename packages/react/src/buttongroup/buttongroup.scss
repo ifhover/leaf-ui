@@ -17,6 +17,9 @@
       1px,
       calc(var(--leaf-current-control-height) - 2 * var(--leaf-button-group-border-width))
     );
+    --leaf-button-group-hover: #{mixins.outline-hover(
+        var(--leaf-component-button-group-background, var(--leaf-color-surface))
+      )};
     --leaf-button-group-item-padding-x: 12px;
     --leaf-button-group-item-gap: 6px;
     --leaf-button-group-item-icon-size: 16px;
@@ -102,7 +105,7 @@
         ):not([aria-pressed='true']) {
         background: var(
           --leaf-component-button-group-item-hover-background,
-          var(--leaf-color-surface-muted)
+          var(--leaf-button-group-hover)
         );
       }
 
@@ -187,10 +190,7 @@
     }
 
     &__spinner {
-      animation: var(
-        --leaf-motion-animation,
-        leaf-spin calc(var(--leaf-motion-duration) * 4.5) linear infinite
-      );
+      animation: var(--leaf-motion-animation, leaf-spin var(--leaf-motion-spin) linear infinite);
       animation-play-state: var(--leaf-motion-play-state);
     }
 
@@ -237,7 +237,7 @@
 
         &:hover:not(:disabled):not([data-loading]):where(:not(:focus-visible)) {
           border-color: transparent;
-          background: var(--leaf-color-surface-muted);
+          background: var(--leaf-button-group-hover);
           color: var(--leaf-color-text);
         }
 
@@ -265,7 +265,7 @@
       }
     }
 
-    // 显式使用实底或浅主色外观（solid / danger / ghost）时，采用无外框拼接模式保留按钮各自底色与按需分割线。
+    // 显式使用实底外观（solid / danger / ghost）时，采用无外框拼接模式保留按钮各自底色与按需分割线。
     &--attached.leaf-button-group--filled {
       gap: 0;
       isolation: isolate;
@@ -310,12 +310,8 @@
           pointer-events: none;
         }
 
-        &:is(.leaf-button--solid, .leaf-button--danger)::before {
+        &:is(.leaf-button--solid, .leaf-button--danger, .leaf-button--ghost)::before {
           background: color-mix(in srgb, var(--leaf-button-on-color) 32%, transparent);
-        }
-
-        &.leaf-button--ghost::before {
-          background: var(--leaf-color-primary-border);
         }
       }
     }

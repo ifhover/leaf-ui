@@ -10,9 +10,8 @@
     justify-content: center;
     width: 40px;
     height: 40px;
-    overflow: hidden;
     vertical-align: middle;
-    border: 2px solid var(--leaf-color-surface);
+    border-color: var(--leaf-color-surface);
     color: var(--leaf-component-avatar-color, var(--leaf-color-text-muted));
     background: var(--leaf-component-avatar-background, var(--leaf-color-surface-muted));
     font: var(--leaf-font-weight) 15px/1 var(--leaf-font-family);
@@ -45,7 +44,33 @@
       height: 56px;
       font-size: 22px;
     }
-    > img {
+    &[data-avatar-framed] {
+      border-color: var(
+        --leaf-component-avatar-border-color,
+        var(--leaf-avatar-image-color, var(--leaf-color-border))
+      );
+      transition: var(--leaf-action-transition);
+      &.leaf-avatar--square {
+        border-radius: 38%;
+      }
+      > .leaf-avatar__frame {
+        border-width: max(2px, 0.2em);
+      }
+    }
+    &__frame {
+      box-sizing: border-box;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border: 2px solid;
+      border-color: inherit;
+      border-radius: inherit;
+    }
+    &__frame > img {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -54,38 +79,69 @@
       opacity: 0;
       transition: var(--leaf-action-transition);
     }
-    > span {
+    &__fallback {
       display: flex;
       align-items: center;
       justify-content: center;
       max-width: 100%;
-      transition:
-        opacity var(--leaf-motion-duration) var(--leaf-motion-easing),
-        transform var(--leaf-motion-duration) var(--leaf-motion-easing);
+      transition: opacity var(--leaf-motion-color) var(--leaf-motion-easing);
+      svg {
+        width: 1.25em;
+        height: 1.25em;
+      }
     }
-    &[data-loaded] > img {
+    &[data-loaded] > .leaf-avatar__frame > img {
       opacity: 1;
     }
-    &[data-loaded] > .leaf-avatar__fallback {
+    &[data-loaded] > .leaf-avatar__frame > .leaf-avatar__fallback {
       opacity: 0;
-      transform: scale(0.9);
     }
-    svg {
-      width: 1.25em;
-      height: 1.25em;
+    &__badge {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
     }
   }
 
   .leaf-avatar-group {
     display: flex;
     align-items: center;
-    > .leaf-avatar,
-    > button {
-      margin-inline-start: -8px;
-      border-radius: 50%;
+    isolation: isolate;
+    > .leaf-avatar:not(:last-child) {
+      margin-inline-end: -8px;
     }
-    > :first-child {
-      margin-inline-start: 0;
+    &--tilted {
+      --leaf-avatar-badge-gap: 0.2em;
+      > .leaf-avatar:not(:last-child) {
+        margin-inline-end: -0.45em;
+      }
+      > :nth-child(odd) {
+        --leaf-avatar-tilt: -10deg;
+      }
+      > :nth-child(even) {
+        --leaf-avatar-tilt: 10deg;
+      }
+      > .leaf-avatar,
+      > .leaf-avatar-group__more {
+        rotate: var(--leaf-avatar-tilt);
+      }
+      > .leaf-avatar > .leaf-avatar__badge {
+        right: 0.18em;
+        rotate: calc(-1 * var(--leaf-avatar-tilt));
+      }
+      > .leaf-avatar-group__more .leaf-avatar {
+        color: var(--leaf-component-avatar-color, var(--leaf-color-text));
+      }
+    }
+    // The status is always on the physical right, including in RTL groups.
+    &:dir(ltr) > .leaf-avatar[data-badged]:not(:last-child),
+    &:dir(rtl) > .leaf-avatar:has(+ .leaf-avatar[data-badged]) {
+      margin-inline-end: var(--leaf-avatar-badge-gap, 0px);
     }
     &__more {
       display: flex;
@@ -109,11 +165,16 @@
         background: var(--leaf-component-avatar-background, var(--leaf-color-option-hover));
       }
       &:focus-visible {
-        @include mixins.focus-ring(3px);
+        outline: none;
+        .leaf-avatar {
+          @include mixins.focus-ring(3px);
+        }
       }
     }
     &__overflow {
+      position: relative;
       display: flex;
+      max-width: 100%;
       flex-wrap: wrap;
       gap: 8px;
     }

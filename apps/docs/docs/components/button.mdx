@@ -1,6 +1,5 @@
 import { ComponentExample } from '../../src/components/component-example';
 import { ButtonBasic } from '../../src/examples/button/basic';
-import { ButtonVariants } from '../../src/examples/button/variants';
 import { ButtonSizes } from '../../src/examples/button/sizes';
 import { ButtonDanger } from '../../src/examples/button/danger';
 import { ButtonStates } from '../../src/examples/button/states';
@@ -18,7 +17,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 ## 基础用法
 
-按钮文字应清楚描述操作，点击事件通过 `onClick` 处理。
+<a id="按钮外观"></a>
 
 <ComponentExample exampleId="basic" preview={<ButtonBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -28,27 +27,15 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 </ComponentExample>
 
-默认 `type="button"`，不会提交表单。需要提交时，请设置 `type="submit"`。
+提交表单时请指定 `type="submit"`，默认类型为 `button`。
+
+行内跳转用 [LinkButton](/components/link-button)，组合操作用 [ButtonGroup](/components/button-group)。
 
 {/* leaf:section examples */}
 
 ## 示例
 
-### 按钮外观
-
-用 `variant` 选择按钮外观，默认值为 `outline`。行内跳转用 [LinkButton](/components/link-button)，组合操作用 [ButtonGroup](/components/button-group)。
-
-<ComponentExample exampleId="variants" preview={<ButtonVariants />} fileName="variants.tsx" width="fit-content">
-
-```tsx lineNumbers file="../../src/examples/button/variants.tsx"
-
-```
-
-</ComponentExample>
-
 ### 尺寸
-
-通过 `size` 设置尺寸，提供 `xs`、`sm`、`md` 三档，默认为 `md`（34px 基准高度）。
 
 <ComponentExample exampleId="sizes" preview={<ButtonSizes />} fileName="sizes.tsx" width="fit-content">
 
@@ -60,7 +47,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 ### 危险操作
 
-设置 `variant="danger"` 表示删除、清空等危险操作，采用纯色危险红底配白色文字外观，悬停提亮、按下加深。兼容属性 `danger` 已废弃，请改用 `variant="danger"`。
+旧的 `danger` 属性已弃用，请改用 `variant="danger"`。
 
 <ComponentExample exampleId="danger" preview={<ButtonDanger />} fileName="danger.tsx" width="fit-content">
 
@@ -72,7 +59,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 ### 禁用与加载
 
-`disabled` 禁用按钮；`loading` 默认居中叠加加载指示器并保持按钮原有宽度不变，传入 `loadingMode="inline"` 可改为行内前置加载图标并平滑过渡宽度变化。两者均会阻止重复点击。
+禁用和加载期间均会阻止重复点击。
 
 <ComponentExample exampleId="states" preview={<ButtonStates />} fileName="states.tsx" width="fit-content">
 
@@ -84,7 +71,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 ### 图标
 
-将图标作为子元素直接传入，图标尺寸（`xs` 14px / `sm` 18px / `md` 20px）、图文间距与图标所在一侧的内边距会随按钮 `size` 自动协调；当图标位于包装元素内部或使用自定义按钮元素时，可按需添加 `data-icon="inline-start"` 或 `data-icon="inline-end"`。纯图标按钮使用 `size="icon-xs"`、`icon-sm` 或 `icon` 并提供 `aria-label`。
+为纯图标按钮提供 `aria-label`。图标包在其他元素内时，可用 `data-icon="inline-start"` 或 `data-icon="inline-end"` 标记位置。
 
 <ComponentExample exampleId="icons" preview={<ButtonIcons />} fileName="icons.tsx" width="fit-content">
 
@@ -95,8 +82,6 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 </ComponentExample>
 
 ### 整行显示
-
-设置 `fullWidth`，让按钮填满父容器。
 
 <ComponentExample exampleId="full-width" preview={<ButtonFullWidth />} fileName="full-width.tsx">
 
@@ -110,7 +95,7 @@ export const leafDoc = { component: 'Button', primaryApi: 'ButtonProps' };
 
 <a id="进阶用法"></a>
 
-通过应用状态控制 `loading`。默认保持原宽度居中展示加载动画，设置 `loadingMode="inline"` 时会在文字前展示加载图标并平滑过渡宽度变化。示例使用定时器模拟请求，实际使用时替换为业务异步操作。
+默认加载时保留按钮宽度。`loadingMode="inline"` 会为图标留出额外空间。
 
 <ComponentExample exampleId="loading" preview={<ButtonLoading />} fileName="loading.tsx" width="fit-content">
 

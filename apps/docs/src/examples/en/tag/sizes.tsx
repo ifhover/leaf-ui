@@ -1,30 +1,11 @@
 import { Flex, Tag } from '@ifhover/leaf-ui';
-import { Fragment } from 'react';
-
-const options = [
-  { value: 'sm', label: 'Small' },
-  { value: 'md', label: 'Medium' },
-  { value: 'lg', label: 'Large' },
-] as const;
 
 export function TagSizes() {
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-        gap: 16,
-        alignItems: 'center',
-      }}
-    >
-      {options.map(({ value, label }) => (
-        <Fragment key={value}>
-          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{label}</span>
-          <Flex align="center" wrap>
-            <Tag size={value}>In progress</Tag>
-          </Flex>
-        </Fragment>
-      ))}
-    </div>
+    <Flex align="center" gap="md" wrap>
+      <Tag size="sm">In progress</Tag>
+      <Tag>In progress</Tag>
+      <Tag size="lg">In progress</Tag>
+    </Flex>
   );
 }

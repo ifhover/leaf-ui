@@ -15,7 +15,7 @@ export const leafDoc = { component: 'InputOTP', primaryApi: 'InputOTPProps' };
 
 ## 基础用法
 
-默认输入 6 位数字，支持整串粘贴与 one-time-code 自动填充，不符合当前模式的字符会被过滤。`onComplete` 仅表示字符已填满，验证码有效性仍须由服务端验证。
+可整串粘贴验证码，输入框会过滤无效字符。`onComplete` 只表示已填满，验证码仍需服务端验证。
 
 <ComponentExample exampleId="basic" preview={<InputOTPBasic />} width="fit-content" fileName="basic.tsx">
 
@@ -43,7 +43,7 @@ export const leafDoc = { component: 'InputOTP', primaryApi: 'InputOTPProps' };
 
 ### 分隔符
 
-回调索引从 0 开始，在对应字符后插入内容。索引为 2 时返回分隔符，可将验证码分为两组。
+索引从 0 开始，分隔符插在对应字符之后。
 
 <ComponentExample exampleId="separator" preview={<InputOTPSeparator />} width="fit-content" fileName="separator.tsx">
 
@@ -54,7 +54,7 @@ export const leafDoc = { component: 'InputOTP', primaryApi: 'InputOTPProps' };
 
 ### 隐藏字符
 
-`mask` 只隐藏显示字符，不改变组件值和原生表单提交值；它不是密码输入框。
+`mask` 只影响显示，表单仍提交原始值。
 
 <ComponentExample exampleId="mask" preview={<InputOTPMask />} width="fit-content" fileName="mask.tsx">
 
@@ -64,8 +64,6 @@ export const leafDoc = { component: 'InputOTP', primaryApi: 'InputOTPProps' };
 </ComponentExample>
 
 ### 禁用状态
-
-设置 `disabled` 禁止编辑验证码。
 
 <ComponentExample exampleId="disabled" preview={<InputOTPDisabled />} width="fit-content" fileName="disabled.tsx">
 
@@ -93,4 +91,5 @@ export const leafDoc = { component: 'InputOTP', primaryApi: 'InputOTPProps' };
 | `mask` | `boolean \| string` | `false` | 隐藏可见格子的字符；true 使用圆点，字符串使用指定字符，不改变输入值或表单提交值。 |
 | `separator` | `(index: number) => ReactNode` | — | 在零起始索引对应的字符后插入分隔内容；最后一个字符后不调用。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 输入格尺寸。 |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
 | `status` | `'error' \| 'warning'` | — | 显示状态 |

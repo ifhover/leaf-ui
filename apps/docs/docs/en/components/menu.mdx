@@ -16,10 +16,6 @@ Organize sidebar navigation with submenus and groups.
 
 ## Basic usage
 
-Define entries with `items` and add submenus with `children`.
-
-Set `className` and `popupClassName` to the same class to style inline and collapsed menus. Override `--leaf-menu-selected-color` and `--leaf-menu-selected-background` for an accent, or `--leaf-menu-selected-border` and `--leaf-menu-selected-shadow` for a raised item.
-
 <ComponentExample exampleId="basic" preview={<MenuBasic />} fileName="basic.tsx" width={240}>
 
 ```tsx lineNumbers file="../../../src/examples/en/menu/basic.tsx"
@@ -33,7 +29,7 @@ Set `className` and `popupClassName` to the same class to style inline and colla
 
 ### Menu groups
 
-Set `type: 'group'` and use `label` and `children` to define a group. Group titles are not selectable.
+Group headings cannot be selected.
 
 <ComponentExample exampleId="groups" preview={<MenuGroups />} fileName="groups.tsx" width={240}>
 
@@ -44,7 +40,9 @@ Set `type: 'group'` and use `label` and `children` to define a group. Group titl
 
 ### Collapsed menu
 
-Control the collapsed state with `collapsed`. Icons remain visible, and submenus open in a popup. When embedding a menu inside an outer sidebar container, pass `embedded` to remove outer padding, inherit a transparent background, and center collapsed icons.
+Collapsed submenus mount separately. Use the same `className` and `popupClassName` to share custom selection styles.
+
+Use `embedded` to let a menu share its sidebar background.
 
 <ComponentExample exampleId="collapsed" preview={<MenuCollapsed />} fileName="collapsed.tsx" width={240}>
 
@@ -54,8 +52,6 @@ Control the collapsed state with `collapsed`. Icons remain visible, and submenus
 </ComponentExample>
 
 ### Icons and trailing content
-
-Use `icon` for an entry icon and `extra` for counts, status or other supplementary content.
 
 <ComponentExample exampleId="extra" preview={<MenuExtra />} fileName="extra.tsx" width={240}>
 
@@ -68,8 +64,6 @@ Use `icon` for an entry icon and `extra` for counts, status or other supplementa
 
 <a id="advanced-usage"></a>
 
-Manage the selected entry with `selectedKey` and `onSelect`.
-
 <ComponentExample exampleId="controlled" preview={<MenuControlled />} fileName="controlled.tsx" width={240}>
 
 ```tsx lineNumbers file="../../../src/examples/en/menu/controlled.tsx"
@@ -77,11 +71,11 @@ Manage the selected entry with `selectedKey` and `onSelect`.
 
 </ComponentExample>
 
-Use an entry’s `href` for link navigation. When integrating a router, keep `selectedKey` in sync with the current path. If `linkRender` replaces a link, retain its supplied event handlers, classes and ARIA attributes.
+Keep `selectedKey` in sync with the route. Forward events, classes and ARIA attributes in `linkRender`.
 
 ### Custom group content
 
-Use `MenuGroup` for custom content such as buttons beside a menu. Prefer `items` groups for menu entries only; `MenuGroup` does not manage selection, expansion or collapse.
+Use `MenuGroup` for extra controls such as buttons. Use `items` for groups of menu entries.
 
 <ComponentExample exampleId="custom-group" preview={<MenuCustomGroup />} fileName="custom-group.tsx" width={240}>
 

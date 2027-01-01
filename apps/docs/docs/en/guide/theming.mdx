@@ -59,7 +59,7 @@ The following example includes complete definitions for default, illustration, W
 | `material`     | MUI-inspired shapes, 4px corners and layered elevation.                          |
 | `skeuomorphic` | Soft surfaces, two-sided relief shadows and an inset pressed effect.             |
 
-<ComponentExample title="Switch theme styles" preview={<ThemePresets />} fileName="presets.tsx" width={640}>
+<ComponentExample title="Switch theme styles" preview={<ThemePresets />} previewSurface="muted" fileName="presets.tsx" width={640}>
 
 ```tsx lineNumbers file="../../../src/examples/en/theming/presets.tsx"
 
@@ -67,7 +67,7 @@ The following example includes complete definitions for default, illustration, W
 
 </ComponentExample>
 
-The default style adds no tokens. Omit `density` for its default value. Active, focus and primary label colors come from the library, while buttons keep their resting appearance on hover, so these values do not need to be copied into your configuration. The examples only customize shadow feedback where the style calls for it.
+The default style adds no tokens. Omit `density` for its default value. The library derives hover, pressed, focus and primary label colors. The examples only customize shadow feedback where the style calls for it.
 
 Custom styles only define their differences: radius, border width, the neutral `tokens.borderColor`, a unified `tokens.frameBorderColor` outline, shadows, and tinted surfaces using `color-mix()`. `tokens.borderColor` only adjusts components that already have a neutral border; set `tokens.frameBorderColor` explicitly when you also want solid/danger buttons, switches, and muted tracks outlined together without configuring each component separately. Individual component overrides take precedence; error, selected, and semantic alert states keep their meaning, while borderless text and link buttons stay borderless.
 
@@ -89,7 +89,7 @@ Set `appearance: 'dark'`. Use `'light'` to switch back:
 
 Component text, backgrounds and borders change together. When `primaryColor` is omitted, light and dark modes share the same default semantic bases (when set to `'neutral'`, primary fills and foreground labels invert automatically between dark and light). Other explicit primary colors keep their hue: black buttons retain a black fill and white labels in dark mode, with a subtle boundary when needed. Both appearances share internal derivation while switching neutral roles and mapped `soft`, `border` and `ink` steps.
 
-Status labels use mapped readable `ink`, while solid fills retain their original colors. Input and picker fields use neutral focus borders by default, with explicit primary fields, foregrounds, focus and interaction settings taking precedence. CSS color expressions are preserved without DOM-based numeric resolution.
+Status labels use mapped readable `ink`, while solid fills retain their original colors. Outlined fields use the primary focus border. Muted fields change their background and use a neutral keyboard focus indicator. Explicit state and foreground settings take precedence. CSS color expressions are preserved without DOM-based numeric resolution.
 
 ConfigProvider styles the components in its region. It does not add a background to the page's `body`. To update your own page backgrounds and text, use the [CSS variables](#use-the-theme-in-application-css) below.
 
@@ -97,7 +97,7 @@ ConfigProvider styles the components in its region. It does not add a background
 
 Theme settings are ordinary React props, so state can update them. Toggle the switch below to change the card, button and text together:
 
-<ComponentExample title="Switch dark mode" preview={<ThemeAppearance />} fileName="appearance.tsx" width={360}>
+<ComponentExample title="Switch dark mode" preview={<ThemeAppearance />} previewSurface="muted" fileName="appearance.tsx" width={360}>
 
 ```tsx lineNumbers file="../../../src/examples/en/theming/appearance.tsx"
 
@@ -175,7 +175,7 @@ const theme = {
 } satisfies LeafTheme;
 ```
 
-Pass this object to `<ConfigProvider theme={theme}>`. Here, `borderRadiusLg` overrides the derived large radius, and numeric `motionDuration` values are milliseconds. See [LeafThemeTokens](/en/api/theme-tokens#leafthemetokens) for the complete reference.
+Pass this object to `<ConfigProvider theme={theme}>`. Here, `borderRadiusLg` overrides the derived large radius, and numeric `motionDuration` values are milliseconds. With `motionDuration: 160`, quick feedback takes 96ms, color transitions take 160ms and panel entrances take 256ms. See [LeafThemeTokens](/en/api/theme-tokens#leafthemetokens) for the complete reference.
 
 For a very light primary color, use `tokens.onPrimaryColor` to set the text color on solid primary buttons. Check readability in normal, pressed and disabled states after changing your palette. `motion: false` disables regional animations; system reduced-motion preferences always take precedence.
 

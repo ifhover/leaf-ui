@@ -26,6 +26,9 @@ export function CascaderBasic() {
       <FormField label="项目分类">
         <Cascader options={options} placeholder="选择项目分类" />
       </FormField>
+      <FormField label="关联分类">
+        <Cascader variant="muted" options={options} placeholder="选择关联分类" />
+      </FormField>
     </Form>
   );
 }

@@ -15,8 +15,6 @@ export const leafDoc = { component: 'Flex', primaryApi: 'FlexProps' };
 
 ## 基础用法
 
-通过 `gap` 设置相邻元素的间距。
-
 <ComponentExample exampleId="basic" preview={<FlexBasic />} fileName="basic.tsx" width={480}>
 
 ```tsx lineNumbers file="../../src/examples/flex/basic.tsx"
@@ -32,7 +30,7 @@ export const leafDoc = { component: 'Flex', primaryApi: 'FlexProps' };
 
 <a id="方向与对齐"></a>
 
-设置 `direction="column"` 纵向排列；`align="start"` 保留按钮的自然宽度。反向排列只改变视觉位置，不改变 DOM 阅读顺序和 Tab 顺序。
+反向排列只改变视觉顺序，读屏和 Tab 顺序仍按源码排列。
 
 <ComponentExample exampleId="vertical" preview={<FlexVertical />} fileName="vertical.tsx" width={480}>
 
@@ -43,7 +41,7 @@ export const leafDoc = { component: 'Flex', primaryApi: 'FlexProps' };
 
 ### 主轴对齐
 
-`justify` 控制沿排列方向的对齐。横向排列时，下面分别展示起始、居中、末尾和两端对齐。
+`justify` 沿排列方向对齐。
 
 <ComponentExample exampleId="alignment" preview={<FlexAlignment />} fileName="alignment.tsx" width={480}>
 
@@ -54,9 +52,9 @@ export const leafDoc = { component: 'Flex', primaryApi: 'FlexProps' };
 
 ### 交叉轴对齐
 
-`align` 控制垂直于排列方向的对齐。下面在相同高度的区域中，比较两个不同尺寸按钮的顶部、居中和底部对齐。
+`align` 沿垂直于排列方向的轴对齐。
 
-<ComponentExample exampleId="cross-alignment" preview={<FlexCrossAlignment />} fileName="cross-alignment.tsx" width={480}>
+<ComponentExample exampleId="cross-alignment" previewSurface="muted" preview={<FlexCrossAlignment />} fileName="cross-alignment.tsx" width={480}>
 
 ```tsx lineNumbers file="../../src/examples/flex/cross-alignment.tsx"
 ```
@@ -65,7 +63,7 @@ export const leafDoc = { component: 'Flex', primaryApi: 'FlexProps' };
 
 ### 自动换行
 
-开启 `wrap` 后，放不下的元素进入下一行。`gap` 数组按 `[行间距, 列间距]` 分别设置两个方向的间距。
+`gap` 数组按 `[行间距, 列间距]` 排列。
 
 <ComponentExample exampleId="wrap" preview={<FlexWrap />} fileName="wrap.tsx" width={480}>
 

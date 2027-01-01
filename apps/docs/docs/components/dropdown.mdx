@@ -20,8 +20,6 @@ export const leafDoc = { component: 'Dropdown', primaryApi: 'DropdownProps' };
 
 <a id="操作菜单"></a>
 
-通过 `items` 提供菜单操作，并使用按钮作为触发器。
-
 <ComponentExample exampleId="basic" preview={<DropdownBasic />} fileName="basic.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/dropdown/basic.tsx"
@@ -35,7 +33,7 @@ export const leafDoc = { component: 'Dropdown', primaryApi: 'DropdownProps' };
 
 ### 右侧内容
 
-通过条目的 `extra` 放置快捷键、标签等补充信息。它属于整行点击区域，不要在其中嵌套按钮或链接。
+`extra` 属于菜单项的点击区域，避免嵌套按钮或链接。
 
 <ComponentExample exampleId="extra" preview={<DropdownExtra />} fileName="extra.tsx" width="fit-content">
 
@@ -46,7 +44,7 @@ export const leafDoc = { component: 'Dropdown', primaryApi: 'DropdownProps' };
 
 ### 菜单尺寸
 
-通过 Dropdown 的 `size` 设置菜单尺寸，子菜单继承该尺寸。触发按钮使用自己的 `size`。
+子菜单继承菜单尺寸，触发按钮单独设置。
 
 <ComponentExample exampleId="sizes" preview={<DropdownSizes />} fileName="sizes.tsx" width="fit-content">
 
@@ -57,7 +55,7 @@ export const leafDoc = { component: 'Dropdown', primaryApi: 'DropdownProps' };
 
 ### 子菜单与分组
 
-`children` 定义子菜单，`type: 'group'` 与 `label` 定义分组标题。只有选择菜单项才触发 `onSelect`，展开子菜单不会触发。
+展开子菜单不会触发 `onSelect`。
 
 <ComponentExample exampleId="hierarchy" preview={<DropdownHierarchy />} fileName="hierarchy.tsx" width="fit-content">
 
@@ -68,7 +66,7 @@ export const leafDoc = { component: 'Dropdown', primaryApi: 'DropdownProps' };
 
 ### 单选菜单
 
-使用 `type: 'radio'`，相同 `group` 标识同一互斥组。示例通过 `checked` 和 `onCheckedChange` 管理当前视图。
+相同 `group` 的单选项互斥。
 
 <ComponentExample exampleId="radio" preview={<DropdownRadio />} fileName="radio.tsx" width="fit-content">
 
@@ -92,7 +90,7 @@ export const leafDoc = { component: 'Dropdown', primaryApi: 'DropdownProps' };
 
 <a id="进阶用法"></a>
 
-设置 `trigger="hover"` 后，指针移入时打开。仍可聚焦按钮并按方向键打开菜单。
+键盘用户仍可聚焦按钮后按方向键打开菜单。
 
 <ComponentExample exampleId="hover" preview={<DropdownHover />} fileName="hover.tsx" width="fit-content">
 
@@ -103,7 +101,7 @@ export const leafDoc = { component: 'Dropdown', primaryApi: 'DropdownProps' };
 
 ### 右键菜单
 
-设置 `trigger="contextMenu"` 后，在右键点击处打开。键盘用户可聚焦按钮并按 ↓ 或 ↑ 打开菜单。
+右键菜单也可在聚焦触发器后按 ↑ 或 ↓ 打开。
 
 <ComponentExample exampleId="context-menu" preview={<DropdownContextMenu />} fileName="context-menu.tsx" width="fit-content">
 

@@ -15,8 +15,6 @@ Show a content placeholder while loading.
 
 ## Basic usage
 
-Show the default skeleton placeholder while content is loading.
-
 <ComponentExample exampleId="basic" preview={<SkeletonBasic />} fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/skeleton/basic.tsx"
@@ -30,7 +28,7 @@ Show the default skeleton placeholder while content is loading.
 
 ### Show loaded content
 
-Your application controls `loading`. Children are not rendered while loading; they appear when `loading` becomes `false`. Use [Loading](/en/components/loading) instead if the existing content must remain mounted.
+Children stay unmounted while loading. Use [Loading](/en/components/loading) to preserve their state.
 
 <ComponentExample exampleId="content" preview={<SkeletonContent />} fileName="content.tsx">
 
@@ -41,7 +39,7 @@ Your application controls `loading`. Children are not rendered while loading; th
 
 ### Avatar and rounded rows
 
-Use `avatar` for an avatar placeholder. `round` rounds the title and body rows; it does not change the avatar.
+`round` applies to the title and text. Set the avatar shape separately.
 
 <ComponentExample exampleId="shapes" preview={<SkeletonShapes />} fileName="shapes.tsx">
 
@@ -52,8 +50,6 @@ Use `avatar` for an avatar placeholder. `round` rounds the title and body rows; 
 
 ### Row count and widths
 
-Set `rows` for the number of body rows and `rowWidths` for their widths. Unspecified widths retain the default.
-
 <ComponentExample exampleId="rows" preview={<SkeletonRows />} fileName="rows.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/skeleton/rows.tsx"
@@ -62,8 +58,6 @@ Set `rows` for the number of body rows and `rowWidths` for their widths. Unspeci
 </ComponentExample>
 
 ### Individual placeholder elements
-
-Combine `Skeleton.Avatar`, `Skeleton.Button`, `Skeleton.Input`, and `Skeleton.Image` to mirror individual controls or toolbar regions.
 
 <ComponentExample exampleId="elements" preview={<SkeletonElements />} fileName="elements.tsx" width="fit-content">
 

@@ -23,7 +23,7 @@ Choose one or more values from hierarchical options. Use [Select](select) for a 
 
 <a id="basic-selection-and-search"></a>
 
-Search and clearing are enabled by default. Use unique, stable values. Categories with `selectable={false}` cannot be selected; clicking the row expands the branch.
+Use stable, unique values. Nonselectable categories can still expand.
 
 <ComponentExample exampleId="basic" preview={<TreeSelectBasic />} fileName="basic.tsx">
 
@@ -40,7 +40,7 @@ Search and clearing are enabled by default. Use unique, stable values. Categorie
 
 ### Controlled value and reset
 
-Single selection uses `string | null`; clearing returns `null`. The application must update controlled values and reset its own state when a form is reset.
+Clearing a single selection returns `null`. Reset controlled values with the form.
 
 <ComponentExample exampleId="controlled" preview={<TreeSelectControlled />} fileName="controlled.tsx">
 
@@ -84,7 +84,7 @@ With `multiple`, items are selected individually and the value is a string array
 
 ### Selection limit
 
-`maxCount` checks the final output value count. If a linked check would exceed the limit, the entire change is rejected rather than partially applied.
+The limit counts output values. A cascading selection that would exceed it is rejected in full.
 
 <ComponentExample exampleId="select-limit" preview={<SelectLimit />} fileName="select-limit.tsx">
 
@@ -106,7 +106,7 @@ With `multiple`, items are selected individually and the value is a string array
 
 ### Single-line tags
 
-Set `tagWrap={false}` to collapse tags that do not fit into `+N`. Open the popup to review or change all selections.
+Overflowing tags collapse into `+N`. Open the popup to review all selections.
 
 <ComponentExample exampleId="single-line" preview={<SingleLine />} fileName="single-line.tsx">
 
@@ -119,7 +119,7 @@ Set `tagWrap={false}` to collapse tags that do not fit into `+N`. Open the popup
 
 ### Loading branches asynchronously
 
-`loadData` requests children when an unloaded branch expands and caches the result. This example simulates a request with a delay and checks cancellation before returning; pass `signal` to `fetch` for a real request. Handle failures with `onLoadError`; expanding again retries. Change `cacheKey` when the data version changes to clear caches and cancel stale requests.
+`loadData` results are cached. Pass `signal` to `fetch` and reopen a failed branch to retry. Changing `cacheKey` clears the cache and cancels pending requests.
 
 <ComponentExample exampleId="lazy" preview={<LazyLoad />} fileName="lazy.tsx">
 
@@ -130,7 +130,7 @@ Set `tagWrap={false}` to collapse tags that do not fit into `+N`. Open the popup
 
 ### Controlled expansion
 
-Keep expansion state with `treeExpandedKeys` and `onExpand`. Reopening preserves expanded branches. Search temporarily reveals matching paths without replacing the saved expansion state.
+Search expands matching paths temporarily. Clearing it restores the saved expansion state.
 
 <ComponentExample exampleId="expanded" preview={<Expanded />} fileName="expanded.tsx">
 
@@ -141,7 +141,7 @@ Keep expansion state with `treeExpandedKeys` and `onExpand`. Reopening preserves
 
 ### Popup width
 
-The popup matches the field by default. Set `popupWidth="auto"` to fit its content and `popupMaxWidth` to cap the width. A number sets a fixed pixel width.
+The popup matches the control by default. Use `popupWidth="auto"` to fit the content.
 
 <ComponentExample exampleId="popup-width" preview={<PopupWidth />} fileName="popup-width.tsx">
 
@@ -171,6 +171,7 @@ Single and multiple modes constrain the types of `value`, `defaultValue` and `on
 | `checkStrictly` | `boolean` | `false` | Check parents and children independently |
 | `showCheckedStrategy` | `'child' \| 'parent' \| 'all'` | `'child'` | Output child, parent or all checked nodes in linked mode, affecting tags, callbacks and form values; ignored with checkStrictly. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `status` | `'error' \| 'warning'` | — | Validation status |
 | `disabled` | `boolean` | `false` | Disable interaction. |
 | `allowClear` | `boolean` | `true` | Allow clearing enabled selections |

@@ -12,6 +12,9 @@ export function InputNumberBasic() {
       <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Quantity: {value ?? 'Empty'}
       </span>
+      <FormField label="Spare quantity">
+        <InputNumber name="spares" fieldVariant="muted" min={0} max={20} defaultValue={1} />
+      </FormField>
     </Form>
   );
 }

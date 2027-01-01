@@ -15,7 +15,7 @@ export const leafDoc = { component: 'Message', primaryApi: 'MessageProps' };
 
 ## 基础用法
 
-在应用入口放置 [ConfigProvider](/components/config-provider)，再在子组件中调用 `useMessage()`。已有该配置时无需重复添加。
+在 [ConfigProvider](/components/config-provider) 内调用 `useMessage()`。
 
 ```tsx
 import { ConfigProvider } from '@ifhover/leaf-ui';
@@ -38,8 +38,6 @@ export function Root() {
 
 ### 状态提示
 
-通过快捷方法显示成功、信息、警告和危险提示。
-
 <ComponentExample exampleId="states" preview={<MessageStates />} fileName="states.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/message/states.tsx"
@@ -49,7 +47,7 @@ export function Root() {
 
 ### 手动关闭
 
-设置 `duration: 0` 持续显示，配合 `closable: true` 提供关闭按钮。
+`duration: 0` 会一直显示消息，请提供关闭方式。
 
 <ComponentExample exampleId="manual" preview={<MessageManual />} fileName="manual.tsx" width="fit-content">
 
@@ -62,7 +60,7 @@ export function Root() {
 
 ### 异步更新
 
-使用 `loading()` 返回的 `key`，将加载消息替换为操作结果。相同 `key` 会替换整组配置，而不是合并旧配置，并按新的时长重新计时。
+复用 `key` 会替换整条消息并重新计时，需要保留的配置请再次传入。
 
 <ComponentExample exampleId="async" preview={<MessageAsync />} fileName="async.tsx" width="fit-content">
 
@@ -73,7 +71,7 @@ export function Root() {
 
 ### 跨组件共享
 
-下面两个按钮来自不同子组件。同一入口下的组件共享消息队列，可以用相同 `key` 更新消息。嵌套的 `ConfigProvider` 沿用同一队列，每条消息使用调用组件所在区域的主题和语言。
+嵌套的 `ConfigProvider` 共享消息队列。不同组件可用相同的 `key` 更新消息。
 
 <ComponentExample exampleId="shared" preview={<MessageShared />} fileName="shared.tsx" width="fit-content">
 

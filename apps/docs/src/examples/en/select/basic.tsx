@@ -1,4 +1,4 @@
-import { Select } from '@ifhover/leaf-ui';
+import { Flex, Select } from '@ifhover/leaf-ui';
 
 const options = [
   { value: 'design', label: 'Design studio' },
@@ -8,5 +8,16 @@ const options = [
 ];
 
 export function SelectBasic() {
-  return <Select aria-label="Choose a team" options={options} placeholder="Select a team" />;
+  return (
+    <Flex direction="column" align="start" gap="md">
+      <Select aria-label="Choose a team" options={options} placeholder="Select a team" />
+      <Select
+        variant="muted"
+        aria-label="Choose a collaborating team"
+        options={options}
+        placeholder="Select a team"
+        allowClear
+      />
+    </Flex>
+  );
 }

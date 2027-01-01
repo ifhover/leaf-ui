@@ -112,9 +112,6 @@
     "moreMembers": "更多成员",
     "showMore": "查看其余 {count} 位成员"
   },
-  "rate": {
-    "label": "评分"
-  },
   "result": {
     "success": "操作成功",
     "warning": "请留意",
@@ -214,9 +211,6 @@
   "inputOTP": {
     "verificationCode": "验证码"
   },
-  "loadingBar": {
-    "pageLoadingProgress": "页面加载进度"
-  },
   "menu": {
     "navigationMenu": "导航菜单"
   },
@@ -226,10 +220,6 @@
   "scrollbar": {
     "verticalScrollbar": "纵向滚动条",
     "horizontalScrollbar": "横向滚动条"
-  },
-  "splitter": {
-    "resizePanel": "调整面板 {index}",
-    "togglePanel": "折叠或展开面板"
   },
   "table": {
     "table": "表格",
@@ -252,16 +242,6 @@
     "placeholder": "开始时间 ～ 结束时间",
     "label": "选择时间范围",
     "clear": "清除时间范围"
-  },
-  "transfer": {
-    "selectAllVisibleItems": "选择本页全部",
-    "available": "可选项目",
-    "selected": "已选项目",
-    "searchAvailableItems": "搜索可选项目",
-    "searchSelectedItems": "搜索已选项目",
-    "noItems": "暂无项目",
-    "moveToSelected": "移至已选",
-    "moveToAvailable": "移回可选"
   },
   "upload": {
     "uploadUrlCannotBeEmpty": "上传地址不能为空",

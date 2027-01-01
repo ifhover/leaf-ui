@@ -56,6 +56,7 @@ const GLOBAL_THEME_EXACT = new Set([
 ]);
 
 const CONTAINER_PRIVATE_PREFIXES = [
+  '--leaf-container-',
   '--leaf-card-',
   '--leaf-tabs-',
   '--leaf-table-',

@@ -8,7 +8,6 @@ import {
   FileList,
   Popconfirm,
   Tree,
-  useLoadingBar,
   useNotification,
   VirtualList,
 } from './index';
@@ -50,25 +49,6 @@ describe('Async components and lifecycle', () => {
     fireEvent.pointerLeave(screen.getByRole('status'));
     act(() => vi.advanceTimersByTime(1600));
     expect(screen.queryByRole('status')).toBeNull();
-  });
-  it('keeps the loading bar active until every concurrent task has finished', () => {
-    vi.useFakeTimers();
-    const { result } = renderHook(() => useLoadingBar(), { wrapper });
-    let first = () => {},
-      second = () => {};
-    act(() => {
-      first = result.current.start();
-      second = result.current.start();
-    });
-    expect(screen.getByRole('progressbar')).toBeInTheDocument();
-    act(() => first());
-    act(() => vi.advanceTimersByTime(400));
-    expect(screen.getByRole('progressbar')).toBeInTheDocument();
-    act(() => first());
-    expect(screen.getByRole('progressbar')).toBeInTheDocument();
-    act(() => second());
-    act(() => vi.advanceTimersByTime(300));
-    expect(screen.queryByRole('progressbar')).toBeNull();
   });
   it('keeps Popconfirm open after a rejected action and permits a retry without duplicate submissions', async () => {
     let reject: (reason: Error) => void = () => {};

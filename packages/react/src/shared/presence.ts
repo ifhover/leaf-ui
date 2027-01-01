@@ -3,11 +3,12 @@ import { animateMotion, useMotionEnabled } from './motion';
 
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-/** Interpolate natural dialog height, including state changes inside its children. */
+/** Interpolate natural height, including state changes inside the measured content. */
 export function useNaturalHeightTransition(
   surfaceRef: RefObject<HTMLElement | null>,
   contentRef: RefObject<HTMLElement | null>,
   open: boolean,
+  layoutOnly = false,
 ) {
   const enabled = useMotionEnabled();
   const sync = useRef<(() => void) | undefined>(undefined);
@@ -34,23 +35,25 @@ export function useNaturalHeightTransition(
       if (nextLayout === lastLayout || surface.closest('[data-state="closing"]')) return;
       lastLayout = nextLayout;
       // CSS height is unaffected by the separate entrance scale on the surface.
-      const before =
-        animation?.playState === 'running'
-          ? Number.parseFloat(getComputedStyle(surface).height) || lastHeight
-          : lastHeight;
+      const before = animation?.playState === 'running' ? surface.offsetHeight : lastHeight;
       const opacity = reveal?.playState === 'running' ? getComputedStyle(content).opacity : '0.72';
       animation?.cancel();
       reveal?.cancel();
       const height = surface.offsetHeight;
       lastHeight = height;
-      if (!before || !height || Math.abs(before - height) < 1) return;
-      animation = animateMotion(surface, [{ height: `${before}px` }, { height: `${height}px` }], {
-        durationMultiplier: 1.6,
-      });
-      if (animation)
-        reveal = animateMotion(content, [{ opacity }, { opacity: 1 }], {
-          durationMultiplier: 1.25,
-        });
+      if (Math.abs(before - height) < 1) return;
+      // A list can grow from zero or shrink to zero. Clip only while its height is in flight.
+      if (!layoutOnly && (!before || !height)) return;
+      const clip = layoutOnly ? { overflow: 'clip' } : {};
+      animation = animateMotion(
+        surface,
+        [
+          { ...clip, height: `${before}px` },
+          { ...clip, height: `${height}px` },
+        ],
+        'slow',
+      );
+      if (animation && !layoutOnly) reveal = animateMotion(content, [{ opacity }, { opacity: 1 }]);
     };
     sync.current = update;
     // 切换标签页时立即刷新高度基线，避免触发容器高度缓动。
@@ -84,7 +87,7 @@ export function useNaturalHeightTransition(
       sync.current = undefined;
       snap.current = () => {};
     };
-  }, [open, enabled, surfaceRef, contentRef]);
+  }, [open, enabled, surfaceRef, contentRef, layoutOnly]);
   // React updates to the header/footer are measurable before the next paint.
   useBrowserLayoutEffect(() => {
     sync.current?.();
@@ -127,7 +130,7 @@ export function useContentTransition(
           ...(changesHeight ? { height: `${height}px`, overflow: 'clip' } : {}),
         },
       ],
-      { durationMultiplier: 1.25 },
+      changesHeight ? 'slow' : 'standard',
     );
     return () => {
       if (animation && changesHeight && previous.current)

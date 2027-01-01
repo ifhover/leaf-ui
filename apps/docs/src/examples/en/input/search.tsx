@@ -9,6 +9,9 @@ export function InputSearchDemo() {
       <FormField label="Search projects">
         <InputSearch placeholder="Enter a keyword" enterButton="Search" onSearch={setQuery} />
       </FormField>
+      <FormField label="Search members">
+        <InputSearch variant="muted" placeholder="Enter a name" onSearch={setQuery} />
+      </FormField>
       <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         Search: {query || 'No search yet'}
       </span>

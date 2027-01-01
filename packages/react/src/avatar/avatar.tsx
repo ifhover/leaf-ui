@@ -1,8 +1,10 @@
 import { UserRound } from 'lucide-react';
 import {
+  type CSSProperties,
   type HTMLAttributes,
   type ImgHTMLAttributes,
   type ReactNode,
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -11,6 +13,7 @@ import { useComponentProps } from '../config-provider/component-defaults';
 import { useLeafConfig } from '../config-provider/context';
 import { classes } from '../shared/classes';
 import type { ControlSize } from '../shared/types';
+import { readFrameColor } from './frame-color';
 
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   src?: string;
@@ -19,9 +22,19 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   alt?: string;
   size?: ControlSize | number;
   shape?: 'circle' | 'square';
+  /** Overrides the shape radius. Numeric values are pixels. */
+  radius?: CSSProperties['borderRadius'];
+  /** Visual status in the bottom right. Include meaningful status in the accessible name. */
+  badge?: ReactNode;
   icon?: ReactNode;
   onError?: () => void;
 }
+
+export interface AvatarControlProps extends AvatarProps {
+  'data-avatar-tone'?: number;
+  'data-avatar-framed'?: '';
+}
+
 export function AvatarControl({
   src,
   srcSet,
@@ -29,23 +42,38 @@ export function AvatarControl({
   alt,
   size = 'md',
   shape = 'circle',
+  radius,
+  badge,
   icon,
   onError,
   children,
   className,
   style,
   ...props
-}: AvatarProps) {
+}: AvatarControlProps) {
   const { messages } = useLeafConfig();
   const image = useRef<HTMLImageElement>(null);
-  const [failedSource, setFailedSource] = useState<string>();
-  const [loadedSource, setLoadedSource] = useState<string>();
+  const [result, setResult] = useState<{
+    source: string;
+    status: 'loaded' | 'error';
+    color?: string;
+  }>();
+  const framed = props['data-avatar-framed'] != null;
   const source = `${src ?? ''}|${srcSet ?? ''}`;
-  const imageVisible = Boolean(src || srcSet) && failedSource !== source;
+  if (result && result.source !== source) setResult(undefined);
+  const imageVisible = Boolean(src || srcSet) && result?.status !== 'error';
+  const ready = imageVisible && result?.status === 'loaded';
+  const hasBadge = badge != null && typeof badge !== 'boolean';
+  const markLoaded = useCallback(
+    (element: HTMLImageElement) => {
+      setResult({ source, status: 'loaded', color: framed ? readFrameColor(element) : undefined });
+    },
+    [framed, source],
+  );
   useEffect(() => {
-    if (imageVisible && image.current?.complete && image.current.naturalWidth > 0)
-      setLoadedSource(source);
-  }, [imageVisible, source]);
+    const element = image.current;
+    if (imageVisible && element?.complete && element.naturalWidth > 0) markLoaded(element);
+  }, [imageVisible, markLoaded]);
   return (
     <span
       {...props}
@@ -61,7 +89,8 @@ export function AvatarControl({
         typeof size === 'string' && `leaf-avatar--${size}`,
         className,
       )}
-      data-loaded={imageVisible && loadedSource === source ? '' : undefined}
+      data-loaded={ready ? '' : undefined}
+      data-badged={hasBadge ? '' : undefined}
       data-text-fallback={
         !imageVisible && (typeof children === 'string' || typeof children === 'number')
           ? ''
@@ -75,28 +104,38 @@ export function AvatarControl({
               fontSize: Math.max(12, size * 0.4),
             }
           : {}),
+        borderRadius: radius,
+        ...(framed && ready && result.color ? { '--leaf-avatar-image-color': result.color } : {}),
         ...style,
       }}
     >
-      <span className="leaf-avatar__fallback" aria-hidden="true">
-        {children ?? icon ?? <UserRound />}
+      <span className="leaf-avatar__frame">
+        <span className="leaf-avatar__fallback" aria-hidden="true">
+          {children ?? icon ?? <UserRound />}
+        </span>
+        {imageVisible && (
+          <img
+            {...imageProps}
+            key={source}
+            ref={image}
+            src={src}
+            srcSet={srcSet}
+            alt=""
+            onLoad={(event) => {
+              markLoaded(event.currentTarget);
+              imageProps?.onLoad?.(event);
+            }}
+            onError={() => {
+              setResult({ source, status: 'error' });
+              onError?.();
+            }}
+          />
+        )}
       </span>
-      {imageVisible && (
-        <img
-          {...imageProps}
-          ref={image}
-          src={src}
-          srcSet={srcSet}
-          alt=""
-          onLoad={(event) => {
-            setLoadedSource(source);
-            imageProps?.onLoad?.(event);
-          }}
-          onError={() => {
-            setFailedSource(source);
-            onError?.();
-          }}
-        />
+      {hasBadge && (
+        <span className="leaf-avatar__badge" aria-hidden="true">
+          {badge}
+        </span>
       )}
     </span>
   );

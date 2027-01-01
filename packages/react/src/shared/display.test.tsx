@@ -52,19 +52,13 @@ describe('Display feedback', () => {
     expect(track).toHaveClass('leaf-progress__track--segments');
     expect(track?.querySelectorAll('.leaf-progress__fill')).toHaveLength(2);
   });
-  it('reports step selection while honoring disabled steps', async () => {
-    const change = vi.fn();
-    render(
-      <Steps
-        current={1}
-        onChange={change}
-        items={[{ title: 'Create' }, { title: 'Review' }, { title: 'Publish', disabled: true }]}
-      />,
-    );
+  it('reflects external updates to the current step', () => {
+    const items = [{ title: 'Create' }, { title: 'Review' }, { title: 'Publish' }];
+    const { rerender } = render(<Steps current={1} items={items} />);
     expect(screen.getByText('Review').closest('li')).toHaveAttribute('aria-current', 'step');
-    await userEvent.click(screen.getByRole('button', { name: 'Create' }));
-    expect(change).toHaveBeenCalledWith(0);
-    expect(screen.getByRole('button', { name: 'Publish' })).toBeDisabled();
+    rerender(<Steps current={2} items={items} />);
+    expect(screen.getByText('Review').closest('li')).not.toHaveAttribute('aria-current');
+    expect(screen.getByText('Publish').closest('li')).toHaveAttribute('aria-current', 'step');
   });
   it('avoids showing a spinner for work that completes before the delay', async () => {
     vi.useFakeTimers();

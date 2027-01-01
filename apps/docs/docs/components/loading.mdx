@@ -16,8 +16,6 @@ export const leafDoc = { component: 'Loading', primaryApi: 'LoadingProps' };
 
 ## 基础用法
 
-在等待内容或操作完成时显示加载指示器。
-
 <ComponentExample exampleId="basic" preview={<LoadingBasic />} width="fit-content" fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../src/examples/loading/basic.tsx"
@@ -31,9 +29,7 @@ export const leafDoc = { component: 'Loading', primaryApi: 'LoadingProps' };
 
 ### 尺寸
 
-通过 `size` 选择加载指示器的尺寸。
-
-<ComponentExample exampleId="sizes" preview={<LoadingSizes />} width={480} fileName="sizes.tsx">
+<ComponentExample exampleId="sizes" preview={<LoadingSizes />} width="fit-content" fileName="sizes.tsx">
 
 ```tsx lineNumbers file="../../src/examples/loading/sizes.tsx"
 ```
@@ -41,8 +37,6 @@ export const leafDoc = { component: 'Loading', primaryApi: 'LoadingProps' };
 </ComponentExample>
 
 ### 动画样式
-
-通过 `variant` 选择加载指示器的动画样式（默认为 `spinner`），也可通过 `ConfigProvider` 的 `components.Loading` 统一设置。
 
 <ComponentExample exampleId="variants" preview={<LoadingVariants />} width={600} fileName="variants.tsx">
 
@@ -53,7 +47,7 @@ export const leafDoc = { component: 'Loading', primaryApi: 'LoadingProps' };
 
 ### 全局默认样式
 
-在应用或局部区域外层使用 [ConfigProvider](/components/config-provider) 的 `components.Loading`，为内部未传入 `variant` 的 `Loading` 统一设置默认动画样式；单个实例仍可通过 `variant` 覆盖。
+[ConfigProvider](/components/config-provider) 的区域默认值可以被单个实例的 `variant` 覆盖。
 
 <ComponentExample exampleId="default-variant" preview={<LoadingDefaultVariant />} width={480} fileName="default-variant.tsx">
 
@@ -64,9 +58,9 @@ export const leafDoc = { component: 'Loading', primaryApi: 'LoadingProps' };
 
 ### 区域加载
 
-传入 `children` 后覆盖内容区域，加载层可见时阻止子内容交互。通过 `spinning` 控制加载状态，使用 `tip` 补充提示。
+加载层出现后，子内容仍挂载，但暂时无法操作。
 
-<ComponentExample exampleId="overlay" preview={<LoadingOverlay />} fileName="overlay.tsx">
+<ComponentExample exampleId="overlay" previewSurface="muted" preview={<LoadingOverlay />} fileName="overlay.tsx">
 
 ```tsx lineNumbers file="../../src/examples/loading/overlay.tsx"
 ```
@@ -75,9 +69,9 @@ export const leafDoc = { component: 'Loading', primaryApi: 'LoadingProps' };
 
 ### 延迟显示
 
-经过 `delay` 毫秒后，若 `spinning` 仍为 `true`，才显示加载提示；在此之前结束加载则不显示。
+请求在 `delay` 内结束时，加载提示不会出现。
 
-`delay` 不会延迟请求，也不会在等待期间阻止内容交互。需要立即禁用的操作应单独处理。
+延迟期间仍可操作内容。需要立即禁用的操作请单独处理。
 
 <ComponentExample exampleId="delay" preview={<LoadingDelay />} width="fit-content" fileName="delay.tsx">
 

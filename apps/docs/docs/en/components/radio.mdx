@@ -15,7 +15,7 @@ Choose one option from a group.
 
 ## Basic usage
 
-Define choices with `RadioGroup.options`. Give the group a name with `label`, `aria-label` or `aria-labelledby`. Selected borders use the theme color and pressing keeps the control size unchanged; the selection dot uses a 300ms transition by default.
+Give the group an accessible name.
 
 <ComponentExample exampleId="basic" preview={<RadioBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -31,7 +31,7 @@ Define choices with `RadioGroup.options`. Give the group a name with `label`, `a
 
 ### Controlled selection
 
-Control the selected string with `value`, and read `event.target.value` in `onChange`.
+Read the selected string from `event.target.value`.
 
 <ComponentExample exampleId="controlled" preview={<RadioControlled />} fileName="controlled.tsx" width="fit-content">
 
@@ -42,8 +42,6 @@ Control the selected string with `value`, and read `event.target.value` in `onCh
 </ComponentExample>
 
 ### Vertical layout
-
-Set `direction="vertical"` for a vertical group. Plain options also support supporting text through `option.description` or `Radio.description`.
 
 <ComponentExample exampleId="vertical" preview={<RadioVertical />} fileName="vertical.tsx" width="fit-content">
 
@@ -57,7 +55,7 @@ Set `direction="vertical"` for a vertical group. Plain options also support supp
 
 ### Custom layout
 
-Use `render` on a single choice or its group. Place `indicator` after `label` to move the built-in control to the right. The label handles clicks, so keep its contents non-interactive.
+The whole option is clickable. Keep buttons and links outside it.
 
 <ComponentExample exampleId="layout" preview={<RadioLayout />} fileName="layout.tsx" width="fit-content">
 
@@ -69,7 +67,7 @@ Use `render` on a single choice or its group. Place `indicator` after `label` to
 
 ### Custom indicator
 
-Use `renderIndicator` to replace the selection icon. Icons using `currentColor` pick up the primary color on hover and selection. `icon` provides a decorative icon.
+`renderIndicator` replaces the selection mark. `icon` adds a decorative icon beside the option.
 
 <ComponentExample exampleId="indicator" preview={<RadioIndicator />} fileName="indicator.tsx" width="fit-content">
 

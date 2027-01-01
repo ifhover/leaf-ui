@@ -12,11 +12,12 @@ import { useLeafConfig } from '../config-provider/context';
 import { useFormField } from '../form/form';
 import { classes } from '../shared/classes';
 import { ClearButton } from '../shared/clear-button';
-import { useFieldValue, useMergedRef } from '../shared/field';
-import type { ControlSize, ControlStatus } from '../shared/types';
+import { useFieldValue, useMergedRef, useMutedFieldFocus } from '../shared/field';
+import type { ControlSize, ControlStatus, FieldVariant } from '../shared/types';
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'prefix'> {
   size?: ControlSize;
+  variant?: FieldVariant;
   status?: ControlStatus;
   prefix?: ReactNode;
   suffix?: ReactNode;
@@ -37,6 +38,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 export const InputControl = forwardRef<HTMLInputElement, InputProps>(function InputControl(
   {
     size = 'md',
+    variant,
     status: statusProp,
     prefix,
     suffix,
@@ -66,6 +68,7 @@ export const InputControl = forwardRef<HTMLInputElement, InputProps>(function In
   const { messages } = useLeafConfig();
   const input = useRef<HTMLInputElement>(null);
   const mergedRef = useMergedRef(input, ref);
+  useMutedFieldFocus(input, variant);
   const [current, setCurrent] = useFieldValue(
     value === undefined ? undefined : String(value),
     String(defaultValue ?? ''),
@@ -87,6 +90,7 @@ export const InputControl = forwardRef<HTMLInputElement, InputProps>(function In
         className,
       )}
       style={style}
+      data-variant={variant}
       data-status={status}
       data-disabled={disabled ? '' : undefined}
       onMouseDown={(event) => {

@@ -30,7 +30,7 @@
     opacity: 0;
     pointer-events: none;
     transition:
-      opacity var(--leaf-menu-exit-duration) linear,
+      opacity var(--leaf-menu-exit-duration) var(--leaf-motion-easing),
       background-color var(--leaf-menu-exit-duration) var(--leaf-motion-easing);
   }
   &:is(:hover, :focus-visible):not(:disabled):not([aria-disabled='true']):not([data-selected]):not(
@@ -97,8 +97,8 @@
     --leaf-menu-active-background: var(--leaf-menu-neutral-background);
     --leaf-menu-selected-border: 0px solid transparent;
     --leaf-menu-selected-shadow: none;
-    --leaf-menu-entry-duration: var(--leaf-motion-fast);
-    --leaf-menu-exit-duration: var(--leaf-motion-fast);
+    --leaf-menu-entry-duration: var(--leaf-motion-color);
+    --leaf-menu-exit-duration: var(--leaf-motion-color);
   }
   .leaf-menu__submenu,
   .leaf-menu__popup {

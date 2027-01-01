@@ -14,7 +14,7 @@ Add a brief explanation to a page element.
 
 ## Basic usage
 
-Hover or keyboard focus shows the tooltip; Escape closes it. Keep content descriptive; use [Popover](popover) for interactive content.
+Hover or focus to show a hint. Use [Popover](popover) for buttons, links or other interactive content.
 
 <ComponentExample exampleId="basic" preview={<TooltipBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -29,7 +29,7 @@ Hover or keyboard focus shows the tooltip; Escape closes it. Keep content descri
 
 ### Placement
 
-Supports 12 placements across `top`, `bottom`, `left`, `right` and their `-start` and `-end` edges (for example, `bottom-end` for a top-right trigger), adjusting automatically when space is limited. The arrow points to the trigger element by default and can be hidden with `arrow={false}`.
+The tooltip repositions when space is limited.
 
 <ComponentExample exampleId="placements" preview={<TooltipPlacements />} fileName="placements.tsx" width="fit-content">
 
@@ -40,7 +40,7 @@ Supports 12 placements across `top`, `bottom`, `left`, `right` and their `-start
 
 ### Disabled tooltip
 
-Tooltip's `disabled` only turns off the tooltip, not the button. A disabled button cannot receive focus; use a focusable wrapper to explain why it is disabled.
+Disabling `Tooltip` hides the hint only. Wrap a disabled button in a focusable trigger to explain why it is unavailable.
 
 <ComponentExample exampleId="disabled" preview={<TooltipDisabled />} fileName="disabled.tsx" width="fit-content">
 
@@ -50,8 +50,6 @@ Tooltip's `disabled` only turns off the tooltip, not the button. A disabled butt
 </ComponentExample>
 
 ### Controlled visibility
-
-Manage visibility with `open` and `onOpenChange`. Without `open`, `defaultOpen` only sets the initial state.
 
 <ComponentExample exampleId="controlled" preview={<TooltipControlled />} fileName="controlled.tsx" width="fit-content">
 
@@ -80,8 +78,8 @@ The trigger must forward its ref and events. Its existing `aria-describedby` is 
 | `open` | `boolean` | — | Controlled open state. |
 | `defaultOpen` | `boolean` | `false` | Initial open state for uncontrolled usage. |
 | `onOpenChange` | `(open: boolean) => void` | — | Open state change |
-| `enterDelay` | `number` | `100` | Delay in milliseconds before opening on hover. |
-| `leaveDelay` | `number` | `100` | Delay in milliseconds before closing after pointer leave. |
+| `enterDelay` | `number` | `0` | Delay in milliseconds before opening on hover. |
+| `leaveDelay` | `number` | `0` | Delay in milliseconds before closing after pointer leave. |
 | `className` | `string` | — | Tooltip panel class |
 | `popupPlacement` | `'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' \| 'left' \| 'left-start' \| 'left-end' \| 'right' \| 'right-start' \| 'right-end'` | — | Placement relative to the trigger. |
 | `popupClassName` | `string` | — | Custom class for the popup. |

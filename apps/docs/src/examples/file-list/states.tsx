@@ -1,27 +1,53 @@
-import { FileList } from '@ifhover/leaf-ui';
+import { Button, type FileItem, FileList, Flex } from '@ifhover/leaf-ui';
+import { useEffect, useState } from 'react';
 
 export function FileListStates() {
+  const [outcome, setOutcome] = useState<'done' | 'error'>();
+  const [progress, setProgress] = useState<FileItem>({ status: 'ready' });
+
+  useEffect(() => {
+    if (!outcome) return;
+    const limit = outcome === 'done' ? 100 : 50;
+    const start = performance.now();
+    let finish = 0;
+    setProgress({ status: 'uploading', percent: 0 });
+    const timer = window.setInterval(() => {
+      const seconds = (performance.now() - start) / 1000;
+      const percent = Math.min(limit, 20 * seconds + 6 * Math.sin(3 * seconds));
+      setProgress({ status: 'uploading', percent });
+      if (percent < limit) return;
+      window.clearInterval(timer);
+      finish = window.setTimeout(() => {
+        setProgress({
+          status: outcome,
+          percent,
+          error: outcome === 'error' ? '连接中断' : undefined,
+        });
+        setOutcome(undefined);
+      }, 800);
+    }, 500);
+    return () => {
+      window.clearInterval(timer);
+      window.clearTimeout(finish);
+    };
+  }, [outcome]);
+
   return (
-    <FileList
-      items={[
-        {
-          uid: 'uploading',
-          name: '项目介绍.mp4',
-          size: 12582912,
-          status: 'uploading',
-          percent: 42,
-        },
-        { uid: 'done', name: '交付说明.pdf', size: 245760, status: 'done' },
-        {
-          uid: 'error',
-          name: '附件包.zip',
-          size: 3145728,
-          status: 'error',
-          error: '连接中断。',
-        },
-        { uid: 'ready', name: '项目笔记.md', status: 'ready' },
-        { uid: 'cancelled', name: '备份文件.zip', status: 'cancelled' },
-      ]}
-    />
+    <Flex direction="column" gap="md">
+      <Flex gap="sm" wrap>
+        <Button disabled={!!outcome} onClick={() => setOutcome('done')}>
+          模拟上传成功
+        </Button>
+        <Button disabled={!!outcome} onClick={() => setOutcome('error')}>
+          模拟上传失败
+        </Button>
+      </Flex>
+      <FileList
+        items={[
+          { uid: 'video', name: '项目介绍.mp4', size: 12582912, ...progress },
+          { uid: 'cancelled', name: '备份文件.zip', status: 'cancelled' },
+        ]}
+      />
+    </Flex>
   );
 }

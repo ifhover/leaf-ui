@@ -40,10 +40,6 @@
     cursor: default;
     background: var(--leaf-overlay-background);
     @include backdrop.blur('.leaf-modal-mask');
-    animation-duration: calc(var(--leaf-motion-duration) * 1.5);
-    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
-    transition-duration: calc(var(--leaf-motion-duration) * 1.5);
-    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
   }
   .leaf-modal {
     @include dialog-sections.sections(modal);
@@ -78,9 +74,9 @@
     filter: blur(0px);
     // 原地缩放叠加轻柔失焦对焦，与 Drawer 共用无过冲长减速曲线。
     transition:
-      transform calc(var(--leaf-motion-duration) * 1.5) cubic-bezier(0.32, 0.72, 0, 1),
-      opacity calc(var(--leaf-motion-duration) * 1.5) cubic-bezier(0.32, 0.72, 0, 1),
-      filter calc(var(--leaf-motion-duration) * 1.5) cubic-bezier(0.32, 0.72, 0, 1);
+      transform var(--leaf-motion-slow) var(--leaf-motion-easing),
+      opacity var(--leaf-motion-slow) var(--leaf-motion-easing),
+      filter var(--leaf-motion-slow) var(--leaf-motion-easing);
     @starting-style {
       opacity: 0;
       transform: scale(0.9);
@@ -196,16 +192,11 @@
       }
     }
   }
-  .leaf-modal-mask[data-state='closing'] .leaf-modal-backdrop {
-    transition-duration: calc(var(--leaf-motion-duration) * 1.2);
-    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
-  }
   .leaf-modal-mask[data-state='closing'] .leaf-modal {
     opacity: 0;
     transform: scale(0.9);
     filter: blur(4px);
-    transition-duration: calc(var(--leaf-motion-duration) * 1.2);
-    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    transition-duration: var(--leaf-motion-duration);
   }
   @media (prefers-reduced-motion: reduce) {
     .leaf-modal-mask[data-state='closing'] .leaf-modal {

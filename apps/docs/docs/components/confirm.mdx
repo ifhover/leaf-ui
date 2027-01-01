@@ -10,11 +10,11 @@ export const leafDoc = { component: 'Confirm', primaryApi: 'useConfirm' };
 
 # Confirm 确认框
 
-在执行重要操作前征求确认，或通过单按钮弹窗展示简短的成功与失败提示。
+在执行重要操作前请求确认，或告知操作结果。
 
-Confirm 基于 [Modal](/components/modal) 的紧凑确认布局（`size="mini"`）封装了 `useConfirm()` 命令式队列接口与内置状态图标；需要自主管理受控打开状态、内嵌表单或标签页时使用 [Modal](/components/modal)，希望直接在触发按钮旁就近确认时使用 [Popconfirm](/components/popconfirm)。
+需要在按钮旁确认时用 [Popconfirm](/components/popconfirm)，需要表单或自主管理开关时用 [Modal](/components/modal)。
 
-在应用入口接入 [ConfigProvider](/components/config-provider)，子组件即可调用 `useConfirm()`。确认框沿用调用区域的主题和语言。
+在 [ConfigProvider](/components/config-provider) 内调用 `useConfirm()`。
 
 ```tsx
 import { ConfigProvider } from '@ifhover/leaf-ui';
@@ -34,7 +34,7 @@ export function Root() {
 
 <a id="基础确认"></a>
 
-`confirm()` 返回 `Promise<boolean>`：确认得到 `true`，取消或按 `Escape` 得到 `false`。未指定 `type` 时默认使用中性外观与图标。
+等待 `confirm()` 的结果，确认得到 `true`，取消或按 Escape 得到 `false`。
 
 <ComponentExample exampleId="basic" preview={<ConfirmSimple />} fileName="simple.tsx" width="fit-content">
 
@@ -49,7 +49,7 @@ export function Root() {
 
 ### 状态与失败提示
 
-通过 `type` 选择内置状态，支持 `default`（默认）、`success`、`warning` 与 `danger`（已移除 `info`）。`success` 默认隐藏取消按钮；危险操作或结果通知可传入 `type="danger"`，若仅需单按钮失败提示可搭配 `showCancel={false}` 与 `icon` 展示错误说明。
+成功提示默认隐藏取消按钮。其他类型可通过 `showCancel={false}` 隐藏。
 
 <ComponentExample exampleId="status" preview={<ConfirmStatus />} fileName="status.tsx" width="fit-content">
 
@@ -60,7 +60,7 @@ export function Root() {
 
 ### 自定义图标与操作栏
 
-通过 `icon` 替换默认状态图标，传入 `icon={null}` 隐藏图标区域；通过 `showCancel` 可覆盖各类型默认的取消按钮显隐行为，并使用 `confirmText`、`cancelText` 定制按钮文案。
+传入 `icon={null}` 可隐藏图标。
 
 <ComponentExample exampleId="custom-icon" preview={<ConfirmIcon />} fileName="icon.tsx" width="fit-content">
 
@@ -73,7 +73,7 @@ export function Root() {
 
 <a id="进阶用法"></a>
 
-将返回 `Promise` 的异步操作传入 `onConfirm`，成功后确认框自动关闭并返回 `true`。等待期间确认按钮显示加载状态，阻止重复确认、取消按钮及 `Escape` 关闭。
+等待 `onConfirm` 完成期间，不能重复确认或取消。
 
 <ComponentExample exampleId="async-confirm" preview={<ConfirmBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -84,7 +84,7 @@ export function Root() {
 
 ### 异步失败提示
 
-当 `onConfirm` 抛出错误或返回被拒绝的 `Promise` 时，当前确认框会关闭并向调用方返回 `false`，随后自动弹出一个单按钮的 `danger` 失败提示框显示错误信息。
+`onConfirm` 抛错或返回的 Promise 被拒绝时，弹窗关闭，`confirm()` 返回 `false`，并弹出失败提示。
 
 <ComponentExample exampleId="failure" preview={<ConfirmFailure />} fileName="failure.tsx" width="fit-content">
 
@@ -95,7 +95,7 @@ export function Root() {
 
 ### 连续确认队列
 
-同一作用域或 `ConfirmProvider` 下连续触发多个请求时，确认框会按调用顺序依次展示，待上一个关闭动画完成后再打开下一个。
+同一作用域内的确认请求按调用顺序依次展示。
 
 <ComponentExample exampleId="queue" preview={<ConfirmQueue />} fileName="queue.tsx" width="fit-content">
 

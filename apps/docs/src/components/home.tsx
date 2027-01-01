@@ -2,6 +2,7 @@ import { LinkButton } from '@ifhover/leaf-ui';
 import { ArrowRight, Layers, Settings2, SlidersHorizontal } from 'lucide-react';
 import { ButtonLink } from './button-link';
 import { componentCatalog } from './component-catalog';
+import { HeroPixels } from './hero-pixels';
 import { HomeShowcase } from './home-showcase';
 import { useDocsLocale } from './i18n';
 import { Icon } from './icon';
@@ -48,33 +49,31 @@ export function HomeLayout() {
   return (
     <main className="leaf-home">
       <section className="leaf-hero">
-        <div className="leaf-hero__backdrop" aria-hidden="true">
-          <div className="leaf-hero__aurora" />
-          <div className="leaf-hero__beams" />
-          <div className="leaf-hero__arc" />
+        <HeroPixels />
+        <div className="leaf-hero__copy">
+          <h1>
+            <span className="leaf-hero__brand">
+              {t('安静一致的 React 组件库', 'Quiet React components')}
+            </span>
+            <span className="leaf-hero__headline">
+              {t('为工具与数据界面而打造', 'Built for tools and data interfaces.')}
+            </span>
+          </h1>
+          <p>
+            <span>
+              {t(
+                '面向桌面工具、管理后台与数据密集型应用，',
+                'Designed for desktop tools, admin consoles, and data-dense apps',
+              )}
+            </span>{' '}
+            <span>
+              {t(
+                '统一的尺寸、状态与键盘交互，让内容成为主角。',
+                'with consistent sizing, states, and keyboard ergonomics.',
+              )}
+            </span>
+          </p>
         </div>
-        <h1>
-          <span className="leaf-hero__brand">
-            {t('安静一致的 React 组件库', 'Quiet React components')}
-          </span>
-          <span className="leaf-hero__headline">
-            {t('为工具与数据界面而打造', 'Built for tools and data interfaces.')}
-          </span>
-        </h1>
-        <p>
-          <span>
-            {t(
-              '面向桌面工具、管理后台与数据密集型应用，',
-              'Designed for desktop tools, admin consoles, and data-dense apps',
-            )}
-          </span>{' '}
-          <span>
-            {t(
-              '统一的尺寸、状态与键盘交互，让内容成为主角。',
-              'with consistent sizing, states, and keyboard ergonomics.',
-            )}
-          </span>
-        </p>
         <div className="leaf-hero__actions">
           <ButtonLink href={url('/guide/getting-started.html')}>
             {t('开始使用', 'Get started')}

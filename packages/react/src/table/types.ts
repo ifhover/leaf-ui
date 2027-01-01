@@ -160,6 +160,8 @@ export interface TableRowGroup<TData = Record<string, unknown>> {
 export interface TablePresentationProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> {
   size?: 'sm' | 'md';
+  /** 卡片样式将表头、表体和分页放在同一表面，分页栏默认显示总条数。 */
+  variant?: 'default' | 'card';
   /** 开启外框与全单元格网格线，同时隐藏表头短竖分隔线。 */
   bordered?: boolean;
   /** 是否在非全边框模式下显示表头列间短竖分隔线，默认 true。 */

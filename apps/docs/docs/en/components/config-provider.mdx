@@ -25,7 +25,7 @@ Set a shared language, theme and component defaults for an application or a loca
 
 <a id="theme-and-appearance"></a>
 
-Use `theme` to configure a region, including its popups. This example changes only the primary color.
+Popups inherit the theme of their region.
 
 <ComponentExample exampleId="basic" preview={<ConfigProviderBasic />} fileName="basic.tsx" width={480}>
 
@@ -56,8 +56,6 @@ Use `theme` to configure a region, including its popups. This example changes on
 
 The default language is Simplified Chinese, regardless of the documentation language. These five resources are included; other languages need [translation resources](#add-your-own-language).
 
-Update `locale`, then open a date panel or the empty select to inspect the built-in text. Application labels stay unchanged.
-
 <ComponentExample exampleId="locale" preview={<ConfigProviderLocale />} fileName="locale.tsx" width={480}>
 
 ```tsx lineNumbers file="../../../src/examples/en/config-provider/locale.tsx"
@@ -65,11 +63,11 @@ Update `locale`, then open a date panel or the empty select to inspect the built
 
 </ComponentExample>
 
-Nested regions inherit the language unless overridden. `direction` sets text and interaction direction; `weekStartsOn` sets the first day of the week. Popups inherit these settings.
+Popups inherit `direction` and `weekStartsOn` too.
 
 ### Add your own language
 
-Pass resources keyed by language tag through `translations`. This example supplies three French entries; missing entries use English. The field labels remain application content.
+Partial translations fall back through the locale chain.
 
 <ComponentExample exampleId="translations" preview={<ConfigProviderTranslations />} fileName="translations.tsx" width={480}>
 
@@ -84,7 +82,7 @@ Nested resources merge by language and entry. An omitted `locale` inherits the c
 
 ### Regional density
 
-`density="compact"` reduces control sizes and content spacing; the default is `comfortable`. Explicit theme and component sizes take precedence over the preset.
+Explicit theme and component sizes take precedence over density presets.
 
 <ComponentExample exampleId="density" preview={<ConfigProviderDensity />} fileName="density.tsx" width={480}>
 
@@ -95,7 +93,7 @@ Nested resources merge by language and entry. An omitted `locale` inherits the c
 
 ### Base height
 
-Set `theme.controlHeight` to change the size baseline. Small and large sizes derive from it.
+Small and large controls scale with `theme.controlHeight`.
 
 <ComponentExample exampleId="sizes" preview={<ConfigProviderSizes />} fileName="sizes.tsx" width={480}>
 
@@ -110,7 +108,7 @@ See [Theming](/en/guide/theming) for appearance and tokens, and [SSR](/en/guide/
 
 <a id="component-defaults"></a>
 
-Set shared placeholders and clear behavior through `components`. An instance prop overrides its configured default.
+Instance props override scoped defaults.
 
 <ComponentExample exampleId="defaults" preview={<ConfigProviderDefaults />} fileName="defaults.tsx" width={480}>
 
@@ -121,7 +119,7 @@ Set shared placeholders and clear behavior through `components`. An instance pro
 
 ### Modal closing behavior
 
-`Modal: { maskClosable: false }` prevents mask clicks from closing modals in the region. The close button, footer actions and Escape still work.
+When backdrop clicks are disabled, the close button, footer actions and Escape still work.
 
 <ComponentExample exampleId="modal-defaults" preview={<ConfigProviderModalDefaults />} fileName="modal-defaults.tsx" width="fit-content">
 

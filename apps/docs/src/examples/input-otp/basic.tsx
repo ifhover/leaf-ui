@@ -21,6 +21,9 @@ export function InputOTPBasic() {
       <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         {complete ? '输入已完成' : '尚未填满'}
       </span>
+      <FormField layout="vertical" label="备用验证码">
+        <InputOTP variant="muted" aria-label="备用验证码" />
+      </FormField>
     </Flex>
   );
 }

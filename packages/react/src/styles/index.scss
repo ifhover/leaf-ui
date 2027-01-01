@@ -33,11 +33,11 @@
 @use '../inputnumber/inputnumber';
 @use '../avatar/avatar';
 @use '../card/card';
+@use '../datacard/datacard';
 @use '../collapse/collapse';
 @use '../divider/divider';
 @use '../result/result';
 @use '../popover/popover';
-@use '../rate/rate';
 @use '../skeleton/skeleton';
 @use '../slider/slider';
 @use '../tree/tree';
@@ -47,17 +47,12 @@
 @use '../upload/upload';
 @use '../flex/flex';
 @use '../scrollbar/scrollbar';
-@use '../descriptions/descriptions';
 @use '../menu/menu';
 @use '../virtuallist/virtuallist';
 @use '../image/image';
 @use '../inputotp/inputotp';
-@use '../transfer/transfer';
 @use '../timerangepicker/timerangepicker';
 @use '../notification/notification';
 @use '../popconfirm/popconfirm';
-@use '../loadingbar/loadingbar';
-
-@use '../splitter/splitter';
 
 @use '../table/table';

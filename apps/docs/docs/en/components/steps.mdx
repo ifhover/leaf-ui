@@ -5,7 +5,6 @@ import { StepsVertical } from '../../../src/examples/en/steps/vertical';
 import { StepsError } from '../../../src/examples/en/steps/error';
 import { StepsLabelPlacement } from '../../../src/examples/en/steps/label-placement';
 import { StepsStatuses } from '../../../src/examples/en/steps/statuses';
-import { Capabilities } from '../../../src/examples/en/steps/capabilities';
 import { StepsProgress } from '../../../src/examples/en/steps/progress';
 
 export const leafDoc = { component: 'Steps', primaryApi: 'StepsProps' };
@@ -18,9 +17,9 @@ Show the progress and current step of a task.
 
 ## Basic usage
 
-The current step index starts at `0`. Unless an item has its own `status`, statuses are derived from `current`.
+`current` starts at zero.
 
-<ComponentExample exampleId="basic" preview={<StepsBasic />} fileName="basic.tsx">
+<ComponentExample exampleId="basic" preview={<StepsBasic />} width={600} fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/steps/basic.tsx"
 ```
@@ -31,11 +30,11 @@ The current step index starts at `0`. Unless an item has its own `status`, statu
 
 ## Examples
 
-### Controlled steps
+### Update the current step
 
-Providing `onChange` makes steps selectable. Store the reported index in application state; the component does not advance it automatically.
+Selecting a step does not advance the current step.
 
-<ComponentExample exampleId="controlled" preview={<StepsControlled />} fileName="controlled.tsx">
+<ComponentExample exampleId="controlled" preview={<StepsControlled />} width="fit-content" fileName="controlled.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/steps/controlled.tsx"
 ```
@@ -44,31 +43,29 @@ Providing `onChange` makes steps selectable. Store the reported index in applica
 
 ### Vertical layout
 
-Set `direction="vertical"` to arrange the steps vertically.
-
-<ComponentExample exampleId="vertical" preview={<StepsVertical />} fileName="vertical.tsx">
+<ComponentExample exampleId="vertical" preview={<StepsVertical />} width="fit-content" fileName="vertical.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/steps/vertical.tsx"
 ```
 
 </ComponentExample>
 
-### Centered labels and primary variant
+### Icons and labels
 
-Set `labelPlacement="vertical"` to center labels below each node. Finished steps use orange-red and the current step uses the primary color. Set `variant="primary"` to use one accent for both.
+Labels move below their icons when space is limited.
 
-<ComponentExample exampleId="label-placement" preview={<StepsLabelPlacement />} fileName="label-placement.tsx">
+<ComponentExample exampleId="label-placement" preview={<StepsLabelPlacement />} width={600} fileName="label-placement.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/steps/label-placement.tsx"
 ```
 
 </ComponentExample>
 
-### Warning and skipped states
+### Skipping a step
 
-Individual step items support `warning` and `skipped` statuses for attention warnings and dashed skipped connectors.
+Skipped steps hide their descriptions.
 
-<ComponentExample exampleId="statuses" preview={<StepsStatuses />} fileName="statuses.tsx">
+<ComponentExample exampleId="statuses" preview={<StepsStatuses />} width={600} fileName="statuses.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/steps/statuses.tsx"
 ```
@@ -77,31 +74,16 @@ Individual step items support `warning` and `skipped` statuses for attention war
 
 ### Error state
 
-Use `status="error"` to mark the current step as failed.
-
-<ComponentExample exampleId="error" preview={<StepsError />} fileName="error.tsx">
+<ComponentExample exampleId="error" preview={<StepsError />} width={600} fileName="error.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/steps/error.tsx"
 ```
 
 </ComponentExample>
 
-### Dot steps
-
-Set `progressDot` to display steps with dot indicators.
-
-<ComponentExample exampleId="capabilities" preview={<Capabilities />} fileName="capabilities.tsx">
-
-```tsx lineNumbers file="../../../src/examples/en/steps/capabilities.tsx"
-```
-
-</ComponentExample>
-
 ### Progress within a step
 
-`percent` shows progress inside the current step icon, not overall task progress. It is not shown in dot mode.
-
-<ComponentExample exampleId="progress" preview={<StepsProgress />} fileName="progress.tsx">
+<ComponentExample exampleId="progress" preview={<StepsProgress />} width={600} fileName="progress.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/steps/progress.tsx"
 ```
@@ -120,15 +102,12 @@ Configure the current step, step data and layout.
 | --- | --- | --- | --- |
 | `items` | `readonly `[`StepItem`](#stepitem)`[]` | Required | Step items |
 | `current` | `number` | `0` | Current step index, starting at 0 |
-| `status` | `'process' \| 'finish' \| 'warning' \| 'error'` | `'process'` | Current step status |
+| `status` | `'process' \| 'finish' \| 'error'` | `'process'` | Current step status |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction |
-| `labelPlacement` | `'horizontal' \| 'vertical'` | `'horizontal'` | Placement of step labels in horizontal direction; vertical centers labels below each step icon. |
-| `variant` | `'default' \| 'neutral' \| 'primary'` | `'default'` | Finished steps use orange-red and the current step uses the primary color. Choose neutral for grayscale or primary for a single accent. |
+| `labelPlacement` | `'horizontal' \| 'vertical'` | `'horizontal'` | Label position relative to the icon in horizontal steps. Labels move below icons in narrow spaces or when set to vertical. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Step size |
 | `loading` | `boolean` | `false` | Show a spinner for the current step |
-| `onChange` | `(current: number) => void` | — | Makes steps selectable |
-| `progressDot` | `boolean \| ((dot: ReactNode, info: { index: number; status: string }) => ReactNode)` | — | Use progress dots, optionally with custom content. |
-| `percent` | `number` | — | Progress inside the current step icon (0–100); not displayed in dot mode. |
+| `percent` | `number` | — | Progress below the current step (0–100). Hidden for skipped steps. |
 
 ### StepItem
 
@@ -138,7 +117,6 @@ Describe an individual step title, status and supporting content.
 | --- | --- | --- | --- |
 | `key` | `string` | — | Stable identifier |
 | `title` | `ReactNode` | Required | Step title |
-| `description` | `ReactNode` | — | Supporting description |
-| `icon` | `ReactNode` | — | Custom icon |
-| `status` | `'wait' \| 'process' \| 'finish' \| 'warning' \| 'error' \| 'skipped'` | — | Override the item status |
-| `disabled` | `boolean` | `false` | Disable interaction. |
+| `description` | `ReactNode` | — | Step description. Hidden for skipped steps. |
+| `icon` | `ReactNode` | — | Step icon. Vertical steps default to numbers and show a green check at the bottom right when complete. |
+| `status` | `'wait' \| 'process' \| 'finish' \| 'error' \| 'skipped'` | — | Override the item status |

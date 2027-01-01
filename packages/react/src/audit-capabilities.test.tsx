@@ -16,7 +16,6 @@ import { useFormValidation } from './form/validation';
 import { Input } from './input';
 import { InputNumber } from './inputnumber';
 import { formatPickerDate, parsePickerDate } from './shared/date-format';
-import { Splitter } from './splitter';
 import { Upload, type UploadHandle } from './upload';
 
 afterEach(() => {
@@ -298,46 +297,6 @@ describe('audit selection, date and native form capabilities', () => {
 });
 
 describe('new content and interaction families', () => {
-  it('clamps keyboard resizing and restores a collapsed panel', async () => {
-    const resize = vi.fn();
-    render(
-      <Splitter
-        defaultSizes={[40, 60]}
-        onResize={resize}
-        panels={[
-          { key: 'left', min: 30, max: 44, collapsible: true, children: 'Left' },
-          { key: 'right', children: 'Right' },
-        ]}
-      />,
-    );
-    const handle = screen.getByRole('separator');
-    handle.focus();
-    await userEvent.keyboard('{Shift>}{ArrowRight}{/Shift}');
-    expect(resize).toHaveBeenLastCalledWith([44, 56]);
-    await userEvent.keyboard('{Enter}');
-    expect(resize).toHaveBeenLastCalledWith([0, 100]);
-    await userEvent.keyboard('{Enter}');
-    expect(resize).toHaveBeenLastCalledWith([44, 56]);
-  });
-  it('collapses trailing collapsible Splitter panels and normalizes aria-valuenow', async () => {
-    const resize = vi.fn();
-    render(
-      <Splitter
-        defaultSizes={[1, 2]}
-        onResizeEnd={resize}
-        panels={[
-          { key: 'main', children: 'Main' },
-          { key: 'aside', collapsible: true, children: 'Aside' },
-        ]}
-      />,
-    );
-    const handle = screen.getByRole('separator');
-    expect(handle).toHaveAttribute('aria-valuenow', '33');
-    await userEvent.click(screen.getByRole('button', { name: '折叠或展开面板' }));
-    expect(resize).toHaveBeenLastCalledWith([100, 0]);
-    await userEvent.click(screen.getByRole('button', { name: '折叠或展开面板' }));
-    expect(Math.round(resize.mock.lastCall?.[0]?.[0] ?? 0)).toBe(33);
-  });
   it('provides complete traditional Chinese and alpha-aware contrast ratios', async () => {
     render(
       <ConfigProvider locale="zh-TW">

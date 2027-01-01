@@ -13,7 +13,7 @@ Show the current page within a navigation hierarchy.
 
 ## Basic usage
 
-The final item represents the current page and can omit `href`. If `title` is already a router Link, omit `href` to avoid nested links.
+Omit `href` on the current page or when `title` already contains a router link.
 
 <ComponentExample exampleId="basic" preview={<BreadcrumbBasic />} width="fit-content" fileName="basic.tsx">
 
@@ -28,8 +28,6 @@ The final item represents the current page and can omit `href`. If `title` is al
 
 ### Separator
 
-Use `separator` to set the content between path levels.
-
 <ComponentExample exampleId="separator" preview={<BreadcrumbSeparator />} width="fit-content" fileName="separator.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/breadcrumb/separator.tsx"
@@ -39,7 +37,7 @@ Use `separator` to set the content between path levels.
 
 ### Collapse long paths
 
-Set `maxItems` to collapse a long path. The ellipsis button opens the hidden links.
+Select the ellipsis to access hidden links.
 
 <ComponentExample exampleId="capabilities" preview={<Capabilities />} width="fit-content" fileName="capabilities.tsx">
 

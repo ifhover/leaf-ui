@@ -16,7 +16,7 @@ export const leafDoc = { component: 'Upload', primaryApi: 'UploadProps' };
 
 ## 基础用法
 
-未配置 `action` 或 `customRequest` 时只选择文件，文件保持待上传状态，不发送请求。
+省略 `action` 和 `customRequest` 时，文件会保持待上传状态。
 
 <ComponentExample exampleId="basic" preview={<UploadBasic />} fileName="basic.tsx" width={480}>
 
@@ -25,7 +25,7 @@ export const leafDoc = { component: 'Upload', primaryApi: 'UploadProps' };
 
 </ComponentExample>
 
-涉及上传的示例均使用本地模拟请求，不会将文件发送到服务器。
+示例使用本地模拟请求，文件不会上传到服务器。
 
 {/* leaf:section examples */}
 
@@ -35,7 +35,7 @@ export const leafDoc = { component: 'Upload', primaryApi: 'UploadProps' };
 
 <a id="拖拽进度与取消" />
 
-设置 `drag` 显示拖拽区域，`concurrency={2}` 限制最多同时上传两个文件，其余文件排队。选择至少三个文件可观察排队；上传中可取消，取消或失败后可在列表中重试。
+一次选择至少三个文件可观察排队。取消或失败后可在列表中重试。
 
 <a id="并发上传" />
 
@@ -48,7 +48,7 @@ export const leafDoc = { component: 'Upload', primaryApi: 'UploadProps' };
 
 ### 用户头像上传
 
-使用 `AvatarUpload` 上传单张头像，选择图片后自动上传。点击已上传的图片可重新选择。
+选择图片后自动上传，点击头像可重新选择。
 
 <ComponentExample exampleId="avatar" preview={<UploadAvatar />} fileName="avatar.tsx" width="fit-content">
 
@@ -57,13 +57,11 @@ export const leafDoc = { component: 'Upload', primaryApi: 'UploadProps' };
 
 </ComponentExample>
 
-文件校验未通过时保留原文件；校验通过后，列表立即切换为新文件，请在上传成功后再更新已保存的头像地址。上传失败会显示错误，可重新选择。
-
-本例显示的是本地临时预览地址；实际接入时，由上传结果返回可保存的 `url`。
+校验失败会保留原图。校验通过后预览立即切换，请在上传成功后保存服务端返回的 `url`。
 
 ### 文件限制
 
-使用 `accept`、`maxSize` 和 `maxCount` 限制格式、单文件大小与文件总数。被拒绝的文件显示错误并触发 `onReject`，同批次的有效文件仍会接收。服务端仍需校验文件。
+被拒绝的文件触发 `onReject`，同批次的有效文件仍会接收。服务端也需校验。
 
 <ComponentExample exampleId="restrictions" preview={<UploadRestrictions />} fileName="restrictions.tsx" width={480}>
 
@@ -76,7 +74,7 @@ export const leafDoc = { component: 'Upload', primaryApi: 'UploadProps' };
 
 ### 受控文件列表
 
-通过 `fileList` 回显已有文件，并在每次 `onChange` 中回写完整列表，包括上传状态变化和移除。本例使用内嵌文本地址演示已有文件，实际接入时替换为服务返回的文件地址；新选择的文件保持待上传状态。
+`onChange` 每次都要回写完整列表，包括状态变化和移除。
 
 <ComponentExample exampleId="controlled" preview={<UploadControlled />} fileName="controlled.tsx" width={480}>
 
@@ -87,7 +85,7 @@ export const leafDoc = { component: 'Upload', primaryApi: 'UploadProps' };
 
 ### 手动上传
 
-设置 `autoUpload={false}`，再通过 ref 的 `upload()` 开始上传。`abort()` 取消进行中的请求并清空队列，保留文件列表。按钮根据文件状态禁用无效操作，取消后可再次开始上传。
+`abort()` 会取消进行中的请求并清空队列，保留文件列表以便重新上传。
 
 <ComponentExample exampleId="manual-upload" preview={<ManualUpload />} fileName="manual-upload.tsx" width={480}>
 
@@ -109,6 +107,7 @@ export const leafDoc = { component: 'Upload', primaryApi: 'UploadProps' };
 | `fileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | — | 受控文件列表；省略时使用内部非受控列表。 |
 | `defaultFileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | `[]` | 非受控模式的初始文件列表；支持表单重置。 |
 | `onChange` | `(files: `[`UploadFile`](#uploadfile-api)`[], info: `[`UploadChangeInfo`](#uploadchangeinfo-api)`) => void` | — | 列表及上传状态变化 |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
 | `accept` | `string` | — | 允许的 MIME 或后缀，如 image/*,.pdf |
 | `multiple` | `boolean` | `false` | 允许一次选择多个文件；限制列表总数使用 maxCount。 |
 | `maxCount` | `number` | — | 允许的文件总数 |
@@ -162,6 +161,7 @@ export const leafDoc = { component: 'Upload', primaryApi: 'UploadProps' };
 | `fileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | — | 受控文件列表；省略时使用内部非受控列表。 |
 | `defaultFileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | `[]` | 非受控模式的初始文件列表；支持表单重置。 |
 | `onChange` | `(files: `[`UploadFile`](#uploadfile-api)`[], info: `[`UploadChangeInfo`](#uploadchangeinfo-api)`) => void` | — | 列表及上传状态变化 |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
 | `accept` | `string` | `'image/*'` | 允许的 MIME 或后缀，如 image/*,.pdf |
 | `maxSize` | `number` | — | 单个文件最大字节数 |
 | `beforeUpload` | `(file: File) => boolean \| File \| Promise<boolean \| File>` | — | 接收前校验或转换文件；false 或异常表示拒绝。返回的替换文件不会重新执行类型和大小检查。 |

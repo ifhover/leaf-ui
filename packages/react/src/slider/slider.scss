@@ -141,7 +141,7 @@
       transform: translateX(-50%);
       cursor: pointer;
       white-space: nowrap;
-      transition: color var(--leaf-motion-duration) var(--leaf-motion-easing);
+      transition: color var(--leaf-motion-color) var(--leaf-motion-easing);
       &[data-active] {
         color: var(--leaf-color-text);
       }

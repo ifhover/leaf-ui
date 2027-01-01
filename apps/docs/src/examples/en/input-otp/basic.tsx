@@ -21,6 +21,9 @@ export function InputOTPBasic() {
       <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
         {complete ? 'Code complete' : 'Incomplete'}
       </span>
+      <FormField layout="vertical" label="Backup code">
+        <InputOTP variant="muted" aria-label="Backup code" />
+      </FormField>
     </Flex>
   );
 }

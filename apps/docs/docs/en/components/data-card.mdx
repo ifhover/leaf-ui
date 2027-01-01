@@ -1,0 +1,67 @@
+import { ComponentExample } from '../../../src/components/component-example';
+import { DataCardBasic } from '../../../src/examples/en/data-card/basic';
+import { DataCardChange } from '../../../src/examples/en/data-card/change';
+import { DataCardChart } from '../../../src/examples/en/data-card/chart';
+
+export const leafDoc = { component: 'DataCard', primaryApi: 'DataCardProps' };
+
+# DataCard
+
+Show a dashboard metric with an optional percentage change or trend chart.
+
+{/* leaf:section basic */}
+
+## Basic usage
+
+<ComponentExample exampleId="basic" preview={<DataCardBasic />} previewSurface="muted" width={360} fileName="basic.tsx">
+
+```tsx lineNumbers file="../../../src/examples/en/data-card/basic.tsx"
+```
+
+</ComponentExample>
+
+{/* leaf:section examples */}
+
+## Examples
+
+### Percentage change
+
+`change={50}` means a 50% increase. When both `change` and `chart` are set, the change takes precedence.
+
+<ComponentExample exampleId="change" preview={<DataCardChange />} previewSurface="muted" width="100%" fileName="change.tsx">
+
+```tsx lineNumbers file="../../../src/examples/en/data-card/change.tsx"
+```
+
+</ComponentExample>
+
+### Trend chart
+
+Install `echarts` to run this chart example.
+
+<ComponentExample exampleId="chart" preview={<DataCardChart />} previewSurface="muted" width={360} fileName="chart.tsx">
+
+```tsx lineNumbers file="../../../src/examples/en/data-card/chart.tsx"
+```
+
+</ComponentExample>
+
+{/* leaf:section api */}
+
+## API
+
+### DataCard API
+
+The root element accepts native `div` attributes. `title` supplies the visible name of the metric.
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | Required | Metric name. |
+| `value` | `ReactNode` | Required | Metric value, including formatted amounts, counts or percentages. |
+| `valueDescription` | `ReactNode` | — | Content below the value, shown alongside a chart or percentage badge. |
+| `icon` | `ReactNode` | — | Decorative icon before the name. |
+| `iconColor` | `'primary' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'primary'` | Solid background behind the icon. The icon defaults to white. |
+| `description` | `ReactNode` | — | Supporting text below the metric name. |
+| `extra` | `ReactNode` | — | Custom content at the end of the title row. |
+| `change` | `number` | — | Percentage change. Positive values include a plus sign. Zero uses a neutral color. Takes precedence over `chart`. |
+| `chart` | `ReactNode` | — | Custom chart node beside the value. |

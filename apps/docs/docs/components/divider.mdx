@@ -14,8 +14,6 @@ export const leafDoc = { component: 'Divider', primaryApi: 'DividerProps' };
 
 ## 基础用法
 
-将 `Divider` 放在需要区分的内容之间，默认使用水平分割线。
-
 <ComponentExample exampleId="basic" preview={<DividerBasic />} fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../src/examples/divider/basic.tsx"
@@ -29,7 +27,7 @@ export const leafDoc = { component: 'Divider', primaryApi: 'DividerProps' };
 
 ### 文字位置
 
-通过 `children` 设置文字，使用 `align` 调整位置。文字只用于水平分割线。
+只有水平分割线支持文字。
 
 <ComponentExample exampleId="alignment" preview={<DividerAlignment />} fileName="alignment.tsx">
 
@@ -40,8 +38,6 @@ export const leafDoc = { component: 'Divider', primaryApi: 'DividerProps' };
 
 ### 虚线
 
-设置 `dashed` 使用虚线分隔。
-
 <ComponentExample exampleId="dashed" preview={<DividerDashed />} fileName="dashed.tsx">
 
 ```tsx lineNumbers file="../../src/examples/divider/dashed.tsx"
@@ -50,8 +46,6 @@ export const leafDoc = { component: 'Divider', primaryApi: 'DividerProps' };
 </ComponentExample>
 
 ### 垂直分割线
-
-设置 `type="vertical"`，放在行内内容之间。
 
 <ComponentExample exampleId="vertical" preview={<DividerVertical />} fileName="vertical.tsx" width="fit-content">
 

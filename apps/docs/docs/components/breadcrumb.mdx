@@ -13,7 +13,7 @@ export const leafDoc = { component: 'Breadcrumb', primaryApi: 'BreadcrumbProps' 
 
 ## 基础用法
 
-最后一项表示当前页面，可以省略 `href`。如果 `title` 已经是路由框架的 Link，也不要再传 `href`，避免嵌套链接。
+当前页可省略 `href`。如果 `title` 已包含路由链接，也应省略 `href`，以免嵌套链接。
 
 <ComponentExample exampleId="basic" preview={<BreadcrumbBasic />} width="fit-content" fileName="basic.tsx">
 
@@ -28,8 +28,6 @@ export const leafDoc = { component: 'Breadcrumb', primaryApi: 'BreadcrumbProps' 
 
 ### 分隔符
 
-通过 `separator` 设置路径层级之间的分隔内容。
-
 <ComponentExample exampleId="separator" preview={<BreadcrumbSeparator />} width="fit-content" fileName="separator.tsx">
 
 ```tsx lineNumbers file="../../src/examples/breadcrumb/separator.tsx"
@@ -39,7 +37,7 @@ export const leafDoc = { component: 'Breadcrumb', primaryApi: 'BreadcrumbProps' 
 
 ### 折叠长路径
 
-通过 `maxItems` 折叠较长路径。点击省略按钮后，仍可访问被折叠的中间链接。
+点击省略号可访问折叠的链接。
 
 <ComponentExample exampleId="capabilities" preview={<Capabilities />} width="fit-content" fileName="capabilities.tsx">
 

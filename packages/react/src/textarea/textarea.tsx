@@ -11,9 +11,9 @@ import { useComponentProps } from '../config-provider/component-defaults';
 import { useFormField } from '../form/form';
 import { ScrollbarControl } from '../scrollbar/scrollbar';
 import { classes } from '../shared/classes';
-import { useFieldValue, useMergedRef } from '../shared/field';
+import { useFieldValue, useMergedRef, useMutedFieldFocus } from '../shared/field';
 import { animateMotion, useMotionEnabled } from '../shared/motion';
-import type { ControlSize, ControlStatus } from '../shared/types';
+import type { ControlSize, ControlStatus, FieldVariant } from '../shared/types';
 
 export interface TextareaAutoSize {
   minRows?: number;
@@ -21,6 +21,7 @@ export interface TextareaAutoSize {
 }
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   size?: ControlSize;
+  variant?: FieldVariant;
   status?: ControlStatus;
   resize?: 'none' | 'vertical' | 'both';
   autoSize?: boolean | TextareaAutoSize;
@@ -33,6 +34,7 @@ export const TextareaControl = forwardRef<HTMLTextAreaElement, TextareaProps>(
   function TextareaControl(
     {
       size = 'md',
+      variant,
       status: statusProp,
       resize = 'vertical',
       rows = 3,
@@ -56,6 +58,7 @@ export const TextareaControl = forwardRef<HTMLTextAreaElement, TextareaProps>(
     const measuredHeight = useRef(false);
     const motionEnabled = useMotionEnabled();
     const merged = useMergedRef(textarea, ref);
+    useMutedFieldFocus(textarea, variant);
     const [current, setCurrent] = useFieldValue(
       value === undefined ? undefined : String(value),
       String(defaultValue ?? ''),
@@ -100,7 +103,7 @@ export const TextareaControl = forwardRef<HTMLTextAreaElement, TextareaProps>(
           heightAnimation.current = animateMotion(
             node,
             [{ height: `${previousHeight}px` }, { height: `${height}px` }],
-            { durationMultiplier: 0.8 },
+            'fast',
           );
         measuredHeight.current = true;
       };
@@ -167,6 +170,7 @@ export const TextareaControl = forwardRef<HTMLTextAreaElement, TextareaProps>(
             maxWidth: undefined,
             ...(style?.width === undefined ? {} : { width: '100%' }),
           }}
+          data-variant={variant}
           data-status={status}
           aria-invalid={status === 'error' ? true : ariaInvalid}
         />

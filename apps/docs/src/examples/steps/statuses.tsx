@@ -1,12 +1,12 @@
 import { Steps } from '@ifhover/leaf-ui';
 
 const items = [
-  { title: '发起申请', status: 'finish' as const },
-  { title: '无需退货', status: 'skipped' as const, description: '已跳过' },
-  { title: '人工复核', status: 'warning' as const, description: '待补充凭证' },
-  { title: '退款完成', status: 'wait' as const },
-];
+  { title: '发起申请' },
+  { title: '无需退货', status: 'skipped' },
+  { title: '审核退款' },
+  { title: '退款到账' },
+] as const;
 
 export function StepsStatuses() {
-  return <Steps aria-label="售后处理节点" labelPlacement="vertical" items={items} />;
+  return <Steps aria-label="退款进度" current={2} items={items} />;
 }

@@ -15,7 +15,7 @@ Provide brief feedback about an operation. Use [Notification](/en/components/not
 
 ## Basic usage
 
-Wrap the application in [ConfigProvider](/en/components/config-provider), then call `useMessage()` in a child component. Applications already using it need no additional provider.
+Call `useMessage()` inside [ConfigProvider](/en/components/config-provider).
 
 ```tsx
 import { ConfigProvider } from '@ifhover/leaf-ui';
@@ -38,8 +38,6 @@ export function Root() {
 
 ### Semantic states
 
-Use the shortcut methods to display success, information, warning and danger messages.
-
 <ComponentExample exampleId="states" preview={<MessageStates />} fileName="states.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/message/states.tsx"
@@ -49,7 +47,7 @@ Use the shortcut methods to display success, information, warning and danger mes
 
 ### Manual dismissal
 
-Set `duration: 0` to keep a message visible and `closable: true` to provide a close button.
+A message with `duration: 0` persists until dismissed. Provide a way to close it.
 
 <ComponentExample exampleId="manual" preview={<MessageManual />} fileName="manual.tsx" width="fit-content">
 
@@ -62,7 +60,7 @@ Set `duration: 0` to keep a message visible and `closable: true` to provide a cl
 
 ### Async updates
 
-Use the key returned by `loading()` to replace the loading message with a result. A matching key replaces the options rather than merging them, and restarts the timer with the new duration.
+Reusing a `key` replaces the entire message and restarts its timer. Pass any settings you want to keep.
 
 <ComponentExample exampleId="async" preview={<MessageAsync />} fileName="async.tsx" width="fit-content">
 
@@ -73,7 +71,7 @@ Use the key returned by `loading()` to replace the loading message with a result
 
 ### Share between components
 
-The two buttons below belong to separate components. Components under the same provider share a queue and can update the same message with a shared key. Nested `ConfigProvider` regions share that queue while keeping the calling component's theme and language.
+Nested `ConfigProvider` instances share a queue. Components can update the same message by key.
 
 <ComponentExample exampleId="shared" preview={<MessageShared />} fileName="shared.tsx" width="fit-content">
 

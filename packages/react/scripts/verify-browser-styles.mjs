@@ -71,6 +71,17 @@ const cases = {
     include: ['card', 'skeleton', 'tabs', 'scrollbar'],
     exclude: ['table', 'input', 'color-picker'],
   },
+  dataCard: {
+    names: ['DataCard'],
+    include: ['data-card'],
+    exclude: ['card', 'tabs', 'skeleton'],
+  },
+  dataCardSubpath: {
+    names: ['DataCard'],
+    subpath: '/data-card',
+    include: ['data-card'],
+    exclude: ['card', 'tabs', 'skeleton'],
+  },
   cardTitle: {
     names: ['CardTitle'],
     include: ['card-title'],
@@ -84,14 +95,14 @@ const cases = {
   },
   config: {
     names: ['ConfigProvider'],
-    include: ['message', 'confirm', 'notification', 'loading-bar'],
+    include: ['message', 'confirm', 'notification'],
     exclude: ['table', 'color-picker'],
   },
   message: {
     names: ['MessageProvider', 'useMessage'],
     subpath: '/message',
     include: ['message', 'alert'],
-    exclude: ['table', 'modal', 'notification', 'loading-bar'],
+    exclude: ['table', 'modal', 'notification'],
   },
   helper: { names: ['colorContrast'], include: [], exclude: ['button', 'input', 'modal', 'table'] },
   unused: {
@@ -115,7 +126,7 @@ const cases = {
   base: {
     names: ['Button'],
     base: true,
-    include: ['button', 'message', 'confirm', 'notification', 'loading-bar'],
+    include: ['button', 'message', 'confirm', 'notification'],
     exclude: ['table', 'color-picker'],
   },
 };

@@ -19,7 +19,7 @@ pnpm dev
 2. 保留适用的原生属性、DOM ref、合理的键盘操作和表单提交行为。文本与勾选控件使用原生语义；下拉、日期、时间等浮层使用共享 FloatingPanel，不使用原生 select / date / time / datalist 面板。
 3. 显式维护组件目录和 `src/index.ts` 的公开导出，包含调用方需要组装数据的选项、值和事件类型；内部控件不属于公开 API。在 `src/styles/index.scss` 中用 `@use` 引入样式，并维护独立样式的依赖。
 4. 在 `apps/docs/src/examples/<component>/` 添加示例，MDX 的 ComponentExample 与 file 围栏共同引用该源码；遵守 [文档站协作约定](../../apps/docs/AGENTS.md)。
-5. 更新组件侧边栏和总览卡片，提供静态 SVG 缩略图，避免总览挂载全部组件实例。
+5. 更新组件侧边栏和[总览预览](../../apps/docs/MAINTENANCE.md)。
 6. 按影响完成类型、行为和样式产物检查，实际效果与按需排障遵循 [QUALITY.md](QUALITY.md#当前验收规则)，不默认新增浏览器回归。涉及公共 API 时同步中英文文档、API 表格及 AI 文档生成所需的元数据。
 
 在线文档只面向使用者，开发和构建说明保留在源码 Markdown 中。
@@ -106,7 +106,7 @@ Rslib 保留 ESM / CommonJS 模块结构，使组件可以摇树优化，懒加�
 
 Tabs 与 Tree 的拖动排序通过 dnd-kit 提供键盘与触摸交互。拖动结果由调用方更新数组或树数据。Upload 提供校验与可取消请求，FileList 展示文件信息，只预览图片与音视频。
 
-ConfigProvider 自动提供 Confirm、ImagePreview、Message、Notification 与 LoadingBar 的作用域。useConfirm / useImagePreview / useMessage 不返回 holder，独立使用需在入口放置相应 Provider。确认请求依次展示，图片预览在同一 Provider 内只展示最近一组；调用区域卸载时取消所属请求。任务加载条通过各任务的完成函数管理并发，避免先结束的请求提前关闭加载条。不要在模块全局创建跨 SSR 请求共享的状态。
+ConfigProvider 自动提供 Confirm、ImagePreview、Message 与 Notification 的作用域。useConfirm / useImagePreview / useMessage 不返回 holder，独立使用需在入口放置相应 Provider。确认请求依次展示，图片预览在同一 Provider 内只展示最近一组；调用区域卸载时取消所属请求。不要在模块全局创建跨 SSR 请求共享的状态。
 
 Confirm 只公开 `useConfirm().confirm(options)`，配置使用 `ConfirmOptions`，正文只展示简短的操作说明；包含表单或多步骤的流程使用 Modal。拖动排序由 Tabs / Tree 自身提供，不提供独立 Sortable。
 
@@ -124,7 +124,7 @@ Confirm 只公开 `useConfirm().confirm(options)`，配置使用 `ConfirmOptions
 
 数组词条整体替换；只有缺失和 `undefined` 回退，空字符串保留。Provider 纯函数合并且不修改传入对象，不使用跨请求的可变注册表；主题变化不重新解析未变的资源。FloatingPanel 与 ScopedPortal 同步当前 `lang`。测试需覆盖部分翻译、内置覆盖、嵌套链替换、运行时切换、实例优先、Portal、服务组件与 SSR / hydration。包导出五种内置 JSON、Schema 和 `leaf-ui-check-translations` 检查命令；文档构建将同版本资源复制到版本根目录的 `locales/`。
 
-ConfigProvider 的 `components` 支持全部公开 UI 组件、公开的复合部件和 Confirm API，公共类型为 `LeafComponentDefaults`。配置键与公开名称一致（如 `Table` 与 `theme.components.Table` 同名）。内部原生 `TableControl` 不接受公开默认配置。ConfigProvider 及 Confirm / ImagePreview / Message / Notification / LoadingBar 的 Provider 属于基础设施，不接受递归默认配置。以下规则适用于新增组件及已有实现的修改。
+ConfigProvider 的 `components` 支持全部公开 UI 组件、公开的复合部件和 Confirm API，公共类型为 `LeafComponentDefaults`。配置键与公开名称一致（如 `Table` 与 `theme.components.Table` 同名）。内部原生 `TableControl` 不接受公开默认配置。ConfigProvider 及 Confirm / ImagePreview / Message / Notification 的 Provider 属于基础设施，不接受递归默认配置。以下规则适用于新增组件及已有实现的修改。
 
 ### 公开入口与合并语义
 
@@ -158,7 +158,7 @@ ConfigProvider 的 `components` 支持全部公开 UI 组件、公开的复合�
 - 公开组件解析对应默认参数；组件内部的实现控件不自动读取其他公开组件的默认参数。内部实现使用 `ButtonControl`、`InputControl`、`TabsControl`、`TableControl`、`ModalBase` 等名称，从具体实现文件导入。禁止在根入口、组件子路径或通过 `export *` 意外公开这些内部实现。
 - 内部控件的值、事件和操作约束由所属组件管理。隔离的只是公开组件默认参数，不能因此绕过既有主题、语言、密度、表单约束和无障碍行为。用户通过内容插槽传入的公开组件仍正常读取区域配置。
 - 子路径入口优先使用显式导出；拆出内部控件时检查原有 `export *`，不能只检查根入口。Card 内嵌 Tabs、选项组内的勾选控件等都由所属组件显式传递参数，不自动继承独立 Tabs、Checkbox 或 Radio 的默认参数。
-- 泛型内部组件同样需要隔离，例如 Transfer 内部的 VirtualList 不读取公开列表的方向、样式和估算配置。为此拆分内部控件时，公开和内部入口都保留泛型推断及 ref 契约，不能退化为宽泛的公共类型。
+- 泛型内部组件同样需要隔离，内部使用的 VirtualList 应隔离公开列表的方向、样式和估算配置。为此拆分内部控件时，公开和内部入口都保留泛型推断及 ref 契约，不能退化为宽泛的公共类型。
 - InputSearch 的优先级为实例、自身 InputSearch 配置、共享 Input 配置、内置值。在外层完成这两类配置解析，统一拥有输入值、reset、搜索回调、按钮尺寸、禁用和 loading 约束；不能在内部 Input 再独立解析配置。
 - ButtonGroup 通过共享 Context 向内部 Button 与 Dropdown 传递 `size`、`variant` 与 `disabled`，并将组内 `size="icon"` 自动适配为对应尺寸的图标方按钮；各子按钮的 `type`、表单提交语义、文案与回调仍由组合方显式声明，组禁用时整组与 Dropdown 菜单同步禁止交互。
 - 上传操作、清除、搜索、翻页及弹窗操作等内部功能按钮默认使用 `type="button"`，不能被区域 `Button.type="submit"` 意外改为提交。定制内部操作通过所属组件公开参数完成，例如 Modal 的 `confirmButtonProps`；明确支持的 action props 仍可显式指定 submit。
@@ -172,7 +172,7 @@ ConfigProvider 的 `components` 支持全部公开 UI 组件、公开的复合�
 
 配置对象按不可变数据处理：外部静态配置可以复用，动态配置更新时创建新对象，并按需使用 useMemo 稳定引用；不支持对原对象的深层原地修改进行监听。
 
-Confirm、ImagePreview、Message 和 Notification 在请求创建时读取调用区域的默认参数，保存本次合并选项；配置更新不能改变已有请求的操作选项、重启计时器或重复创建任务。服务正文中的公开组件继续继承调用区域当前的默认配置、主题和语言。LoadingBar 的 active / progress 由任务拥有，同一批并发任务使用首个任务的展示配置和主题，全部结束后下一批读取最新配置；独立 LoadingBarProvider 的显式参数优先于区域默认值。所有状态都必须隔离到 Provider / 请求，禁止在模块全局保存跨 SSR 请求共享的可变状态。
+Confirm、ImagePreview、Message 和 Notification 在请求创建时读取调用区域的默认参数，保存本次合并选项；配置更新不能改变已有请求的操作选项、重启计时器或重复创建任务。服务正文中的公开组件继续继承调用区域当前的默认配置、主题和语言。所有状态都必须隔离到 Provider / 请求，禁止在模块全局保存跨 SSR 请求共享的可变状态。
 
 服务的主题传递容器不能占据普通文档流。即使尚未展示服务，也要验证 Provider 放进 Flex 或 CSS Grid 容器不会插入空白格或间距；需要 DOM 祖先传递变量时使用不产生布局盒的容器。
 
@@ -186,7 +186,7 @@ Confirm、ImagePreview、Message 和 Notification 在请求创建时读取调用
 
 ## 公共契约与生成资源
 
-Form 的 disabled 是独立的上下文，内部控件不能用 disabled=false 覆盖它。FormField 的 required、id、labelId 与 error 只关联字段本身；CheckboxGroup、Transfer、Upload 等复合字段使用 FieldScope 隔离内部按钮、搜索框与选项，用整体值参与原生校验。readOnly 锁定业务值，inputReadOnly 只禁止键入。业务错误的代理字段聚焦需要转交给可见控件。
+Form 的 disabled 是独立的上下文，内部控件不能用 disabled=false 覆盖它。FormField 的 required、id、labelId 与 error 只关联字段本身；CheckboxGroup、Upload 等复合字段使用 FieldScope 隔离内部按钮、搜索框与选项，用整体值参与原生校验。readOnly 锁定业务值，inputReadOnly 只禁止键入。业务错误的代理字段聚焦需要转交给可见控件。
 
 useFormValidation 不维护另一套字段数据仓库；接收原生 FormData、AbortSignal 与字段错误。应用自行对接 Schema、异步校验及服务端错误。noValidate 允许 Schema 接管原生校验；默认保留 reportValidity。高精度输入用 InputNumber stringMode，步长和边界也使用十进制字符串，不转换为 number。
 

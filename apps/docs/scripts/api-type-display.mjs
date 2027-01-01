@@ -2,6 +2,32 @@ const isElement = (node, name) => node.type === 'element' && node.tagName === na
 const textContent = (node) =>
   node.type === 'text' ? node.value : (node.children ?? []).map(textContent).join('');
 
+// Color only text fragments so references retain their link text and destination.
+const typeTokens =
+  /(?<string>'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|\b(?<constant>undefined|null|true|false|\d+)\b|\b(?:any|bigint|boolean|keyof|never|number|object|readonly|string|symbol|typeof|unknown|void)\b/gu;
+
+function highlightType(node) {
+  if (node.type !== 'text') return node;
+  const parts = [];
+  let offset = 0;
+  for (const match of node.value.matchAll(typeTokens)) {
+    if (match.index > offset) {
+      parts.push({ type: 'text', value: node.value.slice(offset, match.index) });
+    }
+    const token = match.groups.string ? 'string' : match.groups.constant ? 'constant' : 'keyword';
+    parts.push({
+      type: 'element',
+      tagName: 'span',
+      properties: { className: [`leaf-api-${token}`] },
+      children: [{ type: 'text', value: match[0] }],
+    });
+    offset = match.index + match[0].length;
+  }
+  if (!offset) return node;
+  if (offset < node.value.length) parts.push({ type: 'text', value: node.value.slice(offset) });
+  return parts;
+}
+
 /** Keep linked type expressions in one code box without changing Markdown or API data. */
 export function rehypeApiTypes() {
   return (tree) => {
@@ -53,7 +79,7 @@ export function rehypeApiTypes() {
                 type: 'element',
                 tagName: 'code',
                 properties: { className: ['leaf-api-type'] },
-                children,
+                children: children.flatMap(highlightType),
               },
             ];
           }

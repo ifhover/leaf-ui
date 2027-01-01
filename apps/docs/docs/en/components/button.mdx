@@ -1,6 +1,5 @@
 import { ComponentExample } from '../../../src/components/component-example';
 import { ButtonBasic } from '../../../src/examples/en/button/basic';
-import { ButtonVariants } from '../../../src/examples/en/button/variants';
 import { ButtonSizes } from '../../../src/examples/en/button/sizes';
 import { ButtonDanger } from '../../../src/examples/en/button/danger';
 import { ButtonStates } from '../../../src/examples/en/button/states';
@@ -18,7 +17,7 @@ Trigger actions such as saving, submitting or deleting.
 
 ## Basic usage
 
-Use button text that clearly describes the action and handle clicks through `onClick`.
+<a id="appearance"></a>
 
 <ComponentExample exampleId="basic" preview={<ButtonBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -28,27 +27,15 @@ Use button text that clearly describes the action and handle clicks through `onC
 
 </ComponentExample>
 
-`type` defaults to `button`, which does not submit a form. Set `type="submit"` for form submission.
+Set `type="submit"` to submit a form. The default type is `button`.
+
+Use [LinkButton](/en/components/link-button) for inline navigation and [ButtonGroup](/en/components/button-group) for related actions.
 
 {/* leaf:section examples */}
 
 ## Examples
 
-### Appearance
-
-Set `variant` to change the appearance. It defaults to `outline`. For inline links see [LinkButton](/en/components/link-button), and for grouped or selectable toolbars see [ButtonGroup](/en/components/button-group).
-
-<ComponentExample exampleId="variants" preview={<ButtonVariants />} fileName="variants.tsx" width="fit-content">
-
-```tsx lineNumbers file="../../../src/examples/en/button/variants.tsx"
-
-```
-
-</ComponentExample>
-
 ### Sizes
-
-Set the size with `size` (`xs`, `sm`, or `md`); the default is `md` (34px).
 
 <ComponentExample exampleId="sizes" preview={<ButtonSizes />} fileName="sizes.tsx" width="fit-content">
 
@@ -60,7 +47,7 @@ Set the size with `size` (`xs`, `sm`, or `md`); the default is `md` (34px).
 
 ### Danger actions
 
-Set `variant="danger"` for destructive actions such as deleting or clearing. It uses a solid danger fill with white foreground, brightening on hover and darkening on press. The `danger` prop is deprecated; use `variant="danger"`.
+Use `variant="danger"` in place of the deprecated `danger` prop.
 
 <ComponentExample exampleId="danger" preview={<ButtonDanger />} fileName="danger.tsx" width="fit-content">
 
@@ -72,7 +59,7 @@ Set `variant="danger"` for destructive actions such as deleting or clearing. It 
 
 ### Disabled and loading
 
-`disabled` disables the button. `loading` centers a spinner over the label by default to preserve width, or set `loadingMode="inline"` to place the spinner before the label with a smooth width transition; both prevent repeated clicks.
+Disabled and loading buttons ignore clicks.
 
 <ComponentExample exampleId="states" preview={<ButtonStates />} fileName="states.tsx" width="fit-content">
 
@@ -84,7 +71,7 @@ Set `variant="danger"` for destructive actions such as deleting or clearing. It 
 
 ### Icons
 
-Pass icons directly as children so icon sizes (`14px` / `18px` / `20px`), gaps and reduced padding on the icon side adjust cleanly with `size`. For wrapped icons or custom `.leaf-button` elements, you can also mark them with `data-icon="inline-start"` or `data-icon="inline-end"`. For icon-only buttons, use `size="icon-xs"`, `"icon-sm"` or `"icon"` together with an `aria-label`.
+Give icon-only buttons an `aria-label`. For wrapped icons, mark their position with `data-icon="inline-start"` or `data-icon="inline-end"`.
 
 <ComponentExample exampleId="icons" preview={<ButtonIcons />} fileName="icons.tsx" width="fit-content">
 
@@ -95,8 +82,6 @@ Pass icons directly as children so icon sizes (`14px` / `18px` / `20px`), gaps a
 </ComponentExample>
 
 ### Full width
-
-Set `fullWidth` to fill the parent container.
 
 <ComponentExample exampleId="full-width" preview={<ButtonFullWidth />} fileName="full-width.tsx">
 
@@ -110,7 +95,7 @@ Set `fullWidth` to fill the parent container.
 
 <a id="advanced-usage"></a>
 
-Control `loading` with application state. By default the spinner overlays the center to keep button width steady; setting `loadingMode="inline"` shows the spinner inline and smoothly transitions width changes. The timer simulates a request; replace it with your async operation.
+The button keeps its width while loading. `loadingMode="inline"` makes room for the spinner.
 
 <ComponentExample exampleId="loading" preview={<ButtonLoading />} fileName="loading.tsx" width="fit-content">
 

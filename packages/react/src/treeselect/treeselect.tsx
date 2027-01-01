@@ -16,7 +16,7 @@ import { estimateControlHeight } from '../density';
 import { FieldScope, useFormField } from '../form/form';
 import { classes } from '../shared/classes';
 import { ClearButton } from '../shared/clear-button';
-import { FormValue, useFieldValue, useMergedRef } from '../shared/field';
+import { FormValue, useFieldValue, useMergedRef, useMutedFieldFocus } from '../shared/field';
 import {
   FloatingPanel,
   type PopupOptions,
@@ -25,7 +25,7 @@ import {
 } from '../shared/floating';
 import { useListMotion } from '../shared/motion';
 import { SelectionContent } from '../shared/selection-content';
-import type { ControlSize, ControlStatus } from '../shared/types';
+import type { ControlSize, ControlStatus, FieldVariant } from '../shared/types';
 import type { TreeNode } from '../tree';
 import { treeModel } from '../tree/model';
 import { TreeControl as Tree } from '../tree/tree';
@@ -62,6 +62,7 @@ interface InternalTreeSelectProps
   defaultExpandAll?: boolean;
   treeDefaultExpandedKeys?: readonly string[];
   size?: ControlSize;
+  variant?: FieldVariant;
   status?: ControlStatus;
   popupWidth?: number | string;
   popupMaxWidth?: number | string;
@@ -105,6 +106,7 @@ const InternalTreeSelect = forwardRef<HTMLInputElement, InternalTreeSelectProps>
       defaultExpandAll = false,
       treeDefaultExpandedKeys = emptyKeys,
       size = 'md',
+      variant,
       status: statusProp,
       disabled: disabledProp,
       required: requiredProp,
@@ -153,6 +155,7 @@ const InternalTreeSelect = forwardRef<HTMLInputElement, InternalTreeSelectProps>
     const trigger = useRef<HTMLInputElement>(null);
     const ref = useMergedRef(trigger, forwardedRef);
     const root = useRef<HTMLDivElement>(null);
+    useMutedFieldFocus(root, variant);
     const panel = useRef<HTMLDivElement>(null);
     const pendingFocus = useRef(false);
     const [current, setCurrent] = useFieldValue(value, defaultValue, trigger, form);
@@ -292,6 +295,7 @@ const InternalTreeSelect = forwardRef<HTMLInputElement, InternalTreeSelectProps>
           style={style}
           dir={props.dir ?? configuredDirection}
           data-disabled={disabled || undefined}
+          data-variant={variant}
           data-status={status}
           data-open={open || undefined}
           data-clearable={clearable || undefined}

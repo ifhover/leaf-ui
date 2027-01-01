@@ -13,8 +13,6 @@ Present operation results, empty content and other states.
 
 ## Basic usage
 
-Defaults to `status="empty"`, with primary actions and an optional link placed in `extra`.
-
 <ComponentExample exampleId="basic" preview={<ResultBasic />} fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/result/basic.tsx"
@@ -29,7 +27,7 @@ Defaults to `status="empty"`, with primary actions and an optional link placed i
 
 ### Result states
 
-Use `status="empty"` for empty content, or choose `success`, `warning` or `danger`. `error` is a compatibility alias for `danger`.
+Use `danger` for errors. `error` is a compatibility alias.
 
 <ComponentExample exampleId="states" preview={<ResultStates />} fileName="states.tsx">
 
@@ -40,8 +38,6 @@ Use `status="empty"` for empty content, or choose `success`, `warning` or `dange
 </ComponentExample>
 
 ### Custom content
-
-Replace the icon with `icon` and add result details through `children`.
 
 <ComponentExample exampleId="custom" preview={<ResultCustom />} fileName="custom.tsx">
 

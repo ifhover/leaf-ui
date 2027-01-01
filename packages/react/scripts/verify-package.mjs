@@ -151,19 +151,9 @@ assertPublicExports(esm, 'Root ESM');
 const components = [
   ['LinkButton', { href: '/guide' }, 'Guide', /<a/],
   ['LinkButton', {}, 'Action', /<button/],
-  [
-    'Splitter',
-    {
-      panels: [
-        { key: 'left', children: 'Left' },
-        { key: 'right', children: 'Right' },
-      ],
-    },
-    null,
-    /role="separator"/,
-  ],
   ['Avatar', { alt: 'Leaf' }, 'LF', /leaf-avatar/],
   ['Card', { title: 'Project' }, 'Details', /leaf-card/],
+  ['DataCard', { title: 'Views', value: 1280, change: 50 }, null, /leaf-data-card/],
   ['CardTitle', { level: 2, size: 'lg' }, 'Section title', /<h2 class="leaf-card-title/],
   [
     'Card',
@@ -191,7 +181,6 @@ const components = [
   ['SkeletonInput', {}, null, /role="status"/],
   ['SkeletonImage', {}, null, /role="status"/],
   ['Slider', { defaultValue: 20 }, null, /type="range"/],
-  ['Rate', { defaultValue: 3 }, null, /role="radiogroup"/],
   [
     'Popover',
     { title: 'Details', content: 'Info' },
@@ -274,7 +263,6 @@ const components = [
   ['Scrollbar', { height: 100 }, 'Content', /leaf-scrollbar/],
   ['Menu', { items: [{ key: 'home', label: 'Home' }] }, null, /role="menu"/],
   ['MenuGroup', { title: 'Workspace' }, 'Custom content', /role="group"/],
-  ['Descriptions', { items: [{ key: 'name', label: 'Name', children: 'Leaf' }] }, null, /<dl/],
   ['ImagePreviewProvider', {}, 'Images', /Images/, false],
   [
     'VirtualList',
@@ -282,7 +270,6 @@ const components = [
     null,
     /leaf-virtual-list/,
   ],
-  ['Transfer', { items: [{ key: 'a', label: 'Ada' }] }, null, /leaf-transfer/],
   ['InputOTP', { name: 'otp', defaultValue: '123' }, null, /one-time-code/],
   [
     'DateRangePicker',
@@ -299,8 +286,6 @@ const components = [
     /aria-haspopup="dialog"/,
     false,
   ],
-  ['LoadingBar', { active: true }, null, /<span/, false],
-  ['LoadingBarProvider', {}, 'Progress', /Progress/, false],
   ['FileList', { items: [{ url: '/report.pdf' }] }, null, /leaf-file-list/],
   ['Upload', {}, null, /leaf-upload/],
   ['ButtonGroup', {}, createElement('button', { type: 'button' }, 'Save'), /role="group"/],
@@ -352,7 +337,6 @@ for (const [format, api] of [['ESM', esm]]) {
     'useConfirm',
     'useMessage',
     'useNotification',
-    'useLoadingBar',
     'useImagePreview',
     'moveTreeNode',
   ])
@@ -391,7 +375,12 @@ for (const [format, api] of [['ESM', esm]]) {
     'Mentions',
     'Paragraph',
     'QRCode',
+    'Descriptions',
+    'LoadingBar',
+    'LoadingBarProvider',
+    'useLoadingBar',
     'ResizablePanels',
+    'Splitter',
     'Row',
     'ScrollArea',
     'Space',
@@ -411,7 +400,6 @@ for (const [format, api] of [['ESM', esm]]) {
     assert.equal(typeof confirmation.confirm, 'function');
     assert.equal(typeof messages.message.success, 'function');
     assert.equal(typeof api.useNotification().open, 'function');
-    assert.equal(typeof api.useLoadingBar().start, 'function');
     return createElement('span', null, 'Ready');
   }
   assert.match(
@@ -733,11 +721,11 @@ for (const name of [
   'input-number',
   'avatar',
   'card',
+  'data-card',
   'collapse',
   'divider',
   'skeleton',
   'slider',
-  'rate',
   'popover',
   'result',
   'tree',
@@ -746,16 +734,13 @@ for (const name of [
   'flex',
   'scrollbar',
   'menu',
-  'descriptions',
   'table',
   'image',
   'virtual-list',
-  'transfer',
   'input-otp',
   'time-range-picker',
   'notification',
   'popconfirm',
-  'loading-bar',
   'file-list',
   'upload',
 ]) {
@@ -892,7 +877,7 @@ for (const [specifier, expected, excluded] of [
   ['link-button', ['link-button'], ['button-group', 'table', 'modal']],
   ['table', ['table', 'scrollbar', 'loading', 'checkbox', 'pagination'], ['color-picker']],
   ['date-picker', ['date-picker', 'calendar', 'time-picker'], ['color-picker']],
-  ['config-provider', ['message', 'confirm', 'notification', 'loading-bar'], ['table']],
+  ['config-provider', ['message', 'confirm', 'notification'], ['table']],
 ]) {
   const result = await build({
     stdin: {

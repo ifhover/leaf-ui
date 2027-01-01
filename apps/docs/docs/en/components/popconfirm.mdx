@@ -13,8 +13,6 @@ Confirm a simple action beside its trigger. Use [Confirm](/en/components/confirm
 
 ## Basic usage
 
-Wrap the action in Popconfirm and handle confirmation in `onConfirm`.
-
 <ComponentExample exampleId="basic" preview={<PopconfirmBasic />} fileName="basic.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/popconfirm/basic.tsx"
@@ -28,7 +26,7 @@ Wrap the action in Popconfirm and handle confirmation in `onConfirm`.
 
 ### Asynchronous confirmation
 
-`onConfirm` may return a Promise. While pending, loading is shown and cancel is disabled. Repeated confirmation, outside clicks and Escape do not interrupt the action; success closes the popup. In controlled mode, the application can still change `open`.
+The popup closes on success. While pending, it blocks confirmation and cancellation, but controlled callers can still update `open`.
 
 <ComponentExample exampleId="advanced" preview={<PopconfirmAsync />} fileName="advanced.tsx" width="fit-content">
 
@@ -39,7 +37,7 @@ Wrap the action in Popconfirm and handle confirmation in `onConfirm`.
 
 ### Failure and retry
 
-Failure keeps the popup open and shows a built-in error message. Confirm again to retry. Use `onError` for additional application feedback; this example fails on its first attempt and succeeds on retry.
+The popup stays open after an error so you can retry. The first attempt in this example fails.
 
 <ComponentExample exampleId="retry" preview={<PopconfirmRetry />} fileName="retry.tsx" width="fit-content">
 

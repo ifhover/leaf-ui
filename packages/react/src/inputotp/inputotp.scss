@@ -73,7 +73,22 @@
     font-variant-numeric: tabular-nums;
     font-weight: 500;
     transition: var(--leaf-field-transition);
-    &[data-filled] {
+    :where(.leaf-input-otp[data-variant='muted']) & {
+      --leaf-otp-rest-border: var(
+        --leaf-component-input-otp-border-color,
+        var(--leaf-frame-border-color, transparent)
+      );
+      --leaf-otp-focus-color: var(--leaf-color-focus, var(--leaf-color-text-muted));
+      background: var(--leaf-component-input-otp-background, var(--leaf-color-surface-muted));
+      border-color: var(--leaf-otp-rest-border);
+      @media (forced-colors: active) {
+        --leaf-otp-rest-border: ButtonText;
+      }
+    }
+    :where(.leaf-input-otp[data-variant='muted'][data-pointer-focus]) & {
+      --leaf-otp-focus-color: var(--leaf-otp-rest-border);
+    }
+    :where(.leaf-input-otp:not([data-variant='muted'])) &[data-filled] {
       border-color: var(
         --leaf-component-input-otp-border-color,
         var(--leaf-frame-border-color, var(--leaf-color-border-hover))
@@ -87,6 +102,12 @@
       border-color: var(--leaf-otp-focus-color);
       box-shadow: var(--leaf-component-input-otp-focus-shadow, var(--leaf-field-focus-shadow));
     }
+    :where(.leaf-input-otp[data-variant='muted']) &:is([data-active], [data-selected]) {
+      background: var(
+        --leaf-component-input-otp-background,
+        #{mixins.muted-field-focus-background()}
+      );
+    }
     &[data-active]:not([data-filled])::after {
       content: '';
       position: absolute;
@@ -94,7 +115,10 @@
       height: 45%;
       border-radius: 1px;
       background: var(--leaf-color-text);
-      animation: var(--leaf-motion-animation, leaf-otp-caret 1s steps(1) infinite);
+      animation: var(
+        --leaf-motion-animation,
+        leaf-otp-caret var(--leaf-motion-blink) steps(1) infinite
+      );
     }
   }
   .leaf-input-otp__character {
@@ -112,13 +136,6 @@
     100% {
       opacity: 0;
     }
-  }
-  .leaf-input-otp:not([data-disabled]):not([data-status]):hover
-    .leaf-input-otp__slot:not([data-active]):not([data-selected]) {
-    border-color: var(
-      --leaf-component-input-otp-border-color,
-      var(--leaf-frame-border-color, var(--leaf-color-primary-hover))
-    );
   }
   .leaf-input-otp[data-status='error'] .leaf-input-otp__slot {
     --leaf-otp-focus-color: var(--leaf-color-danger);

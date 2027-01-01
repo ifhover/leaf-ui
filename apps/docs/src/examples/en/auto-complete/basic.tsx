@@ -30,6 +30,9 @@ export function AutoCompleteBasic() {
           Last selection: {selected || 'None'}
         </span>
       </Flex>
+      <FormField label="Related project">
+        <AutoComplete variant="muted" options={options} placeholder="Type Leaf or enter any text" />
+      </FormField>
     </Form>
   );
 }

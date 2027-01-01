@@ -16,8 +16,6 @@ export const leafDoc = { component: 'Collapse', primaryApi: 'CollapseProps' };
 
 ## 基础用法
 
-默认采用简洁的分割线样式（`variant="default"`），通过 `items` 提供标题与内容，`defaultActiveKey` 设置初始展开项；默认允许同时展开多个面板，`disabled` 禁止切换对应标题。
-
 <ComponentExample exampleId="basic" preview={<CollapseBasic />} fileName="basic.tsx" width={600}>
 
 ```tsx lineNumbers file="../../src/examples/collapse/basic.tsx"
@@ -31,8 +29,6 @@ export const leafDoc = { component: 'Collapse', primaryApi: 'CollapseProps' };
 
 ### 分离卡片与图标
 
-设置 `variant="separated"` 展示独立圆角卡片列表，可为条目配置前置 `icon` 与辅助 `description`；也可按需设置 `bordered` 显式开关边框。
-
 <ComponentExample exampleId="separated" preview={<CollapseSeparated />} fileName="separated.tsx" width={600}>
 
 ```tsx lineNumbers file="../../src/examples/collapse/separated.tsx"
@@ -42,7 +38,7 @@ export const leafDoc = { component: 'Collapse', primaryApi: 'CollapseProps' };
 
 ### 手风琴
 
-设置 `accordion` 后最多展开一个面板，也可以全部收起。受控使用 `activeKey` 与 `onChange`；回调始终返回 `string[]`，包括手风琴模式。
+手风琴模式允许全部收起。`onChange` 仍返回字符串数组。
 
 <ComponentExample exampleId="accordion" preview={<CollapseAccordion />} fileName="accordion.tsx" width={600}>
 
@@ -53,8 +49,6 @@ export const leafDoc = { component: 'Collapse', primaryApi: 'CollapseProps' };
 
 ### 指示器样式
 
-设置 `indicator="plus"` 将右侧箭头指示器切换为加号（展开时平滑旋转为关闭符号）。
-
 <ComponentExample exampleId="indicator" preview={<CollapseIndicator />} fileName="indicator.tsx" width={600}>
 
 ```tsx lineNumbers file="../../src/examples/collapse/indicator.tsx"
@@ -64,7 +58,7 @@ export const leafDoc = { component: 'Collapse', primaryApi: 'CollapseProps' };
 
 ### 内容保留与销毁
 
-未打开过的内容按需挂载，访问过的内容默认在收起后保留。输入草稿后收起再展开，可继续编辑；开启 `destroyInactive` 后，收起动画结束会卸载内容，重新打开时内部非受控值恢复初始状态。组件外部的受控状态仍由应用管理。
+收起后默认保留输入。启用 `destroyInactive` 会在收起后卸载内容，再次展开时非受控输入恢复初始值。
 
 <ComponentExample exampleId="preserve-content" preview={<CollapsePreserveContent />} fileName="preserve-content.tsx" width={600}>
 
@@ -75,7 +69,7 @@ export const leafDoc = { component: 'Collapse', primaryApi: 'CollapseProps' };
 
 ### 标题操作
 
-使用 `extra` 在标题旁放置独立操作。附加按钮不会切换面板；此例只更新阅读状态。
+点击标题旁的操作不会切换面板。
 
 <ComponentExample exampleId="extra" preview={<CollapseExtra />} fileName="extra.tsx" width={600}>
 

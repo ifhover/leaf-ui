@@ -15,8 +15,6 @@ Show operation results or information that needs attention within a page.
 
 ## Basic usage
 
-Use `title` for the message and `description` for additional details.
-
 <ComponentExample exampleId="basic" preview={<AlertBasic />} fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/alert/basic.tsx"
@@ -31,7 +29,7 @@ Use `title` for the message and `description` for additional details.
 
 ### Feedback types
 
-The default style uses a neutral surface; use `type` for success, warning or danger messages. Use `danger` in new code; `error` remains a compatibility alias.
+Use `danger` for new alerts. `error` is a compatibility alias.
 
 <ComponentExample exampleId="types" preview={<AlertTypes />} fileName="types.tsx">
 
@@ -43,8 +41,6 @@ The default style uses a neutral surface; use `type` for success, warning or dan
 
 ### Trailing content
 
-Use `extra` for buttons, links or other elements on the right. It can be combined with `closable` and appears before the close button.
-
 <ComponentExample exampleId="extra" preview={<AlertExtra />} fileName="extra.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/alert/extra.tsx"
@@ -55,7 +51,7 @@ Use `extra` for buttons, links or other elements on the right. It can be combine
 
 ### Dismissible alerts
 
-Set `closable` to show a close button. Remount the alert to show it again after dismissal; this example changes its `key`.
+To show a dismissed alert again, remount it with a new `key`.
 
 <ComponentExample exampleId="closable" preview={<AlertClosable />} fileName="closable.tsx">
 
@@ -66,8 +62,6 @@ Set `closable` to show a close button. Remount the alert to show it again after 
 </ComponentExample>
 
 ### Icons
-
-Replace the icon with `icon`, or hide it with `showIcon={false}`.
 
 <ComponentExample exampleId="icons" preview={<AlertIcons />} fileName="icons.tsx">
 

@@ -1,37 +1,45 @@
 import {
+  ChartPie,
   Check,
   CircleAlert,
   Clock3,
+  CodeXml,
   Download,
   Eye,
   File,
-  FileArchive,
-  FileAudio2,
-  FileCode2,
-  FileImage,
-  FileSpreadsheet,
-  FileText,
-  FileVideo2,
+  ImageIcon,
+  type LucideIcon,
+  Music2,
+  Package,
   Paperclip,
+  Play,
+  Table2,
+  TextAlignStart,
   Trash2,
+  Type,
 } from 'lucide-react';
-import { type HTMLAttributes, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type HTMLAttributes, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { ButtonControl } from '../button/button';
 import { useComponentProps } from '../config-provider/component-defaults';
 import { ImagePreviewControl as ImagePreview } from '../image/image';
 import { ModalBase } from '../modal/base';
 import { classes } from '../shared/classes';
 import { useListMotion } from '../shared/motion';
+import { usePresence } from '../shared/presence';
 import { useFormattedText } from '../shared/use-formatted-text';
 import { useText } from '../shared/use-text';
 import {
+  type FileFormat,
   type FileKind,
   fileExtension,
+  fileFormat,
   fileKind,
   fileName,
   formatFileSize,
   safeFileUrl,
+  uploadPercent,
 } from './model';
+import { UploadParticles } from './upload-particles';
 
 export interface FileItem {
   uid?: string;
@@ -57,35 +65,45 @@ export interface FileListProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onE
   disabled?: boolean;
   listType?: 'text' | 'picture' | 'picture-card';
 }
-const icons: Record<FileKind, typeof File> = {
-  image: FileImage,
-  video: FileVideo2,
-  audio: FileAudio2,
-  document: FileText,
-  sheet: FileSpreadsheet,
-  archive: FileArchive,
-  code: FileCode2,
-  file: File,
+
+const fileMarks: Record<FileFormat, LucideIcon | 'PDF' | null> = {
+  pdf: 'PDF',
+  document: TextAlignStart,
+  sheet: Table2,
+  presentation: ChartPie,
+  text: Type,
+  image: ImageIcon,
+  video: Play,
+  audio: Music2,
+  archive: Package,
+  code: CodeXml,
+  file: null,
 };
 
 function FileVisual({
   file,
+  kind,
   listType,
   fallbackLabel,
+  previewId,
 }: {
   file: FileItem;
+  kind: FileKind;
   listType: FileListProps['listType'];
   fallbackLabel: string;
+  previewId?: string;
 }) {
-  const kind = fileKind(file);
-  const Icon = icons[kind];
+  const format = fileFormat(file);
+  const Mark = fileMarks[format];
   const url = safeFileUrl(file.url);
-  const [failedUrl, setFailedUrl] = useState<string>();
-  const thumbnail = Boolean(listType !== 'text' && kind === 'image' && url && failedUrl !== url);
+  const [failed, setFailed] = useState(false);
+  const thumbnail = Boolean(listType !== 'text' && kind === 'image' && url && !failed);
   const extension = fileExtension(file);
-  const iconSize = listType === 'text' ? 15 : 18;
+  // A label extends the same preview button to the image without a second tab stop.
+  const Visual = thumbnail && previewId ? 'label' : 'span';
   return (
-    <span
+    <Visual
+      htmlFor={thumbnail ? previewId : undefined}
       className="leaf-file-list__icon"
       data-kind={kind}
       data-extension={extension || undefined}
@@ -94,7 +112,12 @@ function FileVisual({
     >
       {!thumbnail && (
         <span className="leaf-file-list__glyph">
-          <Icon size={iconSize} strokeWidth={1.75} />
+          <File size="1em" strokeWidth={1.4} />
+          {Mark && (
+            <span className="leaf-file-list__mark" data-format={format}>
+              {Mark === 'PDF' ? <b>PDF</b> : <Mark size="0.46em" strokeWidth={2.5} />}
+            </span>
+          )}
         </span>
       )}
       {listType === 'picture-card' && !thumbnail && (
@@ -103,9 +126,9 @@ function FileVisual({
         </span>
       )}
       {thumbnail && (
-        <img src={url} alt="" loading="lazy" decoding="async" onError={() => setFailedUrl(url)} />
+        <img src={url} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} />
       )}
-    </span>
+    </Visual>
   );
 }
 
@@ -151,32 +174,50 @@ function FileRow({
   const extension = fileExtension(file).toUpperCase();
   const size = file.size ?? file.originFile?.size;
   const formattedSize = size === undefined ? '' : formatFileSize(size);
-  const percent = Number.isFinite(file.percent) ? Math.max(0, Math.min(100, file.percent ?? 0)) : 0;
+  const percent = uploadPercent(file.percent);
+  const uploading = file.status === 'uploading';
+  const progressRef = useRef<HTMLDivElement>(null);
+  const present = usePresence(uploading, progressRef);
+  const showProgress = present && (uploading || file.status === 'done' || file.status === 'error');
+  const [animatedPercent, setAnimatedPercent] = useState<number>();
+  const lastPercent = useRef(percent);
+  useEffect(() => {
+    if (uploading) lastPercent.current = percent;
+  }, [uploading, percent]);
+  const progressPercent = uploading ? percent : file.status === 'done' ? 100 : lastPercent.current;
+  const displayPercent = uploading
+    ? Math.min(animatedPercent ?? percent, percent)
+    : progressPercent;
+  const previewId = useId();
   const canPreview = Boolean(previewable && url && ['image', 'video', 'audio'].includes(kind));
   const canDownload = Boolean(downloadable && url);
   const canRemove = Boolean(removable && onRemove);
   const inlineDownload = Boolean(url && /^(?:data|blob):/i.test(url));
-  const status =
-    file.status === 'uploading' ? (
-      <bdi>{`${t('fileList.uploading')} ${Math.round(percent)}%`}</bdi>
-    ) : file.status === 'done' ? (
-      <>
-        <Check size={12} strokeWidth={2.1} aria-hidden="true" />
-        {t('fileList.uploadComplete')}
-      </>
-    ) : file.status === 'error' ? (
-      <>
-        <CircleAlert size={12} strokeWidth={2} aria-hidden="true" />
-        {t('fileList.uploadFailed')}
-      </>
-    ) : file.status === 'cancelled' ? (
-      t('fileList.cancelled')
-    ) : file.status === 'ready' ? (
-      <>
-        <Clock3 size={12} strokeWidth={1.85} aria-hidden="true" />
-        {t('fileList.ready')}
-      </>
-    ) : null;
+  const status = uploading ? (
+    <bdi>{`${t('fileList.uploading')} ${Math.round(displayPercent)}%`}</bdi>
+  ) : file.status === 'done' ? (
+    <>
+      <Check size={12} strokeWidth={2.1} aria-hidden="true" />
+      {t('fileList.uploadComplete')}
+    </>
+  ) : file.status === 'error' ? (
+    <>
+      <CircleAlert size={12} strokeWidth={2} aria-hidden="true" />
+      {t('fileList.uploadFailed')}
+      {file.error && (
+        <bdi className="leaf-file-list__reason" title={file.error}>
+          {file.error}
+        </bdi>
+      )}
+    </>
+  ) : file.status === 'cancelled' ? (
+    t('fileList.cancelled')
+  ) : file.status === 'ready' ? (
+    <>
+      <Clock3 size={12} strokeWidth={1.85} aria-hidden="true" />
+      {t('fileList.ready')}
+    </>
+  ) : null;
   const actions = (
     <>
       {canPreview && (
@@ -185,9 +226,13 @@ function FileRow({
           variant="text"
           size="icon-sm"
           disabled={disabled}
+          id={previewId}
           aria-label={format('fileList.preview', { name })}
           title={t('common.preview')}
-          onClick={() => onPreview(file)}
+          onClick={(event) => {
+            event.currentTarget.focus({ preventScroll: true });
+            onPreview(file);
+          }}
         >
           <Eye strokeWidth={1.75} aria-hidden="true" />
         </ButtonControl>
@@ -219,7 +264,7 @@ function FileRow({
             role={disabled ? 'link' : undefined}
             tabIndex={disabled ? -1 : undefined}
           >
-            <Download size={15} strokeWidth={1.75} aria-hidden="true" />
+            <Download size={16} strokeWidth={1.75} aria-hidden="true" />
           </a>
         ))}
       {canRemove && onRemove && (
@@ -260,8 +305,7 @@ function FileRow({
       : null;
   const showActions =
     renderedActions !== null && renderedActions !== false && renderedActions !== undefined;
-  const errorMessage = removeError || (file.status === 'error' ? file.error : '');
-  const hasError = Boolean(errorMessage || file.status === 'error');
+  const hasError = Boolean(removeError || file.status === 'error');
   const meta = (
     <div className="leaf-file-list__meta">
       <span className="leaf-file-list__type">
@@ -279,21 +323,35 @@ function FileRow({
       )}
     </div>
   );
-  const progress = file.status === 'uploading' && (
+  const progress = showProgress && (
     <div
+      ref={progressRef}
       className="leaf-file-list__progress"
-      role="progressbar"
-      aria-label={format('fileList.uploadProgress', { name })}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={Math.round(percent)}
+      {...(uploading
+        ? {
+            role: 'progressbar',
+            'aria-label': format('fileList.uploadProgress', { name }),
+            'aria-valuemin': 0,
+            'aria-valuemax': 100,
+            'aria-valuenow': Math.round(percent),
+          }
+        : { 'aria-hidden': true })}
     >
-      <span style={{ width: `${percent}%` }} />
+      <UploadParticles
+        percent={progressPercent}
+        exiting={!uploading}
+        onDisplayChange={setAnimatedPercent}
+      />
+      <span
+        className="leaf-file-list__fill"
+        style={{ width: `${displayPercent}%` }}
+        aria-hidden="true"
+      />
     </div>
   );
-  const errorNode = errorMessage ? (
-    <p className="leaf-file-list__error" role={removeError ? 'alert' : undefined}>
-      <bdi>{errorMessage}</bdi>
+  const errorNode = removeError ? (
+    <p className="leaf-file-list__error" role="alert">
+      <bdi>{removeError}</bdi>
     </p>
   ) : null;
   return (
@@ -302,10 +360,18 @@ function FileRow({
       data-kind={kind}
       data-status={file.status}
       data-error={hasError || undefined}
+      data-progress={showProgress || undefined}
       data-motion-key={motionKey}
-      aria-busy={file.status === 'uploading' || removing || undefined}
+      aria-busy={uploading || removing || undefined}
     >
-      <FileVisual file={file} listType={listType} fallbackLabel={t('fileList.fileType')} />
+      <FileVisual
+        key={url}
+        file={file}
+        kind={kind}
+        listType={listType}
+        fallbackLabel={t('fileList.fileType')}
+        previewId={canPreview && !disabled && showActions ? previewId : undefined}
+      />
       {listType === 'picture-card' ? (
         <div className="leaf-file-list__details">
           <span className="leaf-file-list__name" title={name}>
@@ -362,20 +428,23 @@ export function FileListControl({
     return JSON.stringify([identity, occurrence]);
   });
   useListMotion(root, JSON.stringify(keys), '.leaf-file-list__item[data-motion-key]', listType);
-  const [preview, setPreview] = useState<FileItem | null>(null);
-  const selected = preview
-    ? items.find((file) =>
-        preview.uid
-          ? file.uid === preview.uid
-          : preview.url
-            ? file.url === preview.url
-            : file === preview,
-      )
-    : undefined;
-  const images = items.filter((file) => fileKind(file) === 'image' && safeFileUrl(file.url));
+  const [previewKey, setPreviewKey] = useState<string | null>(null);
+  const selected = previewKey === null ? undefined : items[keys.indexOf(previewKey)];
   const kind = selected ? fileKind(selected) : undefined;
   const previewUrl = safeFileUrl(selected?.url);
-  const index = selected ? images.indexOf(selected) : -1;
+  useEffect(() => {
+    if (!previewUrl) setPreviewKey(null);
+  }, [previewUrl]);
+  const images =
+    kind === 'image'
+      ? items.flatMap((file, position) => {
+          const src = safeFileUrl(file.url);
+          if (!src || fileKind(file) !== 'image') return [];
+          const name = fileName(file);
+          return [{ key: keys[position], src, alt: name, downloadName: name }];
+        })
+      : [];
+  const index = images.findIndex((image) => image.key === previewKey);
   return (
     <div
       {...props}
@@ -398,7 +467,7 @@ export function FileListControl({
               onDownload={onDownload}
               onRemove={onRemove}
               renderActions={renderActions}
-              onPreview={(file) => (onPreview ? onPreview(file) : setPreview(file))}
+              onPreview={onPreview ?? (() => setPreviewKey(keys[position] ?? null))}
             />
           ))}
         </ul>
@@ -415,15 +484,11 @@ export function FileListControl({
         </div>
       )}
       <ImagePreview
-        items={images.map((file) => ({
-          src: safeFileUrl(file.url) ?? '',
-          alt: fileName(file),
-          downloadName: fileName(file),
-        }))}
-        open={Boolean(previewUrl && kind === 'image' && index >= 0)}
+        items={images}
+        open={index >= 0}
         index={Math.max(0, index)}
-        onIndexChange={(next) => setPreview(images[next] ?? null)}
-        onClose={() => setPreview(null)}
+        onIndexChange={(next) => setPreviewKey(images[next]?.key ?? null)}
+        onClose={() => setPreviewKey(null)}
         downloadable={downloadable && !disabled}
       />
       <ModalBase
@@ -431,7 +496,7 @@ export function FileListControl({
         title={selected ? fileName(selected) : ''}
         footer={null}
         width={kind === 'audio' ? 520 : 800}
-        onClose={() => setPreview(null)}
+        onClose={() => setPreviewKey(null)}
         className="leaf-file-list__media-modal"
       >
         {previewUrl && kind === 'video' && (

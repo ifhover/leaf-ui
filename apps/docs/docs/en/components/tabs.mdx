@@ -19,8 +19,6 @@ Switch content within one region.
 
 ## Basic usage
 
-Define labels and content with `items`, optionally adding `icon` and `count` for leading icons and trailing counter badges, and select a tab to switch panels. Line tabs display an open baseline divider with primary interactive text feedback and a smooth sliding indicator; pass `divided={false}` to hide the divider or `prefix` to place leading content in the header bar.
-
 <ComponentExample exampleId="basic" preview={<TabsBasic />} fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/tabs/basic.tsx"
@@ -35,9 +33,7 @@ Define labels and content with `items`, optionally adding `icon` and `count` for
 
 ### Sizes
 
-Use `size` to set the tab control size (`sm`, `md`, `lg`); line tabs derive height from line height plus vertical padding, keeping the base font size with compact padding for `sm`. Each row shows one appearance, with columns comparing small, medium and large sizes. Scroll horizontally on narrow screens.
-
-<ComponentExample exampleId="sizes" preview={<TabsSizes />} fileName="sizes.tsx" width="100%">
+<ComponentExample exampleId="sizes" preview={<TabsSizes />} fileName="sizes.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/tabs/sizes.tsx"
 
@@ -46,8 +42,6 @@ Use `size` to set the tab control size (`sm`, `md`, `lg`); line tabs derive heig
 </ComponentExample>
 
 ### Appearances
-
-Use `type` to choose between `line`, `card` and `segmented` tab appearances. Line tabs use primary selection and sliding indicator emphasis, while card and segmented appearances use restrained neutral contrast.
 
 <ComponentExample exampleId="appearances" preview={<TabsAppearances />} fileName="appearances.tsx">
 
@@ -59,7 +53,7 @@ Use `type` to choose between `line`, `card` and `segmented` tab appearances. Lin
 
 ### Icons and counts
 
-Use `icon` and `count` on `TabItem` to add a leading icon and trailing count badge. Line tabs highlight the active badge with a soft primary surface and accent text, while card and segmented appearances keep clean neutral contrast; `0` is displayed as well.
+A count of zero still shows a badge.
 
 <ComponentExample exampleId="count" preview={<TabsCount />} fileName="count.tsx">
 
@@ -71,9 +65,9 @@ Use `icon` and `count` on `TabItem` to add a leading icon and trailing count bad
 
 ### View switching
 
-Omit item `children` to render only the tab bar. Use `activeKey` and `onChange` to switch content outside the component.
+Omit item `children` to use the tab bar with external content.
 
-Arrow keys activate the next enabled tab by default; Home / End move to the first / last enabled tab. With `activationMode="manual"`, arrow keys move focus and Enter or Space activates the focused tab.
+In `activationMode="manual"`, arrow keys move focus. Press Enter or Space to activate a tab.
 
 <ComponentExample exampleId="view-switcher" preview={<TabsViewSwitcher />} fileName="view-switcher.tsx">
 
@@ -85,7 +79,7 @@ Arrow keys activate the next enabled tab by default; Home / End move to the firs
 
 ### Preserved input state
 
-Content mounts on first visit. Visited panels and their input state are kept by default; set `destroyInactive` to unmount content when leaving.
+Visited panels stay mounted by default. Enable `destroyInactive` to unmount them on leaving.
 
 <ComponentExample exampleId="preserved" preview={<TabsPreserved />} fileName="preserved.tsx">
 
@@ -97,7 +91,7 @@ Content mounts on first visit. Visited panels and their input state are kept by 
 
 ### Adding and closing tabs
 
-`onAdd` and `onClose` report requests; update `items` in the application. When `items` is empty, the whole component, including its add button, is hidden. Keep an external action to restore the list.
+Update `items` when adding or closing tabs. An empty list hides the add button, so provide an external way to add a tab.
 
 <ComponentExample exampleId="closable" preview={<TabsClosable />} fileName="closable.tsx">
 
@@ -109,7 +103,7 @@ Content mounts on first visit. Visited panels and their input state are kept by 
 
 ### Sorting tabs
 
-Enable `sortable` and store the items returned by `onReorder`. Drag a handle to reorder, or focus it and use Space, arrow keys, then Space to confirm; Escape cancels.
+Apply `onReorder` to `items`. Focus a handle and press Space to start or confirm, arrow keys to move and Escape to cancel.
 
 <ComponentExample exampleId="extensions" preview={<ExtensionDemo />} fileName="extensions.tsx">
 
@@ -120,8 +114,6 @@ Enable `sortable` and store the items returned by `onReorder`. Drag a handle to 
 </ComponentExample>
 
 ### Bottom placement
-
-Set `placement="bottom"` to place the tabs below the content.
 
 <ComponentExample exampleId="capabilities" preview={<Capabilities />} fileName="capabilities.tsx">
 

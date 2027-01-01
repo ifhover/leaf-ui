@@ -90,7 +90,7 @@
       font: inherit;
       font-weight: var(--leaf-font-weight);
       cursor: pointer;
-      transition: color var(--leaf-motion-fast) var(--leaf-motion-easing);
+      transition: color var(--leaf-motion-color) var(--leaf-motion-easing);
       &[aria-selected='true'] {
         color: var(
           --leaf-tabs-tab-active-color,
@@ -134,8 +134,8 @@
       white-space: nowrap;
       text-shadow: none;
       transition:
-        background-color var(--leaf-motion-fast) var(--leaf-motion-easing),
-        color var(--leaf-motion-fast) var(--leaf-motion-easing);
+        background-color var(--leaf-motion-color) var(--leaf-motion-easing),
+        color var(--leaf-motion-color) var(--leaf-motion-easing);
     }
     &__entry {
       position: relative;
@@ -341,9 +341,9 @@
     }
     &--line > &__header &__indicator[data-animate='true'] {
       transition:
-        transform calc(var(--leaf-motion-color) * 1.5) ease,
-        width calc(var(--leaf-motion-color) * 1.5) ease,
-        height calc(var(--leaf-motion-color) * 1.5) ease;
+        transform var(--leaf-motion-slow) var(--leaf-motion-easing),
+        width var(--leaf-motion-slow) var(--leaf-motion-easing),
+        height var(--leaf-motion-slow) var(--leaf-motion-easing);
     }
     &--line > &__header &__tab {
       min-height: var(--leaf-current-control-height);
@@ -354,7 +354,7 @@
       padding-inline: var(--leaf-tabs-line-padding-inline);
       border-radius: 0;
       line-height: var(--leaf-tabs-line-height);
-      transition: color calc(var(--leaf-motion-color) * 1.5) ease;
+      transition: color var(--leaf-motion-color) var(--leaf-motion-easing);
       &[aria-selected='true'] {
         text-shadow: 0 0 0.25px currentColor;
       }

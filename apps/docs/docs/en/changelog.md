@@ -7,6 +7,28 @@ footer: false
 
 Features, improvements and fixes included in each npm release.
 
+## 0.30.0 - 2027-01-01
+
+### Features and improvements
+
+- **DataCard** pairs a metric with a percentage change or a chart. A finite `change` takes precedence over `chart`. Import it from the package root or `@ifhover/leaf-ui/data-card`. Set `theme.components.DataCard.mutedColor` to style the description, supporting value text and extra content.
+- **Form controls**. Input, Select, Upload and related controls support a gray fill with `variant="muted"`. Use `fieldVariant="muted"` for InputNumber.
+- **Image retries and upload queues**. Avatar, AvatarUpload and FileList retry failed images when you switch back to their URL. Upload continues processing the queue after a waiting file is removed from a controlled list or an active upload is cancelled. After a form reset, you can select new files while the previous batch is still being validated.
+- **Files and uploads**. FileList and Upload adapt each file's background to its container. Each item shows file details, failure messages and a particle progress indicator with a percentage. Upload animates height changes when files are added or removed. AvatarUpload reveals the image as the upload progresses. Report progress through `onProgress` in custom requests.
+- **Avatars and tables**. Avatar supports badges and corner radii. AvatarGroup adds tilted frames. Table adds a card layout and rounds the outer border of bordered tables. Use `theme.components.Table.borderColor` to adjust header dividers or `headerSplit={false}` to hide them.
+- **Buttons and selection**. Outline buttons fade their shadow on hover while retaining the resting border. Pressed fills and borders are lighter. ButtonGroup uses a lighter hover fill, and `ghost` uses a neutral fill with the body text color. Select, Cascader and TreeSelect use a muted fill for selected rows. Cascader keeps existing column widths when expanding and scrolls horizontally when space is limited.
+- **Inputs and motion**. Fixed text alignment after clearing single-line multiple selections in Select and TreeSelect. InputOTP keeps its cell backgrounds on hover. Fast, standard and spatial transitions share `theme.tokens.motionDuration` and `motionEasing`.
+- The docs refresh component previews, examples and the homepage, where you can click the animated background to feed the fish.
+
+### Migration notes
+
+- **Five components removed**. Remove imports, types, regional defaults and locale keys for Splitter, Descriptions, LoadingBar, LoadingBarProvider, useLoadingBar, Transfer and Rate. Remove `/splitter`, `/descriptions`, `/loading-bar`, `/transfer` and `/rate` subpath and `/style.css` imports. Use CSS Grid for split layouts, `dl` for field details and Progress for task progress. Combine two CheckboxGroups and move buttons for transfers. Use RadioGroup for ratings and handle half steps and clearing in your app.
+- **Steps** displays progress only. Update `current` from external buttons. Remove `onChange`, `items[].disabled`, `variant`, `progressDot` and the `warning` status from instances and ConfigProvider defaults. Horizontal steps center titles above equal segments. Pass numbers to `items[].icon` for numbering. Vertical steps show numbers by default and add a check to completed icons. `percent` appears under the current step and `skipped` hides the description.
+- **Card** defaults to `plain`. Use `variant="outline"` or `components={{ Card: { variant: 'outline' } }}` to restore borders, or set `bordered` directly. Remove `selected` from instances and defaults, and remove `.leaf-card--selected` from styles. Use Radio or Checkbox for selection.
+- **Image previews**. useImagePreview, FileList and Upload share a viewer with thumbnails and navigation arrows. Zoom, original size, pan, rotation, flip, reset and related gestures have been removed. Connect a custom viewer through `onPreview` for image transforms. Allow space for wrapping in fixed-height lists. Mark muted containers with `data-leaf-surface="muted"`.
+- **AvatarGroup** now clips `shape="square"` avatars to rounded squares. Use `shape="circle"` for circles. Images and fallbacks now sit in an inner frame. Migrate direct-child image styles to `imageProps`.
+- **Tooltip and LinkButton**. Tooltip defaults `enterDelay` and `leaveDelay` to `0`. Set both to `100` for the previous timing. Primary links use the theme color. Set `theme.components.LinkButton.color` to `var(--leaf-color-primary-ink)` for the previous contrast.
+
 ## 0.29.0 - 2026-12-30
 
 ### Features and improvements

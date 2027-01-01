@@ -16,11 +16,6 @@ export function ThemeColorSwitcher() {
   const resolvedValue = neutral ? (dark ? '#f5f5f5' : '#0d0d0d') : color;
   return (
     <ColorPicker
-      className={
-        neutral
-          ? 'leaf-docs-color-switcher leaf-docs-color-switcher--neutral'
-          : 'leaf-docs-color-switcher'
-      }
       aria-label={t('切换主题色', 'Change theme color')}
       title={t('切换主题色', 'Change theme color')}
       size="sm"
@@ -64,6 +59,14 @@ export function ThemeColorSwitcher() {
           </div>
         </>
       )}
-    />
+    >
+      <Button variant="ghost" size="icon-sm" className="leaf-docs-color-switcher">
+        <span
+          className="leaf-docs-color-switcher__dot"
+          aria-hidden="true"
+          style={{ backgroundColor: resolvedValue }}
+        />
+      </Button>
+    </ColorPicker>
   );
 }

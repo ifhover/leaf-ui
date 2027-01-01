@@ -174,7 +174,7 @@ export function PaginationControl({
                 </ButtonControl>
               ) : (
                 <ButtonControl
-                  size={size}
+                  size={toIconButtonSize(size)}
                   variant={variant === 'outline' ? 'outline' : 'text'}
                   type="button"
                   className="leaf-pagination__jump"
@@ -184,7 +184,9 @@ export function PaginationControl({
                   }
                   onClick={() => choose(page + (number > page ? 5 : -5))}
                 >
-                  <span aria-hidden="true">…</span>
+                  <span className="leaf-pagination__ellipsis" aria-hidden="true">
+                    …
+                  </span>
                   {number > page ? (
                     <ChevronsRight aria-hidden="true" />
                   ) : (

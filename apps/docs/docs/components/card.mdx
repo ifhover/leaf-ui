@@ -1,6 +1,6 @@
 import { ComponentExample } from '../../src/components/component-example';
 import { CardBasic } from '../../src/examples/card/basic';
-import { CardSelected } from '../../src/examples/card/selected';
+import { CardVariants } from '../../src/examples/card/variants';
 import { CardSizes } from '../../src/examples/card/sizes';
 import { CardStandaloneTitle } from '../../src/examples/card/standalone-title';
 import { CardActions } from '../../src/examples/card/actions';
@@ -18,9 +18,9 @@ export const leafDoc = { component: 'Card', primaryApi: 'CardProps' };
 
 ## 基础用法
 
-通过 `title` 提供卡片标题，内容写在 `children` 中。
+默认卡片适合浅灰背景。
 
-<ComponentExample exampleId="basic" preview={<CardBasic />} fileName="basic.tsx">
+<ComponentExample exampleId="basic" preview={<CardBasic />} previewSurface="muted" fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../src/examples/card/basic.tsx"
 
@@ -32,13 +32,13 @@ export const leafDoc = { component: 'Card', primaryApi: 'CardProps' };
 
 ## 示例
 
-### 选中状态
+### 卡片外观
 
-`selected` 只改变外观，不会让整张卡片成为可点击控件。需要选择卡片时，使用明确的按钮或选择控件。
+在白色页面上，可用描边或浅灰底区分卡片。
 
-<ComponentExample exampleId="selected" preview={<CardSelected />} fileName="selected.tsx">
+<ComponentExample exampleId="variants" preview={<CardVariants />} fileName="variants.tsx">
 
-```tsx lineNumbers file="../../src/examples/card/selected.tsx"
+```tsx lineNumbers file="../../src/examples/card/variants.tsx"
 
 ```
 
@@ -46,9 +46,9 @@ export const leafDoc = { component: 'Card', primaryApi: 'CardProps' };
 
 ### 尺寸
 
-内嵌标签页默认跟随卡片的 `size`，可通过 `tabs.size` 单独设置，高度与独立的同尺寸线形 Tabs 一致；卡片内的按钮、输入框等控件使用各自的 `size`。
+内嵌标签页继承卡片尺寸，其他控件各自设置尺寸。
 
-<ComponentExample exampleId="sizes" preview={<CardSizes />} fileName="sizes.tsx">
+<ComponentExample exampleId="sizes" preview={<CardSizes />} previewSurface="muted" fileName="sizes.tsx">
 
 ```tsx lineNumbers file="../../src/examples/card/sizes.tsx"
 
@@ -58,7 +58,7 @@ export const leafDoc = { component: 'Card', primaryApi: 'CardProps' };
 
 ### 独立标题
 
-`CardTitle` 可以在卡片外使用，默认渲染 `<h3>`。通过 `level` 匹配页面的标题层级，不改变视觉尺寸。
+`CardTitle` 默认渲染 `<h3>`。`level` 只改变标题层级。
 
 <ComponentExample exampleId="standalone-title" preview={<CardStandaloneTitle />} fileName="standalone-title.tsx">
 
@@ -70,9 +70,7 @@ export const leafDoc = { component: 'Card', primaryApi: 'CardProps' };
 
 ### 标题与底部操作
 
-使用 `extra` 放置标题旁的操作，使用 `footer` 放置正文下方的操作，并可通过 `padding` 调整整体或 `header` / `body` / `footer` 分区的内边距。
-
-<ComponentExample exampleId="actions" preview={<CardActions />} fileName="actions.tsx">
+<ComponentExample exampleId="actions" preview={<CardActions />} previewSurface="muted" fileName="actions.tsx">
 
 ```tsx lineNumbers file="../../src/examples/card/actions.tsx"
 
@@ -82,9 +80,9 @@ export const leafDoc = { component: 'Card', primaryApi: 'CardProps' };
 
 ### 标签页卡片
 
-通过 `tabs.items` 定义标签页。没有卡片标题时，请通过 `tabs['aria-label']` 提供名称。各项的 `children` 是对应页面内容；若仅将标签栏用于切换状态并把内容写在 Card 的 `children` 中，可省略各项的 `children`。Card 的 `children` 会作为正文展示在下方。
+没有卡片标题时，用 `tabs['aria-label']` 为标签栏命名。各页内容放在对应标签中，共用内容放在 `Card` 内。
 
-<ComponentExample exampleId="tabs" preview={<CardTabs />} fileName="tabs.tsx">
+<ComponentExample exampleId="tabs" preview={<CardTabs />} previewSurface="muted" fileName="tabs.tsx">
 
 ```tsx lineNumbers file="../../src/examples/card/tabs.tsx"
 
@@ -94,9 +92,9 @@ export const leafDoc = { component: 'Card', primaryApi: 'CardProps' };
 
 ### 标题与标签页
 
-通过 `tabs.activeKey` 和 `tabs.onChange` 控制当前标签。默认保留已访问页面的输入状态；设置 `destroyInactive` 可在切走时卸载页面。其他标签交互见 <a href="tabs.html#tabs-api" target="_blank" rel="noopener noreferrer">Tabs API</a>（新标签页打开）。
+已访问的标签页默认保留输入状态。切换时需要卸载内容可设置 `destroyInactive`，详见 [Tabs API](./tabs#tabs-api)。
 
-<ComponentExample exampleId="tabs-with-title" preview={<CardTabsWithTitle />} fileName="tabs-with-title.tsx">
+<ComponentExample exampleId="tabs-with-title" preview={<CardTabsWithTitle />} previewSurface="muted" fileName="tabs-with-title.tsx">
 
 ```tsx lineNumbers file="../../src/examples/card/tabs-with-title.tsx"
 
@@ -106,9 +104,9 @@ export const leafDoc = { component: 'Card', primaryApi: 'CardProps' };
 
 ### 加载状态
 
-`loading` 使用骨架屏替换正文和标签页内容，不会自动禁用标题、标签或操作；需要禁用的操作由应用处理。
+加载时只替换正文和标签页内容。需要暂停的操作请单独禁用。
 
-<ComponentExample exampleId="loading" preview={<CardLoading />} fileName="loading.tsx">
+<ComponentExample exampleId="loading" preview={<CardLoading />} previewSurface="muted" fileName="loading.tsx">
 
 ```tsx lineNumbers file="../../src/examples/card/loading.tsx"
 
@@ -133,9 +131,9 @@ export const leafDoc = { component: 'Card', primaryApi: 'CardProps' };
 | `cover` | `ReactNode` | — | 顶部封面。 |
 | `footer` | `ReactNode` | — | 底部内容或操作。 |
 | `loading` | `boolean` | `false` | 将正文和标签页内容替换为骨架屏；不会禁用标题、标签页或操作。 |
-| `bordered` | `boolean` | `true` | 显示外轮廓；设为 `false` 移除边框。 |
+| `variant` | `'outline' \| 'plain' \| 'muted'` | `'plain'` | 卡片外观。`outline` 带边框，`plain` 为无边框白底，`muted` 为无边框浅灰底。背景随明暗主题切换。 |
+| `bordered` | `boolean` | `outline` 为 `true`，其余为 `false` | 覆盖 `variant` 的默认边框设置。 |
 | `shadow` | `boolean` | 默认跟随主题，无主题阴影时关闭 | 显示卡片的静止阴影。 |
-| `selected` | `boolean` | `false` | 标记选中外观，不提供选择交互；使用按钮或选择控件管理选中状态。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 卡片尺寸；内嵌标签页默认跟随此尺寸，其他子组件独立配置。 |
 | `padding` | `number \| string \| 'none' \| { header?: number \| string \| 'none'; body?: number \| string \| 'none'; footer?: number \| string \| 'none' }` | — | 整体或按 header / body / footer 分区覆盖内边距；数字按 px，'none' 为 0。 |
 

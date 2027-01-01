@@ -18,7 +18,7 @@ Display task completion.
 
 ## Basic usage
 
-Pass the completion percentage as `percent` and identify the task with `aria-label`.
+Name the task with `aria-label`.
 
 <ComponentExample exampleId="basic" preview={<ProgressBasic />} fileName="basic.tsx" width={360}>
 
@@ -33,7 +33,7 @@ Pass the completion percentage as `percent` and identify the task with `aria-lab
 
 ### Progress states
 
-Reaching `100` automatically shows success. Set `status="error"` when a task fails.
+Progress automatically indicates success at 100%.
 
 <ComponentExample exampleId="states" preview={<ProgressStates />} fileName="states.tsx" width={360}>
 
@@ -44,7 +44,7 @@ Reaching `100` automatically shows success. Set `status="error"` when a task fai
 
 ### Indeterminate progress
 
-Use `indeterminate` when the total progress cannot be calculated. No numeric percentage is displayed or exposed in this mode.
+Use indeterminate progress when the total is unknown.
 
 <ComponentExample exampleId="indeterminate" preview={<ProgressIndeterminate />} fileName="indeterminate.tsx" width={360}>
 
@@ -54,8 +54,6 @@ Use `indeterminate` when the total progress cannot be calculated. No numeric per
 </ComponentExample>
 
 ### Circular progress
-
-Use `type="circle"` for a circular indicator and `percent` for the completion percentage.
 
 <ComponentExample exampleId="circles" preview={<ProgressCircles />} fileName="circles.tsx" width="fit-content">
 
@@ -68,7 +66,7 @@ Use `type="circle"` for a circular indicator and `percent` for the completion pe
 
 ### Updating progress
 
-The application updates progress; the component does not advance it automatically. Set `active={false}` to disable the shimmer on line progress.
+Your app supplies progress updates.
 
 <ComponentExample exampleId="controlled" preview={<ProgressControlled />} fileName="controlled.tsx" width={360}>
 
@@ -79,7 +77,7 @@ The application updates progress; the component does not advance it automaticall
 
 ### Stepped progress
 
-`steps` divides the track into a fixed number of steps. `percent` still represents the completion percentage.
+`percent` is still a percentage for stepped progress.
 
 <ComponentExample exampleId="steps" preview={<ProgressSteps />} fileName="steps.tsx" width={360}>
 
@@ -100,8 +98,6 @@ Each `segments` percentage is relative to the full track. Also set `percent` to 
 </ComponentExample>
 
 ### Dashboard
-
-Set `dashboard` on a circular indicator to show progress as a dashboard.
 
 <ComponentExample exampleId="dashboard" preview={<ProgressDashboard />} fileName="dashboard.tsx" width="fit-content">
 

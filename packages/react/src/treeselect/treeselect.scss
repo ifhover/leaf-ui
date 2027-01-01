@@ -95,7 +95,7 @@
         var(--leaf-tree-select-end-padding),
         var(--leaf-density-field-padding)
       );
-      &:has(.leaf-selection__tag) {
+      &:has([data-selection-item], [data-selection-overflow]) {
         padding-inline-start: var(
           --leaf-component-tree-select-padding-left,
           var(--leaf-selection-block-padding)
@@ -142,14 +142,14 @@
         margin-block: 0;
         border-radius: var(--leaf-tree-option-radius);
         white-space: nowrap;
-        // 复用 Tree 的 choice-option 基础叠层，仅叠加浅主色选中态并压过 Tree 的悬停权重。
-        &:is([aria-selected='true'], [data-selected]) {
+        // 勾选状态在父级 treeitem 上，只有完全勾选的当前行使用选中底色。
+        &:is([aria-selected='true'], [data-selected], .leaf-tree__item[aria-checked='true'] > *) {
           font-weight: var(--leaf-font-weight, 500);
           &::before,
           &:is(:hover, :focus-visible, :active, [data-highlighted='true']):not(:disabled):not(
               [aria-disabled='true']
             ):not([data-disabled])::before {
-            background: var(--leaf-color-primary-soft);
+            background: var(--leaf-color-surface-muted);
           }
         }
       }

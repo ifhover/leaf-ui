@@ -25,19 +25,6 @@ export const additions = [
     '加载与空态',
     'Loading and empty states',
   ],
-  [
-    'Splitter',
-    '分割面板',
-    'splitter',
-    '布局',
-    'Layout',
-    '调整工作区面板的大小。',
-    'Resize panels in a workspace.',
-    'SplitterBasic',
-    'SplitterVertical',
-    '上下布局',
-    'Vertical panels',
-  ],
 ];
 
 export const updatedPages = new Set([
@@ -49,6 +36,7 @@ export const updatedPages = new Set([
   'alert',
   'result',
   'card',
+  'data-card',
   'checkbox',
   'radio',
   'confirm',
@@ -117,6 +105,7 @@ export function documentationPage(entry, availablePages) {
     autocomplete: 'auto-complete',
     buttongroup: 'button-group',
     colorpicker: 'color-picker',
+    datacard: 'data-card',
     datepicker: 'date-picker',
     daterangepicker: 'date-range-picker',
     datetimepicker: 'date-time-picker',
@@ -124,7 +113,6 @@ export function documentationPage(entry, availablePages) {
     inputnumber: 'input-number',
     inputotp: 'input-otp',
     linkbutton: 'link-button',
-    loadingbar: 'loading-bar',
     timepicker: availablePages?.has('components/time-picker') ? 'time-picker' : 'date-picker',
     timerangepicker: availablePages?.has('components/time-range-picker')
       ? 'time-range-picker'

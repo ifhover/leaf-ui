@@ -22,8 +22,8 @@ Snapshot: 0.9.0 development sources, generated from a static source scan. The ch
 | Numeric derived-token debt | 0 | 0 |
 | Color-scale step debt | 0 | 0 |
 | Field-family border debt | 0 | 0 |
-| Legal hardcoded-color exceptions | 40 | 54 |
-| Legal color-mix exceptions | 11 | 11 |
+| Legal hardcoded-color exceptions | 32 | 46 |
+| Legal color-mix exceptions | 4 | 4 |
 | Reviewed derived-token exceptions | 2 | 2 |
 | Reviewed color-scale step exceptions | 0 | 0 |
 | Reviewed field-structure exceptions | 16 | 24 |
@@ -62,7 +62,7 @@ All field shells must use the shared primary focus default via `mixins.field(com
 
 ### Override-only global tokens
 
-- `--leaf-color-focus`: 1 component files, 0 shared/infrastructure files, 1 occurrences.
+- `--leaf-color-focus`: 2 component files, 1 shared/infrastructure files, 3 occurrences.
 
 ### Registered undefined risks
 
@@ -71,6 +71,8 @@ All field shells must use the shared primary focus default via `mixins.field(com
 ### Optional-only consumers with fallback
 
 - `calendar/calendar.scss`: `var(--leaf-color-focus, ...)`
+- `inputotp/inputotp.scss`: `var(--leaf-color-focus, ...)`
+- `styles/_mixins.scss`: `var(--leaf-color-focus, ...)`
 
 ### Unknown consumers with fallback
 
@@ -82,16 +84,16 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 
 | Token | Component files | Shared/infrastructure files | Occurrences |
 | --- | ---: | ---: | ---: |
-| `--leaf-color-border` | 23 | 2 | 55 |
-| `--leaf-color-border-hover` | 6 | 1 | 10 |
-| `--leaf-color-danger` | 7 | 1 | 9 |
+| `--leaf-color-border` | 23 | 2 | 47 |
+| `--leaf-color-border-hover` | 4 | 1 | 8 |
+| `--leaf-color-danger` | 8 | 1 | 9 |
 | `--leaf-color-danger-active` | 1 | 0 | 1 |
-| `--leaf-color-danger-border` | 1 | 1 | 4 |
+| `--leaf-color-danger-border` | 0 | 1 | 1 |
 | `--leaf-color-danger-hover` | 1 | 0 | 1 |
-| `--leaf-color-danger-ink` | 8 | 1 | 13 |
-| `--leaf-color-danger-soft` | 1 | 1 | 3 |
+| `--leaf-color-danger-ink` | 9 | 1 | 14 |
+| `--leaf-color-danger-soft` | 0 | 1 | 2 |
 | `--leaf-color-danger-soft-hover` | 0 | 1 | 1 |
-| `--leaf-color-divider` | 16 | 5 | 31 |
+| `--leaf-color-divider` | 13 | 5 | 28 |
 | `--leaf-color-info` | 2 | 0 | 2 |
 | `--leaf-color-info-ink` | 0 | 1 | 1 |
 | `--leaf-color-info-soft` | 0 | 1 | 1 |
@@ -99,53 +101,58 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 | `--leaf-color-neutral` | 1 | 0 | 1 |
 | `--leaf-color-on-danger` | 3 | 1 | 4 |
 | `--leaf-color-on-info` | 2 | 1 | 3 |
-| `--leaf-color-on-primary` | 10 | 1 | 14 |
-| `--leaf-color-on-success` | 1 | 1 | 2 |
+| `--leaf-color-on-primary` | 9 | 1 | 13 |
+| `--leaf-color-on-success` | 2 | 1 | 3 |
 | `--leaf-color-on-warning` | 1 | 1 | 2 |
-| `--leaf-color-option-hover` | 10 | 3 | 23 |
-| `--leaf-color-primary` | 20 | 3 | 60 |
-| `--leaf-color-primary-active` | 4 | 0 | 6 |
+| `--leaf-color-option-hover` | 9 | 3 | 24 |
+| `--leaf-color-primary` | 21 | 3 | 61 |
+| `--leaf-color-primary-active` | 5 | 0 | 7 |
 | `--leaf-color-primary-alpha-20` | 0 | 1 | 1 |
-| `--leaf-color-primary-border` | 1 | 0 | 1 |
+| `--leaf-color-primary-border` | 0 | 0 | 0 |
 | `--leaf-color-primary-hover` | 3 | 1 | 5 |
-| `--leaf-color-primary-ink` | 2 | 1 | 3 |
-| `--leaf-color-primary-link-active` | 2 | 0 | 2 |
-| `--leaf-color-primary-link-hover` | 2 | 0 | 2 |
-| `--leaf-color-primary-soft` | 4 | 1 | 8 |
-| `--leaf-color-primary-soft-hover` | 2 | 1 | 4 |
-| `--leaf-color-success` | 2 | 0 | 4 |
-| `--leaf-color-success-ink` | 0 | 1 | 1 |
+| `--leaf-color-primary-ink` | 0 | 1 | 1 |
+| `--leaf-color-primary-link-active` | 1 | 0 | 1 |
+| `--leaf-color-primary-link-hover` | 1 | 0 | 1 |
+| `--leaf-color-primary-soft` | 3 | 1 | 6 |
+| `--leaf-color-primary-soft-hover` | 1 | 1 | 2 |
+| `--leaf-color-success` | 4 | 0 | 6 |
+| `--leaf-color-success-ink` | 1 | 1 | 2 |
 | `--leaf-color-success-soft` | 0 | 1 | 1 |
 | `--leaf-color-success-soft-hover` | 0 | 0 | 0 |
-| `--leaf-color-surface` | 27 | 4 | 49 |
+| `--leaf-color-surface` | 26 | 5 | 53 |
 | `--leaf-color-surface-alpha-55` | 1 | 0 | 1 |
 | `--leaf-color-surface-alpha-90` | 0 | 0 | 0 |
-| `--leaf-color-surface-muted` | 20 | 4 | 42 |
+| `--leaf-color-surface-muted` | 24 | 4 | 46 |
 | `--leaf-color-surface-raised` | 4 | 2 | 6 |
-| `--leaf-color-text` | 42 | 3 | 98 |
+| `--leaf-color-text` | 41 | 3 | 95 |
 | `--leaf-color-text-muted` | 40 | 6 | 101 |
 | `--leaf-color-text-subtle` | 12 | 1 | 17 |
 | `--leaf-color-text-subtle-alpha-9` | 1 | 0 | 1 |
-| `--leaf-color-warning` | 3 | 1 | 5 |
+| `--leaf-color-warning` | 2 | 1 | 3 |
 | `--leaf-color-warning-alpha-16` | 0 | 0 | 0 |
 | `--leaf-color-warning-border` | 0 | 1 | 1 |
-| `--leaf-color-warning-ink` | 1 | 1 | 2 |
-| `--leaf-color-warning-soft` | 1 | 1 | 2 |
+| `--leaf-color-warning-ink` | 0 | 1 | 1 |
+| `--leaf-color-warning-soft` | 0 | 1 | 1 |
 | `--leaf-color-warning-soft-hover` | 0 | 0 | 0 |
 
 ### Tokens with zero direct component consumers
 
+- `--leaf-color-danger-border`
+- `--leaf-color-danger-soft`
 - `--leaf-color-danger-soft-hover`
 - `--leaf-color-info-ink`
 - `--leaf-color-info-soft`
 - `--leaf-color-info-soft-hover`
 - `--leaf-color-primary-alpha-20`
-- `--leaf-color-success-ink`
+- `--leaf-color-primary-border`
+- `--leaf-color-primary-ink`
 - `--leaf-color-success-soft`
 - `--leaf-color-success-soft-hover`
 - `--leaf-color-surface-alpha-90`
 - `--leaf-color-warning-alpha-16`
 - `--leaf-color-warning-border`
+- `--leaf-color-warning-ink`
+- `--leaf-color-warning-soft`
 - `--leaf-color-warning-soft-hover`
 
 ## Existing debt detail
@@ -164,14 +171,10 @@ These entries are controlled exceptions, not compliance claims. Their exact expr
 - fieldFamilyBorders: `border:0` x1 - Native inner control/action border reset or moving-highlight transparency; the outer field is painted by the shared field recipe.
 
 ### `button/button.scss`
-- mixFormulas: `color-mix(in srgb,var(--leaf-color-primary-soft-hover)25%,var(--leaf-button-base-background))` x1 - Subtle ghost hover relative to the actual resting fill.
-- mixFormulas: `color-mix(in srgb,var(--leaf-color-primary-soft-hover)50%,var(--leaf-button-base-background))` x1 - Ghost press stays halfway to the stronger soft hover surface.
-- mixFormulas: `color-mix(in srgb,var(--leaf-color-text)12%,var(--leaf-color-border-hover))` x1 - The pressed outline deepens the neutral hover edge.
-- mixFormulas: `color-mix(in srgb,var(--leaf-color-text)3%,var(--leaf-button-base-background))` x1 - Outline hover adapts to both light and dark resting fills.
-- mixFormulas: `color-mix(in srgb,var(--leaf-color-text)7%,var(--leaf-button-base-background))` x1 - Outline press increases neutral feedback without adding a brand accent.
+- mixFormulas: `color-mix(in srgb,var(--leaf-color-text)4%,var(--leaf-button-base-background))` x1 - Outline buttons mix twice the hover tint into their own background on press, including custom surfaces.
 
 ### `buttongroup/buttongroup.scss`
-- mixFormulas: `color-mix(in srgb,var(--leaf-button-on-color)32%,transparent)` x1 - Solid and danger split-action separators follow their own on-fill foreground; not an ordinary border or standalone action color.
+- mixFormulas: `color-mix(in srgb,var(--leaf-button-on-color)32%,transparent)` x1 - Solid, danger and ghost split-action separators follow their own on-fill foreground.
 
 ### `cascader/cascader.scss`
 - fieldFamilyBorders: `border-inline-start:1px solid var(--leaf-color-divider)` x1 - Internal column separator inside the portaled popup consuming the shared divider role; not an independently chosen outer field border.
@@ -216,12 +219,6 @@ These entries are controlled exceptions, not compliance claims. Their exact expr
 ### `filelist/filelist.scss`
 - hardcodedColors: `#111` x1 - Fixed letterboxing belongs to the video content, not the regional theme surface.
 
-### `image/image.scss`
-- hardcodedColors: `#fff` x1 - Self-contained photographic preview keeps fixed white foreground independently of application appearance.
-- hardcodedColors: `#0008` x1 - Photographic preview shares one translucent black backdrop and resting control fill.
-- hardcodedColors: `#000c` x1 - Photographic preview uses a darker media-owned hover and zoom-tooltip fill.
-- hardcodedColors: `#0003` x1 - The thumbnail strip uses a separate translucent photographic overlay.
-
 ### `input/input.scss`
 - fieldFamilyBorders: `border:0` x3 - Native inner control/action border reset or moving-highlight transparency; the outer field is painted by the shared field recipe.
 
@@ -237,24 +234,11 @@ These entries are controlled exceptions, not compliance claims. Their exact expr
 ### `progress/progress.scss`
 - hardcodedColors: `rgb(255 255 255/0.35)` x1 - The moving light band is a shine effect over the progress fill, not a foreground/background role.
 
-### `rate/rate.scss`
-- hardcodedColors: `#ffc53d` x1 - Rating gold is an independent rating semantic, not warning feedback.
-
-### `rate/rate.tsx`
-- hardcodedColors: `#ef5350` x1 - Public colorByValue default belongs to the rating scale, not danger status feedback.
-- hardcodedColors: `#f49b23` x1 - Public colorByValue default belongs to the rating scale, not warning status feedback.
-- hardcodedColors: `#ffc53d` x1 - Public colorByValue gold is the same documented rating default, not a theme status alias.
-
 ### `select/select.scss`
 - fieldFamilyBorders: `border:0` x2 - Native inner control/action border reset or moving-highlight transparency; the outer field is painted by the shared field recipe.
 
 ### `skeleton/skeleton.scss`
 - derivedTokenUsages: `var(--leaf-color-text-subtle-alpha-9)` x1 - A moving skeleton highlight is an optical loading effect, not a readable text tier.
-
-### `steps/steps.scss`
-- mixFormulas: `color-mix(in srgb,var(--leaf-color-danger)70%,var(--leaf-color-warning))` x1 - The orange-red completion accent follows the regional warm palette.
-- mixFormulas: `color-mix(in srgb,var(--leaf-steps-finish-color)12%,var(--leaf-color-surface))` x1 - Completed nodes keep the check mark stronger than their tinted surface.
-- mixFormulas: `color-mix(in srgb,var(--leaf-steps-finish-color)45%,var(--leaf-color-border))` x1 - Completed connectors carry less emphasis than their nodes.
 
 ### `styles/tokens.scss`
 - hardcodedColors: `rgb(0 0 0/0.02)` x1 - Shared control resting bottom shadow (Ant Design button elevation); not a semantic fill or text color. Exact expressions and counts remain guarded.
@@ -277,8 +261,8 @@ These entries are controlled exceptions, not compliance claims. Their exact expr
 
 1. Fields: outer shells select shared field/validation recipes; ColorPicker reuses Input for its value field. Native border resets, internal dividers and swatch outlines have separate drawing responsibilities. All field shells inherit primary focus from the shared field default. Explicit neutral focus is reserved for reviewed exceptions.
 2. Options and surfaces: ordinary feedback uses semantic roles; branded selection, danger feedback, inset canvases, segmented surfaces, calendar selection and halos select reviewed families. A new component may not copy an existing component-specific exception.
-3. Reviewed local recipes: rating colors, media canvases, control mechanics, masking strengths and optical effects retain distinct responsibilities. Their expressions/counts are frozen with reasons below rather than counted as completed migrations or freely reusable defaults.
-4. Solid fills: checked controls, selected calendar days and finished Steps pair base-tone fills with matching `on-*` content and `primary` borders rather than darkened `primary-indicator` or `primary-fill-border` roles.
+3. Reviewed local recipes: media canvases, control mechanics, masking strengths and optical effects retain distinct responsibilities. Their expressions/counts are frozen with reasons below rather than counted as completed migrations or freely reusable defaults.
+4. Solid fills: checked controls and selected calendar days pair base-tone fills with matching `on-*` content and `primary` borders rather than darkened `primary-indicator` or `primary-fill-border` roles.
 5. Optional/compatibility inputs: `primarySoftColor` overrides the always-present generated `primary-soft` role. The historical `surface-alpha-80` CSS override remains supported with a table-surface fallback; its unknown-name warning is intentional until compatibility cleanup is separately reviewed.
 6. Color-scale boundaries: `color-shades.ts`, `color-scale.ts` and generated `_palette.scss` define reusable shades for the five semantic families plus neutral 100-900 steps. Component and shared-family source may not choose those shades directly; it must consume purpose roles. Legacy transparency effects stay in the exact reviewed exception budgets.
 7. Generated token cleanup: review zero-consumer tokens only after removing all consumers; removal is a separate reviewed recipe/palette change.

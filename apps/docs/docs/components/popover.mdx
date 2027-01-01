@@ -14,7 +14,7 @@ export const leafDoc = { component: 'Popover', primaryApi: 'PopoverProps' };
 
 ## 基础用法
 
-点击触发器打开，Escape、点击外部或将焦点移出时关闭。若只是普通的简短文字展示，推荐使用 [Tooltip](tooltip)。
+含操作的内容适合点击展开。简短文字提示用 [Tooltip](tooltip)。
 
 <ComponentExample exampleId="basic" preview={<PopoverBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -30,7 +30,7 @@ export const leafDoc = { component: 'Popover', primaryApi: 'PopoverProps' };
 
 ### 悬停提示
 
-悬停模式适合说明文字，也支持键盘聚焦。含表单或按钮的内容使用默认点击模式。
+键盘聚焦也会显示悬停提示。
 
 <ComponentExample exampleId="hover" preview={<PopoverHover />} fileName="hover.tsx" width="fit-content">
 
@@ -42,7 +42,7 @@ export const leafDoc = { component: 'Popover', primaryApi: 'PopoverProps' };
 
 ### 受控编辑
 
-通过 `open` 与 `onOpenChange` 控制显示。示例保存后更新项目名称，未保存就关闭时，下次打开会恢复已保存的值。点击模式默认将焦点移入浮层，保存或按 Escape 关闭后返回触发器。
+保存后才更新名称。直接关闭会放弃本次编辑。
 
 <ComponentExample exampleId="controlled" preview={<PopoverControlled />} fileName="controlled.tsx" width="fit-content">
 
@@ -54,7 +54,7 @@ export const leafDoc = { component: 'Popover', primaryApi: 'PopoverProps' };
 
 ### 浮层位置
 
-支持 `top`、`bottom`、`left`、`right` 以及各自搭配 `-start`、`-end` 的共 12 个方向（如右上角触发常用 `bottom-end`），空间不足时会自动调整；箭头默认自动指向触发元素，可通过 `arrow={false}` 隐藏。
+空间不足时，浮层会自动调整位置。
 
 <ComponentExample exampleId="placements" preview={<PopoverPlacements />} fileName="placements.tsx" width="fit-content">
 

@@ -15,7 +15,7 @@ Enter and paste verification codes.
 
 ## Basic usage
 
-The default code contains six digits. Paste the entire code or use one-time-code autofill; characters outside the selected mode are removed. `onComplete` only indicates that the code is filled. Validate it on your server.
+Paste a full code to filter out invalid characters. `onComplete` signals that all slots are filled. Verify the code on the server.
 
 <ComponentExample exampleId="basic" preview={<InputOTPBasic />} width="fit-content" fileName="basic.tsx">
 
@@ -43,7 +43,7 @@ Set `name` to include the code in FormData. Uncontrolled form reset restores `de
 
 ### Separator
 
-The callback index starts at 0 and inserts content after that character. Return a separator at index 2 to divide the code into two groups.
+Indices start at zero. Separators follow the indexed character.
 
 <ComponentExample exampleId="separator" preview={<InputOTPSeparator />} width="fit-content" fileName="separator.tsx">
 
@@ -54,7 +54,7 @@ The callback index starts at 0 and inserts content after that character. Return 
 
 ### Masked characters
 
-`mask` only hides the displayed characters. The value and native form submission remain unchanged; this is not a password input.
+`mask` affects only the display. Forms submit the original value.
 
 <ComponentExample exampleId="mask" preview={<InputOTPMask />} width="fit-content" fileName="mask.tsx">
 
@@ -64,8 +64,6 @@ The callback index starts at 0 and inserts content after that character. Return 
 </ComponentExample>
 
 ### Disabled
-
-Set `disabled` to prevent editing the verification code.
 
 <ComponentExample exampleId="disabled" preview={<InputOTPDisabled />} width="fit-content" fileName="disabled.tsx">
 
@@ -93,4 +91,5 @@ Configuration for code length, accepted characters, controlled values and comple
 | `mask` | `boolean \| string` | `false` | Hide visible slot characters with dots for true or the specified string; input and submitted values remain unchanged. |
 | `separator` | `(index: number) => ReactNode` | — | Insert separator content after the character at a zero-based index; not called after the last character. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Input cell size. |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `status` | `'error' \| 'warning'` | — | Display state |

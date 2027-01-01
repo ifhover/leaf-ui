@@ -16,9 +16,9 @@ import type { CheckboxGroupProps } from '../checkbox/group';
 import type { CollapseProps } from '../collapse/collapse';
 import type { ColorPickerProps } from '../colorpicker/colorpicker';
 import type { ConfirmOptions } from '../confirm/confirm';
+import type { DataCardProps } from '../datacard/datacard';
 import type { DatePickerProps } from '../datepicker/datepicker';
 import type { DateRangePickerProps } from '../daterangepicker/daterangepicker';
-import type { DescriptionsProps } from '../descriptions/descriptions';
 import type { DividerProps } from '../divider/divider';
 import type { DrawerProps } from '../drawer/drawer';
 import type { DropdownProps } from '../dropdown/dropdown';
@@ -38,7 +38,6 @@ import type { InputNumberProps } from '../inputnumber/inputnumber';
 import type { InputOTPProps } from '../inputotp/inputotp';
 import type { LinkButtonProps } from '../linkbutton/linkbutton';
 import type { LoadingProps } from '../loading/loading';
-import type { LoadingBarProps } from '../loadingbar/loadingbar';
 import type { MenuGroupProps, MenuProps } from '../menu/menu';
 import type { MessageOptions, MessageProps } from '../message/message';
 import type { ModalProps } from '../modal/modal';
@@ -48,7 +47,6 @@ import type { PopconfirmProps } from '../popconfirm/popconfirm';
 import type { PopoverProps } from '../popover/popover';
 import type { ProgressProps } from '../progress/progress';
 import type { RadioGroupProps, RadioProps } from '../radio/radio';
-import type { RateProps } from '../rate/rate';
 import type { ResultProps } from '../result/result';
 import type { ScrollbarProps } from '../scrollbar/scrollbar';
 import type { SelectProps } from '../select/select';
@@ -60,7 +58,6 @@ import type {
   SkeletonProps,
 } from '../skeleton/skeleton';
 import type { SliderProps } from '../slider/slider';
-import type { SplitterProps } from '../splitter/splitter';
 import type { StepsProps } from '../steps/steps';
 import type { SwitchProps } from '../switch/switch';
 import type { TablePresentationProps } from '../table/types';
@@ -69,7 +66,6 @@ import type { CheckableTagProps, TagGroupProps } from '../tag/group';
 import type { TagProps } from '../tag/tag';
 import type { TextareaProps } from '../textarea/textarea';
 import type { TooltipProps } from '../tooltip/tooltip';
-import type { TransferProps } from '../transfer/transfer';
 import type { TreeProps } from '../tree/tree';
 import type { TreeSelectProps } from '../treeselect/treeselect';
 import type { AvatarUploadProps, UploadProps } from '../upload/upload';
@@ -100,9 +96,9 @@ interface ComponentPropsMap {
   Collapse: CollapseProps;
   ColorPicker: ColorPickerProps;
   Confirm: ConfirmOptions;
+  DataCard: DataCardProps;
   DatePicker: DatePickerProps;
   DateRangePicker: DateRangePickerProps;
-  Descriptions: DescriptionsProps;
   Divider: DividerProps;
   Drawer: DrawerProps;
   Dropdown: DropdownProps;
@@ -120,7 +116,6 @@ interface ComponentPropsMap {
   InputSearch: InputSearchProps;
   LinkButton: LinkButtonProps;
   Loading: LoadingProps;
-  LoadingBar: LoadingBarProps;
   Menu: MenuProps;
   MenuGroup: MenuGroupProps;
   Message: MessageProps;
@@ -132,7 +127,6 @@ interface ComponentPropsMap {
   Progress: ProgressProps;
   Radio: RadioProps;
   RadioGroup: RadioGroupProps;
-  Rate: RateProps;
   Result: ResultProps;
   Scrollbar: ScrollbarProps;
   Select: SelectProps;
@@ -142,7 +136,6 @@ interface ComponentPropsMap {
   SkeletonImage: SkeletonImageProps;
   SkeletonInput: SkeletonInputProps;
   Slider: SliderProps;
-  Splitter: SplitterProps;
   Steps: StepsProps;
   Switch: SwitchProps;
   Tabs: TabsProps;
@@ -150,7 +143,6 @@ interface ComponentPropsMap {
   TagGroup: TagGroupProps;
   Textarea: TextareaProps;
   Tooltip: TooltipProps;
-  Transfer: TransferProps;
   Tree: TreeProps;
   TreeSelect: TreeSelectProps;
   Upload: UploadProps;
@@ -185,11 +177,11 @@ export interface LeafComponentDefaults {
   Collapse?: Partial<Omit<CollapseProps, 'key' | 'ref' | 'items'>> | null;
   ColorPicker?: Partial<Omit<ColorPickerProps, 'key' | 'ref'>> | null;
   Confirm?: Partial<Omit<ConfirmOptions, 'key' | 'ref'>> | null;
+  DataCard?: Partial<Omit<DataCardProps, 'key' | 'ref' | 'title' | 'value'>> | null;
   DatePicker?: Partial<
     Omit<DatePickerProps, 'key' | 'ref' | 'value' | 'defaultValue' | 'onChange'>
   > | null;
   DateRangePicker?: Partial<Omit<DateRangePickerProps, 'key' | 'ref'>> | null;
-  Descriptions?: Partial<Omit<DescriptionsProps, 'key' | 'ref' | 'items'>> | null;
   Divider?: Partial<Omit<DividerProps, 'key' | 'ref'>> | null;
   Drawer?: Partial<Omit<DrawerProps, 'key' | 'ref' | 'open'>> | null;
   Dropdown?: Partial<Omit<DropdownProps, 'key' | 'ref' | 'items' | 'children'>> | null;
@@ -218,7 +210,6 @@ export interface LeafComponentDefaults {
   InputSearch?: Partial<Omit<InputSearchProps, 'key' | 'ref'>> | null;
   LinkButton?: Partial<Omit<LinkButtonProps, 'key' | 'ref'>> | null;
   Loading?: Partial<Omit<LoadingProps, 'key' | 'ref'>> | null;
-  LoadingBar?: Partial<Omit<LoadingBarProps, 'key' | 'ref' | 'active' | 'progress'>> | null;
   Menu?: Partial<Omit<MenuProps, 'key' | 'ref' | 'items'>> | null;
   MenuGroup?: Partial<Omit<MenuGroupProps, 'key' | 'ref' | 'title'>> | null;
   Message?: Partial<Omit<MessageOptions, 'key' | 'content'>> | null;
@@ -230,7 +221,6 @@ export interface LeafComponentDefaults {
   Progress?: Partial<Omit<ProgressProps, 'key' | 'ref'>> | null;
   Radio?: Partial<Omit<RadioProps, 'key' | 'ref'>> | null;
   RadioGroup?: Partial<Omit<RadioGroupProps, 'key' | 'ref' | 'options'>> | null;
-  Rate?: Partial<Omit<RateProps, 'key' | 'ref'>> | null;
   Result?: Partial<Omit<ResultProps, 'key' | 'ref'>> | null;
   Scrollbar?: Partial<Omit<ScrollbarProps, 'key' | 'ref'>> | null;
   /** Required data, mode-dependent values and callbacks belong on each Select. */
@@ -248,7 +238,6 @@ export interface LeafComponentDefaults {
   Slider?: Partial<
     Omit<SliderProps, 'key' | 'ref' | 'range' | 'value' | 'defaultValue' | 'onChange'>
   > | null;
-  Splitter?: Partial<Omit<SplitterProps, 'key' | 'ref' | 'panels'>> | null;
   Steps?: Partial<Omit<StepsProps, 'key' | 'ref' | 'items'>> | null;
   Switch?: Partial<Omit<SwitchProps, 'key' | 'ref'>> | null;
   Table?: Partial<Omit<TablePresentationProps, 'tableRef'>> | null;
@@ -257,7 +246,6 @@ export interface LeafComponentDefaults {
   TagGroup?: Partial<Omit<TagGroupProps, 'key' | 'ref' | 'options'>> | null;
   Textarea?: Partial<Omit<TextareaProps, 'key' | 'ref'>> | null;
   Tooltip?: Partial<Omit<TooltipProps, 'key' | 'ref' | 'content' | 'children'>> | null;
-  Transfer?: Partial<Omit<TransferProps, 'key' | 'ref' | 'items'>> | null;
   Tree?: Partial<Omit<TreeProps, 'key' | 'ref' | 'data'>> | null;
   TreeSelect?: Partial<
     Omit<

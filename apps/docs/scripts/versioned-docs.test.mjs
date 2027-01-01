@@ -39,6 +39,7 @@ test('API type links keep one code expression without changing links or other ce
       code(", 'key' | 'ref'>> | "),
       reference('LeafTheme', '#leaftheme'),
     ]);
+    const union = element('td', [code('string | undefined')]);
     const property = element('td', [code('Input')]);
     const description = element('td', [reference('InputProps', '/components/input#input-api')]);
     const unrelated = structuredClone(description);
@@ -50,13 +51,21 @@ test('API type links keep one code expression without changing links or other ce
           element('th', [text('Description')]),
         ]),
       ]),
-      element('tbody', [element('tr', [property, type, description])]),
+      element('tbody', [
+        element('tr', [property, type, description]),
+        element('tr', [element('td', [code('href')]), union, element('td', [])]),
+      ]),
     ]);
     rehypeApiTypes()(tree);
     assert.deepEqual(tree.properties.className, ['leaf-api-table']);
     assert.equal(type.children.length, 1);
     const expression = type.children[0];
     assert.equal(expression.tagName, 'code');
+    assert.deepEqual(union.children[0].children, [
+      element('span', [text('string')], { className: ['leaf-api-keyword'] }),
+      text(' | '),
+      element('span', [text('undefined')], { className: ['leaf-api-constant'] }),
+    ]);
     assert.deepEqual(
       expression.children
         .filter((node) => node.tagName === 'a')

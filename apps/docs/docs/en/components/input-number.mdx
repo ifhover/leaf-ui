@@ -16,7 +16,7 @@ Enter numeric values such as quantities or prices.
 
 ## Basic usage
 
-Set bounds with `min` and `max`. `onChange` returns a number, or `null` when cleared. Partial minus signs and decimal points are preserved while typing; blur or Enter normalizes bounds and precision.
+Clearing returns `null`. The field preserves partial signs and decimal points until blur or Enter applies range and precision limits.
 
 <ComponentExample exampleId="basic" preview={<InputNumberBasic />} fileName="basic.tsx" width={360}>
 
@@ -32,8 +32,6 @@ Set bounds with `min` and `max`. `onChange` returns a number, or `null` when cle
 
 ### Units and decimals
 
-Display units with `prefix` and `suffix`, and set the step and decimal places with `step` and `precision`. Use `controls={false}` to hide step buttons.
-
 <ComponentExample exampleId="units" preview={<InputNumberUnits />} fileName="units.tsx" width={360}>
 
 ```tsx lineNumbers file="../../../src/examples/en/input-number/units.tsx"
@@ -44,8 +42,6 @@ Display units with `prefix` and `suffix`, and set the step and decimal places wi
 
 ### Split controls
 
-Set `variant="split"` to place decrease and increase buttons outside both sides of the centered numeric field.
-
 <ComponentExample exampleId="split" preview={<InputNumberSplit />} fileName="split.tsx" width={360}>
 
 ```tsx lineNumbers file="../../../src/examples/en/input-number/split.tsx"
@@ -55,8 +51,6 @@ Set `variant="split"` to place decrease and increase buttons outside both sides 
 </ComponentExample>
 
 ### Read only and disabled
-
-Read-only fields retain their value without allowing edits; disabled fields cannot be interacted with.
 
 <ComponentExample exampleId="states" preview={<InputNumberStates />} fileName="states.tsx" width={360}>
 
@@ -70,7 +64,7 @@ Read-only fields retain their value without allowing edits; disabled fields cann
 
 <a id="advanced-usage"></a>
 
-Use `grouping` for localized digit grouping. For custom formats, `formatter` controls display and `parser` converts the entered text back into a value. Formatting does not change the canonical value submitted by a native form.
+Pair a custom formatter with a `parser` that reads the displayed text. Forms submit the raw value.
 
 <ComponentExample exampleId="formatting" preview={<InputNumberFormatting />} fileName="formatting.tsx" width={360}>
 
@@ -115,6 +109,7 @@ Set `name` to submit the canonical value through FormData. Uncontrolled fields s
 | `variant` | `'default' \| 'split'` | `'default'` | Step control layout; split places standalone decrease and increase buttons outside both sides of the input. |
 | `keyboard` | `boolean` | `true` | Support arrow key increments |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `fieldVariant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `status` | `'error' \| 'warning'` | — | Validation status |
 | `prefix` | `ReactNode` | — | Leading / trailing decoration |
 | `suffix` | `ReactNode` | — | Leading / trailing decoration |

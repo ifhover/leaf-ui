@@ -1,30 +1,54 @@
 import './component-overview.scss';
-import { ArrowUpRight } from 'lucide-react';
-import { useState } from 'react';
+import { Link } from '@rspress/core/theme-original';
+import { memo, useEffect, useRef, useState } from 'react';
 import { componentCatalog } from './component-catalog';
 import { ComponentFilter } from './component-filter';
-import { componentThumbnails } from './component-thumbnails';
+import { ComponentPreview, type PreviewSlug } from './component-previews';
 import { matchesComponentQuery } from './docs-search-model';
-import { useDocsTheme } from './docs-theme';
 import { useDocsLocale } from './i18n';
-import { isNeutralThemeColor } from './theme-colors';
+
+// Only mount previews near the viewport. Reserve the tile even before hydration.
+const Preview = memo(function Preview({ slug, eager }: { slug: PreviewSlug; eager: boolean }) {
+  const tile = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const element = tile.current;
+    if (!element || eager) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(Boolean(entry?.isIntersecting)),
+      { rootMargin: '480px 0px' },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [eager]);
+
+  return (
+    <div
+      className="leaf-component-card__preview"
+      ref={tile}
+      inert={slug !== 'tabs'}
+      aria-hidden="true"
+    >
+      {(visible || eager) && <ComponentPreview slug={slug} />}
+    </div>
+  );
+});
 
 export function ComponentOverview() {
   const { english, t, url } = useDocsLocale();
-  const { color } = useDocsTheme();
   const [query, setQuery] = useState('');
-  const components = componentCatalog
-    .filter((component) => matchesComponentQuery(query, component.join(' ')))
-    .map(([name, label, slug, zhCategory, enCategory, zhDesc, enDesc]) => ({
-      name,
-      label,
-      slug,
-      category: t(zhCategory, enCategory),
-      description: t(zhDesc, enDesc),
-    }));
-  const groups = [...new Set(components.map((component) => component.category))];
+  const components = componentCatalog.filter((component) =>
+    matchesComponentQuery(query, component.join(' ')),
+  );
+  const groups = [...new Set(components.map(([, , , zh, en]) => t(zh, en)))];
+
   return (
-    <div className="leaf-component-overview">
+    <div className="leaf-component-overview rp-not-doc">
       <ComponentFilter
         value={query}
         onChange={setQuery}
@@ -40,37 +64,17 @@ export function ComponentOverview() {
           <h2>{group}</h2>
           <div className="leaf-component-grid">
             {components
-              .filter((component) => component.category === group)
-              .map((component) => (
-                <a
-                  key={component.slug}
-                  className="leaf-component-card"
-                  href={url(`/components/${component.slug}.html`)}
-                >
-                  <div
-                    className="leaf-component-card__preview"
-                    aria-hidden="true"
-                    // biome-ignore lint/security/noDangerouslySetInnerHtml: Only repository-owned static SVG markup is inlined.
-                    dangerouslySetInnerHTML={{
-                      __html: (componentThumbnails[component.slug] ?? '').replace(
-                        '>#1e964f<',
-                        `>${isNeutralThemeColor(color) ? 'neutral' : color.toUpperCase()}<`,
-                      ),
-                    }}
-                  />
-                  <div className="leaf-component-card__body">
-                    <h3>
-                      <span className="leaf-component-card__title">
-                        {component.name}{' '}
-                        {!english && (
-                          <span className="leaf-component-card__label">{component.label}</span>
-                        )}
-                      </span>
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </h3>
-                    <p>{component.description}</p>
-                  </div>
-                </a>
+              .filter(([, , , zh, en]) => t(zh, en) === group)
+              .map(([name, label, slug]) => (
+                <div className="leaf-component-card" key={slug}>
+                  <Preview slug={slug} eager={group === groups[0]} />
+                  <h3>
+                    <Link href={url(`/components/${slug}.html`)}>
+                      {name}
+                      {!english && <span>{label}</span>}
+                    </Link>
+                  </h3>
+                </div>
               ))}
           </div>
         </section>

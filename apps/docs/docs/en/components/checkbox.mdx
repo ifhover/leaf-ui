@@ -17,8 +17,6 @@ Select one or more options, or confirm a setting.
 
 ## Basic usage
 
-Provide the option label as content; users can toggle its checked state independently.
-
 <ComponentExample exampleId="basic" preview={<CheckboxBasic />} fileName="basic.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/checkbox/basic.tsx"
@@ -27,15 +25,13 @@ Provide the option label as content; users can toggle its checked state independ
 
 </ComponentExample>
 
-For controlled usage, pass `checked` and read the boolean from `event.target.checked` in `onChange`.
-
 {/* leaf:section examples */}
 
 ## Examples
 
 ### Checkbox group
 
-Use `CheckboxGroup` for multiple choices. Unlike a single checkbox, its `value` and `onChange` use arrays of strings.
+The group value is an array of strings.
 
 <ComponentExample exampleId="group" preview={<CheckboxGroupDemo />} fileName="group.tsx" width="fit-content">
 
@@ -47,8 +43,6 @@ Use `CheckboxGroup` for multiple choices. Unlike a single checkbox, its `value` 
 
 ### Option descriptions
 
-Use `description` on `CheckboxGroup.options` or an individual `Checkbox` to display supporting text below an option.
-
 <ComponentExample exampleId="description" preview={<CheckboxDescriptions />} fileName="description.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/checkbox/description.tsx"
@@ -58,8 +52,6 @@ Use `description` on `CheckboxGroup.options` or an individual `Checkbox` to disp
 </ComponentExample>
 
 ### Disabled states
-
-With `disabled`, the checked state remains visible but cannot be changed by the user.
 
 <ComponentExample exampleId="disabled" preview={<CheckboxDisabled />} fileName="disabled.tsx" width="fit-content">
 
@@ -85,7 +77,7 @@ With `disabled`, the checked state remains visible but cannot be changed by the 
 
 <a id="advanced-usage"></a>
 
-Use `render` on a single choice or its group. Place `indicator` after `label` to move the built-in control to the right. The label handles clicks, so keep its contents non-interactive.
+The whole option is clickable. Keep buttons and links outside it.
 
 <ComponentExample exampleId="layout" preview={<CheckboxLayout />} fileName="layout.tsx" width="fit-content">
 
@@ -97,7 +89,7 @@ Use `render` on a single choice or its group. Place `indicator` after `label` to
 
 ### Custom indicator
 
-Use `renderIndicator` to replace the selection icon. Icons using `currentColor` pick up the primary color on hover and selection. `icon` provides a decorative icon.
+`renderIndicator` replaces the selection mark. `icon` adds a decorative icon beside the option.
 
 <ComponentExample exampleId="indicator" preview={<CheckboxIndicator />} fileName="indicator.tsx" width="fit-content">
 

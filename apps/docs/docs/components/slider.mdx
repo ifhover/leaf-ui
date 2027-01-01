@@ -17,8 +17,6 @@ export const leafDoc = { component: 'Slider', primaryApi: 'SliderProps' };
 
 ## 基础用法
 
-通过滑块选择数值，并为控件提供关联字段名称。
-
 <ComponentExample exampleId="basic" preview={<SliderBasic />} fileName="basic.tsx" width={360}>
 
 ```tsx lineNumbers file="../../src/examples/slider/basic.tsx"
@@ -65,8 +63,6 @@ export const leafDoc = { component: 'Slider', primaryApi: 'SliderProps' };
 
 ### 垂直布局
 
-设置 `vertical`，沿垂直方向调整数值。
-
 <ComponentExample exampleId="vertical" preview={<SliderVertical />} fileName="vertical.tsx" width={360}>
 
 ```tsx lineNumbers file="../../src/examples/slider/vertical.tsx"
@@ -78,8 +74,6 @@ export const leafDoc = { component: 'Slider', primaryApi: 'SliderProps' };
 
 ### 数值提示
 
-悬停或聚焦滑块时显示 `tooltip`，可用 `formatter` 设置数值格式。
-
 <ComponentExample exampleId="tooltip" preview={<SliderTooltip />} fileName="tooltip.tsx" width={360}>
 
 ```tsx lineNumbers file="../../src/examples/slider/tooltip.tsx"
@@ -89,7 +83,7 @@ export const leafDoc = { component: 'Slider', primaryApi: 'SliderProps' };
 
 ### 受控值与操作完成
 
-`onChange` 随数值变化触发，单值返回数字，区间返回二元数组。`onChangeComplete` 在操作结束且数值发生过变化后触发，可用于保存最终值。重置受控字段时，应用需同步恢复 `value`。
+`onChange` 随数值变化触发。需要保存最终值时用 `onChangeComplete`，它只在操作结束且值有变化时触发。
 
 <ComponentExample exampleId="controlled" preview={<SliderControlled />} fileName="controlled.tsx" width={360}>
 

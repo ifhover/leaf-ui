@@ -16,8 +16,6 @@ Expand or collapse a group of sections on demand.
 
 ## Basic usage
 
-Renders divided sections by default (`variant="default"`). Provide headers and content through `items`, and set the initial expanded panels with `defaultActiveKey`. Multiple panels can stay open; `disabled` prevents toggling that header.
-
 <ComponentExample exampleId="basic" preview={<CollapseBasic />} fileName="basic.tsx" width={600}>
 
 ```tsx lineNumbers file="../../../src/examples/en/collapse/basic.tsx"
@@ -31,8 +29,6 @@ Renders divided sections by default (`variant="default"`). Provide headers and c
 
 ### Separated cards and icons
 
-Use `variant="separated"` to render each section as an independent bordered card. Items can display a leading `icon` and supporting `description`, and `bordered` explicitly overrides frame visibility.
-
 <ComponentExample exampleId="separated" preview={<CollapseSeparated />} fileName="separated.tsx" width={600}>
 
 ```tsx lineNumbers file="../../../src/examples/en/collapse/separated.tsx"
@@ -42,7 +38,7 @@ Use `variant="separated"` to render each section as an independent bordered card
 
 ### Accordion
 
-Set `accordion` to allow at most one expanded panel; all panels can also be closed. For controlled state, use `activeKey` and `onChange`. The callback always returns `string[]`, including in accordion mode.
+All panels can collapse in accordion mode. `onChange` still returns an array of strings.
 
 <ComponentExample exampleId="accordion" preview={<CollapseAccordion />} fileName="accordion.tsx" width={600}>
 
@@ -53,8 +49,6 @@ Set `accordion` to allow at most one expanded panel; all panels can also be clos
 
 ### Expand indicator
 
-Set `indicator="plus"` to swap the right-side chevron for a plus icon that rotates smoothly on expand.
-
 <ComponentExample exampleId="indicator" preview={<CollapseIndicator />} fileName="indicator.tsx" width={600}>
 
 ```tsx lineNumbers file="../../../src/examples/en/collapse/indicator.tsx"
@@ -64,7 +58,7 @@ Set `indicator="plus"` to swap the right-side chevron for a plus icon that rotat
 
 ### Preserve or destroy content
 
-Content mounts when first opened and remains mounted after closing by default. Enter a draft, close the panel and reopen it to continue editing. With `destroyInactive`, content unmounts after the closing animation, so internal uncontrolled values return to their initial state on reopening. Controlled state outside the panel remains application-owned.
+Collapsed panels retain input by default. `destroyInactive` unmounts the contents after collapse, resetting uncontrolled inputs on reopening.
 
 <ComponentExample exampleId="preserve-content" preview={<CollapsePreserveContent />} fileName="preserve-content.tsx" width={600}>
 
@@ -75,7 +69,7 @@ Content mounts when first opened and remains mounted after closing by default. E
 
 ### Header actions
 
-Use `extra` for an independent action beside the header. Extra buttons do not toggle the panel; this example only updates its read status.
+Actions beside the title do not toggle the panel.
 
 <ComponentExample exampleId="extra" preview={<CollapseExtra />} fileName="extra.tsx" width={600}>
 

@@ -1,0 +1,67 @@
+import { ComponentExample } from '../../src/components/component-example';
+import { DataCardBasic } from '../../src/examples/data-card/basic';
+import { DataCardChange } from '../../src/examples/data-card/change';
+import { DataCardChart } from '../../src/examples/data-card/chart';
+
+export const leafDoc = { component: 'DataCard', primaryApi: 'DataCardProps' };
+
+# DataCard 指标卡片
+
+在数据看板中展示单项指标，可搭配涨跌幅或趋势图。
+
+{/* leaf:section basic */}
+
+## 基础用法
+
+<ComponentExample exampleId="basic" preview={<DataCardBasic />} previewSurface="muted" width={360} fileName="basic.tsx">
+
+```tsx lineNumbers file="../../src/examples/data-card/basic.tsx"
+```
+
+</ComponentExample>
+
+{/* leaf:section examples */}
+
+## 示例
+
+### 涨跌幅
+
+`change={50}` 表示上涨 50%。同时设置 `change` 和 `chart` 时只显示涨跌幅。
+
+<ComponentExample exampleId="change" preview={<DataCardChange />} previewSurface="muted" width="100%" fileName="change.tsx">
+
+```tsx lineNumbers file="../../src/examples/data-card/change.tsx"
+```
+
+</ComponentExample>
+
+### 趋势图
+
+本例使用 `echarts` 绘制趋势图，需单独安装。
+
+<ComponentExample exampleId="chart" preview={<DataCardChart />} previewSurface="muted" width={360} fileName="chart.tsx">
+
+```tsx lineNumbers file="../../src/examples/data-card/chart.tsx"
+```
+
+</ComponentExample>
+
+{/* leaf:section api */}
+
+## API
+
+### DataCard API
+
+根元素支持原生 `div` 属性，`title` 用作卡片内可见的指标名称。
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | 必填 | 指标名称。 |
+| `value` | `ReactNode` | 必填 | 指标值，可传入已格式化的金额、数量或百分比。 |
+| `valueDescription` | `ReactNode` | — | 数值下方的补充内容，可同时展示图表或涨跌幅标签。 |
+| `icon` | `ReactNode` | — | 名称前的装饰图标。 |
+| `iconColor` | `'primary' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'primary'` | 图标容器的纯色背景，图标默认为白色。 |
+| `description` | `ReactNode` | — | 指标名称下方的补充说明。 |
+| `extra` | `ReactNode` | — | 标题行右侧的自定义内容。 |
+| `change` | `number` | — | 涨跌百分数。正数显示加号，零使用中性色。优先于 `chart`。 |
+| `chart` | `ReactNode` | — | 数值右侧的自定义图表节点。 |

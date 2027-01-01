@@ -1,5 +1,10 @@
-import { ColorPicker } from '@ifhover/leaf-ui';
+import { ColorPicker, Flex } from '@ifhover/leaf-ui';
 
 export function ColorPickerBasic() {
-  return <ColorPicker aria-label="Brand color" />;
+  return (
+    <Flex align="center" gap="md" wrap>
+      <ColorPicker aria-label="Brand color" />
+      <ColorPicker variant="muted" aria-label="Accent color" />
+    </Flex>
+  );
 }

@@ -159,10 +159,7 @@
       }
     }
     &__spinner {
-      animation: var(
-        --leaf-motion-animation,
-        leaf-spin calc(var(--leaf-motion-duration) * 4.5) linear infinite
-      );
+      animation: var(--leaf-motion-animation, leaf-spin var(--leaf-motion-spin) linear infinite);
       animation-play-state: var(--leaf-motion-play-state);
     }
 
@@ -201,43 +198,34 @@
 
       --leaf-button-hover-color: var(--leaf-button-base-color);
       --leaf-button-active-color: var(--leaf-button-base-color);
-      --leaf-button-hover-background: color-mix(
-        in srgb,
-        var(--leaf-color-text) 3%,
-        var(--leaf-button-base-background)
-      );
+      --leaf-button-hover-background: #{mixins.outline-hover(var(--leaf-button-base-background))};
       --leaf-button-active-background: color-mix(
         in srgb,
-        var(--leaf-color-text) 7%,
+        var(--leaf-color-text) 4%,
         var(--leaf-button-base-background)
-      );
-      --leaf-button-hover-border: var(
-        --leaf-component-button-border-color,
-        var(--leaf-frame-border-color, var(--leaf-color-border-hover))
       );
       --leaf-button-active-border: var(
         --leaf-component-button-border-color,
-        var(
-          --leaf-frame-border-color,
-          color-mix(in srgb, var(--leaf-color-text) 12%, var(--leaf-color-border-hover))
-        )
+        var(--leaf-frame-border-color, var(--leaf-color-border-hover))
       );
+
+      &:where(:hover:not(:focus-visible), :active):not(:disabled):not([data-loading]) {
+        --leaf-button-rest-shadow: none;
+      }
     }
     &:is(&--ghost) {
-      // 参考 BoardUI 浅主题底无边框按钮：浅主色底配主题文字，悬停与按下逐级加深，不跟随常规外框。
       --leaf-button-frame-border: var(--leaf-button-rest-border);
-      --leaf-button-rest-color: var(--leaf-color-primary-ink);
-      --leaf-button-rest-background: var(--leaf-color-primary-soft);
-
-      --leaf-button-hover-background: color-mix(
-        in srgb,
-        var(--leaf-color-primary-soft-hover) 25%,
-        var(--leaf-button-base-background)
+      --leaf-button-on-color: var(--leaf-color-text);
+      --leaf-button-rest-color: var(--leaf-button-on-color);
+      --leaf-button-rest-background: var(--leaf-color-surface-muted);
+      --leaf-button-active-color: var(--leaf-button-base-color);
+      --leaf-button-hover-background: var(
+        --leaf-component-button-background,
+        #{mixins.subtle-action-background(var(--leaf-color-option-hover))}
       );
-      --leaf-button-active-background: color-mix(
-        in srgb,
-        var(--leaf-color-primary-soft-hover) 50%,
-        var(--leaf-button-base-background)
+      --leaf-button-active-background: var(
+        --leaf-component-button-background,
+        var(--leaf-color-option-hover)
       );
     }
     &:is(&--text) {

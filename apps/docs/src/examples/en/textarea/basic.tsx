@@ -6,6 +6,9 @@ export function TextareaBasic() {
       <FormField label="Project description">
         <Textarea name="description" placeholder="Describe your new idea" />
       </FormField>
+      <FormField label="Notes">
+        <Textarea variant="muted" name="notes" placeholder="Add more details" />
+      </FormField>
     </Form>
   );
 }

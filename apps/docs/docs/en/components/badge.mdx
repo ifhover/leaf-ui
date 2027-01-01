@@ -14,8 +14,6 @@ Show counts or unread notifications.
 
 ## Basic usage
 
-Set a count with `count` and pass `children` to attach the badge to content; omit `children` to render standalone inline, or pass `false` to hide it.
-
 <ComponentExample exampleId="basic" preview={<BadgeBasic />} fileName="basic.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/badge/basic.tsx"
@@ -29,7 +27,7 @@ Set a count with `count` and pass `children` to attach the badge to content; omi
 
 ### Count rules
 
-Counts above `max` show the limit with a plus sign. Zero is hidden unless `showZero` is set.
+Omit `children` to show a standalone badge. Zero counts are hidden by default. Use `showZero` to display them.
 
 <ComponentExample exampleId="counts" preview={<BadgeCounts />} fileName="counts.tsx" width="fit-content">
 
@@ -40,7 +38,7 @@ Counts above `max` show the limit with a plus sign. Zero is hidden unless `showZ
 
 ### Dot reminders
 
-Set `dot` to indicate new content without a count. Use `aria-label` to describe the notification.
+Give the dot an accessible name with `aria-label`.
 
 <ComponentExample exampleId="dot" preview={<BadgeDot />} fileName="dot.tsx" width="fit-content">
 
@@ -51,7 +49,7 @@ Set `dot` to indicate new content without a count. Use `aria-label` to describe 
 
 ### Inside placement
 
-Set `placement="inside"` to place the indicator inside the content. Leave room so it does not cover text or icons.
+Leave room for the badge so it doesn’t cover the content.
 
 <ComponentExample exampleId="inside" preview={<BadgeInside />} fileName="inside.tsx" width="fit-content">
 

@@ -14,7 +14,7 @@ Render a window of items from a long list.
 
 ## Basic usage
 
-`itemKey` must return a unique, stable identifier. Do not use positions that can change after sorting or filtering.
+`itemKey` must identify the same item after sorting or filtering.
 
 <ComponentExample exampleId="basic" preview={<VirtualListBasic />} fileName="basic.tsx" width={600}>
 
@@ -31,7 +31,7 @@ Render a window of items from a long list.
 
 `estimateSize` is an initial estimate; rows are measured from their content. Keep the same key when an item's content changes.
 
-<ComponentExample exampleId="advanced" preview={<VirtualListDynamic />} fileName="advanced.tsx" width={600}>
+<ComponentExample exampleId="advanced" previewSurface="muted" preview={<VirtualListDynamic />} fileName="advanced.tsx" width={600}>
 
 ```tsx lineNumbers file="../../../src/examples/en/virtual-list/advanced.tsx"
 ```
@@ -50,8 +50,6 @@ Render a window of items from a long list.
 </ComponentExample>
 
 ### Empty list
-
-An empty `items` array shows the default empty state. Replace it with `emptyContent` when needed.
 
 <ComponentExample exampleId="empty" preview={<VirtualListEmpty />} fileName="empty.tsx" width={600}>
 

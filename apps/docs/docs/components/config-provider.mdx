@@ -25,7 +25,7 @@ export const leafDoc = { component: 'ConfigProvider', primaryApi: 'ConfigProvide
 
 <a id="主题与外观"></a>
 
-通过 `theme` 配置当前区域及其浮层。示例只修改主题色。
+区域内的浮层也会继承主题。
 
 <ComponentExample exampleId="basic" preview={<ConfigProviderBasic />} fileName="basic.tsx" width={480}>
 
@@ -56,8 +56,6 @@ export const leafDoc = { component: 'ConfigProvider', primaryApi: 'ConfigProvide
 
 默认语言为简体中文，与文档站的语言无关。这五种资源已内置；其他语言需要[提供翻译资源](#补充自己的语言)。
 
-更新 `locale` 后，打开日期面板或空选项下拉框，查看内置文本。应用提供的字段标签保持不变。
-
 <ComponentExample exampleId="locale" preview={<ConfigProviderLocale />} fileName="locale.tsx" width={480}>
 
 ```tsx lineNumbers file="../../src/examples/config-provider/locale.tsx"
@@ -65,11 +63,11 @@ export const leafDoc = { component: 'ConfigProvider', primaryApi: 'ConfigProvide
 
 </ComponentExample>
 
-嵌套区域未指定语言时继承上层。`direction` 设置文字和交互方向，`weekStartsOn` 设置一周的起始日；浮层也会继承。
+`direction` 和 `weekStartsOn` 也适用于区域内的浮层。
 
 ### 补充自己的语言
 
-通过 `translations` 按语言代码提供资源。示例只补充三个法语词条，其他词条回退英文；字段名称仍由应用提供。
+可只提供部分译文，缺少的词条按语言链回退。
 
 <ComponentExample exampleId="translations" preview={<ConfigProviderTranslations />} fileName="translations.tsx" width={480}>
 
@@ -84,7 +82,7 @@ export const leafDoc = { component: 'ConfigProvider', primaryApi: 'ConfigProvide
 
 ### 区域密度
 
-`density="compact"` 收紧控件和内容间距，默认使用 `comfortable`。显式的主题尺寸和组件尺寸优先于密度预设。
+显式指定的主题尺寸和组件尺寸优先于密度预设。
 
 <ComponentExample exampleId="density" preview={<ConfigProviderDensity />} fileName="density.tsx" width={480}>
 
@@ -95,7 +93,7 @@ export const leafDoc = { component: 'ConfigProvider', primaryApi: 'ConfigProvide
 
 ### 基础高度
 
-设置 `theme.controlHeight` 改变尺寸基准，小、大尺寸会随之派生。
+修改 `theme.controlHeight` 时，小号和大号控件会按比例调整。
 
 <ComponentExample exampleId="sizes" preview={<ConfigProviderSizes />} fileName="sizes.tsx" width={480}>
 
@@ -110,7 +108,7 @@ export const leafDoc = { component: 'ConfigProvider', primaryApi: 'ConfigProvide
 
 <a id="组件默认值"></a>
 
-通过 `components` 设置共享的输入提示和清除行为。实例传入的参数覆盖配置默认值。
+实例参数优先于区域默认值。
 
 <ComponentExample exampleId="defaults" preview={<ConfigProviderDefaults />} fileName="defaults.tsx" width={480}>
 
@@ -121,7 +119,7 @@ export const leafDoc = { component: 'ConfigProvider', primaryApi: 'ConfigProvide
 
 ### 弹窗关闭方式
 
-`Modal: { maskClosable: false }` 禁止点击遮罩关闭区域内的弹窗。关闭按钮、底部操作和 Escape 仍然可用。
+关闭遮罩点击后，仍可用关闭按钮、底部操作或 Escape 关闭弹窗。
 
 <ComponentExample exampleId="modal-defaults" preview={<ConfigProviderModalDefaults />} fileName="modal-defaults.tsx" width="fit-content">
 

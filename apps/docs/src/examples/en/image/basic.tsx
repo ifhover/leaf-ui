@@ -2,10 +2,10 @@ import { Button, useImagePreview } from '@ifhover/leaf-ui';
 import { withBase } from '@rspress/core/runtime';
 
 const image = {
-  src: withBase('/media/landscape-1.svg'),
-  alt: 'Green valley',
-  width: 960,
-  height: 640,
+  src: withBase('/media/artwork-valley.webp'),
+  alt: 'Misty valley',
+  width: 512,
+  height: 512,
 };
 
 export function ImageBasic() {

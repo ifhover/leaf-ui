@@ -112,9 +112,6 @@
     "moreMembers": "その他のメンバー",
     "showMore": "他{count}人のメンバーを表示"
   },
-  "rate": {
-    "label": "評価"
-  },
   "result": {
     "success": "成功",
     "warning": "確認が必要です",
@@ -214,9 +211,6 @@
   "inputOTP": {
     "verificationCode": "認証コード"
   },
-  "loadingBar": {
-    "pageLoadingProgress": "ページの読み込み状況"
-  },
   "menu": {
     "navigationMenu": "ナビゲーションメニュー"
   },
@@ -226,10 +220,6 @@
   "scrollbar": {
     "verticalScrollbar": "縦スクロールバー",
     "horizontalScrollbar": "横スクロールバー"
-  },
-  "splitter": {
-    "resizePanel": "パネル{index}のサイズを変更",
-    "togglePanel": "パネルを開閉"
   },
   "table": {
     "table": "表",
@@ -252,16 +242,6 @@
     "placeholder": "開始時刻 ～ 終了時刻",
     "label": "時刻の範囲を選択",
     "clear": "時刻の範囲をクリア"
-  },
-  "transfer": {
-    "selectAllVisibleItems": "表示中の項目をすべて選択",
-    "available": "選択可能",
-    "selected": "選択済み",
-    "searchAvailableItems": "選択可能な項目を検索",
-    "searchSelectedItems": "選択済みの項目を検索",
-    "noItems": "項目がありません",
-    "moveToSelected": "選択済みに移動",
-    "moveToAvailable": "選択可能に戻す"
   },
   "upload": {
     "uploadUrlCannotBeEmpty": "アップロード先のURLを指定してください",

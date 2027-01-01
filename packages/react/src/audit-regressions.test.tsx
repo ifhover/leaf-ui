@@ -8,7 +8,6 @@ import {
   FormField,
   Input,
   Select,
-  Transfer,
   Tree,
   TreeSelect,
   Upload,
@@ -90,29 +89,6 @@ describe('Compound field and remote-data regressions', () => {
     );
     expect(container.querySelector('input[type="file"]')).toBeDisabled();
   });
-  it('Form disabled reaches Transfer actions inside FormField', async () => {
-    const change = vi.fn();
-    render(
-      <Form disabled>
-        <FormField label="people">
-          <Transfer items={[{ key: 'a', label: 'Alice' }]} selectedKeys={['a']} onChange={change} />
-        </FormField>
-      </Form>,
-    );
-    const move = screen.getByRole('button', { name: '移至已选' });
-    await userEvent.click(move);
-    expect(change).not.toHaveBeenCalled();
-  });
-  it('Control: empty Transfer in required FormField is invalid', () => {
-    const { container } = render(
-      <Form>
-        <FormField label="people" required>
-          <Transfer name="people" items={[{ key: 'a', label: 'Alice' }]} />
-        </FormField>
-      </Form>,
-    );
-    expect(container.querySelector('form')?.checkValidity()).toBe(false);
-  });
   it('Select keeps the selected label after remote search replaces options', () => {
     const { rerender } = render(
       <Select defaultValue="a" options={[{ value: 'a', label: 'Alice' }]} aria-label="person" />,
@@ -166,23 +142,6 @@ describe('Compound field and remote-data regressions', () => {
       .map((n) => n.id)
       .filter(Boolean);
     expect(new Set(ids).size).toBe(ids.length);
-  });
-  it('FormField required Transfer accepts a nonempty target value', () => {
-    const { container } = render(
-      <Form>
-        <FormField label="people" required>
-          <Transfer
-            name="people"
-            items={[
-              { key: 'a', label: 'Alice' },
-              { key: 'b', label: 'Bob' },
-            ]}
-            defaultValue={['a']}
-          />
-        </FormField>
-      </Form>,
-    );
-    expect(container.querySelector('form')?.checkValidity()).toBe(true);
   });
   it('Control: Input inside disabled FormField is disabled', () => {
     render(

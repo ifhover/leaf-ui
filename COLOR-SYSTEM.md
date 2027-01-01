@@ -45,7 +45,7 @@
 - 中性文字、表面、边框和选项反馈共用中性色阶；显式不透明 surface 按实际亮暗选择配套文字与边界，未指定 surface 时按 appearance 选择（默认浅色 `text` `#0d0d0d` / `text-muted` `#6c6c6c` / `surface-muted` `#f5f5f5` / `border` `#e5e5e5` / `divider` `#eaeaea`；深色 `text` `#f5f5f5` / `text-muted` `#a1a1a1` / `surface` `#0d0d0d` / `surface-muted` `#262626` / `border` `#262626` / `divider` `#212121`）。显式文字和其他角色覆盖仍优先。
 - `primaryColor: 'neutral'` 时，主色角色自动随明暗外观适配高对比黑白灰：浅色输出 `primary: #0d0d0d` / `on-primary: #ffffff`，深色输出 `primary: #f5f5f5` / `on-primary: #0d0d0d`（主要按钮与 `Checkbox`、`Radio`、`Switch` 的填充与对号/滑块随之自动反转），关联 `primary-soft` / `primary-border` / `primary-hover` / `primary-active` / `primary-link-*` 同步映射到对应中性阶梯；其他具体主色在浅深模式下保持自身色调。
 - `soft` 默认浅底取 `light-9`、暗底取 `dark-9`；`soft-hover` 与 `border` 默认取 `light-7` / `dark-7`。显式自定义表面按实际亮暗选择，不能只按 `appearance` 猜测。
-- 语义文字 `ink`（`primary` / `success` / `warning` / `danger` / `info`）先尝试原色，相对实际 surface、surface-muted 与 soft 背景都达到 4.5:1 就直接保留；不足时从 `generateColorShades` 派生档中优先按表面方向从小到大调整，必要时回退纯黑或纯白。表达式与半透明输入无法可靠比较时保留原色，不猜测或监听 DOM，应用自行验收。`primary-ink` 供链接、浅底按钮和主色状态标签使用，指示器与实底使用品牌原色。
+- 语义文字 `ink`（`primary` / `success` / `warning` / `danger` / `info`）先尝试原色，相对实际 surface、surface-muted 与 soft 背景都达到 4.5:1 就直接保留；不足时从 `generateColorShades` 派生档中优先按表面方向从小到大调整，必要时回退纯黑或纯白。表达式与半透明输入无法可靠比较时保留原色，不猜测或监听 DOM，应用自行验收。`primary-ink` 用于主色状态标签，主链接、指示器与实底使用品牌原色。
 - `on-*`（实底上的文字 / 图标）始终默认纯白（仅 `primaryColor: 'neutral'` 深色模式下为 `#0d0d0d`），不按普通主色亮度自动反转为黑；五种 `on*Color` token 可由应用显式设为纯黑或其他颜色。它不与浅底文字 `ink` 合并。组件消费共享 `on-*`，不硬编码白色或自动黑白判断。固定白色可能使部分亮色自定义组合低于 4.5:1：这是已确认的产品契约，验收时如实报告失败组合与 `on*Color` 定制方式，不自动改黑、不调暗基色，也不关闭 axe 对比度检查；库不保证显式亮色加默认白字满足对比度。本条是实底前景规则的唯一出处，其他文档只链接这里。
 - 内置组件的主色指示、进度、选中边框与边界统一直接使用 `primary` 基色，不因亮暗自动压暗或提亮；Button 实底保持透明默认边框。
 - Checkbox、Radio 和 Switch 的选中实底、选中边框与交互边框统一直接使用原 `primary`，内容使用 `on-primary`；Checkbox 和 Radio 未选中时以 `border-hover` 为常态边框，悬停与按下使用 `primary`；显式组件、边框与状态覆盖优先。禁止把派生色阶用作实底却沿用另一颜色的前景。
@@ -61,10 +61,12 @@ Input、Select、AutoComplete、Textarea、InputNumber、TreeSelect、Cascader�
 | 状态        | 默认契约                                                                                                                                                                   |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 普通        | 共用正文、内容表面、边框；组件未显式覆盖时，Input 与 Select 最终边框一致                                                                                                   |
-| 悬停 / 按下 | 默认与按下（未聚焦时）将外框切至 `primary-hover`（显式 `$focus: neutral` 字段为 `border-hover`）；保持背景、文字与阴影不变，显式状态覆盖与校验状态边框仍优先               |
-| 聚焦 / 展开 | 默认采用清晰的 `--leaf-color-primary` 主题色边框配 2px 10% 淡主题色外环（`field-ring-variables`，仅显式传入 `$focus: neutral` 的字段使用中性边框与外环） |
+| 悬停 / 按下 | 描边款使用 `primary-hover` 边框（显式 `$focus: neutral` 使用 `border-hover`）。浅灰款保留静止边框，悬停在 `surface-muted` 中混入 25% `option-hover`，按下提高到 50%。 |
+| 聚焦 / 展开 | 描边款使用 `primary` 边框和 2px 10% 外环（显式 `$focus: neutral` 使用 `text-muted`）。浅灰款沿用按下底色。指针聚焦时沿用静止边框，键盘聚焦时使用 `text-muted` 边框与淡外环，显式 `focus` 优先。 |
 | 校验        | error 使用 danger，warning 使用 warning；校验语义不被普通聚焦覆盖                                                                                                          |
 | 禁用        | 共用禁用背景、静止边框和不可交互规则；保留既有透明度行为                                                                                                                   |
+
+字段默认使用 `outline`。`muted` 使用 `surface-muted` 底与透明静止边框，显式组件底色、描边和状态覆盖优先。多选标签在浅灰字段内使用 `surface`。InputOTP 的浅灰输入格在激活和选区使用相同的聚焦底色与指针、键盘规则，校验边框和外环跟随状态。
 
 字段的主题色聚焦由共享 `field($component, $focus: primary)` 配方默认提供，各字段只传入组件名称，除非确需中性弱化才显式选择 `neutral`，且不能各自重写颜色公式。InputSearch 与日期 / 时间组合字段通过内部 Input 或 DateInput 继承。日期 / 时间分段的原生选区复用 info 蓝色与 on-info 前景，不新增全局变量。其他家族差异也必须先进入公共配方，再由组件选择。
 
@@ -76,19 +78,21 @@ Input、Select、AutoComplete、Textarea、InputNumber、TreeSelect、Cascader�
 
 普通选项的候选、悬停和按下使用 `--leaf-color-option-hover`。使用独立候选背景的其他列表共用这一角色；有移动背景时只能由移动层绘制一次。下列 Select 风格选项使用共享的浅色逐行配方。危险操作、日历、分页等明确设计例外不能被机械替换成普通选项。
 
-Select、Cascader、TreeSelect 与时间列的选项行消费 `choice-option(false, true)` 配方：未选中项悬停和键盘高亮使用 32% `option-hover` 的透明中性反馈（`choice-option-background()`）与完整继承正文文字色；已选中项使用 `--leaf-color-primary-soft` 浅主题色底与 `--leaf-font-weight` 字重、不再在右侧显示对号图标，且悬停/聚焦/按下/高亮不覆盖已选中样式。AutoComplete、独立 Tree 与 Dropdown 继续使用中性 `choice-option` 配方（独立 Tree 保留对号，AutoComplete 的 ARIA 选中表示当前候选并保留中性背景）。Menu 悬停采用共享 32% `option-hover` 中性浅底，按下与选中独立使用 `--leaf-color-surface-muted` 与 80%/100% 继承文字色，具体填充见[Menu 状态契约](DESIGN-STANDARDS.md#menu)。危险操作、禁用文字、搜索命中、日历 / 范围选中态保留各自语义，不扩大字段聚焦变体。
+Select、Cascader 与时间列的选项行用 `choice-option` 指定选中背景，TreeSelect 复用 Tree 行：未选中项悬停和键盘高亮使用 32% `option-hover` 的透明中性反馈（`choice-option-background()`）与完整继承正文文字色；Select、Cascader 和 TreeSelect 选中项使用 `--leaf-color-surface-muted`，时间列使用 `--leaf-color-primary-soft`，选中项统一采用 `--leaf-font-weight` 字重、不再在右侧显示对号图标，且悬停/聚焦/按下/高亮不覆盖已选中样式。AutoComplete、独立 Tree 与 Dropdown 继续使用中性 `choice-option` 配方（独立 Tree 保留对号，AutoComplete 的 ARIA 选中表示当前候选并保留中性背景）。Menu 悬停采用共享 32% `option-hover` 中性浅底，按下与选中独立使用 `--leaf-color-surface-muted` 与 80%/100% 继承文字色，具体填充见[Menu 状态契约](DESIGN-STANDARDS.md#menu)。危险操作、禁用文字、搜索命中、日历 / 范围选中态保留各自语义，不扩大字段聚焦变体。
 
 ### 内容表面与动作
 
+`data-leaf-surface="plain"` 和 `data-leaf-surface="muted"` 标记容器的表面层级。`--leaf-container-surface` 取当前层的 `surface` 或 `surface-muted`，`--leaf-container-item-surface` 取另一层。Card 根据变体设置标记，FileList 与 Upload 中的文件条目继承最近一层容器的配色。两层共用 `surfaceColor` 和 `mutedSurfaceColor` 的主题配置。
+
 内容表面区分 surface、surface-muted、surface-raised；边框与 divider 不强行合并。Modal、Card、Drawer 等内容容器外框直接消费实体 `--leaf-color-border`，内部分区线消费 `--leaf-color-divider`。静止阴影复用共享阴影 token 并保留显式覆盖优先。Button 复用动作状态，不把 hover 色直接用于普通选项或字段外框。
 
-Table 的表面、表头浅灰、排序、条纹、悬停、选中、柔化框线、固定列悬空内阴影和加载遮罩集中在 `softened-frame-color` 与 `table-family` 配方。表头使用基于当前表格表面混入 `--leaf-color-surface-muted` 的浅灰底，搭配常规前景色 `--leaf-table-text`（保留 `--leaf-component-table-color` 覆盖）与控件字重（默认 500）；表格外框、表头 `1px × 1.6em` 短竖分隔线、单元格网格与行间分隔线共用经 `--leaf-color-divider` 70% 柔化混合的 `--leaf-table-frame-color`（保留显式边框色覆盖优先）。普通行悬停与斑马条纹均混入 `2% --leaf-table-text`、选中行直接复用悬停浅灰底且选中后悬停不变色、排序/悬停表头使用 `--leaf-color-surface-muted`、排序列复用表头浅灰底、激活排序三角与列宽拖拽线使用 `--leaf-color-primary`、加载遮罩基于当前表格表面计算、固定列悬空边缘使用 `table-family` 管理的 `--leaf-table-pin-shadow`（浅色 `6%` / 深色 `55%` 黑）；内部展开操作复用文字按钮的中性反馈，不新增全局颜色 token。
+Table 的表面、表头浅灰、排序、条纹、悬停、选中、柔化框线、固定列悬空内阴影和加载遮罩集中在 `softened-frame-color` 与 `table-family` 配方。表头使用基于当前表格表面混入 `--leaf-color-surface-muted` 的浅灰底，搭配常规前景色 `--leaf-table-text`（保留 `--leaf-component-table-color` 覆盖）与控件字重（默认 500）；表头短竖分隔线默认使用 `--leaf-color-border`，表格外框、单元格网格与行间分隔线共用经 `--leaf-color-divider` 70% 柔化混合的 `--leaf-table-frame-color`。两者均优先采用显式组件边框色和全局外框色。普通行悬停与斑马条纹均混入 `2% --leaf-table-text`、选中行直接复用悬停浅灰底且选中后悬停不变色、排序/悬停表头使用 `--leaf-color-surface-muted`、排序列复用表头浅灰底、激活排序三角与列宽拖拽线使用 `--leaf-color-primary`、加载遮罩基于当前表格表面计算、固定列悬空边缘使用 `table-family` 管理的 `--leaf-table-pin-shadow`（浅色 `6%` / 深色 `55%` 黑）；内部展开操作复用文字按钮的中性反馈，不新增全局颜色 token。
 
 ### 共享底板与内容表面
 
-`panelVariant="card"` 的日期 / 时间面板画布以及 `Segmented Tabs` 轨道、`Calendar` 视图分段轨道使用 `--leaf-color-surface-muted`，不得再混入边框色或内容表面制造近似色。通过 ConfigProvider `theme.tokens.mutedSurfaceColor` 可统一设为精确颜色；不是修改 `neutralColor` 后期待派生结果恰好等于它。
+`Card variant="muted"`、`panelVariant="card"` 的日期 / 时间面板画布、`Segmented Tabs` 轨道与 `Calendar` 视图分段轨道使用 `--leaf-color-surface-muted`，不得再混入边框色或内容表面制造近似色。通过 ConfigProvider `theme.tokens.mutedSurfaceColor` 可统一设为精确颜色；不是修改 `neutralColor` 后期待派生结果恰好等于它。
 
-`Segmented Tabs` / `Calendar` 视图分段选中滑块、`Transfer` 面板、`Drawer` 分区页脚与 `Card` / 面板内层内容直接使用净面 `--leaf-color-surface`（或页脚 `transparent`），避免多层灰底套叠；其中 `Segmented Tabs` 轨道外围使用透明边框、选中滑块配 `--leaf-shadow-sm`。`Table` 整体直接使用内容表面，无外层底板。显式组件背景 / 状态覆盖优先；不得为统一外层底板覆盖内部内容、嵌套主题或 Portal。
+`Segmented Tabs` / `Calendar` 视图分段选中滑块、`Drawer` 分区页脚、`Card` 的 `outline` 和 `plain` 外观与面板内层内容直接使用净面 `--leaf-color-surface`（或页脚 `transparent`），避免多层灰底套叠；其中 `Segmented Tabs` 轨道外围使用透明边框、选中滑块配 `--leaf-shadow-sm`。`Table` 整体直接使用内容表面，无外层底板。显式组件背景 / 状态覆盖优先；不得为统一外层底板覆盖内部内容、嵌套主题或 Portal。
 
 ### 跨组件的有限配方
 
@@ -102,9 +106,9 @@ Table 的表面、表头浅灰、排序、条纹、悬停、选中、柔化框�
 | `calendar-selection-family`                 | Calendar 与日期选择共用基于 `primary-soft` 的 opaque 范围底、整格选中底和 soft-hover 反馈；不等于普通选项反馈                                                                                                                                                                                        |
 | `accent-halo-family`                        | Slider 滑块 `:focus-visible` 使用的 `--leaf-color-primary-alpha-20` 强调光晕；字段家族聚焦外环改由各自的 `field-ring-variables`（2px 10% 透明）承担                                                                                                                                                  |
 
-内部 `ButtonControl` 的 `text` 形态以及紧凑的清除、关闭、显隐动作共用 `text-action-family` / `text-action`：默认正文文字、透明底，悬停使用 `option-hover` 的 50% 透明混合浅灰底，按下使用完整 `option-hover` 灰底，不改变几何。公开 `Button` 的 `variant="ghost"` 使用 `--leaf-color-primary-soft` 浅底与 `--leaf-color-primary-ink` 前景，悬停和按下分别混入 25% 和 50% 的 `--leaf-color-primary-soft-hover`。Button `variant="danger"` 改为实底危险样式：静止直接使用 `--leaf-color-danger` 背景、`--leaf-color-on-danger` 前景与透明边框，悬停提亮至 `--leaf-color-danger-hover`，按下加深至 `--leaf-color-danger-active`（兼容属性 `danger` 内部回退至此唯一外观）。独立 `LinkButton` 的 `primary` 变体使用 `primary-ink`，悬停和按下使用 `primary-link-hover` / `primary-link-active`；`secondary` 变体使用 `--leaf-color-text-muted` 并在悬停时转向 `--leaf-color-text`。`ButtonGroup` 默认共享外框采用 `--leaf-color-surface` 底面与 `--leaf-color-border` 外框及内部分隔线，选中项使用 `--leaf-color-primary-soft` 与 `--leaf-color-primary`；显式实底/浅底拼接模式（`.leaf-button-group--filled`）内部分隔线通过 `--leaf-button-on-color` 的 32% 混合产生。线形 Tabs 恢复主题色交互强调：未选中标签使用 `--leaf-color-text`，悬停使用 `--leaf-color-primary-link-hover`，按下使用 `--leaf-color-primary-link-active`，选中标签使用 `--leaf-color-primary`，底部滑移指示条使用 `--leaf-color-primary`（显式组件文字和指示颜色覆盖优先）。
+内部 `ButtonControl` 的 `text` 形态以及紧凑的清除、关闭、显隐动作共用 `text-action-family` / `text-action`：默认正文文字、透明底，悬停使用 `option-hover` 的 50% 透明混合浅灰底，按下使用完整 `option-hover` 灰底，不改变几何。`Button` 默认描边外观和 `ButtonGroup` 通过 `outline-hover` 在底色中混入 2% 正文色。`ghost` 使用 `surface-muted` 底和 `text` 前景。悬停时通过 `subtle-action-background` 将 `surface-muted` 与 `option-hover` 等量混合，按下时使用 `option-hover`。Button `variant="danger"` 改为实底危险样式：静止直接使用 `--leaf-color-danger` 背景、`--leaf-color-on-danger` 前景与透明边框，悬停提亮至 `--leaf-color-danger-hover`，按下加深至 `--leaf-color-danger-active`（兼容属性 `danger` 内部回退至此唯一外观）。独立 `LinkButton` 的 `primary` 变体直接使用 `primary`，悬停和按下使用 `primary-hover` / `primary-active`；`secondary` 变体使用 `--leaf-color-text-muted` 并在悬停时转向 `--leaf-color-text`。`ButtonGroup` 默认共享外框采用 `--leaf-color-surface` 底面与 `--leaf-color-border` 外框及内部分隔线，选中项使用 `--leaf-color-surface-muted` 与 `--leaf-color-text`，实底拼接模式（`.leaf-button-group--filled`）内部分隔线通过 `--leaf-button-on-color` 的 32% 混合产生。线形 Tabs 恢复主题色交互强调：未选中标签使用 `--leaf-color-text`，悬停使用 `--leaf-color-primary-link-hover`，按下使用 `--leaf-color-primary-link-active`，选中标签使用 `--leaf-color-primary`，底部滑移指示条使用 `--leaf-color-primary`（显式组件文字和指示颜色覆盖优先）。
 
-`LinkButton` 与组件链接文字反馈按 HSV 规则与 `generateColorShades` 派生（`primaryColor: 'neutral'` 时映射到对应高对比中性阶梯）；`primary` 的 hover、active 显式配置仍覆盖对应链接状态。浅深模式（具体十六进制主色下）使用同一基色算法，区域主题通过 JS 配置重新派生；CSS 表达式和半透明输入保留原有混色回退，不读取 DOM。链接交互候选色在普通面与柔和底板上按 4.5:1 校验，显式状态覆盖优先。组件 paint / 状态覆盖优先，不新增公共配置槽。链接颜色默认过渡 200ms、使用 Ant Design ease-in-out 曲线，线形 Tabs 文字与指示条过渡使用 `calc(var(--leaf-motion-color) * 1.5) ease`；两者随 motionDuration 缩放并遵守减少动态效果设置。
+线形 Tabs 等使用 `primary-link-*` 的文字反馈按 HSV 规则与 `generateColorShades` 派生（`primaryColor: 'neutral'` 时映射到对应高对比中性阶梯）；`primary` 的 hover、active 显式配置仍覆盖对应链接状态。浅深模式（具体十六进制主色下）使用同一基色算法，区域主题通过 JS 配置重新派生；CSS 表达式和半透明输入保留原有混色回退，不读取 DOM。链接交互候选色在普通面与柔和底板上按 4.5:1 校验，显式状态覆盖优先。组件 paint / 状态覆盖优先，不新增公共配置槽。链接文字与下划线遵守[动效规范](DESIGN-STANDARDS.md#动效)。
 
 配方只增加内部共享变量，不扩展 `LeafThemeTokens` 派生色阶配置矩阵（`frameBorderColor` 仅作为全局统一外框描边入口与 `borderColor` 解耦，`dangerHoverColor` 为准入的 51 个全局角色之一）。Button 实底与危险外观默认透明边框，不因基色与背景接近而自动增加对比边框；显式 `frameBorderColor`、组件和状态边框配置仍优先（仅调整常规 `borderColor` 时不改变实底、文字与危险按钮的无边框外观），系统 forced-colors 的可辨识边界保留。`solid`、`outline` 与 `danger` 按钮及默认外框 `ButtonGroup` 共享极轻底阴影 `--leaf-shadow-control`：`solid` 悬停使用 `--leaf-color-primary-hover`、按下由基色混黑 10% 生成，`danger` 悬停使用 `--leaf-color-danger-hover`、按下使用 `--leaf-color-danger-active`；`outline` 使用中性底色与边框反馈。
 
@@ -118,7 +122,7 @@ Switch 关闭态使用中性灰轨道与亮色滑块：浅色与深色区域均�
 
 CSS 表达式在服务端与客户端保持相同表达，不读取 DOM、canvas 或 color-scheme 推断颜色和模式。不透明具体颜色支持色阶和 ink 对比计算；表达式、半透明颜色和冲突表面需应用自行验收。无消费者的旧比例变量及零消费衍生角色已退役（迁移至用途角色或直接使用 JS 工具函数 `generateColorScale` / `generateColorShades`）；保留的 5 个光学配方只服务现有光晕、遮罩和插画，不作为新增用途 token 的模板。
 
-Steps 橙红色完成节点、Rate 的评分色、媒体对比、加载光泽和局部遮片有独立绘制责任，保留精确的局部例外。不能把相似颜色都抽成全局 token。实色标签前景消费共享 `on-*` 或相应自定义色前景配置；普通控件的重复混色不能当作局部例外。逐组件责任见 [迁移清单](packages/react/COLOR-MIGRATION.md)，实际静态结果见 [审计报告](packages/react/COLOR-AUDIT.md)。
+媒体对比、加载光泽和局部遮片有独立绘制责任，保留精确的局部例外。不能把相似颜色都抽成全局 token。实色标签前景消费共享 `on-*` 或相应自定义色前景配置；普通控件的重复混色不能当作局部例外。逐组件责任见 [迁移清单](packages/react/COLOR-MIGRATION.md)，实际静态结果见 [审计报告](packages/react/COLOR-AUDIT.md)。
 
 ## 新增组件的用色流程
 
@@ -167,7 +171,7 @@ Steps 橙红色完成节点、Rate 的评分色、媒体对比、加载光泽和
 | ------------------------------------------ | ----------------------------------------------------------- | -------------------------------------------------------- |
 | 普通文字、内容底、边界、语义浅底或实底前景 | 已有 `--leaf-color-*` 用途角色                              | 在组件挑 `light-7` / `dark-3` / 中性数字档或写近似固定色 |
 | 多个组件的相同绘制职责                     | 共享 mixin / 家族局部别名                                   | 为每个组件复制公式或增加同义全局 token                   |
-| 单个组件的独立遮片、评分或媒体绘制         | 组件局部变量，必要时登记精确例外                            | 把一次性光学细节提升为全局状态矩阵                       |
+| 单个组件的独立遮片或媒体绘制         | 组件局部变量，必要时登记精确例外                            | 把一次性光学细节提升为全局状态矩阵                       |
 | 业务主题或局部颜色定制                     | ConfigProvider `theme` / `tokens` / `components` 的已有入口 | 监听 DOM 回算色板，或把基础 CSS 变量写入当作派生 API     |
 | 按下等状态变化                             | 现有共享动作 / 家族配方；必要时在配方内直接处理基色         | 默认新增一个公共 `pressedColor` 或一套百分比变量         |
 | 确实需要独立配置的新共享角色               | 通过下节准入后新增类型、生成与消费                          | 先生成所有状态，等待未来组件使用                         |

@@ -12,6 +12,7 @@ interface ComponentExampleProps {
   /** Stable identity for structured docs; the remark plugin supplies the heading title. */
   exampleId?: string;
   preview: ReactNode;
+  previewSurface?: 'plain' | 'muted';
   children: ReactNode;
   fileName?: string;
   /** Preview width in pixels or a CSS length; always limited to the available space. */
@@ -22,6 +23,7 @@ interface ComponentExampleProps {
 export function ComponentExample({
   title,
   preview,
+  previewSurface,
   children,
   fileName = 'example.tsx',
   width = 480,
@@ -70,7 +72,10 @@ export function ComponentExample({
       }
       data-wrap-code={wrapCode}
     >
-      <div className="leaf-component-example__preview rp-not-doc">
+      <div
+        className="leaf-component-example__preview rp-not-doc"
+        data-leaf-surface={previewSurface}
+      >
         <div className="leaf-component-example__preview-content" style={{ width }}>
           {preview}
         </div>

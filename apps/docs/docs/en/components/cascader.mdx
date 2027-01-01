@@ -22,7 +22,7 @@ Select hierarchical options such as regions or categories.
 
 <a id="basic-selection"></a>
 
-`children` defines nested options. Expand a parent and select a leaf to commit the full path. `disabled` disables a whole branch.
+By default, selecting a leaf commits the path. Disabling a parent disables its branch.
 
 <ComponentExample exampleId="basic" preview={<CascaderBasic />} fileName="basic.tsx" width={360}>
 
@@ -50,7 +50,7 @@ Select hierarchical options such as regions or categories.
 
 ### Search
 
-`showSearch` displays matching paths. Search covers supplied or already loaded options; it does not fetch remote results.
+Search covers loaded paths only and makes no new requests.
 
 <ComponentExample exampleId="search" preview={<CascaderSearch />} fileName="search.tsx" width={360}>
 
@@ -74,7 +74,7 @@ With `multiple`, `value` is a `string[][]` containing complete paths. Selecting 
 
 ### Single-line selections
 
-`tagWrap={false}` keeps tags on one line and collapses overflow into `+N`. Use `maxTagCount` to limit the visible tags. Open the popup to review or change all selections.
+Open the popup to review or edit collapsed selections.
 
 <ComponentExample exampleId="single-line" preview={<CascaderSingleLine />} fileName="single-line.tsx" width={360}>
 
@@ -86,7 +86,7 @@ With `multiple`, `value` is a `string[][]` containing complete paths. Selecting 
 
 ### Disabled and read-only
 
-`disabled` prevents interaction. `readOnly` keeps the trigger focusable but prevents opening the popup, clearing or changing the value.
+Read-only fields can receive focus but cannot open or clear.
 
 <ComponentExample exampleId="states" preview={<CascaderStates />} fileName="states.tsx" width={360}>
 
@@ -100,7 +100,7 @@ With `multiple`, `value` is a `string[][]` containing complete paths. Selecting 
 
 <a id="advanced-usage"></a>
 
-`changeOnSelect` allows committing intermediate paths. Selecting a node with children keeps the popup open so selection can continue down the hierarchy.
+Choosing a parent commits its path and keeps the popup open for further selection.
 
 <ComponentExample exampleId="intermediate" preview={<CascaderIntermediate />} fileName="intermediate.tsx" width={360}>
 
@@ -126,7 +126,7 @@ Respect `AbortSignal`: changing the options, loader or `cacheKey`, or unmounting
 
 ### Refreshing cached data
 
-Update `cacheKey` when the data version changes to clear loaded children and cancel old requests. This example keeps the options and loader unchanged. Expand the category again after refreshing to load the new version.
+Changing `cacheKey` clears cached children and cancels pending requests. Reopen a branch to load fresh data.
 
 <ComponentExample exampleId="cache" preview={<CascaderCache />} fileName="cache.tsx" width={360}>
 
@@ -138,7 +138,7 @@ Update `cacheKey` when the data version changes to clear loaded children and can
 
 ### Popup width
 
-The popup fits its expanded columns by default (`popupWidth="auto"`). Set `popupWidth="trigger"` to match the trigger, or use `popupMaxWidth` to cap expansion while scrolling overflow columns horizontally. See [shared popup options](/en/api/popup-options) for other popup settings.
+The popup grows with each level and scrolls horizontally at `popupMaxWidth`. See [shared popup options](/en/api/popup-options).
 
 <ComponentExample exampleId="popup" preview={<CascaderPopup />} fileName="popup.tsx" width={360}>
 
@@ -167,6 +167,7 @@ Other native `button` and `aria-*` attributes reach the trigger. `className` / `
 | `multiple` | `false \| true` | `false` | Enable multiple selection; value and callback types change accordingly. |
 | `placeholder` | `string` | Locale default | Placeholder when empty; localized by ConfigProvider |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `status` | `'error' \| 'warning'` | — | Validation appearance |
 | `disabled` | `boolean` | `false` | Disable interaction. |
 | `readOnly` | `boolean` | — | Lock the value against typing, selection, clearing and removal. |

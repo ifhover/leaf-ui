@@ -45,6 +45,9 @@
       border-radius: var(--leaf-selection-tag-radius, max(0px, calc(var(--leaf-radius) - 5px)));
       color: var(--leaf-color-text);
       background: var(--leaf-color-surface-muted);
+      :where([data-variant='muted']) & {
+        background: var(--leaf-color-surface);
+      }
       font-size: min(
         var(--leaf-font-size-sm),
         max(12px, calc(var(--leaf-current-font-size, var(--leaf-font-size)) - 1px))

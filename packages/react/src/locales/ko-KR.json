@@ -112,9 +112,6 @@
     "moreMembers": "다른 멤버",
     "showMore": "멤버 {count}명 더 보기"
   },
-  "rate": {
-    "label": "평점"
-  },
   "result": {
     "success": "성공",
     "warning": "확인이 필요합니다",
@@ -214,9 +211,6 @@
   "inputOTP": {
     "verificationCode": "인증 코드"
   },
-  "loadingBar": {
-    "pageLoadingProgress": "페이지 로딩 진행 상태"
-  },
   "menu": {
     "navigationMenu": "탐색 메뉴"
   },
@@ -226,10 +220,6 @@
   "scrollbar": {
     "verticalScrollbar": "세로 스크롤바",
     "horizontalScrollbar": "가로 스크롤바"
-  },
-  "splitter": {
-    "resizePanel": "{index}번 패널 크기 조절",
-    "togglePanel": "패널 열기/닫기"
   },
   "table": {
     "table": "표",
@@ -252,16 +242,6 @@
     "placeholder": "시작 시간 ~ 종료 시간",
     "label": "시간 범위 선택",
     "clear": "시간 범위 지우기"
-  },
-  "transfer": {
-    "selectAllVisibleItems": "표시된 항목 모두 선택",
-    "available": "선택 가능",
-    "selected": "선택됨",
-    "searchAvailableItems": "선택 가능한 항목 검색",
-    "searchSelectedItems": "선택된 항목 검색",
-    "noItems": "항목 없음",
-    "moveToSelected": "선택됨으로 이동",
-    "moveToAvailable": "선택 가능으로 이동"
   },
   "upload": {
     "uploadUrlCannotBeEmpty": "업로드 URL을 입력해 주세요",

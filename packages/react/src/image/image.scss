@@ -1,43 +1,32 @@
+@use '../styles/mixins' as mixins;
+
 @layer leaf-ui {
   .leaf-image-viewer {
-    --leaf-preview-ink: #fff;
-    --leaf-preview-overlay: #0008;
-    --leaf-preview-hover: #000c;
-    --leaf-preview-strip: #0003;
     position: fixed;
     inset: 0;
     z-index: var(--leaf-z-index-modal);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    color: var(--leaf-preview-ink);
-    background: var(--leaf-preview-overlay);
-    font: var(--leaf-font-size-sm) / var(--leaf-line-height-sm) var(--leaf-font-family);
-    outline: 0;
-    animation: leaf-fade-in 300ms ease;
-    transition: opacity 300ms ease;
-    -webkit-tap-highlight-color: transparent;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    background: var(--leaf-preview-overlay, var(--leaf-color-surface));
+    color: var(--leaf-preview-ink, var(--leaf-color-text));
+    font: var(--leaf-font-size) / var(--leaf-line-height) var(--leaf-font-family);
+    outline: none;
+    animation: var(
+      --leaf-motion-animation,
+      leaf-fade-in var(--leaf-motion-slow) var(--leaf-motion-easing)
+    );
+    transition: opacity var(--leaf-motion-duration) var(--leaf-motion-easing);
     &,
     * {
       box-sizing: border-box;
     }
     &[data-state='closing'] {
       opacity: 0;
-      transition-delay: 300ms;
       animation: none;
       pointer-events: none;
-      .leaf-image-viewer__image {
-        scale: 0.001;
-        opacity: 0;
-        transition:
-          scale 300ms ease,
-          opacity 300ms ease;
-        animation: none;
-      }
-    }
-    &[data-moving] .leaf-image-viewer__image,
-    &[data-wheeling] .leaf-image-viewer__image {
-      transition: none;
     }
     &[data-motion='off'] {
       &,
@@ -50,236 +39,197 @@
       color: inherit;
       text-decoration: underline;
     }
-    button {
-      color: inherit;
-      font: inherit;
+    &__panel {
+      display: grid;
+      grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+      min-width: min(100%, 360px);
+      max-width: 100%;
+      max-height: 100%;
+      padding: 0 8px 8px;
+      border-radius: var(--leaf-radius-xl);
+      background: var(--leaf-color-surface);
+    }
+    &__header,
+    &__footer {
+      display: flex;
+      align-items: center;
+      // Let the image determine the card width even for long captions and large galleries.
+      contain: inline-size;
+    }
+    &__header {
+      flex-wrap: wrap;
+      padding-block: 8px;
+      padding-inline-start: 8px;
+      gap: 4px;
+    }
+    &__title {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: var(--leaf-font-weight);
+    }
+    &__count {
+      margin-inline: 4px 8px;
+      color: var(--leaf-color-text-muted);
+      font-size: var(--leaf-font-size-sm);
+      font-variant-numeric: tabular-nums;
+    }
+    &__action {
+      @include mixins.text-action;
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
       border: 0;
       padding: 0;
-      cursor: pointer;
+      border-radius: var(--leaf-radius);
+      &:hover:not(:disabled, :active) {
+        background: var(--leaf-preview-hover, var(--leaf-text-action-background));
+      }
+      &[aria-disabled='true'] {
+        cursor: wait;
+      }
+      svg {
+        width: 18px;
+        height: 18px;
+      }
     }
-    button:focus-visible {
-      outline: 1px solid currentColor;
-      outline-offset: 2px;
-      box-shadow: 0 0 3px currentColor;
+    &__stage {
+      position: relative;
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: center;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: var(--leaf-radius);
+      background: var(--leaf-color-surface-muted);
+      touch-action: pan-y pinch-zoom;
+      user-select: none;
     }
-    button:disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
-    button[aria-disabled='true'] {
-      opacity: 0.5;
-      cursor: wait;
-    }
-    svg {
+    &__image {
       display: block;
-      width: 16px;
-      height: 16px;
-      margin: auto;
-      stroke-width: 2.5;
+      grid-area: 1 / 1;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      &:not([data-loaded]) {
+        visibility: hidden;
+      }
+      &[data-pending] {
+        position: absolute;
+      }
+      &[data-loaded] {
+        width: auto;
+        height: auto;
+      }
+      // Dissolve over a fully opaque replacement so the stage never flashes through.
+      &[data-leaving] {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: scale-down;
+        background: inherit;
+        pointer-events: none;
+        transition: opacity var(--leaf-motion-slow) var(--leaf-motion-easing);
+        &[aria-hidden='true'] {
+          opacity: 0;
+        }
+      }
     }
-  }
-  .leaf-image-viewer__stage {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
-    touch-action: none;
-    cursor: grab;
-  }
-  .leaf-image-viewer[data-moving] .leaf-image-viewer__stage {
-    cursor: grabbing;
-  }
-  .leaf-image-viewer__image,
-  .leaf-image-viewer__tooltip,
-  .leaf-image-viewer__loading {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-  }
-  .leaf-image-viewer__tool,
-  .leaf-image-viewer__navigation,
-  .leaf-image-viewer__close {
-    border-radius: 50%;
-    background: var(--leaf-preview-overlay);
-    transition: background-color 150ms;
-  }
-  .leaf-image-viewer__tool,
-  .leaf-image-viewer__navigation {
-    display: grid;
-    place-items: center;
-  }
-  .leaf-image-viewer__tool:hover:not(:disabled),
-  .leaf-image-viewer__tool:focus-visible,
-  .leaf-image-viewer__navigation:hover,
-  .leaf-image-viewer__navigation:focus-visible,
-  .leaf-image-viewer__close:hover {
-    background: var(--leaf-preview-hover);
-  }
-  .leaf-image-viewer__image {
-    max-width: none !important;
-    max-height: none !important;
-    opacity: 0;
-    user-select: none;
-    transform-origin: center;
-    transition: transform 300ms ease;
-    &[data-loaded] {
-      opacity: 1;
-      animation: leaf-preview-image-in 300ms ease;
-    }
-  }
-  .leaf-image-viewer__footer {
-    flex: none;
-    position: relative;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    text-align: center;
-  }
-  .leaf-image-viewer__title {
-    min-height: 24px;
-    padding: 2px 48px 5px;
-    opacity: 0.8;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-  .leaf-image-viewer__toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    padding: 8px 3px;
-    min-height: 44px;
-  }
-  .leaf-image-viewer__tool {
-    width: 28px;
-    height: 28px;
-    flex: 0 0 28px;
-  }
-  .leaf-image-viewer__navigation {
-    position: absolute;
-    top: 50%;
-    translate: 0 -50%;
-    width: 44px;
-    height: 44px;
-    &--previous {
-      left: max(12px, env(safe-area-inset-left, 0px));
-    }
-    &--next {
-      right: max(12px, env(safe-area-inset-right, 0px));
-    }
-    svg {
-      width: 22px;
-      height: 22px;
-    }
-  }
-  .leaf-image-viewer__one-to-one {
-    font-size: 11px;
-    font-weight: 700;
-  }
-  .leaf-image-viewer__thumbnails {
-    position: relative;
-    height: 52px;
-    overflow: hidden;
-    touch-action: pan-y;
-    user-select: none;
-    background: var(--leaf-preview-strip);
-    button {
+    &__image + &__error {
       position: absolute;
-      top: 1px;
-      width: 30px;
-      height: 50px;
-      translate: -50% 0;
-      background: none;
-      opacity: 0.5;
-      transition:
-        left 300ms ease,
-        opacity 150ms;
+      z-index: 2;
+      width: fit-content;
+      height: auto;
+      padding: 16px;
+      border-radius: var(--leaf-radius);
+      background: var(--leaf-color-surface);
+      text-align: center;
     }
-    button:hover,
-    button[aria-current] {
-      opacity: 1;
+    &__loading,
+    &__error {
+      grid-area: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      width: min(512px, 85vw);
+      height: min(512px, 60dvh);
+      max-width: 100%;
+      max-height: 100%;
+      color: var(--leaf-color-text-muted);
     }
-    button[aria-current] {
-      outline: 1px solid currentColor;
-      outline-offset: -1px;
+    &__image[width][height] + &__loading {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      height: auto;
     }
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    &__loading svg,
+    &__spinner {
+      animation: var(--leaf-motion-animation, leaf-spin var(--leaf-motion-spin) linear infinite);
     }
-  }
-  .leaf-image-viewer__close {
-    position: absolute;
-    top: -40px;
-    right: -40px;
-    width: 80px;
-    height: 80px;
-  }
-  .leaf-image-viewer__close svg {
-    position: absolute;
-    left: 17px;
-    top: 47px;
-    width: 18px;
-    height: 18px;
-  }
-  .leaf-image-viewer__tooltip {
-    translate: -50% -50%;
-    padding: 5px 10px;
-    border-radius: 10px;
-    background: var(--leaf-preview-hover);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 150ms;
-    &[data-visible] {
-      opacity: 1;
+    &__download-error {
+      order: 1;
+      flex-basis: 100%;
+      color: var(--leaf-color-danger-ink);
+      font-size: var(--leaf-font-size-sm);
     }
-  }
-  .leaf-image-viewer__loading {
-    width: 24px;
-    height: 24px;
-    margin: -12px;
-    border: 3px solid currentColor;
-    border-right-color: transparent;
-    border-radius: 50%;
-    opacity: 0.7;
-    animation: leaf-spin 1s linear infinite;
-  }
-  .leaf-image-viewer__error {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    svg {
-      width: 32px;
-      height: 32px;
-      margin: 0;
+    &__footer {
+      justify-content: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-radius: var(--leaf-radius);
+      background: var(--leaf-preview-strip, transparent);
+      &:dir(rtl) svg {
+        transform: rotate(180deg);
+      }
     }
-  }
-  .leaf-image-viewer__sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  @keyframes leaf-preview-image-in {
-    from {
-      opacity: 0;
-      scale: 0.05;
-    }
-    to {
-      opacity: 1;
-      scale: 1;
-    }
-  }
-  @media (max-width: 350px) {
-    .leaf-image-viewer__toolbar {
-      gap: 0;
+    &__thumbnails {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 5px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scrollbar-width: thin;
+      button {
+        flex: none;
+        width: clamp(40px, 7dvh, 64px);
+        aspect-ratio: 1;
+        overflow: hidden;
+        border: 0;
+        border-radius: var(--leaf-radius);
+        padding: 0;
+        background: var(--leaf-color-surface-muted);
+        cursor: pointer;
+        opacity: 0.65;
+        transition: opacity var(--leaf-motion-duration) var(--leaf-motion-easing);
+        &:is(:hover, :focus-visible, [aria-current]) {
+          opacity: 1;
+        }
+        &[aria-current] {
+          outline: 2px solid var(--leaf-color-text);
+          outline-offset: 2px;
+        }
+        &:focus-visible {
+          @include mixins.focus-ring;
+        }
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        object-fit: cover;
+      }
     }
   }
 }

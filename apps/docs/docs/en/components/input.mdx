@@ -35,7 +35,7 @@ Use `FormField` to provide an accessible label. Placeholder text is not a replac
 
 ### Prefixes and suffixes
 
-Add an icon or text with `prefix` and `suffix`. These are decorative; place interactive controls outside the input.
+Prefixes and suffixes are decorative. Place interactive buttons outside the input.
 
 <ComponentExample exampleId="affixes" preview={<InputAffixes />} fileName="affixes.tsx" width={360}>
 
@@ -46,7 +46,7 @@ Add an icon or text with `prefix` and `suffix`. These are decorative; place inte
 
 ### Password input
 
-Set `type="password"` to mask the input. Control visibility with `visible` and `onVisibleChange`, customize the toggle with `visibilityIcon`, or hide it with `visibilityToggle={false}`.
+For controlled password visibility, update `visible` in `onVisibleChange`.
 
 <ComponentExample exampleId="password" preview={<InputPassword />} fileName="password.tsx" width={360}>
 
@@ -57,7 +57,7 @@ Set `type="password"` to mask the input. Control visibility with `visible` and `
 
 ### Clear input
 
-Set `allowClear` to show a clear button. Clearing fires `onChange` with an empty input value.
+Clearing fires `onChange` with an empty string.
 
 <ComponentExample exampleId="clear" preview={<InputClear />} fileName="clear.tsx" width={360}>
 
@@ -68,8 +68,6 @@ Set `allowClear` to show a clear button. Clearing fires `onChange` with an empty
 
 ### Character count
 
-Use `showCount` for a built-in or custom count, and `maxLength` to limit input length.
-
 <ComponentExample exampleId="count" preview={<InputCount />} fileName="count.tsx" width={360}>
 
 ```tsx lineNumbers file="../../../src/examples/en/input/count.tsx"
@@ -78,8 +76,6 @@ Use `showCount` for a built-in or custom count, and `maxLength` to limit input l
 </ComponentExample>
 
 ### Sizes
-
-Choose from `sm`, `md` and `lg`.
 
 <ComponentExample exampleId="sizes" preview={<InputSizes />} fileName="sizes.tsx" width={360}>
 
@@ -90,7 +86,7 @@ Choose from `sm`, `md` and `lg`.
 
 ### States
 
-`disabled` prevents interaction; `readOnly` keeps content readable without allowing edits. `status` changes appearance without performing validation. Use `FormField` for error messages.
+`status` changes appearance only. Provide validation errors through `FormField`.
 
 <ComponentExample exampleId="states" preview={<InputStates />} fileName="states.tsx" width={360}>
 
@@ -103,7 +99,7 @@ Choose from `sm`, `md` and `lg`.
 
 <a id="advanced-usage"></a>
 
-Manage content with `value` and `onChange`. `onPressEnter` runs on Enter, except during IME composition or when the keyboard event has been prevented.
+`onPressEnter` skips IME composition and prevented key events.
 
 <ComponentExample exampleId="controlled" preview={<InputControlled />} fileName="controlled.tsx" width={360}>
 
@@ -114,8 +110,6 @@ Manage content with `value` and `onChange`. `onPressEnter` runs on Enter, except
 
 ### Search input
 
-`InputSearch` calls `onSearch` with the current value when its search button is clicked or Enter is pressed.
-
 <ComponentExample exampleId="search" preview={<InputSearchDemo />} fileName="search.tsx" width={360}>
 
 ```tsx lineNumbers file="../../../src/examples/en/input/search.tsx"
@@ -125,7 +119,7 @@ Manage content with `value` and `onChange`. `onPressEnter` runs on Enter, except
 
 ### Input groups
 
-Use `InputGroup` to join adjacent controls. Give each input in the group its own accessible name.
+Give each input in the group its own accessible name.
 
 <ComponentExample exampleId="group" preview={<InputGroupDemo />} fileName="group.tsx" width={360}>
 
@@ -147,21 +141,26 @@ Set `name` to include the value in FormData. Uncontrolled fields restore their i
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `status` | `'error' \| 'warning'` | — | Validation appearance |
-| `prefix` / `suffix` | `ReactNode` | — | Decorative content before / after the input |
-| `onPressEnter` | `KeyboardEventHandler<HTMLInputElement>` | — | Runs when Enter is pressed |
-| `type` | `HTMLInputTypeAttribute` | `'text'` | Input type; use `'password'` for passwords |
-| `visibilityToggle` | `boolean` | `true` | Show the password visibility toggle |
-| `visible` / `defaultVisible` | `boolean` | `false` | Controlled / initial password visibility |
-| `onVisibleChange` | `(visible: boolean) => void` | — | Password visibility change |
-| `visibilityIcon` | `(visible: boolean) => ReactNode` | — | Custom visibility toggle icon |
-| `value` / `defaultValue` | `string \| number \| readonly string[]` | — | Controlled value / initial uncontrolled value |
-| `onChange` | `ChangeEventHandler<HTMLInputElement>` | — | Read event.target.value |
-| `disabled` / `readOnly` | `boolean` | `false` | Disabled / read-only |
-| `ref` | `Ref<HTMLInputElement>` | — | DOM reference |
+| `prefix` | `ReactNode` | — | Decorative content before / after the input |
+| `suffix` | `ReactNode` | — | Decorative content before / after the input |
 | `allowClear` | `boolean` | `false` | Show clear button |
 | `onClear` | `() => void` | — | After clearing; onChange also fires |
 | `showCount` | `boolean \| ((value: string, maxLength?: number) => ReactNode)` | `false` | Show or customize the character count |
+| `visibilityToggle` | `boolean` | `true` | Show the password visibility toggle |
+| `visible` | `boolean` | `false` | Controlled / initial password visibility |
+| `defaultVisible` | `boolean` | `false` | Controlled / initial password visibility |
+| `onVisibleChange` | `(visible: boolean) => void` | — | Password visibility change |
+| `visibilityIcon` | `(visible: boolean) => ReactNode` | — | Custom visibility toggle icon |
+| `onPressEnter` | `KeyboardEventHandler<HTMLInputElement>` | — | Runs when Enter is pressed |
+| `type` | `HTMLInputTypeAttribute` | `'text'` | Input type; use `'password'` for passwords |
+| `value` | `string \| number \| readonly string[]` | — | Controlled value. |
+| `defaultValue` | `string \| number \| readonly string[]` | — | Initial value; uncontrolled fields support native form reset. |
+| `onChange` | `ChangeEventHandler<HTMLInputElement>` | — | Called when the value changes. |
+| `disabled` | `boolean` | `false` | Disable interaction. |
+| `readOnly` | `boolean` | `false` | Lock the value against typing, selection, clearing and removal. |
+| `ref` | `Ref<HTMLInputElement>` | — | DOM reference |
 
 ### InputSearchProps API
 
@@ -170,6 +169,7 @@ Props for the submission behavior and actions of a search input.
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Input size. |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `status` | `'error' \| 'warning'` | — | Display state |
 | `prefix` | `ReactNode` | — | Content before the input |
 | `suffix` | `ReactNode` | — | Content after the input |
@@ -192,4 +192,4 @@ Props for combining related input controls.
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `compact` | `boolean` | — | Join adjacent controls |
+| `compact` | `boolean` | `true` | Join adjacent controls |

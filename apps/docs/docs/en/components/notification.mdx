@@ -15,7 +15,7 @@ Present detailed feedback or follow-up actions in a page corner. Use [Message](/
 
 ## Basic usage
 
-Wrap the application in [ConfigProvider](/en/components/config-provider), then call `useNotification()` in a child component. Applications already using it need no additional provider.
+Call `useNotification()` inside [ConfigProvider](/en/components/config-provider).
 
 ```tsx
 import { ConfigProvider } from '@ifhover/leaf-ui';
@@ -38,8 +38,6 @@ export function Root() {
 
 ### Semantic states
 
-Use the shortcut methods to show notifications for different statuses.
-
 <ComponentExample exampleId="states" preview={<NotificationStates />} fileName="states.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/notification/states.tsx"
@@ -48,8 +46,6 @@ Use the shortcut methods to show notifications for different statuses.
 </ComponentExample>
 
 ### Placement
-
-Use `placement` to choose where notifications appear.
 
 <ComponentExample exampleId="placement" preview={<NotificationPlacement />} fileName="placement.tsx" width="fit-content">
 
@@ -60,7 +56,7 @@ Use `placement` to choose where notifications appear.
 
 ### Follow-up actions
 
-Use `duration: 0` to keep an action available until the notification is closed. An action should call `close(key)` for its own notification; calling `close()` would dismiss all notifications in the shared queue.
+Use `close(key)` to dismiss one notification. Omitting the key closes every notification in the shared queue.
 
 <ComponentExample exampleId="actions" preview={<NotificationActions />} fileName="actions.tsx" width="fit-content">
 
@@ -73,7 +69,7 @@ Use `duration: 0` to keep an action available until the notification is closed. 
 
 ### Async updates
 
-Reuse the returned key to replace a notification with the result. A matching key replaces the options rather than merging them, and restarts the timer. Here the result omits `duration: 0`, so it returns to automatic dismissal.
+Reusing a `key` replaces the configuration and restarts the timer. Omit `duration: 0` on update to restore automatic dismissal.
 
 <ComponentExample exampleId="async" preview={<NotificationAsync />} fileName="async.tsx" width="fit-content">
 

@@ -12,10 +12,10 @@ import { useLeafConfig } from '../config-provider/context';
 import { useFormField } from '../form/form';
 import { classes } from './classes';
 import { ClearButton } from './clear-button';
-import { FormValue, useMergedRef } from './field';
+import { FormValue, useMergedRef, useMutedFieldFocus } from './field';
 import { FloatingPanel, type PopupOptions, useFloatingDismiss } from './floating';
 import type { PickerSegments, SegmentKind } from './segments';
-import type { ControlSize, ControlStatus } from './types';
+import type { ControlSize, ControlStatus, FieldVariant } from './types';
 import { useSegmentedInput } from './use-segmented-input';
 
 export interface PickerFieldProps
@@ -25,6 +25,7 @@ export interface PickerFieldProps
     >,
     PopupOptions {
   size?: ControlSize;
+  variant?: FieldVariant;
   status?: ControlStatus;
   allowClear?: boolean;
   inputReadOnly?: boolean;
@@ -58,6 +59,7 @@ export interface DateInputProps extends PickerFieldProps {
 export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(function DateInput(
   {
     size = 'md',
+    variant,
     status: statusProp,
     placeholder,
     name,
@@ -111,6 +113,7 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(function D
   const required = requiredProp ?? field?.required;
   const input = useRef<HTMLInputElement>(null);
   const root = useRef<HTMLDivElement>(null);
+  useMutedFieldFocus(root, variant);
   const panel = useRef<HTMLDivElement>(null);
   const panelId = `${useId()}-picker-panel`;
   const ref = useMergedRef(input, forwardedRef);
@@ -244,6 +247,7 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(function D
       ref={root}
       className={classes('leaf-date-picker', `leaf-date-picker--${size}`, className)}
       style={style}
+      data-variant={variant}
       data-status={status}
       data-disabled={disabled ? '' : undefined}
       data-open={open ? '' : undefined}

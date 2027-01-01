@@ -28,9 +28,9 @@ All entries are optional. Each entry accepts the props listed below or `null` to
 | `Collapse` | `Partial<Omit<`[`CollapseProps`](../components/collapse#collapse-api)`, 'key' \| 'ref' \| 'items'>> \| null` | — | Scoped default props for Collapse. |
 | `ColorPicker` | `Partial<Omit<`[`ColorPickerProps`](../components/color-picker#colorpicker-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for ColorPicker. |
 | `Confirm` | `Partial<Omit<`[`ConfirmOptions`](../components/confirm#confirmoptions)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for Confirm. |
+| `DataCard` | `Partial<Omit<`[`DataCardProps`](../components/data-card#datacard-api)`, 'key' \| 'ref' \| 'title' \| 'value'>> \| null` | — | Scoped default props for DataCard. |
 | `DatePicker` | `Partial< Omit<`[`DatePickerProps`](../components/date-picker#datepicker-api)`, 'key' \| 'ref' \| 'value' \| 'defaultValue' \| 'onChange'> > \| null` | — | Scoped default props for DatePicker. |
 | `DateRangePicker` | `Partial<Omit<`[`DateRangePickerProps`](../components/date-range-picker#daterangepicker-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for DateRangePicker. |
-| `Descriptions` | `Partial<Omit<`[`DescriptionsProps`](../components/descriptions#descriptionsprops-api)`, 'key' \| 'ref' \| 'items'>> \| null` | — | Scoped default props for Descriptions. |
 | `Divider` | `Partial<Omit<`[`DividerProps`](../components/divider#divider-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for Divider. |
 | `Drawer` | `Partial<Omit<`[`DrawerProps`](../components/drawer#drawer-api)`, 'key' \| 'ref' \| 'open'>> \| null` | — | Scoped default props for Drawer. |
 | `Dropdown` | `Partial<Omit<`[`DropdownProps`](../components/dropdown#dropdown-api)`, 'key' \| 'ref' \| 'items' \| 'children'>> \| null` | — | Scoped default props for Dropdown. |
@@ -49,7 +49,6 @@ All entries are optional. Each entry accepts the props listed below or `null` to
 | `InputSearch` | `Partial<Omit<`[`InputSearchProps`](../components/input#inputsearchprops-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for InputSearch. |
 | `LinkButton` | `Partial<Omit<`[`LinkButtonProps`](../components/link-button#linkbutton-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for LinkButton. |
 | `Loading` | `Partial<Omit<`[`LoadingProps`](../components/loading#loading-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for Loading. |
-| `LoadingBar` | `Partial<Omit<`[`LoadingBarProps`](../components/loading-bar#loadingbarprops-api)`, 'key' \| 'ref' \| 'active' \| 'progress'>> \| null` | — | Scoped default props for LoadingBar. |
 | `Menu` | `Partial<Omit<`[`MenuProps`](../components/menu#menuprops-api)`, 'key' \| 'ref' \| 'items'>> \| null` | — | Scoped default props for Menu. |
 | `MenuGroup` | `Partial<Omit<`[`MenuGroupProps`](../components/menu#menugroup-api)`, 'key' \| 'ref' \| 'title'>> \| null` | — | Scoped default props for MenuGroup. |
 | `Message` | `Partial<Omit<`[`MessageOptions`](../components/message#messageoptions)`, 'key' \| 'content'>> \| null` | — | Scoped default props for Message. |
@@ -61,7 +60,6 @@ All entries are optional. Each entry accepts the props listed below or `null` to
 | `Progress` | `Partial<Omit<`[`ProgressProps`](../components/progress#progress-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for Progress. |
 | `Radio` | `Partial<Omit<`[`RadioProps`](../components/radio#radio-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for Radio. |
 | `RadioGroup` | `Partial<Omit<`[`RadioGroupProps`](../components/radio#radiogroup-api)`, 'key' \| 'ref' \| 'options'>> \| null` | — | Scoped default props for RadioGroup. |
-| `Rate` | `Partial<Omit<`[`RateProps`](../components/rate#rate-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for Rate. |
 | `Result` | `Partial<Omit<`[`ResultProps`](../components/result#result-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for Result. |
 | `Scrollbar` | `Partial<Omit<`[`ScrollbarProps`](../components/scrollbar#scrollbar-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for Scrollbar. |
 | `Select` | `Partial< Omit< `[`SelectProps`](../components/select#select-api)`, 'key' \| 'ref' \| 'options' \| 'multiple' \| 'value' \| 'defaultValue' \| 'onChange' > > \| null` | — | Scoped default props for Select. |
@@ -71,7 +69,6 @@ All entries are optional. Each entry accepts the props listed below or `null` to
 | `SkeletonImage` | `Partial<Omit<`[`SkeletonImageProps`](../components/skeleton#skeletonimage-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for SkeletonImage. |
 | `SkeletonInput` | `Partial<Omit<`[`SkeletonInputProps`](../components/skeleton#skeletoninput-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for SkeletonInput. |
 | `Slider` | `Partial< Omit<`[`SliderProps`](../components/slider#slider-api)`, 'key' \| 'ref' \| 'range' \| 'value' \| 'defaultValue' \| 'onChange'> > \| null` | — | Scoped default props for Slider. |
-| `Splitter` | `Partial<Omit<`[`SplitterProps`](../components/splitter#splitter-api)`, 'key' \| 'ref' \| 'panels'>> \| null` | — | Scoped default props for Splitter. |
 | `Steps` | `Partial<Omit<`[`StepsProps`](../components/steps#steps-api)`, 'key' \| 'ref' \| 'items'>> \| null` | — | Scoped default props for Steps. |
 | `Switch` | `Partial<Omit<`[`SwitchProps`](../components/switch#switch-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for Switch. |
 | `Table` | `Partial<Omit<`[`TablePresentationProps`](../components/table#tablepresentation-api)`, 'tableRef'>> \| null` | — | Scoped default props for Table. |
@@ -80,7 +77,6 @@ All entries are optional. Each entry accepts the props listed below or `null` to
 | `TagGroup` | `Partial<Omit<`[`TagGroupProps`](../components/tag#taggroupprops-api)`, 'key' \| 'ref' \| 'options'>> \| null` | — | Scoped default props for TagGroup. |
 | `Textarea` | `Partial<Omit<`[`TextareaProps`](../components/textarea#textarea-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for Textarea. |
 | `Tooltip` | `Partial<Omit<`[`TooltipProps`](../components/tooltip#tooltip-api)`, 'key' \| 'ref' \| 'content' \| 'children'>> \| null` | — | Scoped default props for Tooltip. |
-| `Transfer` | `Partial<Omit<`[`TransferProps`](../components/transfer#transferprops-api)`, 'key' \| 'ref' \| 'items'>> \| null` | — | Scoped default props for Transfer. |
 | `Tree` | `Partial<Omit<`[`TreeProps`](../components/tree#tree-api)`, 'key' \| 'ref' \| 'data'>> \| null` | — | Scoped default props for Tree. |
 | `TreeSelect` | `Partial< Omit< `[`TreeSelectProps`](../components/tree-select#treeselect-api)`, \| 'key' \| 'ref' \| 'options' \| 'multiple' \| 'treeCheckable' \| 'value' \| 'defaultValue' \| 'onChange' > > \| null` | — | Scoped default props for TreeSelect. |
 | `Upload` | `Partial<Omit<`[`UploadProps`](../components/upload#uploadprops-api)`, 'key' \| 'ref'>> \| null` | — | Scoped default props for Upload. |

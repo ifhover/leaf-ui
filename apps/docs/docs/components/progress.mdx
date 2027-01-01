@@ -18,7 +18,7 @@ export const leafDoc = { component: 'Progress', primaryApi: 'ProgressProps' };
 
 ## 基础用法
 
-通过 `percent` 传入完成百分比，并用 `aria-label` 标识具体任务。
+用 `aria-label` 说明进度对应的任务。
 
 <ComponentExample exampleId="basic" preview={<ProgressBasic />} fileName="basic.tsx" width={360}>
 
@@ -33,7 +33,7 @@ export const leafDoc = { component: 'Progress', primaryApi: 'ProgressProps' };
 
 ### 进度状态
 
-达到 `100` 时自动显示成功状态。任务失败时设置 `status="error"`。
+达到 100% 时自动显示成功状态。
 
 <ComponentExample exampleId="states" preview={<ProgressStates />} fileName="states.tsx" width={360}>
 
@@ -44,7 +44,7 @@ export const leafDoc = { component: 'Progress', primaryApi: 'ProgressProps' };
 
 ### 不确定进度
 
-无法计算总进度时使用 `indeterminate`，此时不显示或提供数值百分比。
+总量未知时使用不确定进度。
 
 <ComponentExample exampleId="indeterminate" preview={<ProgressIndeterminate />} fileName="indeterminate.tsx" width={360}>
 
@@ -54,8 +54,6 @@ export const leafDoc = { component: 'Progress', primaryApi: 'ProgressProps' };
 </ComponentExample>
 
 ### 圆形进度
-
-通过 `type="circle"` 展示圆形进度，`percent` 表示完成比例。
 
 <ComponentExample exampleId="circles" preview={<ProgressCircles />} fileName="circles.tsx" width="fit-content">
 
@@ -68,7 +66,7 @@ export const leafDoc = { component: 'Progress', primaryApi: 'ProgressProps' };
 
 ### 更新进度
 
-进度由应用更新，组件不会自行推进。设置 `active={false}` 可关闭线形进度的流光。
+进度由应用更新。
 
 <ComponentExample exampleId="controlled" preview={<ProgressControlled />} fileName="controlled.tsx" width={360}>
 
@@ -79,7 +77,7 @@ export const leafDoc = { component: 'Progress', primaryApi: 'ProgressProps' };
 
 ### 分步进度
 
-通过 `steps` 将进度划分为固定数量的步骤，`percent` 仍使用完成百分比。
+分步显示时，`percent` 仍表示百分比。
 
 <ComponentExample exampleId="steps" preview={<ProgressSteps />} fileName="steps.tsx" width={360}>
 
@@ -100,8 +98,6 @@ export const leafDoc = { component: 'Progress', primaryApi: 'ProgressProps' };
 </ComponentExample>
 
 ### 仪表盘
-
-为圆形进度设置 `dashboard`，以仪表盘形式展示完成比例。
 
 <ComponentExample exampleId="dashboard" preview={<ProgressDashboard />} fileName="dashboard.tsx" width="fit-content">
 

@@ -13,9 +13,9 @@
 
 插件中的 Button 覆盖 solid / outline / text / link 与 default / hover / pressed / disabled，两种密度都包含。与运行时一致：
 
-- outline 是默认外观，静止时带一道轻微朝下的阴影；悬停加深中性边框；按下只把背景变为浅中性灰，文字、边框和阴影不变。
+- outline 静止时使用轻底阴影。悬停时隐藏阴影，边框使用 `border`，底色混入 2% 正文色。按下时继续隐藏阴影，边框使用 `border-hover`，底色混入 4% 正文色。
 - text 使用常规按钮间距和透明静止背景，悬停为浅灰底，按下为更深的灰底。
-- link 使用主色文字 `primary-ink`，悬停使用 `primary-link-hover`，按下使用 `primary-link-active`，与运行时共用交互候选色和文字对比度校验。
+- link 与实色按钮背景共用 `primary`、`primary-hover`、`primary-active` 三种状态色。
 
 ## 导入 Figma
 

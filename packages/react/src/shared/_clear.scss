@@ -34,7 +34,7 @@
 
   .leaf-clear {
     --leaf-clear-surface: var(--leaf-field-background, var(--leaf-color-surface));
-    transition: opacity var(--leaf-motion-duration, 200ms) ease;
+    transition: opacity var(--leaf-motion-fast) var(--leaf-motion-easing);
 
     &:not(&--anchored):not(&--inline) {
       @include clear-fade-surface($inner-radius, 0px, 3px);

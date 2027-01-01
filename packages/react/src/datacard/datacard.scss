@@ -1,0 +1,131 @@
+@use '../styles/mixins' as mixins;
+
+@layer leaf-ui {
+  .leaf-data-card {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--leaf-component-data-card-padding, var(--leaf-spacing-md));
+    border-radius: var(--leaf-component-data-card-radius, var(--leaf-radius-md));
+    background: var(--leaf-component-data-card-background, var(--leaf-color-surface));
+    color: var(--leaf-component-data-card-color, var(--leaf-color-text));
+    font: var(--leaf-component-data-card-font-size, var(--leaf-font-size)) / var(--leaf-line-height)
+      var(--leaf-font-family);
+    overflow-wrap: anywhere;
+    @include mixins.resting-surface-shadow(data-card, none);
+
+    &__metric {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--leaf-component-data-card-gap, calc(var(--leaf-spacing) * 3.5));
+      margin: 0;
+    }
+    &__header {
+      display: flex;
+      min-height: 40px;
+      align-items: center;
+      gap: 10px;
+    }
+    &__heading {
+      flex: 1;
+      min-width: 0;
+    }
+    &__title {
+      font-weight: var(--leaf-font-weight);
+    }
+    &__description,
+    &__value-description,
+    &__extra {
+      color: var(--leaf-component-data-card-muted-color, var(--leaf-color-text-muted));
+    }
+    &__description,
+    &__value-description {
+      font-size: max(1px, calc(var(--leaf-font-size) - 2px));
+      line-height: max(1px, calc(var(--leaf-line-height) - 4px));
+    }
+    &__description {
+      margin-block-start: 2px;
+    }
+    &__extra {
+      display: flex;
+      align-items: center;
+      max-width: 100%;
+    }
+    &__icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--leaf-radius);
+      background: var(--leaf-status-label-base);
+      color: var(--leaf-status-label-foreground);
+
+      @each $tone in primary, success, warning, danger, info {
+        &[data-color='#{$tone}'] {
+          @include mixins.status-label-family($tone);
+        }
+      }
+
+      > svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+    &__body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--leaf-spacing-sm) var(--leaf-spacing-md);
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    &__reading {
+      min-width: 0;
+    }
+    &__value {
+      font-size: 2em;
+      font-weight: var(--leaf-font-weight);
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+    }
+    &__value-description {
+      display: flex;
+      align-items: center;
+      gap: var(--leaf-spacing-xs);
+      margin-block-start: var(--leaf-spacing-xs);
+    }
+    &__chart,
+    &__change {
+      margin-inline-start: auto;
+    }
+    &__chart {
+      flex: 1 1 88px;
+      min-width: 0;
+      max-width: 45%;
+      height: 56px;
+      color: var(--leaf-color-primary);
+    }
+    &__change {
+      box-sizing: border-box;
+      padding: 3px 8px;
+      border-radius: var(--leaf-control-radius-sm);
+      color: var(--leaf-color-text-muted);
+      background: var(--leaf-color-surface-muted);
+      font-size: var(--leaf-font-size-sm);
+      font-weight: var(--leaf-font-weight);
+      line-height: var(--leaf-line-height-sm);
+
+      &[data-direction='up'] {
+        @include mixins.status-label-family(success);
+        color: var(--leaf-color-success-ink);
+        background: var(--leaf-status-label-background);
+      }
+      &[data-direction='down'] {
+        @include mixins.status-label-family(danger);
+        color: var(--leaf-color-danger-ink);
+        background: var(--leaf-status-label-background);
+      }
+    }
+  }
+}

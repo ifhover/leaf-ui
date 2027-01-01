@@ -21,7 +21,7 @@ import { InputControl } from '../input/input';
 import { ScrollbarControl as Scrollbar } from '../scrollbar/scrollbar';
 import { classes } from '../shared/classes';
 import { ClearButton } from '../shared/clear-button';
-import { FormValue, useFieldValue, useMergedRef } from '../shared/field';
+import { FormValue, useFieldValue, useMergedRef, useMutedFieldFocus } from '../shared/field';
 import {
   FloatingPanel,
   type PopupOptions,
@@ -29,7 +29,7 @@ import {
   usePopupState,
 } from '../shared/floating';
 import { SelectionContent } from '../shared/selection-content';
-import type { ControlSize, ControlStatus } from '../shared/types';
+import type { ControlSize, ControlStatus, FieldVariant } from '../shared/types';
 import { useFormattedText } from '../shared/use-formatted-text';
 
 export interface CascaderOption {
@@ -49,6 +49,7 @@ interface CascaderBaseProps
     PopupOptions {
   options: readonly CascaderOption[];
   size?: ControlSize;
+  variant?: FieldVariant;
   status?: ControlStatus;
   placeholder?: string;
   name?: string;
@@ -144,6 +145,7 @@ export const Cascader = forwardRef<HTMLButtonElement, CascaderProps>(function Ca
     value,
     defaultValue = emptyPath,
     size = 'md',
+    variant,
     status: statusProp,
     placeholder,
     name,
@@ -217,6 +219,7 @@ export const Cascader = forwardRef<HTMLButtonElement, CascaderProps>(function Ca
     [ariaDescribedByProp, field?.descriptionId].filter(Boolean).join(' ') || undefined;
   const triggerRef = useRef<HTMLButtonElement | HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  useMutedFieldFocus(rootRef, variant);
   const panelRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const ref = useMergedRef(
@@ -512,6 +515,7 @@ export const Cascader = forwardRef<HTMLButtonElement, CascaderProps>(function Ca
       )}
       style={style}
       dir={props.dir ?? direction}
+      data-variant={variant}
       data-status={status}
       data-disabled={disabled ? '' : undefined}
       data-open={open ? '' : undefined}
@@ -612,6 +616,7 @@ export const Cascader = forwardRef<HTMLButtonElement, CascaderProps>(function Ca
             <div className="leaf-cascader__search">
               <InputControl
                 ref={searchInputRef}
+                variant={variant}
                 allowClear
                 placeholder={messages.common.search}
                 aria-label={messages.common.search}
@@ -708,6 +713,7 @@ export const Cascader = forwardRef<HTMLButtonElement, CascaderProps>(function Ca
                         );
                         const currentPath = [...draft.slice(0, depth), option.value];
                         const isBranchExpanded = hasChildren && draft[depth] === option.value;
+                        const label = optionRender?.(option) ?? option.label;
                         const isSaved = multiple
                           ? paths.some((path) => samePath(path, currentPath))
                           : hasChildren
@@ -763,8 +769,15 @@ export const Cascader = forwardRef<HTMLButtonElement, CascaderProps>(function Ca
                               }
                             }}
                           >
-                            <span className="leaf-floating__option-label">
-                              {optionRender?.(option) ?? option.label}
+                            <span
+                              className="leaf-floating__option-label"
+                              data-sizing-label={
+                                typeof label === 'string' || typeof label === 'number'
+                                  ? label
+                                  : undefined
+                              }
+                            >
+                              {label}
                             </span>
                             {loading.has(option.value) ? (
                               <LoaderCircle

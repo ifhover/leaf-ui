@@ -15,7 +15,7 @@ export const leafDoc = { component: 'Notification', primaryApi: 'NotificationPro
 
 ## 基础用法
 
-在应用入口放置 [ConfigProvider](/components/config-provider)，再在子组件中调用 `useNotification()`。已有该配置时无需重复添加。
+在 [ConfigProvider](/components/config-provider) 内调用 `useNotification()`。
 
 ```tsx
 import { ConfigProvider } from '@ifhover/leaf-ui';
@@ -38,8 +38,6 @@ export function Root() {
 
 ### 状态提示
 
-通过快捷方法显示不同状态的通知。
-
 <ComponentExample exampleId="states" preview={<NotificationStates />} fileName="states.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/notification/states.tsx"
@@ -48,8 +46,6 @@ export function Root() {
 </ComponentExample>
 
 ### 显示位置
-
-通过 `placement` 指定通知出现的位置。
 
 <ComponentExample exampleId="placement" preview={<NotificationPlacement />} fileName="placement.tsx" width="fit-content">
 
@@ -60,7 +56,7 @@ export function Root() {
 
 ### 后续操作
 
-设置 `duration: 0`，让操作保留到通知被关闭。操作按钮应通过 `close(key)` 关闭本条通知，避免用 `close()` 误关共享队列中的其他通知。
+使用 `close(key)` 关闭当前通知。省略 `key` 会关闭共享队列中的所有通知。
 
 <ComponentExample exampleId="actions" preview={<NotificationActions />} fileName="actions.tsx" width="fit-content">
 
@@ -73,7 +69,7 @@ export function Root() {
 
 ### 异步更新
 
-复用返回的 `key`，将通知替换为操作结果。相同 `key` 会替换整组配置，而不是合并旧配置，并重新计时。结果配置不再传入 `duration: 0`，因此恢复自动关闭。
+复用 `key` 会替换整份配置并重新计时。更新时省略 `duration: 0` 即可恢复自动关闭。
 
 <ComponentExample exampleId="async" preview={<NotificationAsync />} fileName="async.tsx" width="fit-content">
 

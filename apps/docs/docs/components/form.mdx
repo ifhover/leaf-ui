@@ -16,7 +16,7 @@ export const leafDoc = { component: 'Form', primaryApi: 'FormProps' };
 
 ## 基础用法
 
-为控件设置 `name`，通过提交事件中的 `FormData` 读取值。`FormField required` 配合输入类型进行原生校验，错误显示在对应字段下方。
+只有设置了 `name` 的控件才会出现在 `FormData` 中。
 
 <ComponentExample exampleId="basic" preview={<FormBasic />} fileName="basic.tsx" width={600}>
 
@@ -31,7 +31,7 @@ export const leafDoc = { component: 'Form', primaryApi: 'FormProps' };
 
 ### 标签宽度
 
-水平布局和设置布局的标签列默认宽度为 112px。通过 `Form.labelWidth` 统一调整，或通过 `FormField.labelWidth` 单独覆盖；数字按像素处理，字符串可以使用 `20%`、`12rem` 或 `clamp()` 等 CSS 值。长标签在指定宽度内换行。水平和设置布局在窄容器内自动上下排列。
+`FormField.labelWidth` 可覆盖整组的标签宽度。容器较窄时，标签自动移到控件上方。
 
 <ComponentExample exampleId="label-width" preview={<FormLabelWidth />} fileName="label-width.tsx" width={600}>
 
@@ -44,7 +44,7 @@ export const leafDoc = { component: 'Form', primaryApi: 'FormProps' };
 
 {/* leaf:example css-label-width */}
 
-项目使用 `postcss-pxtorem` 等构建工具时，可将宽度写在样式表中，让 CSS 构建流程统一转换单位；也可以直接使用 `rem`。下面通过 `style` 将标签宽度关联到应用的 CSS 变量。
+需要由 PostCSS 转换宽度单位时，将值写在样式表中，用 `style` 连接 CSS 变量。
 
 ```css
 .account-form {
@@ -71,13 +71,13 @@ export function AccountForm() {
 }
 ```
 
-`140px` 是否转换以及转换比例由应用的构建配置决定，需确保该样式表与自定义属性声明纳入转换范围。数字 `labelWidth` 会生成内联像素值，通常不会经过 PostCSS 转换；字符串值会原样作为 CSS 宽度传递。当前 Form 默认也会生成内联宽度，因此仅在同一个 Form 的 CSS 类中声明 `--leaf-form-label-width` 不能覆盖默认值；上例使用 `style` 显式连接 CSS 变量，不需要 `!important`。
+数字 `labelWidth` 会生成内联像素值，通常不经过 PostCSS。直接传入 `rem` 等 CSS 长度也可以。
 
-需要全应用统一时，可将 `--app-form-label-width` 定义在应用根节点，并通过 `ConfigProvider components={{ Form: { style: formStyle } }}` 配置一次。`style` 整体替换、不合并；单个 Form 另传 `style` 时，需要保留该变量关联。`FormField.labelWidth` 或字段自身的同名 CSS 变量仍可覆盖该字段。
+全局配置可用 `ConfigProvider components={{ Form: { style: formStyle } }}`。单个表单传入 `style` 会替换整份配置，需保留变量关联。
 
 ### 设置布局
 
-`layout="settings"` 将标签与 `description` 放在控件左侧，左侧宽度读取 `labelWidth`，右侧控件默认占用扣除间隙后的剩余宽度并左对齐；通过 `controlAlign="right"` 右对齐控件，或在 `FormField` 上单独覆盖。较宽的字段可设置 `layout="vertical"`，它仍然默认占满一行。`description` 解释字段含义，`help` 是控件下方的提示，`error` 会替代 `help`。
+`description` 解释字段含义，`help` 在控件下方提供提示。校验失败时，`error` 替代 `help`。
 
 <ComponentExample exampleId="settings" preview={<FormSettings />} fileName="settings.tsx" width={600}>
 
@@ -90,9 +90,9 @@ export function AccountForm() {
 
 {/* leaf:example settings-control-width */}
 
-右侧控件列默认占用扣除标签列和列间距后的剩余宽度。需要兼容固定控件列的场景时，仍可设置 `settingsControlWidth`；数字按像素处理，字符串可以使用 `rem`、百分比或 `clamp()` 等 CSS 值。Form 或视口较窄时，字段会自动改为上下排列。
+控件列默认占用剩余宽度。需要固定列宽时设置 `settingsControlWidth`，窄屏下字段自动改为上下排列。
 
-`settingsControlWidth` 只用于需要固定右侧控件列的场景。`FormField` 可覆盖单个字段，`ConfigProvider` 可设置应用或区域的默认值。
+可以用 `FormField` 单独覆盖列宽，或用 `ConfigProvider` 统一设置。
 
 ```tsx
 <Form layout="settings" settingsControlWidth={240}>
@@ -134,7 +134,7 @@ const formStyle = {
 
 ### 错误汇总
 
-在同一 `Form` 内放置 `FormErrorSummary`，汇总字段校验错误。提交空表单后，点击汇总项可以聚焦对应控件。
+提交空表单后，点击错误摘要中的条目可聚焦对应控件。
 
 <ComponentExample exampleId="error-summary" preview={<FormSummary />} fileName="error-summary.tsx" width={600}>
 
@@ -145,7 +145,7 @@ const formStyle = {
 
 ### 业务校验
 
-`useFormValidation` 读取 `FormData`，管理错误和 `pending` 状态。使用 `noValidate` 接管校验，把按字段名返回的错误传给 `FormField`。此例进行同步校验，输入时清除当前字段错误。
+使用 `noValidate` 接管原生校验。`useFormValidation` 读取 `FormData`，按字段名返回错误。
 
 <ComponentExample exampleId="validation" preview={<FormValidation />} fileName="validation.tsx" width={600}>
 
@@ -160,7 +160,7 @@ const formStyle = {
 
 {/* leaf:example react-hook-form */}
 
-下面是第三方集成代码，文档站不加载 React Hook Form，因此不提供实时预览。请先在应用中安装依赖；原生输入使用 `register`，返回业务值的控件使用 `Controller`。
+先安装 `react-hook-form`。原生输入用 `register`，直接返回业务值的控件用 `Controller`。
 
 ```bash
 npm install react-hook-form

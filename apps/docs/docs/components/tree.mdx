@@ -36,7 +36,7 @@ export const leafDoc = { component: 'Tree', primaryApi: 'TreeProps' };
 
 ### 多选
 
-`multiple` 模式下，点击切换单个节点的选择，不需要按住 Ctrl。先选择一个节点，再按住 Shift 选择另一个节点，可连续选择两者之间的可见节点；禁用和不可选节点会被跳过。
+点击可切换单项。按住 Shift 选择连续的可见节点，会跳过禁用和不可选项。
 
 <ComponentExample exampleId="multiple" preview={<TreeMultiple />} fileName="multiple.tsx" width={360}>
 
@@ -58,7 +58,7 @@ export const leafDoc = { component: 'Tree', primaryApi: 'TreeProps' };
 
 ### 独立勾选
 
-`checkStrictly` 让各节点独立勾选，勾选父节点不改变子节点。`checkedKeys` 与行选择的 `selectedKeys` 分别控制。
+独立勾选时，父子节点互不影响。`checkedKeys` 与行选择的 `selectedKeys` 分开控制。
 
 <ComponentExample exampleId="strict" preview={<TreeStrict />} fileName="strict.tsx" width={360}>
 
@@ -69,7 +69,7 @@ export const leafDoc = { component: 'Tree', primaryApi: 'TreeProps' };
 
 ### 搜索节点
 
-`searchValue` 保留匹配节点和它们的祖先，并临时展开匹配路径。清空搜索后恢复原有展开状态。
+清空搜索后恢复原有展开状态。
 
 <ComponentExample exampleId="search" preview={<TreeSearch />} fileName="search.tsx" width={360}>
 
@@ -108,7 +108,7 @@ export const leafDoc = { component: 'Tree', primaryApi: 'TreeProps' };
 
 ### 刷新缓存
 
-`cacheKey` 变化会清空已加载的子节点并取消旧请求，已展开的节点会重新加载。此例只改变版本号，保持原始数据与加载函数不变。
+更换 `cacheKey` 会取消旧请求、清空缓存并重新加载已展开的节点。
 
 <ComponentExample exampleId="cache" preview={<TreeCache />} fileName="cache.tsx" width={360}>
 
@@ -119,7 +119,7 @@ export const leafDoc = { component: 'Tree', primaryApi: 'TreeProps' };
 
 ### 虚拟列表
 
-`virtual` 只渲染可见节点，`height` 设置虚拟列表的滚动高度。此例包含 10,000 个节点。
+示例包含 10,000 个节点，仅渲染可见范围。
 
 <ComponentExample exampleId="virtual" preview={<TreeVirtual />} fileName="virtual.tsx" width={360}>
 

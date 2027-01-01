@@ -8,7 +8,7 @@ Add icons to actions and fields with the component's icon slots.
 
 ## Install and import
 
-The examples use [Lucide](https://lucide.dev/icons/). Add the package as an application dependency when importing icons directly. Other React icon libraries can also be used: the slots accept `ReactNode`.
+The examples use [Lucide](https://lucide.dev/icons/), a separate dependency. Other React icons work too.
 
 ```bash
 pnpm add lucide-react
@@ -16,7 +16,7 @@ pnpm add lucide-react
 
 ## Button icons
 
-Pass icons directly as `<Button>` children beside text. Icon-only buttons use `size="icon"` (`icon-xs` / `icon-sm`) and require an accessible name such as `aria-label="Add project"`.
+Give icon-only buttons an action name with `aria-label`.
 
 <ComponentExample title="Button icons" preview={<IconButtons />} fileName="buttons.tsx" width="fit-content">
 
@@ -27,7 +27,7 @@ Pass icons directly as `<Button>` children beside text. Icon-only buttons use `s
 
 ## Input icons
 
-Use `prefix` and `suffix` for input icons. Decorative icons do not replace a field label; use FormField to associate the name with the input.
+Use `FormField` to label the input even when it has a decorative icon.
 
 <ComponentExample title="Input icons" preview={<IconFields />} fileName="fields.tsx">
 

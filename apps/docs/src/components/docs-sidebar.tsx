@@ -1,4 +1,5 @@
 import './docs-sidebar.scss';
+import { Scrollbar } from '@ifhover/leaf-ui';
 import { useLocation, useSidebarDynamic } from '@rspress/core/runtime';
 import { SidebarList } from '@rspress/core/theme-original';
 import { useRef, useState } from 'react';
@@ -13,7 +14,7 @@ export function DocsSidebar() {
   const isComponents = /\/components(?:\/|$)/.test(pathname);
   const [sidebar, setSidebar] = useSidebarDynamic();
   const [query, setQuery] = useState('');
-  const body = useRef<HTMLElement>(null);
+  const body = useRef<HTMLDivElement>(null);
   const items = isComponents ? filterComponentSidebar(sidebar, query, componentCatalog) : sidebar;
 
   return (
@@ -30,9 +31,13 @@ export function DocsSidebar() {
           />
         </div>
       )}
-      <nav
+      <Scrollbar
         ref={body}
-        className="leaf-doc-sidebar__body rp-scrollbar"
+        className="leaf-doc-sidebar__body"
+        viewportClassName="leaf-doc-sidebar__viewport"
+        orientation="vertical"
+        size="sm"
+        role="navigation"
         aria-label={
           isComponents ? t('组件菜单', 'Component menu') : t('文档菜单', 'Documentation menu')
         }
@@ -41,7 +46,7 @@ export function DocsSidebar() {
         {isComponents && query.trim() && !items.length && (
           <p role="status">{t('没有匹配的组件', 'No matching components')}</p>
         )}
-      </nav>
+      </Scrollbar>
     </div>
   );
 }

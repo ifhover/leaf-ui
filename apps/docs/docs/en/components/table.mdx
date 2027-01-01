@@ -1,5 +1,6 @@
 import { ComponentExample } from '../../../src/components/component-example';
 import { TableBasic } from '../../../src/examples/en/table/basic';
+import { TableCard } from '../../../src/examples/en/table/card';
 import { TableSimple } from '../../../src/examples/en/table/simple';
 import { TableStriped } from '../../../src/examples/en/table/striped';
 import { TableSizes } from '../../../src/examples/en/table/sizes';
@@ -26,7 +27,7 @@ Browse and work with structured data.
 
 ## Basic usage
 
-Pass `data`, `columns`, and a unique `rowKey` (use a stable record identifier rather than array indices). Local pagination is enabled by default; set `pagination={false}` to disable it.
+Use a stable, unique `rowKey` that identifies the same record after sorting. Pagination is local by default.
 
 <ComponentExample exampleId="basic" preview={<TableBasic />} fileName="basic.tsx" width="100%">
 
@@ -42,11 +43,21 @@ Pass `data`, `columns`, and a unique `rowKey` (use a stable record identifier ra
 
 ## Examples
 
+### Card style
+
+Card pagination shows the total count by default.
+
+<ComponentExample exampleId="card" preview={<TableCard />} previewSurface="muted" fileName="card.tsx" width="100%">
+
+```tsx lineNumbers file="../../../src/examples/en/table/card.tsx"
+
+```
+
+</ComponentExample>
+
 ### Bordered table
 
 <a id="simple-appearance"></a>
-
-Set `bordered` to display an outer border and cell grid lines.
 
 <ComponentExample exampleId="simple" preview={<TableSimple />} fileName="simple.tsx" width="100%">
 
@@ -58,8 +69,6 @@ Set `bordered` to display an outer border and cell grid lines.
 
 ### Striped rows
 
-Set `striped` to display alternating row backgrounds.
-
 <ComponentExample exampleId="striped" preview={<TableStriped />} fileName="striped.tsx" width="100%">
 
 ```tsx lineNumbers file="../../../src/examples/en/table/striped.tsx"
@@ -70,7 +79,7 @@ Set `striped` to display alternating row backgrounds.
 
 ### Sizes
 
-Use `size` to switch between `md` (default) and `sm`; embedded pagination matches the table size.
+Pagination inherits the table size.
 
 <ComponentExample exampleId="sizes" preview={<TableSizes />} fileName="sizes.tsx" width="100%">
 
@@ -82,7 +91,7 @@ Use `size` to switch between `md` (default) and `sm`; embedded pagination matche
 
 ### Sorting
 
-Set `sorter: true` on a column for built-in comparison, or pass a custom `(a, b) => number` comparator. With `multiSort` enabled, hold `Shift` while clicking column headers to sort by multiple columns.
+With `multiSort`, hold Shift while selecting headers to combine sort orders.
 
 <ComponentExample exampleId="sorting" preview={<TableSorting />} fileName="sorting.tsx" width="100%">
 
@@ -94,9 +103,9 @@ Set `sorter: true` on a column for built-in comparison, or pass a custom `(a, b)
 
 ### Column filters
 
-Set `filters: true` on a column with a `dataIndex`. The table collects unique nonblank strings and finite numbers from all supplied rows, including nested rows, before local pagination. The Team column uses the built-in filter panel. For ranges or server pagination, pass an explicit option list as in the Projects column.
+`filters: true` collects distinct nonempty strings and finite numbers from rows and their children before local pagination. Supply explicit options for ranges or server pagination.
 
-Click the funnel, select values, and click **OK**. A row must match at least one value in each filtered column. **Reset** clears just that column. Set `filterMultiple: false` for single selection. Search appears above eight options. For server filtering, set `manualFiltering` and fetch rows in `onFilterChange`.
+Filters match any selected option within a column and all filtered columns together. Reset clears one column. For server filtering, enable `manualFiltering` and fetch in `onFilterChange`.
 
 <ComponentExample exampleId="filtering" preview={<TableFiltering />} fileName="filtering.tsx" width="100%">
 
@@ -108,7 +117,7 @@ Click the funnel, select values, and click **OK**. A row must match at least one
 
 ### Row selection
 
-Configure `rowSelection` for multiple checkbox selection or single radio selection (`type: 'radio'`). Header select-all applies to the current page while keeping selections on other pages.
+Select all affects only the current page. Selections on other pages persist.
 
 <ComponentExample exampleId="selection" preview={<TableSelection />} fileName="selection.tsx" width="100%">
 
@@ -120,8 +129,6 @@ Configure `rowSelection` for multiple checkbox selection or single radio selecti
 
 ### Row details
 
-Render expandable row details via `expandable.expandedRowRender`, and restrict eligible rows with `rowExpandable`.
-
 <ComponentExample exampleId="expansion" preview={<TableExpansion />} fileName="expansion.tsx" width="100%">
 
 ```tsx lineNumbers file="../../../src/examples/en/table/expansion.tsx"
@@ -132,7 +139,7 @@ Render expandable row details via `expandable.expandedRowRender`, and restrict e
 
 ### Empty, loading, and error
 
-Use `loading`, `emptyContent`, `error`, and `onRetry` to handle loading, empty, and error states. Default empty and error states render with [`Result`](./result), or you can pass custom text or any React element directly.
+Empty and error states use [Result](./result) by default and accept custom content.
 
 <ComponentExample exampleId="states" preview={<TableStates />} fileName="states.tsx" width="100%">
 
@@ -146,7 +153,7 @@ Use `loading`, `emptyContent`, `error`, and `onRetry` to handle loading, empty, 
 
 ### Column sizing
 
-Set `width` for fixed pixel widths; unsized columns share remaining space. Use `flex` for proportional weights bounded by `minWidth` and `maxWidth`, and set `ellipsis` for single-line truncation.
+Columns without a width share the remaining space in proportion to `flex`.
 
 <ComponentExample exampleId="sizing" preview={<TableSizing />} fileName="sizing.tsx" width="100%">
 
@@ -158,7 +165,7 @@ Set `width` for fixed pixel widths; unsized columns share remaining space. Use `
 
 ### Pinning and resizing
 
-Set `fixed: 'left' | 'right'` on columns to pin them alongside `maxHeight` internal scrolling. Enable `resizable` to drag column widths (double-click a handle to reset; arrow keys are supported), or set `resizable: false` on individual columns.
+Double-click the resize handle to reset a column or focus the handle and use arrow keys.
 
 <ComponentExample exampleId="columns" preview={<TableColumns />} fileName="columns.tsx" width="100%">
 
@@ -170,7 +177,7 @@ Set `fixed: 'left' | 'right'` on columns to pin them alongside `maxHeight` inter
 
 ### Tree data
 
-Records containing a `children` array automatically render as expandable nested rows. Customize indentation with `expandable.indentSize` or the nested field name with `childrenColumnName`. Local sorting applies within each level, and local pagination slices top-level root rows.
+Local sorting runs within each level. Pagination counts root rows.
 
 <ComponentExample exampleId="tree" preview={<TableTree />} fileName="tree.tsx" width="100%">
 
@@ -182,7 +189,7 @@ Records containing a `children` array automatically render as expandable nested 
 
 ### Row groups
 
-Use `rowGroup` to insert sticky full-width group header rows whenever consecutive rows share a key.
+Keep rows with the same group key adjacent.
 
 <ComponentExample exampleId="row-group" preview={<TableRowGroupDemo />} fileName="row-group.tsx" width="100%">
 
@@ -194,7 +201,7 @@ Use `rowGroup` to insert sticky full-width group header rows whenever consecutiv
 
 ### Editable cells
 
-Render input controls inside a column's `render` function. The application manages editing state, validation, and persistence.
+Manage editing, validation and saving in your app.
 
 <ComponentExample exampleId="editable" preview={<TableEditable />} fileName="editable.tsx" width="100%">
 
@@ -206,7 +213,7 @@ Render input controls inside a column's `render` function. The application manag
 
 ### Virtual scrolling
 
-For large datasets, enable row virtualization with `virtual` and provide an estimated row height, combined with `maxHeight` and `pagination={false}`.
+Set a viewport height and an estimated row height for virtual scrolling.
 
 <ComponentExample exampleId="advanced" preview={<TableVirtual />} fileName="advanced.tsx" width="100%">
 
@@ -218,7 +225,7 @@ For large datasets, enable row virtualization with `virtual` and provide an esti
 
 ### Server sorting and pagination
 
-Manage sorting and pagination in application code. Set `manualSorting`, `manualPagination`, and `pagination.total`, then fetch and update the current page in callbacks.
+For server pagination, set `pagination.total` to the full result count.
 
 <ComponentExample exampleId="server" preview={<TableServer />} fileName="server.tsx" width="100%">
 
@@ -242,6 +249,7 @@ Configure data, columns, row interactions, and presentation options.
 | `columns` | `readonly `[`TableColumn`](#tablecolumn)`<TData>[]` | Required | Column definitions. |
 | `rowKey` | [`TableRowKey`](#tablerowkey)`<TData>` | Required | A required string/number identity field, or a function returning a string/number identity. |
 | `size` | `'sm' \| 'md'` | `'md'` | Presentation size. |
+| `variant` | `'default' \| 'card'` | `'default'` | Table appearance. The card variant groups the header, rows, and pagination in one card. |
 | `bordered` | `boolean` | `false` | Show outer border and cell grid lines. |
 | `headerSplit` | `boolean` | `true` | Show short vertical split dividers between non-bordered column headers. |
 | `headerFontWeight` | `400 \| 500 \| 600 \| 700` | Control weight (500 by default) | Override column header font weight. |
@@ -281,7 +289,7 @@ Configure data, columns, row interactions, and presentation options.
 - <a id="tablesortorder"></a><a id="tablesorterstate"></a>`TableSorterState`: `{ columnKey: string; order: 'asc' | 'desc' }`; `TableSortOrder` is `'asc' | 'desc' | null`.
 - <a id="tablerow-api"></a>`TableRowProps` (returned by `onRow`): supports native `tr` attributes and events, plus `selected?: boolean` for selected-row styling.
 - <a id="tablecell-api"></a><a id="tableheadercell-api"></a>`TableCellProps` / `TableHeaderCellProps` (returned by `onCell` / `onHeaderCell`): support native `td` / `th` attributes, events, and `colSpan` / `rowSpan` (a `0` span omits the cell), plus `align` (`'start' | 'center' | 'end'`).
-- <a id="tablepresentation-api"></a>`TablePresentationProps`: configures shared presentation defaults (such as `size`, `bordered`, `striped`, and `pagination`) in [ConfigProvider](config-provider#configprovider-api) via `components.Table`.
+- <a id="tablepresentation-api"></a>`TablePresentationProps`: configures shared presentation defaults (such as `size`, `variant`, `bordered`, `striped`, and `pagination`) in [ConfigProvider](config-provider#configprovider-api) via `components.Table`.
 
 ### TableColumn
 
@@ -376,6 +384,7 @@ Passes through all other <a href="pagination.html#pagination-api" target="_blank
 
 - For local pagination, `total` can be omitted (defaults to top-level row count); pass total count for server pagination or `-1` when unknown.
 - Defaults to `10` items per page with `showSizeChanger` enabled; `size` follows the table size (`md` or `sm`).
+- Tables with `variant="card"` enable `showTotal` by default. After local filtering, the total counts matching top-level records.
 - When total count is unknown (`total < 0`), only Previous, current page number, and Next buttons are shown; `hasNextPage` controls whether Next is enabled.
 
 | Property | Type | Default | Description |

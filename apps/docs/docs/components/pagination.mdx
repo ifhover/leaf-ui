@@ -16,7 +16,7 @@ export const leafDoc = { component: 'Pagination', primaryApi: 'PaginationProps' 
 
 ## 基础用法
 
-`total` 是完整结果的总条数，而不是当前页条数。页码从 1 开始，非受控用法由组件管理当前页。
+`total` 是全部记录数。页码从 1 开始。
 
 <ComponentExample exampleId="basic" preview={<PaginationBasic />} width="fit-content" fileName="basic.tsx">
 
@@ -25,15 +25,13 @@ export const leafDoc = { component: 'Pagination', primaryApi: 'PaginationProps' 
 
 </ComponentExample>
 
-越界页码会限制到有效范围。`total={0}` 时仍显示第 1 页，前后翻页按钮均禁用。
+总数为零时仍显示第 1 页。
 
 {/* leaf:section examples */}
 
 ## 示例
 
 ### 按钮样式
-
-通过 `variant` 选择描边或无边框的分页按钮。
 
 <ComponentExample exampleId="variants" preview={<PaginationVariants />} width="fit-content" fileName="variants.tsx">
 
@@ -44,8 +42,6 @@ export const leafDoc = { component: 'Pagination', primaryApi: 'PaginationProps' 
 
 ### 不同尺寸
 
-通过 `size` 设置分页按钮尺寸。
-
 <ComponentExample exampleId="sizes" preview={<PaginationSizes />} width="fit-content" fileName="sizes.tsx">
 
 ```tsx lineNumbers file="../../src/examples/pagination/sizes.tsx"
@@ -55,7 +51,7 @@ export const leafDoc = { component: 'Pagination', primaryApi: 'PaginationProps' 
 
 ### 数据控制
 
-加载远程数据时，同时控制 `current` 和 `pageSize`，在 `onChange` 中一起更新。数据请求由应用发起；下面用当前页和数据范围展示状态变化。
+远程分页时，在 `onChange` 中同步更新页码和每页条数，再请求数据。
 
 <ComponentExample exampleId="controlled" preview={<PaginationControlled />} width="fit-content" fileName="controlled.tsx">
 
@@ -64,11 +60,9 @@ export const leafDoc = { component: 'Pagination', primaryApi: 'PaginationProps' 
 
 </ComponentExample>
 
-改变每页条数会尽量保留当前数据位置：每页 10 条的第 3 页切换到每页 20 条，会进入第 2 页。外部属性变化不会额外触发 `onChange`。
+切换每页条数会尽量保留原来的阅读位置。外部参数变化不会触发 `onChange`。
 
 ### 简洁模式
-
-设置 `simple`，只显示当前页和前后翻页操作。
 
 <ComponentExample exampleId="simple" preview={<PaginationSimple />} width="fit-content" fileName="simple.tsx">
 
@@ -78,8 +72,6 @@ export const leafDoc = { component: 'Pagination', primaryApi: 'PaginationProps' 
 </ComponentExample>
 
 ### 禁用状态
-
-通过 `disabled` 禁止切换分页。
 
 <ComponentExample exampleId="states" preview={<PaginationStates />} width="fit-content" fileName="states.tsx">
 
@@ -112,6 +104,6 @@ export const leafDoc = { component: 'Pagination', primaryApi: 'PaginationProps' 
 | `disabled` | `boolean` | `false` | 禁用交互。 |
 | `hideOnSinglePage` | `boolean` | `false` | 总页数不足两页时隐藏 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 页码按钮、条数选择器和跳转输入框的尺寸 |
-| `variant` | `'outline' \| 'ghost'` | `'outline'` | 按钮样式：描边（默认） / 无边框；当前选中页均以按钮 `solid` 样式展示、不可点击且悬停鼠标指针无变化 |
+| `variant` | `'outline' \| 'ghost'` | `'outline'` | 页码按钮默认描边，可切换为无边框。当前页使用中性浅灰底，无法重复点击。 |
 
 组件同时支持 `aria-label`、`className`、`style` 等原生 `<nav>` 属性。

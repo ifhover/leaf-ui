@@ -80,11 +80,7 @@ async function stylesFor(name) {
 const styleGraph = new Map();
 for (const name of components) styleGraph.set(name, await stylesFor(name));
 const serviceStyles = [
-  ...new Set(
-    ['message', 'confirm', 'notification', 'loadingbar'].flatMap(
-      (name) => styleGraph.get(name) ?? [],
-    ),
-  ),
+  ...new Set(['message', 'confirm', 'notification'].flatMap((name) => styleGraph.get(name) ?? [])),
 ].sort((a, b) => {
   const aShared = a.startsWith('shared-') ? 0 : 1;
   const bShared = b.startsWith('shared-') ? 0 : 1;

@@ -4,7 +4,6 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { Breadcrumb } from './breadcrumb';
 import { Button } from './button';
 import { ConfigProvider } from './config-provider';
-import { Descriptions } from './descriptions';
 import { Drawer } from './drawer';
 import { Popconfirm } from './popconfirm';
 
@@ -51,22 +50,17 @@ it('uses one Drawer surface without section dividers', () => {
   expect(screen.getByRole('dialog')).not.toHaveClass('leaf-drawer--divided');
 });
 
-it('mirrors RTL breadcrumb separator and avoids empty Descriptions headings', () => {
+it('mirrors RTL breadcrumb separator', () => {
   const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
   try {
     render(
       <ConfigProvider direction="rtl" locale="en-US">
         <Breadcrumb items={[{ title: 'Home', href: '/' }, { title: 'Current' }]} />
-        <Descriptions
-          extra={<button type="button">Edit</button>}
-          items={[{ key: 'a', label: 'Owner', children: 'Leaf' }]}
-        />
       </ConfigProvider>,
     );
     expect(document.querySelector('.leaf-breadcrumb__separator svg')).toHaveClass(
       'lucide-chevron-left',
     );
-    expect(document.querySelector('.leaf-descriptions__header h3')).toBeNull();
     expect(errorSpy).not.toHaveBeenCalled();
   } finally {
     errorSpy.mockRestore();

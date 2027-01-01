@@ -89,7 +89,7 @@
       display: block;
       animation: var(
         --leaf-motion-animation,
-        leaf-loading-spin calc(var(--leaf-motion-duration) * 4.5) linear infinite
+        leaf-loading-spin var(--leaf-motion-spin) linear infinite
       );
       animation-play-state: var(--leaf-motion-play-state);
     }
@@ -103,7 +103,7 @@
       border-color: currentColor var(--leaf-color-border) var(--leaf-color-border);
       border-top-color: currentColor;
       border-radius: 50%;
-      --leaf-la: leaf-loading-spin calc(var(--leaf-motion-duration) * 4.5) ease-in-out infinite;
+      --leaf-la: leaf-loading-spin var(--leaf-motion-spin) var(--leaf-motion-cycle-easing) infinite;
     }
     &__dual-outer,
     &__dual-inner {
@@ -164,7 +164,8 @@
         border-radius: 50%;
         background: currentColor;
         opacity: calc(1 - var(--leaf-i, 0) * 0.1);
-        --leaf-la: leaf-loading-grid calc(var(--leaf-motion-duration) * 5) ease-in-out infinite;
+        --leaf-la: leaf-loading-grid calc(var(--leaf-motion-duration) * 5)
+          var(--leaf-motion-cycle-easing) infinite;
       }
     }
     &__dots,
@@ -176,7 +177,8 @@
       aspect-ratio: 1;
       border-radius: 50%;
       background: currentColor;
-      --leaf-la: leaf-loading-grid calc(var(--leaf-motion-duration) * 6) ease-in-out infinite;
+      --leaf-la: leaf-loading-grid calc(var(--leaf-motion-duration) * 6)
+        var(--leaf-motion-cycle-easing) infinite;
     }
     &__wave {
       gap: max(1px, calc(var(--leaf-spinner-size) * 0.06));
@@ -186,14 +188,16 @@
       aspect-ratio: 1;
       border-radius: 50%;
       background: currentColor;
-      --leaf-la: leaf-loading-wave calc(var(--leaf-motion-duration) * 6) ease-in-out infinite;
+      --leaf-la: leaf-loading-wave calc(var(--leaf-motion-duration) * 6)
+        var(--leaf-motion-cycle-easing) infinite;
     }
     &__bar {
       width: max(2px, calc(var(--leaf-spinner-size) * 0.12));
       height: calc(var(--leaf-spinner-size) * 0.76);
       border-radius: 999px;
       background: currentColor;
-      --leaf-la: leaf-loading-bars calc(var(--leaf-motion-duration) * 5) ease-in-out infinite;
+      --leaf-la: leaf-loading-bars calc(var(--leaf-motion-duration) * 5)
+        var(--leaf-motion-cycle-easing) infinite;
     }
     &__pulse-ring {
       position: absolute;
@@ -202,7 +206,8 @@
       background: currentColor;
       opacity: calc(0.55 - var(--leaf-i, 0) * 0.195);
       transform: scale(calc(0.38 + var(--leaf-i, 0) * 0.31));
-      --leaf-la: leaf-loading-pulse-ring calc(var(--leaf-motion-duration) * 9) ease-out infinite;
+      --leaf-la: leaf-loading-pulse-ring calc(var(--leaf-motion-duration) * 9)
+        var(--leaf-motion-easing) infinite;
     }
     &__grid {
       display: inline-grid;
@@ -213,7 +218,8 @@
     &__grid-cell {
       border-radius: max(1px, calc(var(--leaf-spinner-size) * 0.07));
       background: currentColor;
-      --leaf-la: leaf-loading-grid calc(var(--leaf-motion-duration) * 6.5) ease-in-out infinite;
+      --leaf-la: leaf-loading-grid calc(var(--leaf-motion-duration) * 6.5)
+        var(--leaf-motion-cycle-easing) infinite;
     }
     &__blocks {
       --leaf-bg: max(1.5px, calc(var(--leaf-spinner-size) * 0.08));
@@ -232,7 +238,8 @@
         calc(var(--leaf-x, 0) * var(--leaf-bs)),
         calc(var(--leaf-y, 0) * var(--leaf-bs))
       );
-      --leaf-la: leaf-loading-blocks calc(var(--leaf-motion-duration) * 12) ease-in-out infinite;
+      --leaf-la: leaf-loading-blocks calc(var(--leaf-motion-duration) * 12)
+        var(--leaf-motion-cycle-easing) infinite;
     }
     &__flip::before {
       content: '';
@@ -240,7 +247,8 @@
       height: 72%;
       border-radius: max(2px, calc(var(--leaf-spinner-size) * 0.14));
       background: currentColor;
-      --leaf-la: leaf-loading-flip calc(var(--leaf-motion-duration) * 6) ease-in-out infinite;
+      --leaf-la: leaf-loading-flip calc(var(--leaf-motion-duration) * 6)
+        var(--leaf-motion-cycle-easing) infinite;
     }
     &__content {
       transition: var(--leaf-action-transition);

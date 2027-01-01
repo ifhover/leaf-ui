@@ -37,8 +37,6 @@ export const leafDoc = { component: 'Modal', primaryApi: 'ModalProps' };
 
 ### 图标与说明
 
-通过 `icon` 和 `description` 为弹窗补充图标与说明，也可通过 `padding` 自定义整体或分区内边距。
-
 <ComponentExample exampleId="description" preview={<ModalDescription />} fileName="description.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/modal/description.tsx"
@@ -48,7 +46,7 @@ export const leafDoc = { component: 'Modal', primaryApi: 'ModalProps' };
 
 ### 紧凑确认与危险操作
 
-设置 `size="mini"` 可切换为居中图标与标题的窄宽确认布局（未指定 `width` 时默认 `340`），并让底部按钮等分区域；配合 `danger` 可将主操作与图标底座切为危险样式。当需要以受控组件嵌入自定义内容、表单或完全管理打开状态与插槽时使用此写法；若只需内置状态图标与更便捷的 `Promise<boolean>` 命令式确认流程，推荐直接使用 [Confirm](/components/confirm)。
+需要自定义内容或控制开关时可使用迷你弹窗。只需等待用户确认时，用 [Confirm](/components/confirm)。
 
 <ComponentExample exampleId="mini" preview={<ModalMini />} fileName="mini.tsx" width="fit-content">
 
@@ -59,7 +57,7 @@ export const leafDoc = { component: 'Modal', primaryApi: 'ModalProps' };
 
 ### 自定义底部
 
-页脚已内置操作按钮间距，函数形式的 `footer` 可直接返回按钮节点（无需额外包裹间距容器）并保留默认确认与取消逻辑；`footer={null}` 隐藏底部。
+函数形式的 `footer` 可复用默认操作。`footer={null}` 隐藏页脚。
 
 <ComponentExample exampleId="footer" preview={<ModalFooter />} fileName="footer.tsx" width="fit-content">
 
@@ -70,7 +68,7 @@ export const leafDoc = { component: 'Modal', primaryApi: 'ModalProps' };
 
 ### 内嵌标签页
 
-通过 `tabs.items` 在弹窗顶部集成 `line` 标签页，有标题时位于标题下方，无标题时替代标题栏。默认保留已访问标签页内的输入状态；其他标签配置见 <a href="tabs.html#tabs-api" target="_blank" rel="noopener noreferrer">Tabs API</a>（新标签页打开）。
+已访问的标签页默认保留输入状态，详见 [Tabs API](./tabs#tabs-api)。
 
 <ComponentExample exampleId="tabs" preview={<ModalTabs />} fileName="tabs.tsx" width="fit-content">
 
@@ -83,7 +81,7 @@ export const leafDoc = { component: 'Modal', primaryApi: 'ModalProps' };
 
 ### 关闭后销毁内容
 
-默认在首次打开后保留内容。`destroyOnClose` 在关闭过渡结束后卸载内容，再次打开时非受控输入恢复初始值。`preserve` 优先于 `destroyOnClose`，而 `forceRender` 会保持内容挂载；组件外保存的受控状态仍需应用自行重置。
+默认保留内容。`destroyOnClose` 在关闭过渡结束后卸载内容。`preserve` 优先于 `destroyOnClose`，`forceRender` 会保持挂载。受控值需自行重置。
 
 <ComponentExample exampleId="destroy" preview={<ModalDestroy />} fileName="destroy.tsx" width="fit-content">
 
@@ -94,7 +92,7 @@ export const leafDoc = { component: 'Modal', primaryApi: 'ModalProps' };
 
 ### 初始焦点
 
-默认聚焦弹窗中的第一个可聚焦控件，通过 `initialFocus` 可指定其他目标。关闭后默认恢复打开前的焦点，也可用 `returnFocus` 指定返回位置。
+默认聚焦第一个可聚焦控件，关闭后焦点回到打开前的位置。
 
 <ComponentExample exampleId="focus" preview={<ModalFocus />} fileName="focus.tsx" width="fit-content">
 
@@ -105,7 +103,7 @@ export const leafDoc = { component: 'Modal', primaryApi: 'ModalProps' };
 
 ### 异步提交
 
-返回 Promise 可显示加载状态并阻止重复操作；等待期间，默认取消、关闭按钮、遮罩与 Escape 均不能关闭弹窗。无论 `onConfirm` 成功或失败，受控弹窗均需由应用自行处理异常与更新 `open`。
+等待 `onConfirm` 返回的 Promise 时，弹窗阻止重复提交和关闭。请自行处理异常并更新 `open`。
 
 <ComponentExample exampleId="async" preview={<ModalAsync />} fileName="async.tsx" width="fit-content">
 

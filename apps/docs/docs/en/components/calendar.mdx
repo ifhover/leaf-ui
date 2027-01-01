@@ -15,8 +15,6 @@ Browse and select dates, with optional schedule content.
 
 ## Basic usage
 
-Set the initial selection with `defaultValue`; selecting a date calls `onChange`.
-
 <ComponentExample exampleId="basic" preview={<CalendarBasic />} fileName="basic.tsx" width="100%">
 
 ```tsx lineNumbers file="../../../src/examples/en/calendar/basic.tsx"
@@ -30,7 +28,7 @@ Set the initial selection with `defaultValue`; selecting a date calls `onChange`
 
 ### Compact calendar
 
-Set `fullscreen={false}` for a compact calendar. This example excludes weekends with `disabledDate`; click the title to switch to the month view.
+Select the title to switch to the month view.
 
 <ComponentExample exampleId="compact" preview={<CalendarCompact />} fileName="compact.tsx" width="fit-content">
 
@@ -54,7 +52,7 @@ Set `fullscreen={false}` for a compact calendar. This example excludes weekends 
 
 <a id="advanced-usage"></a>
 
-`value` controls selection, while `visibleDate` controls the displayed month. Paging or clicking Today changes the displayed month without selecting a date; `onVisibleChange` returns the first day of the new month. The example uses `headerExtra` to return to the selected month.
+Paging or selecting Today changes only `visibleDate`. `onVisibleChange` returns the first day of the new month. `value` controls the selection.
 
 <ComponentExample exampleId="controlled" preview={<CalendarControlled />} fileName="controlled.tsx" width="100%">
 
@@ -65,7 +63,7 @@ Set `fullscreen={false}` for a compact calendar. This example excludes weekends 
 
 ### Schedule content
 
-Use `cellRender` for text, icons or Tags. Content is placed inside the date button, so do not nest links, buttons or other interactive elements; provide schedule actions outside the calendar.
+`cellRender` renders inside a date button. Place links and actions outside the calendar.
 
 <ComponentExample exampleId="schedule" preview={<CalendarSchedule />} fileName="schedule.tsx" width="100%">
 

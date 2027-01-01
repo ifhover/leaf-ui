@@ -14,7 +14,7 @@ export const leafDoc = { component: 'VirtualList', primaryApi: 'VirtualListProps
 
 ## 基础用法
 
-`itemKey` 必须返回唯一且稳定的标识，不要使用排序或筛选后会变化的位置。
+排序或筛选后，`itemKey` 仍需唯一标识同一项。
 
 <ComponentExample exampleId="basic" preview={<VirtualListBasic />} fileName="basic.tsx" width={600}>
 
@@ -31,7 +31,7 @@ export const leafDoc = { component: 'VirtualList', primaryApi: 'VirtualListProps
 
 `estimateSize` 只用于初始估计，行高会根据内容测量。项目内容变化时保留同一个 key。
 
-<ComponentExample exampleId="advanced" preview={<VirtualListDynamic />} fileName="advanced.tsx" width={600}>
+<ComponentExample exampleId="advanced" previewSurface="muted" preview={<VirtualListDynamic />} fileName="advanced.tsx" width={600}>
 
 ```tsx lineNumbers file="../../src/examples/virtual-list/advanced.tsx"
 ```
@@ -50,8 +50,6 @@ export const leafDoc = { component: 'VirtualList', primaryApi: 'VirtualListProps
 </ComponentExample>
 
 ### 空列表
-
-`items` 为空时展示默认空状态，可通过 `emptyContent` 替换。
 
 <ComponentExample exampleId="empty" preview={<VirtualListEmpty />} fileName="empty.tsx" width={600}>
 

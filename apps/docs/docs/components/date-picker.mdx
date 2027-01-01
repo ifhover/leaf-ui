@@ -20,7 +20,7 @@ export const leafDoc = { component: 'DatePicker', primaryApi: 'DatePickerProps' 
 
 ## 基础用法
 
-通过 `defaultValue` 设置初始日期，选择日期后自动收起。空值使用 `null`。
+空值用 `null` 表示。
 
 <ComponentExample exampleId="basic" preview={<DatePickerBasic />} fileName="basic.tsx">
 
@@ -35,7 +35,7 @@ export const leafDoc = { component: 'DatePicker', primaryApi: 'DatePickerProps' 
 
 ### 受控值与清除
 
-通过 `value` 与 `onChange` 管理选中值。日期模式回调同时提供 `Date` 和格式化字符串，清除时为 `null` 和 `''`。受控组件的表单重置需要同步重置应用状态。
+清除时 `onChange` 返回 `null` 和 `''`。重置受控表单时也要更新选中值。
 
 <ComponentExample exampleId="controlled" preview={<DatePickerControlled />} fileName="controlled.tsx">
 
@@ -46,7 +46,7 @@ export const leafDoc = { component: 'DatePicker', primaryApi: 'DatePickerProps' 
 
 ### 交互状态
 
-`disabled` 禁用整个控件，`readOnly` 保留只读值且不能修改。`inputReadOnly` 只禁止键盘输入，仍可从面板选择。
+`inputReadOnly` 禁止键盘输入，仍可从面板选择。`readOnly` 禁止修改。
 
 <ComponentExample exampleId="states" preview={<DatePickerStates />} fileName="states.tsx">
 
@@ -68,7 +68,7 @@ export const leafDoc = { component: 'DatePicker', primaryApi: 'DatePickerProps' 
 
 ### 限制可选日期
 
-`minDate` / `maxDate` 包含边界，`disabledDate` 返回 `true` 时禁用该日期。下面只允许选择十月的工作日。限制同时用于输入和面板选择，但不会自动清除已有值；业务规则变化后由应用检查原值。日期时间模式按完整时间戳比较边界。
+起止边界均可选，日期时间模式按完整时间戳比较。限制同时作用于输入和面板，规则变化后需自行检查已有值。
 
 <ComponentExample exampleId="disabled-dates" preview={<DisabledDates />} fileName="disabled-dates.tsx">
 
@@ -79,7 +79,7 @@ export const leafDoc = { component: 'DatePicker', primaryApi: 'DatePickerProps' 
 
 ### 日期与时间
 
-设置 `picker="datetime"` 后选择日期和时间，再点击“确定”提交。此模式默认 `needConfirm={true}`，点击外部会放弃尚未确定的日期和时间。
+日期时间默认需要确认。点击外部会放弃未确认的修改。
 
 <ComponentExample exampleId="datetime" preview={<DatePickerDateTime />} fileName="datetime.tsx">
 
@@ -129,7 +129,7 @@ export const leafDoc = { component: 'DatePicker', primaryApi: 'DatePickerProps' 
 
 ### 快捷日期
 
-通过 `presets` 提供常用日期。快捷值可以是 `Date` 或同步返回 `Date` 的函数，不接收 Promise；点击有效快捷项会立即提交并收起，不等待“确定”。今天按钮可通过 `showToday` / `todayText` 配置，自定义底部内容使用 `renderExtraFooter`，其中的业务操作由应用处理。
+快捷日期可传 `Date` 或同步返回 `Date` 的函数。选择有效快捷项会立即提交，即使开启了 `needConfirm`。
 
 <ComponentExample exampleId="presets" preview={<DatePickerPresets />} fileName="presets.tsx">
 
@@ -159,6 +159,7 @@ export const leafDoc = { component: 'DatePicker', primaryApi: 'DatePickerProps' 
 | `defaultValue` | `Date \| null \| string` | `null` | 非受控初始值，类型由 picker 决定，表单重置时恢复。 |
 | `onChange` | `((value: Date \| null, dateString: string) => void) \| ((value: string \| null) => void)` | — | 提交时调用；日期模式返回 Date 和字符串，纯时间只返回 HH:mm[:ss] 或 null。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 选择器尺寸 |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
 | `status` | `'error' \| 'warning'` | — | 校验状态 |
 | `disabled` | `boolean` | `false` | 禁用交互。 |
 | `inputReadOnly` | `boolean` | — | 只禁止手动输入，仍可在面板中选择。 |
@@ -230,6 +231,7 @@ export const leafDoc = { component: 'DatePicker', primaryApi: 'DatePickerProps' 
 | `defaultValue` | `string \| null` | `null` | 初始值；非受控模式支持表单重置。 |
 | `onChange` | `(value: string \| null) => void` | — | 提交时只返回 24 小时制字符串；清空返回 null。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 展示尺寸。 |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
 | `status` | `'error' \| 'warning'` | — | 显示错误或警告的校验外观，不执行校验。 |
 | `allowClear` | `boolean` | `true` | 展示清除操作。 |
 | `inputReadOnly` | `boolean` | — | 只禁止手动输入，仍可在面板中选择。 |

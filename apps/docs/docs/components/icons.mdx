@@ -8,7 +8,7 @@ import { IconFields } from '../../src/examples/icons/fields';
 
 ## 安装和导入
 
-示例使用 [Lucide](https://lucide.dev/icons/)。直接导入图标时，需要将它声明为应用依赖。插槽接受 `ReactNode`，也可以使用项目已有的 React 图标库。
+示例使用 [Lucide](https://lucide.dev/icons/)，需单独安装。图标插槽也接受其他 React 图标。
 
 ```bash
 pnpm add lucide-react
@@ -16,7 +16,7 @@ pnpm add lucide-react
 
 ## 按钮图标
 
-直接把图标组件放在 `<Button>` 子元素位置即可放置文字前后的图标。仅图标按钮使用 `size="icon"`（或 `icon-xs` / `icon-sm`），并通过 `aria-label` 提供操作名称，例如“添加项目”。
+用 `aria-label` 为纯图标按钮提供操作名称。
 
 <ComponentExample title="按钮图标" preview={<IconButtons />} fileName="buttons.tsx" width="fit-content">
 
@@ -27,7 +27,7 @@ pnpm add lucide-react
 
 ## 输入框图标
 
-通过 `prefix` 和 `suffix` 放置输入框图标。装饰性图标不能代替字段名称；使用 FormField 将标签与输入框关联。
+装饰图标无法代替字段名称。请用 `FormField` 关联标签。
 
 <ComponentExample title="输入框图标" preview={<IconFields />} fileName="fields.tsx">
 

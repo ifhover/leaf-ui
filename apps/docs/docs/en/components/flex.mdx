@@ -15,8 +15,6 @@ Control direction, spacing, alignment and wrapping. Use native CSS Grid for mult
 
 ## Basic usage
 
-Use `gap` to set the spacing between adjacent elements.
-
 <ComponentExample exampleId="basic" preview={<FlexBasic />} fileName="basic.tsx" width={480}>
 
 ```tsx lineNumbers file="../../../src/examples/en/flex/basic.tsx"
@@ -32,7 +30,7 @@ Use `gap` to set the spacing between adjacent elements.
 
 <a id="direction-and-alignment"></a>
 
-Set `direction="column"` for vertical flow. Use `align="start"` to keep buttons at their natural width. Reversed flow only changes visual positions, not DOM reading order or Tab order.
+Reversing the layout preserves the original reading and tab order.
 
 <ComponentExample exampleId="vertical" preview={<FlexVertical />} fileName="vertical.tsx" width={480}>
 
@@ -43,7 +41,7 @@ Set `direction="column"` for vertical flow. Use `align="start"` to keep buttons 
 
 ### Main-axis alignment
 
-`justify` controls alignment along the flow direction. These horizontal rows compare start, center, end and space-between alignment.
+`justify` aligns items along the main axis.
 
 <ComponentExample exampleId="alignment" preview={<FlexAlignment />} fileName="alignment.tsx" width={480}>
 
@@ -54,9 +52,9 @@ Set `direction="column"` for vertical flow. Use `align="start"` to keep buttons 
 
 ### Cross-axis alignment
 
-`align` controls alignment perpendicular to the flow direction. These equal-height areas compare top, center and bottom alignment with two differently sized buttons.
+`align` aligns items along the cross axis.
 
-<ComponentExample exampleId="cross-alignment" preview={<FlexCrossAlignment />} fileName="cross-alignment.tsx" width={480}>
+<ComponentExample exampleId="cross-alignment" previewSurface="muted" preview={<FlexCrossAlignment />} fileName="cross-alignment.tsx" width={480}>
 
 ```tsx lineNumbers file="../../../src/examples/en/flex/cross-alignment.tsx"
 ```
@@ -65,7 +63,7 @@ Set `direction="column"` for vertical flow. Use `align="start"` to keep buttons 
 
 ### Wrapping
 
-Enable `wrap` to move items onto another line when space runs out. A `gap` tuple sets `[row gap, column gap]` separately.
+Pass gaps in `[row, column]` order.
 
 <ComponentExample exampleId="wrap" preview={<FlexWrap />} fileName="wrap.tsx" width={480}>
 

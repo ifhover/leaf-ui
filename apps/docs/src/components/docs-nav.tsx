@@ -25,10 +25,12 @@ function navigationDescription(link: string, english: boolean) {
     return english ? 'Explore props, tokens and types' : '查阅参数、主题变量与类型';
   if (link.includes('/changelog'))
     return english ? 'See what is new in Leaf UI' : '了解每个版本的新变化';
-  return english ? 'Start building with Leaf UI' : '从安装到定制，轻松开始';
+  if (link.includes('/guide'))
+    return english ? 'Start building with Leaf UI' : '从安装到定制，轻松开始';
+  return english ? 'Explore Leaf UI and try the demos' : '了解 Leaf UI，体验组件示例';
 }
 
-export function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
+function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
   const items = useNav().filter((item): item is NavItemWithLink => 'link' in item);
   const { pathname } = useLocation();
   const { english } = useDocsLocale();
@@ -89,6 +91,7 @@ export function LanguageSwitcher({ onNavigate }: { onNavigate?: () => void }) {
     <Dropdown
       placement="bottom-end"
       popupWidth={160}
+      popupClassName="leaf-docs-nav-popup"
       items={[
         {
           key: 'zh',
@@ -120,7 +123,7 @@ export function LanguageSwitcher({ onNavigate }: { onNavigate?: () => void }) {
         aria-label={t('选择语言', 'Select language')}
       >
         <Languages size={16} aria-hidden="true" />
-        <span>{english ? 'English' : '简体中文'}</span>
+        <span className="leaf-docs-nav__language-label">{english ? 'English' : '简体中文'}</span>
         <ChevronDown size={14} aria-hidden="true" />
       </Button>
     </Dropdown>
@@ -158,56 +161,44 @@ export function DocsNav({
   const { pathname, search } = useLocation();
   const { setFocused } = useDocsSearch();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const drawerId = useId();
   const close = () => setOpen(false);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Close the drawer on browser history and language navigation too.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Close navigation on browser history and language changes too.
   useEffect(() => setOpen(false), [pathname, search]);
 
   useEffect(() => {
-    const syncScroll = () => setScrolled(window.scrollY > 8);
-    syncScroll();
-    window.addEventListener('scroll', syncScroll, { passive: true });
-    return () => window.removeEventListener('scroll', syncScroll);
-  }, []);
-
-  useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 960px)');
-    const closeOnDesktop = () => {
-      if (desktop.matches) setOpen(false);
-    };
-    desktop.addEventListener('change', closeOnDesktop);
-    return () => desktop.removeEventListener('change', closeOnDesktop);
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const closeOnResize = () => setOpen(false);
+    desktop.addEventListener('change', closeOnResize);
+    return () => desktop.removeEventListener('change', closeOnResize);
   }, []);
 
   return (
     <>
-      <header className="rp-nav leaf-docs-nav" data-scrolled={scrolled || undefined}>
+      <header className="rp-nav leaf-docs-nav">
         <div className="leaf-docs-nav__inner">
-          <div className="leaf-docs-nav__left">
-            <div className="leaf-docs-nav__brand">
-              {beforeNavTitle}
-              {navTitle ?? (
-                <Link
-                  href={url('/')}
-                  className="leaf-docs-nav__home"
-                  aria-label={t('Leaf UI 首页', 'Leaf UI home')}
-                >
-                  <img src={withBase('/leaf.svg')} width={28} height={28} alt="" data-no-zoom />
-                  <span className="leaf-docs-nav__wordmark">Leaf UI</span>
-                </Link>
-              )}
-              {afterNavTitle}
-            </div>
-            <nav className="leaf-docs-nav__desktop" aria-label={t('主导航', 'Main navigation')}>
-              {beforeLeftNavItems}
-              {afterLeftNavItems}
-              {beforeRightNavItems}
-              <NavigationLinks />
-              {afterRightNavItems}
-            </nav>
+          <div className="leaf-docs-nav__brand">
+            {beforeNavTitle}
+            {navTitle ?? (
+              <Link
+                href={url('/')}
+                className="leaf-docs-nav__home"
+                aria-label={t('Leaf UI 首页', 'Leaf UI home')}
+              >
+                <img src={withBase('/leaf.svg')} width={28} height={28} alt="" data-no-zoom />
+                <span className="leaf-docs-nav__wordmark">Leaf UI</span>
+              </Link>
+            )}
+            {afterNavTitle}
           </div>
+          <nav className="leaf-docs-nav__desktop" aria-label={t('主导航', 'Main navigation')}>
+            {beforeLeftNavItems}
+            {afterLeftNavItems}
+            {beforeRightNavItems}
+            <NavigationLinks />
+            {afterRightNavItems}
+          </nav>
           <div className="leaf-docs-nav__tools">
             <div className="leaf-docs-nav__search">
               <SearchButton setFocused={setFocused} />

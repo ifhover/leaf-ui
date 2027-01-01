@@ -8,13 +8,11 @@ export const leafDoc = { component: 'ButtonGroup', primaryApi: 'ButtonGroupProps
 
 # ButtonGroup
 
-Join related toolbar actions or toggle options inside a unified border, supporting single/multiple selection and split buttons.
+Group related actions or switch between options.
 
 {/* leaf:section basic */}
 
 ## Basic usage
-
-Renders inside a shared outer border by default, separating adjacent `ButtonGroupItem` controls with 1px hairlines and consistent height.
 
 <ComponentExample exampleId="basic" preview={<ButtonGroupBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -29,7 +27,7 @@ Renders inside a shared outer border by default, separating adjacent `ButtonGrou
 
 ### Selection
 
-Pass `value`, `defaultValue` or `onValueChange` for group-managed single or `multiple` selection, or set `selected` directly on a `ButtonGroupItem` with automatic `aria-pressed` semantics.
+Use `value` or `defaultValue` for group selection and an array for multiple selections. Use `selected` on individual toggles.
 
 <ComponentExample exampleId="selection" preview={<ButtonGroupSelection />} fileName="selection.tsx" width="fit-content">
 
@@ -40,8 +38,6 @@ Pass `value`, `defaultValue` or `onValueChange` for group-managed single or `mul
 
 ### Sizes and icons
 
-Use `size` (`xs`, `sm`, `md`) to unify heights across items; icon-only items using `size="icon"` match the group height as a square.
-
 <ComponentExample exampleId="sizes" preview={<ButtonGroupSizes />} fileName="sizes.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/button-group/sizes.tsx"
@@ -50,8 +46,6 @@ Use `size` (`xs`, `sm`, `md`) to unify heights across items; icon-only items usi
 </ComponentExample>
 
 ### Detached and split actions
-
-Set `attached={false}` to space items apart, or pass `variant` (such as `solid`) with `Button` and `Dropdown` for a flush split-button action.
 
 <ComponentExample exampleId="split" preview={<ButtonGroupSplit />} fileName="split.tsx" width="fit-content">
 

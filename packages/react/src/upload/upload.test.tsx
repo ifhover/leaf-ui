@@ -27,6 +27,35 @@ afterEach(() => {
 });
 const textFile = (name = 'notes.txt') => new File(['hello'], name, { type: 'text/plain' });
 describe('Upload and FileList', () => {
+  it('supports muted upload buttons, dropzones and avatar controls with local overrides', () => {
+    const { container } = render(
+      <ConfigProvider components={{ Upload: { variant: 'muted' } }}>
+        <Upload />
+        <Upload drag />
+        <Upload variant="outline" />
+        <AvatarUpload variant="muted" />
+        <AvatarUpload />
+      </ConfigProvider>,
+    );
+    const muted = '.leaf-upload[data-variant="muted"]';
+    expect(container.querySelectorAll(`${muted} .leaf-upload__trigger`)).toHaveLength(1);
+    expect(container.querySelector(`${muted} .leaf-upload__dropzone`)).toBeInTheDocument();
+    expect(container.querySelectorAll(`${muted} .leaf-upload__avatar`)).toHaveLength(1);
+    expect(container.querySelector('.leaf-upload[data-variant="outline"]')).toBeInTheDocument();
+    expect(container.querySelector('[variant]')).toBeNull();
+  });
+
+  it('retries a failed controlled avatar after changing the source and switching back', () => {
+    const view = (url: string) => <AvatarUpload fileList={[{ uid: 'photo', url }]} />;
+    const { container, rerender } = render(view('/first.png'));
+    fireEvent.error(container.querySelector('img') as HTMLImageElement);
+    expect(container.querySelector('img')).toBeNull();
+    rerender(view('/second.png'));
+    expect(container.querySelector('img')).toHaveAttribute('src', '/second.png');
+    rerender(view('/first.png'));
+    expect(container.querySelector('img')).toHaveAttribute('src', '/first.png');
+  });
+
   it('shows loading during asynchronous avatar validation and applies avatar defaults independently', async () => {
     let finishValidation: (accepted: boolean) => void = () => {};
     const beforeUpload = () =>
@@ -55,7 +84,7 @@ describe('Upload and FileList', () => {
     expect(container.querySelector('img')).toHaveAttribute('src', '/saved.png');
     expect(screen.getByRole('button', { name: 'Replace photo' })).toBeEnabled();
   });
-  it('shows an avatar only after success and replaces it with a single new upload', async () => {
+  it('reveals the local avatar with progress and replaces it with the completed upload', async () => {
     const requests: {
       request: UploadRequest;
       resolve: (result: UploadResult) => void;
@@ -77,8 +106,14 @@ describe('Upload and FileList', () => {
     await userEvent.upload(input, photo);
     await waitFor(() => expect(custom).toHaveBeenCalledOnce());
     expect(screen.getByRole('button', { name: 'Loading' })).toBeDisabled();
-    expect(container.querySelector('img')).toBeNull();
+    expect(container.querySelector('img')).toHaveAttribute('src', 'blob:preview');
+    const meter = screen.getByRole('progressbar', { name: 'Upload progress avatar.png' });
+    expect(meter).toHaveTextContent('0%');
+    expect(meter).toHaveTextContent('Uploading');
+    act(() => requests[0]?.request.onProgress(46));
+    expect(meter).toHaveAttribute('aria-valuenow', '46');
     await act(async () => requests[0]?.resolve({ url: '/avatar.png' }));
+    expect(screen.queryByRole('progressbar')).toBeNull();
     expect(container.querySelector('img')).toHaveAttribute('src', '/avatar.png');
     expect(screen.getByRole('button', { name: 'Upload again' })).toBeEnabled();
     await userEvent.upload(input, photo);
@@ -86,12 +121,30 @@ describe('Upload and FileList', () => {
     expect(changes.mock.lastCall?.[0]).toHaveLength(1);
     await act(async () => requests[1]?.reject(new Error('Server unavailable')));
     expect(screen.getByRole('alert')).toHaveTextContent('Server unavailable');
+    expect(screen.queryByRole('progressbar')).toBeNull();
+    expect(container.querySelector('img')).toBeNull();
     expect(screen.getByRole('button', { name: 'Upload' })).toBeEnabled();
     await userEvent.upload(input, photo);
     await waitFor(() => expect(custom).toHaveBeenCalledTimes(3));
     unmount();
     expect(requests[2]?.request.signal.aborted).toBe(true);
     expect(revokeUrl).toHaveBeenCalledWith('blob:preview');
+  });
+  it('tracks controlled avatar progress with a static reveal when motion is disabled', () => {
+    const view = (percent: number) => (
+      <ConfigProvider locale="en-US" theme={{ motion: false }}>
+        <AvatarUpload
+          fileList={[{ uid: 'photo', status: 'uploading', url: '/local.jpg', percent }]}
+        />
+      </ConfigProvider>
+    );
+    const { rerender } = render(view(35));
+    const meter = screen.getByRole('progressbar');
+    expect(meter).toHaveTextContent('35%');
+    expect(meter.querySelector('.leaf-upload__avatar-cover')).toHaveStyle({ height: '65%' });
+    rerender(view(70));
+    expect(meter).toHaveTextContent('70%');
+    expect(meter.querySelector('.leaf-upload__avatar-cover')).toHaveStyle({ height: '30%' });
   });
   it('keeps the avatar on validation rejection, ignores disabled drops and restores form defaults', async () => {
     const original = { uid: 'saved', url: '/saved.png', status: 'done' as const };
@@ -236,6 +289,93 @@ describe('Upload and FileList', () => {
     expect(screen.queryByRole('progressbar')).toBeNull();
     expect(changes.mock.lastCall?.[1].reason).toBe('success');
   });
+  it('reports cancellation for an externally managed upload', async () => {
+    const onChange = vi.fn();
+    const file = { uid: 'external', name: 'external.txt', status: 'uploading' } as const;
+    render(
+      <ConfigProvider locale="en-US">
+        <Upload fileList={[file]} onChange={onChange} />
+      </ConfigProvider>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel upload external.txt' }));
+    const cancelled = { ...file, status: 'cancelled' };
+    expect(onChange).toHaveBeenCalledWith([cancelled], { file: cancelled, reason: 'cancel' });
+  });
+
+  it('accepts a new batch after reset while the old validation is still pending', async () => {
+    let finish = () => {};
+    const beforeUpload = vi.fn((file: File) =>
+      file.name === 'pending.txt'
+        ? new Promise<boolean>((resolve) => {
+            finish = () => resolve(true);
+          })
+        : true,
+    );
+    const onChange = vi.fn();
+    const { container } = render(
+      <form>
+        <Upload multiple beforeUpload={beforeUpload} onChange={onChange} />
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    const input = container.querySelector('input[type=file]') as HTMLInputElement;
+    await userEvent.upload(input, [
+      new File(['photo'], 'old.png', { type: 'image/png' }),
+      textFile('pending.txt'),
+    ]);
+    expect(beforeUpload).toHaveBeenCalledTimes(2);
+    await userEvent.click(screen.getByText('Reset'));
+    await userEvent.upload(input, textFile('new.txt'));
+    expect(screen.getByText('new.txt')).toBeInTheDocument();
+    await act(async () => finish());
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(createUrl).not.toHaveBeenCalled();
+  });
+
+  it('skips files removed from a controlled queue and frees cancelled slots immediately', async () => {
+    const requests: { request: UploadRequest; finish: () => void }[] = [];
+    const customRequest = (request: UploadRequest) =>
+      new Promise<void>((finish) => requests.push({ request, finish }));
+    function Example() {
+      const [files, setFiles] = useState<UploadFile[]>([]);
+      return (
+        <>
+          <button type="button" onClick={() => setFiles(files.filter((f) => f.name !== 'b.txt'))}>
+            Remove waiting file
+          </button>
+          <Upload
+            multiple
+            concurrency={1}
+            fileList={files}
+            onChange={setFiles}
+            customRequest={customRequest}
+          />
+        </>
+      );
+    }
+    const { container } = render(
+      <ConfigProvider locale="en-US">
+        <Example />
+      </ConfigProvider>,
+    );
+    await userEvent.upload(
+      container.querySelector('input[type=file]') as HTMLInputElement,
+      ['a.txt', 'b.txt', 'c.txt', 'd.txt'].map(textFile),
+    );
+    const started = () => requests.map(({ request }) => request.file.name);
+    expect(started()).toEqual(['a.txt']);
+    await userEvent.click(screen.getByText('Remove waiting file'));
+    await act(async () => requests[0]?.finish());
+    expect(started()).toEqual(['a.txt', 'c.txt']);
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel upload c.txt' }));
+    expect(requests[1]?.request.signal.aborted).toBe(true);
+    expect(started()).toEqual(['a.txt', 'c.txt', 'd.txt']);
+    await act(async () => requests[1]?.finish());
+    expect(screen.getByText('Cancelled')).toBeInTheDocument();
+    await act(async () => requests[2]?.finish());
+    expect(screen.queryByRole('progressbar')).toBeNull();
+  });
+
   it('supports controlled lists, denied removal, and clears resources on unmount in StrictMode', async () => {
     let signal: AbortSignal | undefined;
     const custom = vi.fn((request: UploadRequest) => {

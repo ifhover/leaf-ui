@@ -16,7 +16,7 @@ Browse large datasets one page at a time.
 
 ## Basic usage
 
-Set `total` to the full result count, not the number of items on the current page. Pages start at 1; uncontrolled pagination manages the current page internally.
+`total` counts all records. Page numbers start at 1.
 
 <ComponentExample exampleId="basic" preview={<PaginationBasic />} width="fit-content" fileName="basic.tsx">
 
@@ -25,15 +25,13 @@ Set `total` to the full result count, not the number of items on the current pag
 
 </ComponentExample>
 
-Out-of-range pages are clamped. With `total={0}`, page 1 is still displayed and both arrows are disabled.
+Page 1 remains visible when there are no records.
 
 {/* leaf:section examples */}
 
 ## Examples
 
 ### Button appearance
-
-Use `variant` to choose outlined or borderless pagination buttons.
 
 <ComponentExample exampleId="variants" preview={<PaginationVariants />} width="fit-content" fileName="variants.tsx">
 
@@ -44,8 +42,6 @@ Use `variant` to choose outlined or borderless pagination buttons.
 
 ### Sizes
 
-Use `size` to set the pagination button size.
-
 <ComponentExample exampleId="sizes" preview={<PaginationSizes />} width="fit-content" fileName="sizes.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/pagination/sizes.tsx"
@@ -55,7 +51,7 @@ Use `size` to set the pagination button size.
 
 ### Controlled pagination
 
-For remote data, control `current` and `pageSize` together and update both in `onChange`. The application sends the data request; this example displays the current page and item range as feedback.
+For remote data, update both page and page size in `onChange` before fetching records.
 
 <ComponentExample exampleId="controlled" preview={<PaginationControlled />} width="fit-content" fileName="controlled.tsx">
 
@@ -64,11 +60,9 @@ For remote data, control `current` and `pageSize` together and update both in `o
 
 </ComponentExample>
 
-Changing page size preserves the current item position where possible: page 3 at 10 items per page becomes page 2 at 20 items per page. Changes to props do not emit `onChange`.
+Changing page size keeps the first visible record in view when possible. Prop changes do not fire `onChange`.
 
 ### Simple mode
-
-Set `simple` to show the current page and previous/next controls.
 
 <ComponentExample exampleId="simple" preview={<PaginationSimple />} width="fit-content" fileName="simple.tsx">
 
@@ -78,8 +72,6 @@ Set `simple` to show the current page and previous/next controls.
 </ComponentExample>
 
 ### Disabled
-
-Use `disabled` to prevent page changes.
 
 <ComponentExample exampleId="states" preview={<PaginationStates />} width="fit-content" fileName="states.tsx">
 
@@ -112,6 +104,6 @@ Configure the total item count, current page, page size and pagination interacti
 | `disabled` | `boolean` | `false` | Disable interaction. |
 | `hideOnSinglePage` | `boolean` | `false` | Hide when there are fewer than two pages. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size of page buttons, size selector and jump input. |
-| `variant` | `'outline' \| 'ghost'` | `'outline'` | Button appearance: outlined by default or borderless; the active page always renders as an unclickable `solid` button without hover cursor changes. |
+| `variant` | `'outline' \| 'ghost'` | `'outline'` | Use outlined or borderless buttons. The current page has a neutral fill and cannot be clicked again. |
 
 The component also accepts native `<nav>` attributes such as `aria-label`, `className` and `style`.

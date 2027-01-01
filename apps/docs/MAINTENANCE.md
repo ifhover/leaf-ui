@@ -23,19 +23,19 @@ pnpm preview
 
 `docs/guide`、`docs/components`、`docs/api` 面向使用者，英文镜像在 `docs/en`。首页、主题编辑器与预览容器在 `src/components`，示例在 `src/examples`，Rspress 主题在 `theme`。维护说明不得放到 `docs/`。
 
-导航在 `rspress.config.ts`，中英文指南和组件侧边栏使用各自路径键。组件名称使用实际导入名称，中文副标题写在 `tag` 中。新增组件同步 `src/components/component-catalog.ts`、`scripts/component-metadata.mjs` 和 `docs/public/components` 静态 SVG；总览不挂载所有交互实例。图标使用 `lucide-react` 具名导入，避免手绘运行时图标集合。
+导航在 `rspress.config.ts`，中英文指南和组件侧边栏使用各自路径键。组件名称使用实际导入名称，中文副标题写在 `tag` 中。新增组件同步 `src/components/component-catalog.ts`、`scripts/component-metadata.mjs` 和 `src/components/component-previews.tsx` 的总览预览。图标使用 `lucide-react` 具名导入，避免手绘运行时图标集合。
 
 顶部 API 导航使用独立 `/api/`、`/en/api/` 侧边栏。ConfigProvider 页面遵循[组件页固定结构](DOCUMENT-WRITING.md#组件页固定结构)，配置、主题与关联类型的 API 集中放在 API 区域。完整 `LeafComponentDefaults`、`LeafThemeTokens` 分别放在 `api/component-defaults`、`api/theme-tokens`，通过链接查询。默认参数示例要直观展示占位文本等变化，并说明配置键的命名规则与实例覆盖。使用建议只保留简短、常见的注意事项。
 
-文档顶栏和阅读区共用居中宽度，侧栏、正文和本页目录在同一个容器中排布。宽屏下整体最大宽度为 1280px，三栏布局的正文最大宽度为 800px。视口宽度低于 1280px 时目录由 Rspress 菜单打开，768px 及以下侧栏也收起。组件总览和详情页沿用同一版心，首页保留独立展示布局。同步 API 表格时保留所在标题层级。
+文档顶栏通栏展示，阅读区的侧栏、正文和本页目录在同一个居中容器中排布。宽屏下整体最大宽度为 1280px，三栏布局的正文最大宽度为 800px。视口宽度低于 1280px 时目录由 Rspress 菜单打开，768px 及以下侧栏也收起。组件总览和详情页沿用同一版心，首页保留独立展示布局。同步 API 表格时保留所在标题层级。
 
-阅读样式集中在 `theme/index.scss`，字体由 `@fontsource-variable/inter` 本地加载，中文使用系统字体回退。组件页标题通过主题的 MDX 标题组件区分组件名与中文副标题，沿用 Rspress 的标题锚点。小叶片标记组件名和当前菜单项。文档品牌绿用于导航定位，代码区使用中性灰背景，示例控件由 ConfigProvider 管理主题色。
+阅读样式集中在 `theme/index.scss`，字体由 `@fontsource-variable/inter` 本地加载，中文使用系统字体回退。组件页标题通过主题的 MDX 标题组件区分组件名与中文副标题，沿用 Rspress 的标题锚点。小叶片标记组件名和当前菜单项。代码区使用中性灰背景，亮暗两套 Shiki 颜色变量定义在 `theme/index.scss`，示例控件由 ConfigProvider 管理主题色。
 
-顶部导航在 `src/components/docs-nav.tsx` 与 `.scss`，通过主题的 `Nav` 出口接入。桌面左侧放品牌和分区入口，右侧放全站搜索、主题色、语言、外观切换与 GitHub。页面入口读取 Rspress 中英文配置，站内使用 `Link`，末尾追加移动端文档外链。当前分区以 `aria-current` 标记。低于 960px 时搜索收为图标，分区、语言与主题色可从 Leaf UI Drawer 访问。页面导航、Escape、遮罩点击和切回桌面布局均关闭抽屉。切换语言保留当前页面、查询参数和锚点。顶栏高度通过 `--rp-nav-height` 同步侧栏和正文偏移。
+顶部导航在 `src/components/docs-nav.tsx` 与 `.scss`，通过主题的 `Nav` 出口接入。桌面左侧放品牌，分区入口居中，右侧放全站搜索、主题色、语言、外观切换与 GitHub。首页、指南、组件、API 和更新记录读取 Rspress 中英文导航配置，通过 `Link` 直达对应页面，末尾追加移动端文档外链。当前分区以 `aria-current` 标记。窄屏下语言和搜索收为图标。低于 1024px 时分区、语言与主题色可从 Leaf UI Drawer 访问。页面导航、Escape、遮罩点击和切回桌面布局均关闭抽屉。切换语言保留当前页面、查询参数和锚点。顶栏高度通过 `--rp-nav-height` 同步侧栏和正文偏移。站内切页使用 180ms 的透明度过渡，浏览器历史跳转和缺少视图过渡支持时使用淡入，系统开启减少动态效果时直接显示内容。
 
 侧栏由 `docs-sidebar.tsx` 复用 Rspress `SidebarList`，分组标题在独立滚动列表内吸顶。组件侧栏的筛选框位于列表之外，支持中英文名称和忽略大小写的匹配。过滤时展开匹配分组，清空后恢复原来的折叠状态。组件总览有独立的目录筛选框。
 
-组件总览通过 `component-thumbnails.ts` 将仓库静态 SVG 作为文本内联，主色、插画色阶和中性表面消费当前区域的主题变量，保留状态与多色示意的语义。新增缩略图沿用现有色板，使用新色值时同步映射；渐变和裁剪 ID 自动按组件名称隔离。不要改回隔离主题变量的 `<img>`，也不要挂载全部交互组件。
+组件总览直接用 Leaf UI 组件展示静态示例，首组随 HTML 输出，其他预览靠近视口时才挂载。标题链接覆盖整块预览，呈现用的控件跳过键盘导航。浮层在卡片内复用组件的面板结构和样式，避免在总览打开会锁定滚动、接管焦点或监听全局按键的弹层。示例文案随站点语言切换，媒体路径使用 `withBase`。
 
 正文规则排除 `.rp-not-doc`。站点排版与组件 token 分开，不能覆盖预览或首页中组件的默认圆角、阴影、内边距与状态。搜索和主题按钮使用 Leaf UI Button；外观切换保留 Rspress ThemeContext、存储和键盘操作。
 
@@ -43,7 +43,7 @@ pnpm preview
 
 `DocsThemeProvider` 通过外层 ConfigProvider 同步站点和示例主题色。`ThemeColorSwitcher` 使用 ColorPicker，配色存储在 `leaf-ui-docs-primary-color`，支持刷新、语言切换与同源标签页同步；静态 HTML 和初次渲染使用默认值，挂载后恢复存储。存储不可用时仍可切换。Rspress 搜索 portal 只同步根元素的站点强调色，组件色板由 ConfigProvider 生成；局部主题保持独立。
 
-首页、认识 Leaf UI 和快速开始共用 `PackageInstall`。包管理器偏好存储在 `leaf-ui-docs-package-manager`，支持刷新、页面与语言切换、同页实例和同源标签页同步；存储不可用时仍可切换。品牌图标使用 `data-no-zoom` 排除文档图片放大。指南的四种命令保留在 MDX 子内容中，Markdown 导出完整输出这些命令。
+首页、认识 Leaf UI 和快速开始共用 `PackageInstall`。包管理器偏好存储在 `leaf-ui-docs-package-manager`，支持刷新、页面与语言切换、同页实例和同源标签页同步；存储不可用时仍可切换。品牌图标使用 `data-no-zoom` 排除文档图片放大。Rspress 的 `mediumZoom` 选择器排除文件列表和查看器内的图片，由组件统一处理预览和切图。指南的四种命令保留在 MDX 子内容中，Markdown 导出完整输出这些命令。
 
 配色入口和主题编辑器共用 `src/components/theme-colors.ts`：默认蓝 `#007aff`、自适应黑白单色 `'neutral'`、橙色 `#ff6900`、森绿 `#1e964f`、红色 `#cf0b2d`。颜色选择、存储与实心主色背景保留原色或 `'neutral'` 关键字；输入色不会被改写。主题指南示例使用 `src/examples/theming/presets.tsx` 中的完整主题定义，包含默认、插画、Windows XP、Material（MUI 风格）与拟物；这些示例只用于说明主题 token 的接入方式，介绍文字不把它们描述为可随意切换风格的卖点，也不再新增装饰性预设（是否保留现有预设待用户决定）。中英文示例包含全部生成逻辑，组件包不内置风格预设。首页不展示主题定制模块。默认风格没有额外主题 token，省略默认密度和动效。自定义风格只写差异；基础表面继续由库生成，染色背景和统一描边使用 color-mix，阴影复用全局描边色。自动派生的语义色与状态不在示例重复配置，前景与实底角色遵守颜色规范。Windows XP 的斜面与渐变、Material 的层次阴影、拟物的双向光照与按下内凹由普通主题 token 表达；组件级差异只涉及 Card 标题渐变、Button 阴影反馈。XP / Material 字体使用本地字体与系统回退，不额外加载第三方资源。主题编辑器将 HEX / RGB / HSL 归一为 HEX。
 
@@ -55,7 +55,7 @@ pnpm preview
 
 ## 示例容器
 
-ComponentExample 上方预览始终挂载，下方源码在构建时高亮，行号由 Rspress 的 `lineNumbers` 显示。复制、换行、展开都读取同一份 MDX 源码。宽度配置和内容范围见 [示例规则](EXAMPLE-WRITING.md)。
+默认白底 Card 示例通过 `ComponentExample previewSurface="muted"` 将整个预览区设为浅灰底。ComponentExample 上方预览始终挂载，下方源码在构建时高亮，行号由 Rspress 的 `lineNumbers` 显示。复制、换行、展开都读取同一份 MDX 源码。宽度配置和内容范围见 [示例规则](EXAMPLE-WRITING.md)。
 
 每个示例在预览区下方直接展示源码。容器按源码的实际渲染高度判断是否折叠，切换换行或调整窗口宽度时重新判断。短代码完整显示，长代码末尾渐隐，点击「展开代码」可随页面阅读完整源码。收起按钮吸附在底部，收起时若已滚过源码开头，页面会回到该处。折叠时也可换行和复制完整源码。实现位于 `src/components/component-example.tsx` 与 `.scss`。
 
@@ -77,7 +77,9 @@ API 生成器从公共 TypeScript 导出更新中英文表格，保留人工说�
 
 翻译资源参考位于 `api/translations`，ConfigProvider 页面保留简短说明与 JSON 示例。内置 JSON、Schema 和类型由组件包维护；`sync-locales.mjs` 在开发和构建前复制到忽略跟踪的 `docs/public/locales/`，AI 导出同时复制一份到构建产物 `locales/`。JSON 下载使用 `<a href={withBase('/locales/en-US.json')} download>`，避免 Markdown 链接被 Rspress 转换成不存在的 `.json.html` 页面。
 
-API 类型单元格由 `scripts/api-type-display.mjs` 的 rehype 插件合并为一个行内代码容器，类型引用在容器内保持可点击并使用站点主题色；不能为标点和链接分别绘制代码底色。转换只作用于“类型 / Type”列，Markdown 源码、链接目标及 AI 导出保持原样。API 表格的说明列保留 240px 最小宽度，窄屏沿用表格内部横向滚动，避免说明被挤成过高的行。字段较多的高级 API 可使用 `leaf-api-details` 折叠表格，标题和类型锚点仍放在折叠容器外；不要隐藏主组件的常用参数表。
+组件页的 API 参数表由 `scripts/api-type-display.mjs` 标记，和 `/api/` 下的目录与参考表一起通过 `src/components/docs-table.tsx` 渲染为 Leaf UI `Table`。表格开启 `bordered`、关闭分页，宽度铺满正文。说明列最小宽度为 240px，窄屏由表格内部横向滚动。Markdown 和 AI 导出沿用原始表格结构。
+
+API 表格里的属性名和默认值沿用单元格的文字样式。rehype 插件将“类型 / Type”列的表达式合并为一段行内代码，使用浅底、常规字重和示例代码的语法配色，类型链接使用站点主题色。字段较多的高级 API 可使用 `leaf-api-details` 折叠表格，标题和类型锚点仍放在折叠容器外，主组件的常用参数表保持展开。
 
 Rspress 的 `llms: true` 输出页面 Markdown，`export-ai-docs.mjs` 输出 `api/index.json` 并写入准确包版本、提交和浏览器地址。站点根目录提供 `llm.txt` / `llms.txt`；右侧 Markdown 链接指向当前最新构建。移动端站点的独立导出脚本 `apps/docs-mobile/scripts/export-mobile-ai-docs.mjs` 同理导出 `/mobile/api/index.json` 与 `/mobile/llms.txt`。独立 Skill 维护见 [skills/README.md](../../skills/README.md)。
 

@@ -421,10 +421,6 @@ const descriptions = {
   itemsBeforeCollapse: ['折叠后保留的起始项数。', 'Leading items retained after collapse.'],
   itemsAfterCollapse: ['折叠后保留的末尾项数。', 'Trailing items retained after collapse.'],
   menu: ['该路径项的下拉菜单。', 'Dropdown items for a breadcrumb.'],
-  progressDot: [
-    '使用点状步骤，可自定义点的内容。',
-    'Use progress dots, optionally with custom content.',
-  ],
   percent: ['完成百分比。', 'Completion percentage.'],
   tooltip: [
     '显示滑块提示，可定制数值格式。',
@@ -596,6 +592,10 @@ const choicePopupMaxWidth = [
   '可选的浮层最大宽度；未设置时不额外限制，仍受可视区域限制。',
   'Optional maximum popup width; no additional limit when unset, still bounded by the viewport.',
 ];
+const tableVariantDescription = [
+  '表格外观。card 将表头、表体和分页栏放在同一张卡片中。',
+  'Table appearance. The card variant groups the header, rows, and pagination in one card.',
+];
 const tableStripedDescription = ['开启斑马条纹交替背景。', 'Show alternating row backgrounds.'];
 const tableBorderedDescription = [
   '显示外边框和单元格网格线。',
@@ -611,7 +611,28 @@ const tablePaginationDescription = [
   `自动分页在默认每页条数下隐藏单页控件。传入对象时按配置显示，参见 ${paginationReference}；设为 false 时关闭分页。`,
   `Automatic pagination hides a single page at the default page size. Pass an options object for explicit controls. See ${paginationReference}. Set false to disable pagination.`,
 ];
+const fieldVariantProperties = [
+  'AutoCompleteProps.variant',
+  'CascaderProps.variant',
+  'ColorPickerProps.variant',
+  'DatePickerProps.variant',
+  'DateRangePickerProps.variant',
+  'TimePickerModeProps.variant',
+  'TimeRangePickerModeProps.variant',
+  'InputProps.variant',
+  'InputOTPProps.variant',
+  'InputSearchProps.variant',
+  'SelectProps.variant',
+  'TextareaProps.variant',
+  'TreeSelectProps.variant',
+  'UploadProps.variant',
+  'AvatarUploadProps.variant',
+  'InputNumberProps.fieldVariant',
+];
 const specificDefaults = {
+  'AvatarGroupProps.variant': "`'default'`",
+  'CardProps.variant': "`'plain'`",
+  ...Object.fromEntries(fieldVariantProperties.map((key) => [key, "`'outline'`"])),
   'FormFieldProps.controlAlign': ['继承 Form', 'Inherited from Form'],
   'FormFieldProps.settingsControlWidth': ['继承 Form', 'Inherited from Form'],
   'FormProps.settingsControlWidth': ['—', '—'],
@@ -622,9 +643,6 @@ const specificDefaults = {
   'ScrollAreaProps.scrollbar': "`'auto'`",
   'ScrollAreaProps.verticalOffset': '`0`',
   'ScrollAreaProps.size': "`'md'`",
-  'SplitterProps.defaultSizes': ['各面板等分', 'Equal shares'],
-  'SplitterPanel.min': '`5`',
-  'SplitterPanel.max': '`100`',
   'LeafTheme.headingWeight': '`700`',
   'MessageOptions.duration': ['普通消息 3；loading 为 0', '3 normally; 0 for loading'],
   'MessageProps.duration': ['普通消息 3；loading 为 0', '3 normally; 0 for loading'],
@@ -711,6 +729,10 @@ const specificDefaults = {
   'LinkButtonProps.loading': '`false`',
   'LeafTheme.primaryColor': "`'#007aff'`",
   'LeafTheme.borderRadius': '`8`',
+  'CardProps.bordered': [
+    '`outline` 为 `true`，其余为 `false`',
+    '`true` for `outline`, otherwise `false`',
+  ],
   'CardProps.shadow': ['默认跟随主题，无主题阴影时关闭', 'Off unless provided by the theme'],
   'LeafThemeTokens.choiceBorderRadius': [
     '`基础圆角 − 4px`（默认 `4px`）',
@@ -730,6 +752,7 @@ const specificDefaults = {
   ],
   'LeafTheme.controlHeight': '`34`',
   'ColorPickerProps.defaultValue': "`'#007aff'`",
+  'LeafThemeTokens.motionEasing': "`'cubic-bezier(0.4, 0, 0.2, 1)'`",
   'LeafThemeTokens.neutralColor': '`#707070`',
   'LeafThemeTokens.successColor': '`#4bb418`',
   'LeafThemeTokens.warningColor': '`#e69f12`',
@@ -745,13 +768,8 @@ const specificDefaults = {
   'CascaderProps.value': '—',
   'CascaderProps.defaultValue': '`[]`',
   'CascaderProps.defaultOpen': '`false`',
-  'TransferProps.value': '—',
-  'TransferProps.selectedKeys': '—',
   'TreeProps.itemHeight': ['由主题和密度计算', 'Theme and density dependent'],
   'RadioProps.value': '—',
-  'RateProps.value': '—',
-  'RateProps.color': '—',
-  'RateProps.colors': "`['#ef5350', '#f49b23', '#ffc53d']`",
   'SelectProps.value': '—',
   'SelectProps.defaultValue': "`multiple ? [] : ''`",
   'SelectProps.optionHeight': ['由主题和密度计算', 'Theme and density dependent'],
@@ -765,8 +783,6 @@ const specificDefaults = {
   'MentionsProps.prefixes': "`['@']`",
   'SliderProps.value': '—',
   'SliderProps.defaultValue': '`range ? [min, max] : min`',
-  'DescriptionsProps.columns': '`{ xs: 1, md: 2, lg: 3 }`',
-  'DescriptionItem.span': '`1`',
   'BreadcrumbProps.maxItems': '`Infinity`',
   'DropdownProps.open': '—',
   'TooltipProps.open': '—',
@@ -789,7 +805,6 @@ const specificDefaults = {
   'TablePaginationProps.showSizeChanger': '`true`',
   'TablePaginationProps.size': 'Table size',
   'StepsProps.labelPlacement': "`'horizontal'`",
-  'StepsProps.variant': "`'default'`",
 };
 function specificDefault(name, property, english) {
   const value = specificDefaults[`${name}.${property}`];
@@ -823,6 +838,8 @@ const modeProperties = {
   ],
 };
 const removedProperties = new Set([
+  'StepsProps.onChange',
+  'StepItem.disabled',
   'CascaderProps.children',
   'TableProps.children',
   'TablePresentationProps.children',
@@ -845,7 +862,6 @@ const apiSectionOrder = {
   'components/config-provider': ['ConfigProviderProps', 'LeafTheme'],
   'components/scrollbar': ['ScrollbarProps'],
   'components/virtual-list': ['VirtualListProps', 'VirtualListHandle'],
-  'components/splitter': ['SplitterProps', 'SplitterPanel'],
   'components/message': ['MessageApi', 'MessageOptions', 'MessageProps', 'MessageProviderProps'],
   'components/notification': [
     'NotificationApi',
@@ -895,7 +911,6 @@ const apiSectionOrder = {
   'components/modal': ['ModalProps', 'ModalTabsProps', 'ModalFooterActions', 'DialogFocusOptions'],
   'components/drawer': ['DrawerProps', 'DrawerTabsProps'],
   'components/confirm': ['ConfirmApi', 'ConfirmOptions', 'ConfirmProviderProps'],
-  'components/descriptions': ['DescriptionsProps', 'DescriptionItem'],
   'components/breadcrumb': ['BreadcrumbProps', 'BreadcrumbItem'],
   'components/steps': ['StepsProps', 'StepItem'],
   'components/skeleton': [
@@ -920,7 +935,6 @@ const apiSectionOrder = {
     'AutoCompleteOptionGroup',
   ],
   'components/cascader': ['CascaderProps', 'CascaderOption', 'CascaderFieldNames'],
-  'components/transfer': ['TransferProps', 'TransferItem', 'TransferChangeInfo'],
   'components/tree': [
     'TreeProps',
     'TreeNode',
@@ -938,6 +952,7 @@ const apiPropertyOrder = {
     'columns',
     'rowKey',
     'size',
+    'variant',
     'bordered',
     'headerSplit',
     'headerFontWeight',
@@ -1040,8 +1055,6 @@ const apiPropertyOrder = {
     'onError',
   ],
   MasonryProps: ['columns', 'gap'],
-  SplitterProps: ['panels', 'sizes', 'defaultSizes', 'onResize', 'onResizeEnd', 'direction'],
-  SplitterPanel: ['key', 'children', 'min', 'max', 'collapsible', 'resizable'],
   LayoutSiderProps: [
     'collapsed',
     'defaultCollapsed',
@@ -1086,11 +1099,8 @@ const apiPropertyOrder = {
     'status',
     'direction',
     'labelPlacement',
-    'variant',
     'size',
     'loading',
-    'onChange',
-    'progressDot',
     'percent',
   ],
   SkeletonImageProps: ['size', 'active'],
@@ -1222,6 +1232,7 @@ const apiPropertyOrder = {
     'onChange',
     'placeholder',
     'size',
+    'variant',
     'status',
     'disabled',
     'readOnly',
@@ -1264,6 +1275,7 @@ const apiPropertyOrder = {
     'allowEmpty',
     'placeholder',
     'size',
+    'variant',
     'status',
     'disabled',
     'readOnly',
@@ -1302,6 +1314,7 @@ const apiPropertyOrder = {
     'defaultValue',
     'onChange',
     'size',
+    'variant',
     'status',
     'allowClear',
     'inputReadOnly',
@@ -1324,6 +1337,7 @@ const apiPropertyOrder = {
     'defaultValue',
     'onChange',
     'size',
+    'variant',
     'status',
     'allowClear',
     'inputReadOnly',
@@ -1366,6 +1380,7 @@ const apiPropertyOrder = {
     'fileList',
     'defaultFileList',
     'onChange',
+    'variant',
     'accept',
     'multiple',
     'maxCount',
@@ -1498,6 +1513,7 @@ const apiPropertyOrder = {
     'multiple',
     'placeholder',
     'size',
+    'variant',
     'status',
     'disabled',
     'readOnly',
@@ -1516,25 +1532,6 @@ const apiPropertyOrder = {
     'onOpenChange',
     'popupWidth',
     'popupMaxWidth',
-    'name',
-    'form',
-    'required',
-  ],
-  TransferProps: [
-    'items',
-    'value',
-    'defaultValue',
-    'onChange',
-    'selectedKeys',
-    'onSelectionChange',
-    'titles',
-    'disabled',
-    'searchable',
-    'filterOption',
-    'oneWay',
-    'renderItem',
-    'virtual',
-    'height',
     'name',
     'form',
     'required',
@@ -1598,6 +1595,7 @@ const apiPropertyOrder = {
     'mask',
     'separator',
     'size',
+    'variant',
     'status',
     'disabled',
   ],
@@ -1610,6 +1608,7 @@ const apiPropertyOrder = {
     'onSearch',
     'placeholder',
     'size',
+    'variant',
     'status',
     'disabled',
     'readOnly',
@@ -1636,6 +1635,7 @@ const apiPropertyOrder = {
     'multiple',
     'placeholder',
     'size',
+    'variant',
     'status',
     'disabled',
     'allowClear',
@@ -1688,6 +1688,7 @@ const apiPropertyOrder = {
     'showCheckedStrategy',
     'placeholder',
     'size',
+    'variant',
     'status',
     'disabled',
     'allowClear',
@@ -1811,6 +1812,15 @@ const specificTypes = {
   'ResultProps.status': "'empty' | 'success' | 'warning' | 'danger' | 'error'",
 };
 const specific = {
+  ...Object.fromEntries(
+    fieldVariantProperties.map((key) => [
+      key,
+      [
+        '字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。',
+        'Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest.',
+      ],
+    ]),
+  ),
   'CardProps.padding': [
     "整体或按 header / body / footer 分区覆盖内边距；数字按 px，'none' 为 0。",
     "Override card or section (`header`, `body`, `footer`) padding; numbers use pixels and `'none'` sets 0.",
@@ -1973,30 +1983,6 @@ const specific = {
   'MasonryProps.gap': [
     '列间距与条目纵向间距；数字为 px，也支持 CSS 长度。',
     'Column and vertical item gaps; numbers are pixels and CSS lengths are supported.',
-  ],
-  'SplitterProps.sizes': [
-    '受控的面板比例；有效数组归一为 100，配合 onResize 更新。',
-    'Controlled panel proportions; a valid array is normalized to 100. Update with onResize.',
-  ],
-  'SplitterProps.defaultSizes': [
-    '非受控初始比例；省略、数量不匹配或总和无效时等分。',
-    'Initial uncontrolled proportions; omitted, mismatched or invalid totals use equal shares.',
-  ],
-  'SplitterProps.onResize': [
-    '拖动、方向键或折叠引起比例变化时返回新比例。',
-    'Called with new proportions after dragging, arrow keys or collapsing changes sizes.',
-  ],
-  'SplitterProps.onResizeEnd': [
-    '拖动结束、方向键调整或折叠 / 恢复后调用。',
-    'Called after dragging ends, a keyboard adjustment, or collapse/restore.',
-  ],
-  'SplitterPanel.collapsible': [
-    '允许通过本面板后的手柄折叠 / 恢复，与下一面板交换空间；末面板无手柄。',
-    "Allow collapse/restore through this panel's following handle, exchanging space with the next panel; the last panel has no handle.",
-  ],
-  'SplitterPanel.resizable': [
-    'false 禁止手柄拖动并将其移出 Tab 顺序。',
-    'False disables handle dragging and removes it from the Tab order.',
   ],
   'LayoutSiderProps.collapsed': [
     '受控的手动折叠状态；断点仍可强制折叠。',
@@ -2564,17 +2550,18 @@ const specific = {
     '返回滚动容器；省略时使用 window。',
     'Return the scroll container; defaults to window.',
   ],
+  'StepItem.description': ['步骤说明。跳过时隐藏。', 'Step description. Hidden for skipped steps.'],
+  'StepItem.icon': [
+    '步骤图标。纵向排列时默认显示序号，完成后在右下角叠加绿色对勾。',
+    'Step icon. Vertical steps default to numbers and show a green check at the bottom right when complete.',
+  ],
   'StepsProps.percent': [
-    '当前步骤图标内的进度（0–100）；点状模式不显示。',
-    'Progress inside the current step icon (0–100); not displayed in dot mode.',
+    '当前步骤下方的完成百分比（0–100）。跳过时隐藏。',
+    'Progress below the current step (0–100). Hidden for skipped steps.',
   ],
   'StepsProps.labelPlacement': [
-    '横向排列时标签的放置位置；vertical 将标签居中放在步骤圆点下方。',
-    'Placement of step labels in horizontal direction; vertical centers labels below each step icon.',
-  ],
-  'StepsProps.variant': [
-    '默认橙红色表示已完成，主题色表示当前步骤。neutral 使用灰阶，primary 统一使用主题色。',
-    'Finished steps use orange-red and the current step uses the primary color. Choose neutral for grayscale or primary for a single accent.',
+    '横向排列时标签与图标的相对位置。空间不足或设为 vertical 时，标签显示在图标下方。',
+    'Label position relative to the icon in horizontal steps. Labels move below icons in narrow spaces or when set to vertical.',
   ],
   'TabsProps.size': ['标签尺寸。', 'Tab size.'],
   'BreadcrumbProps.maxItems': [
@@ -2684,17 +2671,27 @@ const specific = {
     '相邻元素间的装饰性分隔内容，不放交互控件。',
     'Decorative content between items; do not place interactive controls here.',
   ],
-  'DescriptionsProps.columns': [
-    '列数；响应式配置按视口宽度生效，较大断点继承较小断点。',
-    'Column count; responsive settings follow viewport width and inherit smaller breakpoints.',
-  ],
-  'DescriptionItem.children': ['字段值。', 'Field value.'],
-  'DescriptionItem.label': ['字段名称。', 'Field name.'],
-  'DescriptionItem.span': [
-    '字段占用的列数；最小为 1，最多为当前列数。',
-    'Columns occupied by the field, from 1 up to the current column count.',
-  ],
   'StatisticProps.value': ['要展示的数值或文字。', 'Number or text to display.'],
+  'AvatarGroupProps.variant': [
+    '默认叠放。`tilted` 让头像交替倾斜，按图片取色绘制外框。',
+    'Stack avatars by default. `tilted` alternates their tilt and samples a frame color from each image.',
+  ],
+  'AvatarGroupProps.shape': [
+    '组内头像形状。默认圆形，`tilted` 默认圆角方形。',
+    'Avatar shape. Defaults to circles, or rounded squares for `tilted`.',
+  ],
+  'AvatarGroupProps.radius': [
+    '组内头像与折叠人数的圆角。数字按像素，也可传 CSS 圆角值。',
+    'Corner radius for members and the overflow count, in pixels or as a CSS radius.',
+  ],
+  'AvatarProps.radius': [
+    '覆盖组内圆角和 `shape`。数字按像素，也可传 CSS 圆角值。',
+    'Override the group radius and `shape` with a pixel number or CSS radius.',
+  ],
+  'AvatarProps.badge': [
+    '右下角的自定义角标。请将状态含义写入 `alt`。',
+    'Custom badge at the bottom right. Include its meaning in `alt`.',
+  ],
   'AvatarProps.src': ['头像图片地址。', 'Avatar image URL.'],
   'AvatarProps.srcSet': ['响应式图片候选。', 'Responsive image candidates.'],
   'AvatarProps.icon': ['没有图片时显示的图标。', 'Icon displayed without an image.'],
@@ -2735,28 +2732,6 @@ const specific = {
     'Read the switch state from event.target.checked.',
   ],
   'SwitchProps.children': ['可点击的文字标签。', 'Clickable text label.'],
-  'RateProps.value': ['受控评分。', 'Controlled rating.'],
-  'RateProps.defaultValue': ['非受控模式的初始评分。', 'Initial rating for uncontrolled usage.'],
-  'RateProps.onChange': [
-    '评分变化时返回新值，清空为 0。',
-    'Return the new rating, or 0 when cleared.',
-  ],
-  'RateProps.name': ['原生 FormData 中的字段名。', 'Field name in native FormData.'],
-  'RateProps.form': ['关联的原生表单 ID。', 'ID of the associated native form.'],
-  'RateProps.required': ['要求评分不为 0。', 'Require a non-zero rating.'],
-  'RateProps.readOnly': [
-    '禁止修改评分，仍参与表单提交。',
-    'Prevent rating changes while retaining form submission.',
-  ],
-  'RateProps.allowHalf': ['允许按半星选择。', 'Allow half-star ratings.'],
-  'RateProps.allowClear': [
-    '重复选择当前评分时清空为 0。',
-    'Clear to 0 when the current rating is selected again.',
-  ],
-  'RateProps.color': [
-    '固定评分颜色，优先于 colorByValue；均未设置时使用金色。',
-    'Fixed rating color, taking precedence over colorByValue; gold when neither is set.',
-  ],
   'SkeletonProps.loading': [
     '展示占位；false 时才渲染 children。',
     'Show placeholders; children render only when false.',
@@ -2811,26 +2786,6 @@ const specific = {
   'VirtualListHandle.scrollToOffset': [
     '滚动至偏移量；第二个参数可传入平滑滚动行为。',
     'Scroll to an offset; optionally pass a scroll behavior.',
-  ],
-  'LoadingBarApi.start': [
-    '开始任务，返回仅完成该任务的函数；应在 finally 或取消清理时调用。',
-    'Start a task and return its completion function; call it in finally or cancellation cleanup.',
-  ],
-  'LoadingBarApi.finish': [
-    '完成最早的一个待完成任务，全部任务完成后收起；优先使用 start 返回的函数。',
-    'Complete the oldest pending task and hide once all finish; prefer the function returned by start.',
-  ],
-  'LoadingBarApi.set': [
-    '设置显示进度，范围 0–100；不启动或完成任务。',
-    'Set displayed progress from 0 to 100 without starting or completing a task.',
-  ],
-  'LoadingBarApi.reset': [
-    '清空当前 Provider 的全部任务与进度，不取消实际请求。',
-    'Clear all tasks and progress in the current provider without cancelling requests.',
-  ],
-  'LoadingBarProviderProps.children': [
-    '共享此加载条任务作用域的子内容。',
-    'Children sharing this loading bar task scope.',
   ],
   'ProgressProps.status': [
     '进度状态；非不确定进度达到 100% 时，normal 自动显示为 success。',
@@ -3101,38 +3056,6 @@ const specific = {
     '展开 isLeaf 为 false 且未提供 children 的节点时请求子项；使用 signal 处理取消。',
     'Load children when expanding a node with isLeaf false and no supplied children; use signal to handle cancellation.',
   ],
-  'TransferProps.value': [
-    '受控的右栏项目 key；不是待移动的勾选项。',
-    'Controlled right-panel item keys, not the checked items pending a move.',
-  ],
-  'TransferProps.defaultValue': [
-    '非受控模式的初始右栏 key，表单重置时恢复；不重置搜索或临时勾选。',
-    'Initial right-panel keys for uncontrolled usage, restored on form reset without resetting searches or pending checks.',
-  ],
-  'TransferProps.selectedKeys': [
-    '受控的待移动勾选 key，可包含两栏项目；勾选本身不会移动项目。',
-    'Controlled pending checked keys across both panels; checking does not move items.',
-  ],
-  'TransferProps.onSelectionChange': [
-    '勾选变化或移动后移除已移动的勾选项时，返回当前勾选 key。',
-    'Return pending checked keys after checks change or moved keys are removed from the checks.',
-  ],
-  'TransferProps.onChange': [
-    '移动后返回右栏 key，info 包含 direction 与 movedKeys。',
-    'Return right-panel keys after a move, with direction and movedKeys in info.',
-  ],
-  'TransferProps.height': [
-    '每栏可滚动列表区域的高度，不包含标题和搜索框。',
-    'Height of each scrollable list area, excluding the heading and search field.',
-  ],
-  'TransferProps.oneWay': [
-    '隐藏移回左栏的按钮，右栏仍可搜索和勾选。',
-    'Hide the move-left button; the right panel remains searchable and checkable.',
-  ],
-  'TransferProps.name': [
-    '原生 FormData 的字段名；非空值提交 JSON 数组，空值提交空字符串。',
-    'Native FormData field name; nonempty values submit a JSON array and empty values submit an empty string.',
-  ],
   'CascaderOption.value': [
     '选项值；静态数据同层唯一，异步加载的节点须全树唯一以区分缓存。',
     'Option value; unique among siblings for static data and across the tree for lazy nodes to distinguish caches.',
@@ -3377,17 +3300,48 @@ const specific = {
     '标题区域外层容器的原生属性；heading 自身的属性、事件与 ref 仍直接应用于实际标题元素。',
     'Native attributes for the title-region wrapper; heading attributes, events and ref still target the actual heading element.',
   ],
+  'DataCardProps.title': ['指标名称。', 'Metric name.'],
+  'DataCardProps.value': [
+    '指标值，可传入已格式化的金额、数量或百分比。',
+    'Metric value, including formatted amounts, counts or percentages.',
+  ],
+  'DataCardProps.valueDescription': [
+    '数值下方的补充内容，可同时展示图表或涨跌幅标签。',
+    'Content below the value, shown alongside a chart or percentage badge.',
+  ],
+  'DataCardProps.icon': ['名称前的装饰图标。', 'Decorative icon before the name.'],
+  'DataCardProps.iconColor': [
+    '图标容器的纯色背景，图标默认为白色。',
+    'Solid background behind the icon. The icon defaults to white.',
+  ],
+  'DataCardProps.description': [
+    '指标名称下方的补充说明。',
+    'Supporting text below the metric name.',
+  ],
+  'DataCardProps.extra': [
+    '标题行右侧的自定义内容。',
+    'Custom content at the end of the title row.',
+  ],
+  'DataCardProps.change': [
+    '涨跌百分数。正数显示加号，零使用中性色。优先于 `chart`。',
+    'Percentage change. Positive values include a plus sign. Zero uses a neutral color. Takes precedence over `chart`.',
+  ],
+  'DataCardProps.chart': ['数值右侧的自定义图表节点。', 'Custom chart node beside the value.'],
   'CardProps.description': ['标题下方的补充说明。', 'Supporting text displayed below the title.'],
   'CardProps.footer': ['底部内容或操作。', 'Footer content or actions.'],
   'CardProps.loading': [
     '将正文和标签页内容替换为骨架屏；不会禁用标题、标签页或操作。',
     'Replace body and tab-page content with skeletons; headings, tabs and actions remain enabled.',
   ],
-  'CardProps.shadow': ['显示卡片的静止阴影。', "Show the card's resting shadow."],
-  'CardProps.selected': [
-    '标记选中外观，不提供选择交互；使用按钮或选择控件管理选中状态。',
-    'Mark the card as selected; use a button or selection control to manage selection.',
+  'CardProps.variant': [
+    '卡片外观。`outline` 带边框，`plain` 为无边框白底，`muted` 为无边框浅灰底。背景随明暗主题切换。',
+    'Card appearance. `outline` adds a border. `plain` and `muted` use borderless white and light gray backgrounds in the light theme. Both adapt to dark mode.',
   ],
+  'CardProps.bordered': [
+    '覆盖 `variant` 的默认边框设置。',
+    'Override the border set by `variant`.',
+  ],
+  'CardProps.shadow': ['显示卡片的静止阴影。', "Show the card's resting shadow."],
   'CardProps.size': [
     '卡片尺寸；内嵌标签页默认跟随此尺寸，其他子组件独立配置。',
     'Card size; embedded tabs follow it by default, while other children use their own sizes.',
@@ -3478,6 +3432,8 @@ const specific = {
     '非可选的字符串或数字标识字段，或返回字符串 / 数字标识的函数。',
     'A required string/number identity field, or a function returning a string/number identity.',
   ],
+  'TableProps.variant': tableVariantDescription,
+  'TablePresentationProps.variant': tableVariantDescription,
   'TableProps.pagination': tablePaginationDescription,
   'TablePresentationProps.pagination': tablePaginationDescription,
   'TableProps.striped': tableStripedDescription,
@@ -3683,8 +3639,8 @@ const specific = {
     'Easing for hover, content and ordinary transitions.',
   ],
   'LeafThemeTokens.motionSpring': [
-    '选择与形状变化的轻微弹性曲线。',
-    'A mild spring curve for selection and shape changes.',
+    '分段和卡片式 Tabs 滑块的移动曲线。',
+    'Easing for the moving indicator in segmented and card Tabs.',
   ],
   'LeafThemeTokens.subtleTextColor': [
     '辅助文字；默认与 mutedTextColor 同值，可独立覆盖。',
@@ -3825,8 +3781,6 @@ const specific = {
     '默认动效速度下的动画时长（毫秒），随区域动效时长缩放；0 表示立即更新。',
     'Animation duration in milliseconds at the default motion speed, scaled by the regional motion duration; 0 updates immediately.',
   ],
-  'SplitterPanel.min': ['面板最小百分比。', 'Minimum panel percentage.'],
-  'SplitterPanel.max': ['面板最大百分比。', 'Maximum panel percentage.'],
   'CountdownProps.value': [
     '截止时间的 Date 或毫秒时间戳。',
     'Deadline as a Date or a millisecond timestamp.',
@@ -3835,7 +3789,6 @@ const specific = {
     'DD、HH、mm、ss、SSS 格式，其中 HH 可展示累计小时。',
     'Format using DD, HH, mm, ss, SSS; HH can show total hours.',
   ],
-  'SplitterProps.direction': ['左右或上下排列面板。', 'Arrange panels horizontally or vertically.'],
   'AnchorProps.offset': [
     '滚动目标距离容器顶部的像素数。',
     'Scroll-target distance from the container top in pixels.',
@@ -3849,7 +3802,7 @@ const specific = {
     'Sets the unified control size for children and adapts `size="icon"` to the matching square button.',
   ],
   'ButtonGroupProps.variant': [
-    '统一设置组内 `Button` 外观；传入实色或浅底变体时自动转为无共用外框的拼接模式。',
+    '统一设置组内 `Button` 外观。设置 `solid`、`danger` 或 `ghost` 时，紧贴的按钮自动切换为无共用外框的拼接模式。',
     'Applies a shared variant to `Button` children; solid, danger, and ghost variants switch attached groups into borderless split mode.',
   ],
   'ButtonGroupProps.disabled': [
@@ -3894,7 +3847,14 @@ const specific = {
     '跳转地址；传入时渲染 `<a>`，未传时渲染 `<button>`。',
     'Destination URL; renders `<a>` when provided and `<button>` otherwise.',
   ],
-  'LinkButtonProps.variant': ['链接文字配色变体。', 'Text color variant of the link action.'],
+  'LinkButtonProps.variant': [
+    '主链接直接使用主题色，次要链接使用弱文字色。',
+    'Primary links use the theme primary color directly. Secondary links use muted text.',
+  ],
+  'PaginationProps.variant': [
+    '页码按钮默认描边，可切换为无边框。当前页使用中性浅灰底，无法重复点击。',
+    'Use outlined or borderless buttons. The current page has a neutral fill and cannot be clicked again.',
+  ],
   'LinkButtonProps.size': ['字号与图标尺寸档位。', 'Font size and icon scale preset.'],
   'LinkButtonProps.underline': [
     "下划线展示时机；`true` 等同 `'hover'`，`false` 等同 `'none'`。",

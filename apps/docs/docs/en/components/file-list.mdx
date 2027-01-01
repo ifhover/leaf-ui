@@ -1,5 +1,6 @@
 import { ComponentExample } from '../../../src/components/component-example';
 import { FileListBasic } from '../../../src/examples/en/file-list/basic';
+import { FileListSurface } from '../../../src/examples/en/file-list/surface';
 import { FileListPicture } from '../../../src/examples/en/file-list/picture';
 import { FileListCards } from '../../../src/examples/en/file-list/cards';
 import { FileListStates } from '../../../src/examples/en/file-list/states';
@@ -16,7 +17,7 @@ Display file information with preview, download and removal actions. Your applic
 
 ## Basic usage
 
-Pass file information through `items`, with a stable `uid` for each item. Sizes are in bytes and fall back to `originFile.size`; no size is displayed if neither is available. Remote file metadata is not fetched.
+Give each file a stable `uid`. Sizes are in bytes and default to `originFile.size`. Supply the size for remote files.
 
 <ComponentExample exampleId="basic" preview={<FileListBasic />} fileName="basic.tsx" width="100%">
 
@@ -29,9 +30,20 @@ Pass file information through `items`, with a stable `uid` for each item. Sizes 
 
 ## Examples
 
+### Files on a muted surface
+
+For muted backgrounds, set `data-leaf-surface="muted"` on the container. Muted cards already provide this marker, which also applies to upload lists.
+
+<ComponentExample exampleId="surface" preview={<FileListSurface />} previewSurface="muted" fileName="surface.tsx" width="100%">
+
+```tsx lineNumbers file="../../../src/examples/en/file-list/surface.tsx"
+```
+
+</ComponentExample>
+
 ### Thumbnail list
 
-Set `listType="picture"` for thumbnails. A usable `url` enables preview for images, video and audio, and download for files. Providing only `onPreview` or `onDownload` does not create action buttons for files without a URL.
+Preview and download buttons require a valid `url`, even with custom handlers.
 
 <ComponentExample exampleId="picture" preview={<FileListPicture />} fileName="picture.tsx" width="100%">
 
@@ -42,7 +54,7 @@ Set `listType="picture"` for thumbnails. A usable `url` enables preview for imag
 
 ### Picture cards
 
-Set `listType="picture-card"` for a card grid using the same data as the thumbnail example. The built-in preview can switch between images in the same list.
+The [image viewer](./image) includes only previewable images from the list.
 
 <ComponentExample exampleId="cards" preview={<FileListCards />} fileName="cards.tsx" width="100%">
 
@@ -53,7 +65,9 @@ Set `listType="picture-card"` for a card grid using the same data as the thumbna
 
 ### Upload status
 
-Pass `status`, `percent` and `error` to display upload states. FileList does not send requests, cancel or retry uploads. Use [Upload](./upload.mdx) for those interactions.
+This example simulates the result. Use [Upload](./upload.mdx) to start, cancel or retry uploads.
+
+Report `percent` from 0 to 100 and supply an `error` message on failure.
 
 <ComponentExample exampleId="states" preview={<FileListStates />} fileName="states.tsx" width="100%">
 
@@ -64,7 +78,7 @@ Pass `status`, `percent` and `error` to display upload states. FileList does not
 
 ### Remove files
 
-Set both `removable` and `onRemove` to show removal actions. Update `items` in the callback to remove the item; the return value itself does not change the list. This example uses a short delay to simulate asynchronous deletion. The button prevents repeated actions while pending. A rejected Promise displays an error in that row and allows another attempt.
+Update `items` after removal. If the `onRemove` promise rejects, the file stays in the list with an error message and can be removed again.
 
 <ComponentExample exampleId="advanced" preview={<FileListActions />} fileName="advanced.tsx" width="100%">
 
@@ -74,8 +88,6 @@ Set both `removable` and `onRemove` to show removal actions. Update `items` in t
 </ComponentExample>
 
 ### Empty list
-
-An empty state appears when there are no files. Use `emptyContent` to replace its content.
 
 <ComponentExample exampleId="empty" preview={<FileListEmpty />} fileName="empty.tsx" width="100%">
 
@@ -92,7 +104,7 @@ An empty state appears when there are no files. Use `emptyContent` to replace it
 
 #### File data and actions
 
-Names fall back from `name` to `originFile.name`, then the URL filename, and finally a default name. File icons and media detection use MIME types or extensions. Failed thumbnails fall back to a type icon. These inferences do not modify your file data.
+Names fall back from `name` to `originFile.name`, then the URL filename, and finally a default name. The list selects icons by MIME type or extension. PDFs, documents, spreadsheets and presentations have distinct format marks. Failed thumbnails fall back to a type icon. Type detection only affects the display.
 
 Media playback depends on browser codec support. Cross-origin downloads may open in a new tab; use `onDownload` to connect a download service. When adding controls through `renderActions`, provide accessible names and handle their disabled state.
 

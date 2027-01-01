@@ -7,6 +7,28 @@ footer: false
 
 记录每个 npm 版本的新增功能、体验改进与问题修复。
 
+## 0.30.0 - 2027-01-01
+
+### 新增与改进
+
+- **DataCard 数据卡片**。在指标旁展示变化百分比或趋势图。传入有效数值 `change` 时优先显示百分比。可从包根或 `@ifhover/leaf-ui/data-card` 导入。标题说明、数值说明和右上角内容的颜色由 `theme.components.DataCard.mutedColor` 控制。
+- **表单外观**。Input、Select、Upload 等控件支持 `variant="muted"` 灰底外观。InputNumber 使用 `fieldVariant="muted"`。
+- **图片重试与上传队列**。Avatar、AvatarUpload 和 FileList 切回曾经加载失败的图片地址时会重新加载。Upload 在受控列表移除排队文件或取消正在上传的文件后，会继续上传后续文件。重置表单后可以立即选择新文件，无需等待上一批文件校验结束。
+- **文件与上传**。FileList 和 Upload 的文件条目会根据所在容器切换底色。类型、大小和失败原因随文件显示，上传进度用粒子背景和百分比展示。Upload 增删文件时平滑调整高度，AvatarUpload 随进度逐步显现图片。自定义请求可通过 `onProgress` 上报进度。
+- **头像和表格**。Avatar 支持角标和圆角设置，AvatarGroup 新增交错彩框。Table 增加卡片外观，描边表格使用圆角外框。表头分隔线可用 `theme.components.Table.borderColor` 调色或用 `headerSplit={false}` 隐藏。
+- **按钮与选择控件**。默认描边按钮悬停时阴影淡出，边框沿用静止色。按下时底色和边框更浅。按钮组的悬停底色同步减淡，`ghost` 使用中性灰底和正文色。Select、Cascader 和 TreeSelect 的选中行使用浅灰底。Cascader 展开下级时保持列宽，空间有限时可横向滚动。
+- **输入与动效**。修复 Select 和 TreeSelect 单行多选框清空后的文字缩进。InputOTP 悬停时保持各格底色。共享动效按快速、常规和空间变化分档，可用 `theme.tokens.motionDuration` 和 `motionEasing` 调整时长和缓动。
+- 文档站更新了组件总览、示例和首页交互，新增可点击投喂的鱼群背景。
+
+### 迁移说明
+
+- **移除五个组件**。清理 Splitter、Descriptions、LoadingBar、LoadingBarProvider、useLoadingBar、Transfer 和 Rate 的导入、类型、区域默认配置和语言资源键，以及 `/splitter`、`/descriptions`、`/loading-bar`、`/transfer`、`/rate` 与对应的 `/style.css` 导入。分栏可用 CSS Grid，字段详情可用 `dl`，任务进度可用 Progress。双栏选择可用两个 CheckboxGroup 和移动按钮组合。评分可用 RadioGroup，半分和清空由应用处理。
+- **Steps** 仅展示进度。请用外部按钮更新 `current`，删除实例和 ConfigProvider 中的 `onChange`、`items[].disabled`、`variant`、`progressDot` 和 `warning` 状态。横向步骤使用居中标题和等宽分段条，序号可通过 `items[].icon` 传入。纵向默认显示序号，完成后在图标右下角显示对勾。`percent` 在当前步骤下方显示进度，`skipped` 隐藏描述。
+- **Card** 默认使用 `plain`。需要描边时传入 `variant="outline"` 或配置 `components={{ Card: { variant: 'outline' } }}`，也可单独指定 `bordered`。移除实例和区域默认配置中的 `selected` 及样式中的 `.leaf-card--selected`，选择操作请使用 Radio 或 Checkbox。
+- **图片预览**。useImagePreview、FileList 和 Upload 共用带缩略图和切换箭头的预览。缩放、原始尺寸切换、平移、旋转、翻转、重置和对应手势已移除。需要图片变换时可用 `onPreview` 接入自有查看器。定高文件区请为信息和操作换行预留空间。自定义灰底容器可设置 `data-leaf-surface="muted"`。
+- **AvatarGroup** 按方形圆角裁剪 `shape="square"` 的头像。需要圆形时设置 `shape="circle"`。图片与回退内容移入内层裁剪区，原有图片直接子元素样式请迁移到 `imageProps`。
+- **Tooltip 和 LinkButton**。Tooltip 的 `enterDelay` 和 `leaveDelay` 默认为 `0`，需原有延迟时分别设为 `100`。LinkButton 主链接使用主题色，需原有对比度时将 `theme.components.LinkButton.color` 设为 `var(--leaf-color-primary-ink)`。
+
 ## 0.29.0 - 2026-12-30
 
 ### 新增与改进

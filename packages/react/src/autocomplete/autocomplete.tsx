@@ -14,7 +14,7 @@ import { estimateControlHeight } from '../density';
 import { useFormField } from '../form/form';
 import { classes } from '../shared/classes';
 import { ClearButton } from '../shared/clear-button';
-import { useFieldValue, useMergedRef } from '../shared/field';
+import { useFieldValue, useMergedRef, useMutedFieldFocus } from '../shared/field';
 import type { PopupOptions } from '../shared/floating';
 import {
   FloatingPanel,
@@ -24,7 +24,7 @@ import {
 } from '../shared/floating';
 import { FloatingFeedback } from '../shared/floating-feedback';
 import { createLazyModule } from '../shared/lazy-module';
-import type { ControlSize, ControlStatus } from '../shared/types';
+import type { ControlSize, ControlStatus, FieldVariant } from '../shared/types';
 import { useFormattedText } from '../shared/use-formatted-text';
 
 const useAutoCompleteVirtualModule = createLazyModule(() => import('./virtual-list'));
@@ -49,6 +49,7 @@ export interface AutoCompleteProps
   value?: string;
   defaultValue?: string;
   size?: ControlSize;
+  variant?: FieldVariant;
   status?: ControlStatus;
   filterOption?: false | ((query: string, option: AutoCompleteOption) => boolean);
   onChange?: (value: string) => void;
@@ -83,6 +84,7 @@ export const AutoComplete = forwardRef<HTMLInputElement, AutoCompleteProps>(func
     value,
     defaultValue = '',
     size = 'md',
+    variant,
     status: statusProp,
     filterOption,
     disabled: disabledProp,
@@ -128,6 +130,7 @@ export const AutoComplete = forwardRef<HTMLInputElement, AutoCompleteProps>(func
   const rootRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const ref = useMergedRef(inputRef, forwardedRef);
+  useMutedFieldFocus(rootRef, variant);
   const [text, setText] = useFieldValue(value, defaultValue, inputRef, form);
   const [open, setOpen] = usePopupState(
     disabled || readOnly,
@@ -195,6 +198,7 @@ export const AutoComplete = forwardRef<HTMLInputElement, AutoCompleteProps>(func
       ref={rootRef}
       className={classes('leaf-autocomplete', `leaf-autocomplete--${size}`, className)}
       style={style}
+      data-variant={variant}
       data-status={status}
       data-disabled={disabled ? '' : undefined}
       data-open={open ? '' : undefined}

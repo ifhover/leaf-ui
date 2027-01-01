@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ConfigProvider } from '../config-provider';
 import { Result } from '../result';
 import { Table } from './table';
-import type { TableColumn, TableKey, TableSorterState } from './types';
+import type { TableColumn, TableKey, TablePaginationProps, TableSorterState } from './types';
 
 interface Member {
   id: string;
@@ -535,6 +535,37 @@ describe('Table component', () => {
     expect(screen.getByRole('navigation')).toBeInTheDocument();
     rerender(<Table {...props} pagination={{ hideOnSinglePage: true }} />);
     expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
+  it('shows the localized total in card pagination and respects explicit settings', () => {
+    const props = { data: members, columns: baseColumns, rowKey: 'id' as const };
+    const view = (pagination: TablePaginationProps, variant?: 'default' | 'card') => (
+      <ConfigProvider locale="zh-CN" components={{ Table: { variant: 'card' } }}>
+        <Table {...props} variant={variant} pagination={pagination} />
+      </ConfigProvider>
+    );
+    const { rerender } = render(view({ defaultPageSize: 2 }));
+    const table = screen.getByRole('table');
+    const card = table.closest('.leaf-table-wrapper');
+    expect(card).toHaveClass('leaf-table-wrapper--card');
+    expect(card).toHaveAttribute('data-leaf-surface', 'plain');
+    expect(screen.getByRole('navigation')).toHaveTextContent('共 4 条');
+
+    rerender(view({ total: 42 }));
+    expect(screen.getByRole('navigation')).toHaveTextContent('共 42 条');
+    rerender(view({ showTotal: (total) => `成员 ${total} 人` }));
+    expect(screen.getByRole('navigation')).toHaveTextContent('成员 4 人');
+    rerender(view({ showTotal: false }));
+    expect(screen.getByRole('navigation')).not.toHaveTextContent('共');
+    rerender(view({ total: -1 }));
+    expect(screen.getByRole('navigation')).not.toHaveTextContent('共');
+    rerender(view({ hideOnSinglePage: true, pageSize: 10 }));
+    expect(screen.queryByRole('navigation')).toBeNull();
+
+    rerender(view({}, 'default'));
+    expect(screen.getByRole('table')).toBe(table);
+    expect(card).not.toHaveClass('leaf-table-wrapper--card');
+    expect(screen.getByRole('navigation')).not.toHaveTextContent('共');
   });
 
   it('keeps the page size selector available when a larger page fits all records', async () => {

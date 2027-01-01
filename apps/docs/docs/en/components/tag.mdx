@@ -1,7 +1,6 @@
 import { ComponentExample } from '../../../src/components/component-example';
 import { TagBasic } from '../../../src/examples/en/tag/basic';
 import { TagColors } from '../../../src/examples/en/tag/colors';
-import { TagVariants } from '../../../src/examples/en/tag/variants';
 import { TagIcons } from '../../../src/examples/en/tag/icons';
 import { TagSizes } from '../../../src/examples/en/tag/sizes';
 import { TagCheckable } from '../../../src/examples/en/tag/checkable';
@@ -18,7 +17,7 @@ Label content categories or statuses.
 
 ## Basic usage
 
-Use Tag to add a short category or status label to content.
+<a id="appearance"></a>
 
 <ComponentExample exampleId="basic" preview={<TagBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -34,8 +33,6 @@ Use Tag to add a short category or status label to content.
 
 ### Colors
 
-The default tag uses a gray background and black text. This example shows every built-in color and a custom color.
-
 <ComponentExample exampleId="colors" preview={<TagColors />} fileName="colors.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/tag/colors.tsx"
@@ -44,21 +41,7 @@ The default tag uses a gray background and black text. This example shows every 
 
 </ComponentExample>
 
-### Appearance
-
-Use `variant` `soft` for a light background with colored text or `solid` for a colored background with white text. The example shows every built-in color and a custom color.
-
-<ComponentExample exampleId="variants" preview={<TagVariants />} fileName="variants.tsx" width="fit-content">
-
-```tsx lineNumbers file="../../../src/examples/en/tag/variants.tsx"
-
-```
-
-</ComponentExample>
-
 ### Icons
-
-This example shows `soft` and `solid` appearances with every built-in color and a custom color. Tags no longer provide a built-in dot.
 
 <ComponentExample exampleId="icons" preview={<TagIcons />} fileName="icons.tsx" width="fit-content">
 
@@ -69,8 +52,6 @@ This example shows `soft` and `solid` appearances with every built-in color and 
 </ComponentExample>
 
 ### Sizes
-
-Set the size with `size`; the default is `md`.
 
 <ComponentExample exampleId="sizes" preview={<TagSizes />} fileName="sizes.tsx" width="fit-content">
 
@@ -84,8 +65,6 @@ Set the size with `size`; the default is `md`.
 
 ### Checkable tag
 
-Use `CheckableTag` for a toggle selection and control it with `checked` and `onChange`.
-
 <ComponentExample exampleId="checkable" preview={<TagCheckable />} fileName="checkable.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/tag/checkable.tsx"
@@ -96,7 +75,7 @@ Use `CheckableTag` for a toggle selection and control it with `checked` and `onC
 
 ### Tag selection
 
-Use `TagGroup` for multiple options. `value` and `onChange` use an array of strings.
+The group value is an array of strings.
 
 <ComponentExample exampleId="selection" preview={<TagSelection />} fileName="selection.tsx" width="fit-content">
 
@@ -110,7 +89,7 @@ With `name`, a native form submits the selection as a JSON array string, or an e
 
 ### Closable tags
 
-Set `closable` to allow removal. Update a dynamic list with `onClose`, or call `event.preventDefault()` to prevent the default removal.
+Call `event.preventDefault()` to prevent removal. Update dynamic lists in `onClose`.
 
 <ComponentExample exampleId="closable" preview={<TagClosable />} fileName="closable.tsx" width="fit-content">
 

@@ -41,7 +41,7 @@
       gap: 0;
     }
     &__column .leaf-floating__option {
-      @include mixins.choice-option(false, true);
+      @include mixins.choice-option($selected-background: var(--leaf-color-primary-soft));
       @include mixins.choice-option-size(var(--leaf-density-option-height));
       justify-content: center;
       padding-inline: 6px;

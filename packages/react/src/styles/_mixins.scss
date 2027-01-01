@@ -11,8 +11,8 @@
   @return color-mix(in srgb, var(--leaf-color-option-hover) 32%, transparent);
 }
 
-// 选项交互叠层：普通悬停保持中性浅灰；开启 $selected-accent 时已选中项使用浅主题色且不受悬停覆盖。
-@mixin choice-option($candidate: false, $selected-accent: false) {
+// 选项交互叠层：普通悬停保持中性浅灰；指定选中底色时，悬停反馈仅用于未选项。
+@mixin choice-option($candidate: false, $selected-background: null) {
   position: relative;
   isolation: isolate;
   color: inherit;
@@ -36,7 +36,7 @@
     color: inherit;
     background: transparent;
   }
-  @if $selected-accent {
+  @if $selected-background {
     &:is(:hover, :focus-visible, :active, [data-highlighted='true']):not(:disabled):not(
         [aria-disabled='true']
       ):not([data-disabled]):not([aria-selected='true']):not([data-selected])::before {
@@ -45,7 +45,7 @@
     &:is([aria-selected='true'], [data-selected]) {
       font-weight: var(--leaf-font-weight, 500);
       &::before {
-        background: var(--leaf-color-primary-soft);
+        background: $selected-background;
       }
     }
   } @else {
@@ -82,6 +82,11 @@
 // Keep pressed surfaces subtle in both appearances without adding a semantic tint.
 @function subtle-action-background($surface) {
   @return color-mix(in srgb, #{$surface}, var(--leaf-color-surface-muted));
+}
+
+// Outline actions use the same low-contrast hover on individual and grouped surfaces.
+@function outline-hover($surface) {
+  @return color-mix(in srgb, var(--leaf-color-text) 2%, #{$surface});
 }
 
 // Button appearances and compact actions use one reversible paint transition.
@@ -434,6 +439,15 @@
   }
 }
 
+// 浅灰字段与验证码使用相同的轻量交互底色，悬停仅走到聚焦底色的一半。
+@function muted-field-focus-background() {
+  @return subtle-action-background(var(--leaf-color-option-hover));
+}
+
+@function muted-field-hover-background() {
+  @return subtle-action-background(muted-field-focus-background());
+}
+
 // 字段家族（含 InputOTP）共用的 2px 聚焦外环变量，参考 Ant Design 在聚焦边框外侧按 10% 透明混合。
 @mixin field-ring-variables($color: var(--leaf-field-color)) {
   --leaf-field-ring: color-mix(in srgb, #{$color} 10%, transparent);
@@ -441,7 +455,7 @@
 }
 
 @mixin field-states($component) {
-  // 静止时保持轻边框，悬停略微加深边框提示可交互，聚焦或展开时呈现清晰边框与克制外环。
+  // 由字段外观提供状态底色和边界，组件的显式状态覆盖优先。
   &:hover:not([data-disabled]):not(:disabled):where(:not(:focus-within):not([data-open])) {
     @include state-paint(
       $component,
@@ -574,6 +588,43 @@
   font-size: var(--leaf-component-#{$component}-font-size, var(--leaf-current-font-size));
   line-height: var(--leaf-line-height);
   transition: var(--leaf-field-transition);
+
+  &[data-variant='muted'] {
+    --leaf-field-background: var(
+      --leaf-component-#{$component}-background,
+      var(--leaf-color-surface-muted)
+    );
+    --leaf-field-rest-border: var(
+      --leaf-component-#{$component}-border-color,
+      var(--leaf-frame-border-color, transparent)
+    );
+    --leaf-field-hover-border: var(--leaf-field-rest-border);
+    --leaf-field-color: var(--leaf-field-rest-border);
+
+    // 清除按钮的渐隐层和数字步进按钮也读取当前底色。
+    &:where(:not([data-disabled], :disabled)) {
+      &:hover {
+        --leaf-field-background: var(
+          --leaf-component-#{$component}-background,
+          #{muted-field-hover-background()}
+        );
+      }
+      &:is(:active, :focus-within, [data-open]) {
+        --leaf-field-background: var(
+          --leaf-component-#{$component}-background,
+          #{muted-field-focus-background()}
+        );
+      }
+    }
+
+    &:where(:not([data-pointer-focus])):where(:focus-visible, :has(:focus-visible)) {
+      --leaf-field-color: var(--leaf-color-focus, var(--leaf-color-text-muted));
+    }
+
+    @media (forced-colors: active) {
+      --leaf-field-rest-border: ButtonText;
+    }
+  }
 
   &[data-status='error'],
   &[data-status='warning'] {
@@ -775,6 +826,7 @@
 }
 
 @mixin choice-label-states($component) {
+  transition: var(--leaf-action-transition);
   &:hover:not([data-disabled]):where(:not(:has(input:focus-visible))) {
     color: var(--leaf-component-#{$component}-hover-color, var(--leaf-choice-color));
   }

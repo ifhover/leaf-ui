@@ -1,7 +1,6 @@
 import { ComponentExample } from '../../src/components/component-example';
 import { TagBasic } from '../../src/examples/tag/basic';
 import { TagColors } from '../../src/examples/tag/colors';
-import { TagVariants } from '../../src/examples/tag/variants';
 import { TagIcons } from '../../src/examples/tag/icons';
 import { TagSizes } from '../../src/examples/tag/sizes';
 import { TagCheckable } from '../../src/examples/tag/checkable';
@@ -18,7 +17,7 @@ export const leafDoc = { component: 'Tag', primaryApi: 'TagProps' };
 
 ## 基础用法
 
-使用 Tag 为内容添加简短的分类或状态标签。
+<a id="外观"></a>
 
 <ComponentExample exampleId="basic" preview={<TagBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -34,8 +33,6 @@ export const leafDoc = { component: 'Tag', primaryApi: 'TagProps' };
 
 ### 颜色
 
-默认标签使用灰色背景和黑色文字；示例展示全部内置颜色和自定义颜色。
-
 <ComponentExample exampleId="colors" preview={<TagColors />} fileName="colors.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/tag/colors.tsx"
@@ -44,21 +41,7 @@ export const leafDoc = { component: 'Tag', primaryApi: 'TagProps' };
 
 </ComponentExample>
 
-### 外观
-
-通过 `variant` 选择 `soft`（浅色背景配颜色文字）或 `solid`（颜色背景配白色文字）。示例展示全部内置颜色和自定义颜色。
-
-<ComponentExample exampleId="variants" preview={<TagVariants />} fileName="variants.tsx" width="fit-content">
-
-```tsx lineNumbers file="../../src/examples/tag/variants.tsx"
-
-```
-
-</ComponentExample>
-
 ### 图标
-
-图标示例展示 `soft` 与 `solid` 外观，并覆盖全部内置颜色和自定义颜色。标签不再提供内置圆点。
 
 <ComponentExample exampleId="icons" preview={<TagIcons />} fileName="icons.tsx" width="fit-content">
 
@@ -69,8 +52,6 @@ export const leafDoc = { component: 'Tag', primaryApi: 'TagProps' };
 </ComponentExample>
 
 ### 尺寸
-
-通过 `size` 设置尺寸，默认为 `md`。
 
 <ComponentExample exampleId="sizes" preview={<TagSizes />} fileName="sizes.tsx" width="fit-content">
 
@@ -84,8 +65,6 @@ export const leafDoc = { component: 'Tag', primaryApi: 'TagProps' };
 
 ### 可选标签
 
-使用 `CheckableTag` 表示开关式选择，通过 `checked` 和 `onChange` 管理状态。
-
 <ComponentExample exampleId="checkable" preview={<TagCheckable />} fileName="checkable.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/tag/checkable.tsx"
@@ -96,7 +75,7 @@ export const leafDoc = { component: 'Tag', primaryApi: 'TagProps' };
 
 ### 标签组
 
-使用 `TagGroup` 管理多个选项，`value` 和 `onChange` 使用字符串数组。
+标签组的值为字符串数组。
 
 <ComponentExample exampleId="selection" preview={<TagSelection />} fileName="selection.tsx" width="fit-content">
 
@@ -110,7 +89,7 @@ export const leafDoc = { component: 'Tag', primaryApi: 'TagProps' };
 
 ### 关闭标签
 
-设置 `closable` 后可关闭标签。通过 `onClose` 更新动态列表；调用 `event.preventDefault()` 可阻止默认移除。
+调用 `event.preventDefault()` 可以阻止默认移除。动态列表需在 `onClose` 中更新。
 
 <ComponentExample exampleId="closable" preview={<TagClosable />} fileName="closable.tsx" width="fit-content">
 

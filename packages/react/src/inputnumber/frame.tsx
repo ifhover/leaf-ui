@@ -3,13 +3,14 @@ import type { CSSProperties, InputHTMLAttributes, ReactNode, Ref, RefObject } fr
 import { ButtonControl, toIconButtonSize } from '../button/button';
 import { useLeafConfig } from '../config-provider/context';
 import { classes } from '../shared/classes';
-import { FormValue } from '../shared/field';
-import type { ControlSize, ControlStatus } from '../shared/types';
+import { FormValue, useMutedFieldFocus } from '../shared/field';
+import type { ControlSize, ControlStatus, FieldVariant } from '../shared/types';
 import type { InputNumberVariant } from './inputnumber';
 
 export interface InputNumberFrameProps {
   variant: InputNumberVariant;
   size: ControlSize;
+  fieldVariant?: FieldVariant;
   status?: ControlStatus;
   disabled?: boolean;
   controls: boolean;
@@ -32,6 +33,7 @@ export interface InputNumberFrameProps {
 export function InputNumberFrame({
   variant,
   size,
+  fieldVariant,
   status,
   disabled,
   controls,
@@ -51,6 +53,7 @@ export function InputNumberFrame({
 }: InputNumberFrameProps) {
   const { messages } = useLeafConfig();
   const split = variant === 'split';
+  useMutedFieldFocus(triggerRef, fieldVariant);
 
   return (
     <div
@@ -81,6 +84,7 @@ export function InputNumberFrame({
       )}
       <div
         className={classes('leaf-input-number__field', `leaf-input-number__field--${size}`)}
+        data-variant={fieldVariant}
         data-status={status}
         data-disabled={disabled ? '' : undefined}
       >

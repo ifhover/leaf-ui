@@ -61,7 +61,6 @@ const componentSidebar = [
   {
     text: '布局',
     items: [
-      { text: 'Splitter', tag: '分割面板', link: '/components/splitter' },
       { text: 'Flex', tag: '弹性布局', link: '/components/flex' },
       { text: 'Scrollbar', tag: '滚动条', link: '/components/scrollbar' },
     ],
@@ -80,12 +79,12 @@ const componentSidebar = [
     text: '数据展示',
     items: [
       { text: 'Table', tag: '表格', link: '/components/table' },
-      { text: 'Descriptions', tag: '描述列表', link: '/components/descriptions' },
       { text: 'VirtualList', tag: '虚拟列表', link: '/components/virtual-list' },
       { text: 'Tag', tag: '标签', link: '/components/tag' },
       { text: 'Badge', tag: '角标', link: '/components/badge' },
       { text: 'AvatarGroup', tag: '头像组', link: '/components/avatar' },
       { text: 'Card', tag: '卡片', link: '/components/card' },
+      { text: 'DataCard', tag: '指标卡片', link: '/components/data-card' },
       { text: 'Collapse', tag: '折叠面板', link: '/components/collapse' },
       { text: 'Tree', tag: '树', link: '/components/tree' },
     ],
@@ -101,7 +100,6 @@ const componentSidebar = [
     text: '数据录入',
     items: [
       { text: 'Upload', tag: '文件上传', link: '/components/upload' },
-      { text: 'Transfer', tag: '穿梭框', link: '/components/transfer' },
       { text: 'InputOTP', tag: '验证码输入', link: '/components/input-otp' },
       { text: 'Input', tag: '输入框', link: '/components/input' },
       { text: 'InputNumber', tag: '数字输入框', link: '/components/input-number' },
@@ -110,7 +108,6 @@ const componentSidebar = [
       { text: 'Radio', tag: '单选框', link: '/components/radio' },
       { text: 'Switch', tag: '开关', link: '/components/switch' },
       { text: 'Slider', tag: '滑动输入条', link: '/components/slider' },
-      { text: 'Rate', tag: '评分', link: '/components/rate' },
       { text: 'Select', tag: '选择器', link: '/components/select' },
       { text: 'AutoComplete', tag: '自动完成', link: '/components/auto-complete' },
       { text: 'Cascader', tag: '级联选择', link: '/components/cascader' },
@@ -132,7 +129,6 @@ const componentSidebar = [
     items: [
       { text: 'Notification', tag: '通知提醒', link: '/components/notification' },
       { text: 'Popconfirm', tag: '气泡确认', link: '/components/popconfirm' },
-      { text: 'LoadingBar', tag: '顶部加载条', link: '/components/loading-bar' },
       { text: 'Dropdown', tag: '下拉菜单', link: '/components/dropdown' },
       { text: 'Modal', tag: '弹窗', link: '/components/modal' },
       { text: 'Drawer', tag: '抽屉', link: '/components/drawer' },
@@ -249,7 +245,10 @@ export default defineConfig({
   logo: '/leaf.svg',
   logoText: 'Leaf UI',
   outDir: 'doc_build',
-  mediumZoom: { selector: '.rspress-doc img:not([data-no-zoom])' },
+  mediumZoom: {
+    selector:
+      '.rspress-doc img:not([data-no-zoom], .leaf-file-list img, .leaf-image-viewer img, .leaf-component-card__preview img)',
+  },
   markdown: {
     link: { checkDeadLinks: true },
     remarkPlugins: [remarkComponentDocument, remarkExampleSource],
@@ -268,6 +267,7 @@ export default defineConfig({
         lang: 'en',
         label: 'English',
         nav: [
+          { text: 'Home', link: '/', activeMatch: '^/en/(?:index(?:\\.html)?)?$' },
           { text: 'Guide', link: '/guide/introduction', activeMatch: '^/en/guide/' },
           { text: 'Components', link: '/components/', activeMatch: '^/en/components/' },
           { text: 'API', link: '/api/', activeMatch: '^/en/api/' },
@@ -281,6 +281,7 @@ export default defineConfig({
       },
     ],
     nav: [
+      { text: '首页', link: '/', activeMatch: '^/(?:index(?:\\.html)?)?$' },
       { text: '指南', link: '/guide/introduction', activeMatch: '^/guide/' },
       { text: '组件', link: '/components/', activeMatch: '^/components/' },
       { text: 'API', link: '/api/', activeMatch: '^/api/' },

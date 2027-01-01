@@ -8,7 +8,7 @@ import { InputNumberControl as InputNumber } from '../inputnumber/inputnumber';
 import { classes } from '../shared/classes';
 import { ClearButton } from '../shared/clear-button';
 import { isValidColor } from '../shared/color';
-import { FormValue, useFieldValue } from '../shared/field';
+import { FormValue, useFieldValue, useMutedFieldFocus } from '../shared/field';
 import { FloatingPanel, useFloatingDismiss, usePopupState } from '../shared/floating';
 import { useFormattedText } from '../shared/use-formatted-text';
 import { useText } from '../shared/use-text';
@@ -61,6 +61,7 @@ export function GradientColorPicker({
   disabled: disabledProp,
   readOnly,
   allowClear = false,
+  variant,
   status: statusProp,
   format,
   defaultFormat,
@@ -96,6 +97,7 @@ export function GradientColorPicker({
   const trigger = useRef<HTMLButtonElement>(null),
     panel = useRef<HTMLDivElement>(null),
     root = useRef<HTMLSpanElement>(null);
+  useMutedFieldFocus(root, variant);
   const panelId = useId();
   const [current, setCurrent] = useFieldValue(value, defaultValue, trigger, form);
   const [open, setOpen] = usePopupState(
@@ -152,6 +154,7 @@ export function GradientColorPicker({
           className,
         )}
         style={style}
+        data-variant={variant}
         data-status={status}
         data-disabled={disabled || undefined}
         data-readonly={readOnly || undefined}
@@ -301,6 +304,7 @@ export function GradientColorPicker({
           <div className="leaf-color-picker__gradient-field">
             <span>{t('colorPicker.color')}</span>
             <SolidColorPicker
+              variant={variant}
               value={selected.color}
               onChange={(color) => changeStop({ color })}
               onChangeComplete={(color) => changeStop({ color }, true)}
@@ -324,6 +328,7 @@ export function GradientColorPicker({
           <div className="leaf-color-picker__gradient-field">
             <span>{t('colorPicker.angle')}</span>
             <InputNumber
+              fieldVariant={variant}
               aria-label={t('colorPicker.gradientAngle')}
               min={0}
               max={360}

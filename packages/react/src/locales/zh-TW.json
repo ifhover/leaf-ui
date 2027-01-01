@@ -112,9 +112,6 @@
     "moreMembers": "更多成員",
     "showMore": "檢視其餘 {count} 位成員"
   },
-  "rate": {
-    "label": "評分"
-  },
   "result": {
     "success": "操作成功",
     "warning": "請留意",
@@ -214,9 +211,6 @@
   "inputOTP": {
     "verificationCode": "驗證碼"
   },
-  "loadingBar": {
-    "pageLoadingProgress": "頁面載入進度"
-  },
   "menu": {
     "navigationMenu": "導航選單"
   },
@@ -226,10 +220,6 @@
   "scrollbar": {
     "verticalScrollbar": "縱向捲軸",
     "horizontalScrollbar": "橫向捲軸"
-  },
-  "splitter": {
-    "resizePanel": "調整面板 {index}",
-    "togglePanel": "摺疊或展開面板"
   },
   "table": {
     "table": "表格",
@@ -252,16 +242,6 @@
     "placeholder": "開始時間 ～ 結束時間",
     "label": "選擇時間範圍",
     "clear": "清除時間範圍"
-  },
-  "transfer": {
-    "selectAllVisibleItems": "選擇本頁全部",
-    "available": "可選專案",
-    "selected": "已選專案",
-    "searchAvailableItems": "搜尋可選專案",
-    "searchSelectedItems": "搜尋已選專案",
-    "noItems": "暫無專案",
-    "moveToSelected": "移至已選",
-    "moveToAvailable": "移回可選"
   },
   "upload": {
     "uploadUrlCannotBeEmpty": "上傳地址不能為空",

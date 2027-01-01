@@ -45,7 +45,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 <a id="常用能力"></a>
 
-通过 `value` 和 `onChange` 管理选择结果。单选清除时回调返回 `""` 和 `undefined`；受控字段响应表单重置时，也需要重置应用状态。
+单选清除时 `onChange` 返回 `""` 和 `undefined`。表单重置时需同步重置受控值。
 
 <ComponentExample exampleId="controlled" preview={<SelectControlled />} fileName="controlled.tsx">
 
@@ -57,8 +57,6 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 ### 控件尺寸
 
-通过 `size` 设置控件尺寸。
-
 <ComponentExample exampleId="control-sizes" preview={<ControlSizes />} fileName="control-sizes.tsx">
 
 ```tsx lineNumbers file="../../src/examples/guide/control-sizes.tsx"
@@ -69,7 +67,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 ### 搜索
 
-`showSearch` 开启本地筛选。默认按子串匹配（自动读取字符串、数字及简单 JSX `label` 文本，可通过 `searchLabel` 覆盖），命中项会将前缀匹配优先排在前面并高亮匹配词；自定义 `filterOption` 或远程筛选 `filterOption={false}` 保持传入顺序，再通过 `onSearch` 更新选项。
+本地搜索优先显示前缀匹配项。复杂标签可用 `searchLabel` 提供搜索文字。远程搜索时用 `onSearch` 更新选项，设置 `filterOption={false}` 保留返回顺序。
 
 <ComponentExample exampleId="search" preview={<SelectSearch />} fileName="search.tsx">
 
@@ -93,8 +91,6 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 ### 状态
 
-`loading` 用于选项请求中的状态；没有可选项时，可以通过 `notFoundContent` 提供提示。
-
 <ComponentExample exampleId="states" preview={<SelectStates />} fileName="states.tsx">
 
 ```tsx lineNumbers file="../../src/examples/select/states.tsx"
@@ -105,7 +101,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 ### 分组选项
 
-分组标题用于组织选项，不能被选择。组内选项照常参与搜索。
+分组标题不可选中，组内选项仍参与搜索。
 
 <ComponentExample exampleId="grouped-options" preview={<GroupedOptions />} fileName="grouped-options.tsx">
 
@@ -117,7 +113,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 ### 限制选择数量
 
-`maxCount` 限制可选数量，达到上限后仍可取消已选项。
+达到上限后仍可取消选择。
 
 <ComponentExample exampleId="limits" preview={<SelectLimits />} fileName="limits.tsx">
 
@@ -129,7 +125,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 ### 标签换行
 
-默认单行显示，放不下的标签合并为 `+N`。设置 `tagWrap` 后允许标签换行；`maxTagCount` 只限制显示数量，不限制实际选择。`maxTagCount="responsive"` 同样按可用宽度单行折叠。
+`maxTagCount` 只限制可见标签数。`maxTagCount="responsive"` 按可用宽度折叠，`tagWrap` 允许换行。
 
 <ComponentExample exampleId="single-line" preview={<SingleLine />} fileName="single-line.tsx">
 
@@ -143,7 +139,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 <a id="进阶用法"></a>
 
-设置 `allowCreate` 后，输入内容与已有选项的值或搜索文字不完全相同时，会出现创建候选；选择候选才创建选项。需要在应用中保留新选项时，通过 `onCreate` 更新 `options`。
+输入新内容后，选中创建候选才会创建选项。在 `onCreate` 中更新 `options` 可保留新项。
 
 <ComponentExample exampleId="create-option" preview={<CreateOption />} fileName="create-option.tsx">
 
@@ -155,7 +151,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 ### 大列表
 
-选项超过 100 个时自动启用虚拟滚动，无需额外设置 `virtual`。需要关闭时传入 `virtual={false}`。
+选项超过 100 个时默认启用虚拟滚动。
 
 <ComponentExample exampleId="virtual-list" preview={<VirtualList />} fileName="virtual-list.tsx">
 
@@ -167,7 +163,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 ### 自定义选项内容
 
-使用 `optionRender` 补充选项内容，选中值仍使用 `label`；第二个参数提供 `{ query, highlight }` 方便在自定义结构中高亮匹配文本。
+`optionRender` 只改变列表内容，选中后仍显示 `label`。
 
 <ComponentExample exampleId="rich-options" preview={<SelectRichOptions />} fileName="rich-options.tsx">
 
@@ -191,7 +187,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 ### 浮层宽度
 
-浮层默认跟随控件宽度；`popupWidth="auto"` 按内容定宽，数字指定固定像素宽度。需要最大宽度时设置 `popupMaxWidth`，各种模式均受可用视口宽度限制。
+浮层默认与控件等宽，最大宽度受视口限制。
 
 <ComponentExample exampleId="popup" preview={<SelectPopup />} fileName="popup.tsx">
 
@@ -203,7 +199,7 @@ export const leafDoc = { component: 'Select', primaryApi: 'SelectProps' };
 
 ### 控制浮层与附加操作
 
-`open` 与 `onOpenChange` 控制展开状态。使用 `popupRender` 追加操作时，保留传入的 `content`，不要替换选项列表。
+使用 `popupRender` 追加操作时，请保留传入的 `content`。
 
 <ComponentExample exampleId="popup-action" preview={<PopupAction />} fileName="popup-action.tsx">
 
@@ -231,6 +227,7 @@ Select 的组件参数。
 | `onChange` | `((value: string, option?: `[`SelectOption`](#selectoption)`) => void) \| ((value: string[], options: `[`SelectOption`](#selectoption)`[]) => void)` | — | 单选返回值和选项，清除时为 '' 和 undefined；多选返回值数组和选项数组，清除时均为空数组。 |
 | `multiple` | `false \| true` | `false` | 多选时值为数组，默认 [] |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 选择器尺寸 |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
 | `status` | `'error' \| 'warning'` | — | 校验状态 |
 | `disabled` | `boolean` | `false` | 禁用交互。 |
 | `allowClear` | `boolean` | `false` | 展示清除按钮 |

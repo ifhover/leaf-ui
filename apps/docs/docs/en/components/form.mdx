@@ -16,7 +16,7 @@ Organize fields, labels and validation feedback, and collect form data.
 
 ## Basic usage
 
-Set a control’s `name` and read its value from `FormData` in the submit event. `FormField required` and input types enable native validation, with errors shown below the corresponding fields.
+Only named controls contribute to `FormData`.
 
 <ComponentExample exampleId="basic" preview={<FormBasic />} fileName="basic.tsx" width={600}>
 
@@ -31,7 +31,7 @@ Set a control’s `name` and read its value from `FormData` in the submit event.
 
 ### Label widths
 
-Horizontal and settings label columns default to 112px. Set `Form.labelWidth` for the whole form or `FormField.labelWidth` for an individual field; numbers use pixels and strings accept CSS values such as `20%`, `12rem`, or `clamp()`. Long labels wrap within that width. Horizontal and settings fields stack in narrow containers.
+`FormField.labelWidth` overrides the form setting. In narrow containers, labels move above controls.
 
 <ComponentExample exampleId="label-width" preview={<FormLabelWidth />} fileName="label-width.tsx" width={600}>
 
@@ -44,7 +44,7 @@ Horizontal and settings label columns default to 112px. Set `Form.labelWidth` fo
 
 {/* leaf:example css-label-width */}
 
-When using build tools such as `postcss-pxtorem`, define the width in a stylesheet so your CSS pipeline can convert its unit. You can also use `rem` directly. The following example connects the label width to an application CSS variable through `style`.
+For unit conversion with PostCSS, define the width in a stylesheet and connect it through `style`.
 
 ```css
 .account-form {
@@ -71,13 +71,13 @@ export function AccountForm() {
 }
 ```
 
-Whether `140px` is converted, and at what ratio, depends on your build configuration. Include this stylesheet and its custom property declarations in the conversion scope. Numeric `labelWidth` values generate inline pixel values, which PostCSS usually does not process; string values are passed through as CSS widths. Form currently also generates an inline default width, so declaring `--leaf-form-label-width` in a CSS class on the same Form does not override it. The example explicitly connects the CSS variable through `style` without requiring `!important`.
+Numeric `labelWidth` values become inline pixels and usually bypass PostCSS. You can also pass a CSS length such as `rem`.
 
-For an application-wide width, define `--app-form-label-width` on the application root and configure `ConfigProvider components={{ Form: { style: formStyle } }}` once. `style` is replaced as a whole, not merged; retain the variable connection when supplying a separate `style` on a Form. `FormField.labelWidth` or the same CSS variable on an individual field can still override that field.
+Set `ConfigProvider components={{ Form: { style: formStyle } }}` for a shared default. A form’s own `style` replaces the entire object, so include the variable binding there too.
 
 ### Settings layout
 
-`layout="settings"` places the label and `description` to the left of the controls. The left column reads `labelWidth`; controls use the remaining width after the gap and align left by default. Set `controlAlign="right"` on Form or override an individual FormField. Use `layout="vertical"` for wider fields; it still fills the row by default. `description` explains the field; `help` appears below the control and is replaced by `error`.
+`description` explains the field. `help` appears below the control and gives way to `error` on validation failure.
 
 <ComponentExample exampleId="settings" preview={<FormSettings />} fileName="settings.tsx" width={600}>
 
@@ -90,9 +90,9 @@ For an application-wide width, define `--app-form-label-width` on the applicatio
 
 {/* leaf:example settings-control-width */}
 
-The control column uses the space left after the label column and column gap. To keep a fixed control column for compatibility, set `settingsControlWidth`; numbers use pixels and strings accept CSS values such as `rem`, percentages, or `clamp()`. Fields stack vertically when the Form or viewport becomes narrow.
+Controls fill the remaining space. Use `settingsControlWidth` for a fixed column. Fields stack in narrow containers.
 
-Use `settingsControlWidth` only when a fixed control column is needed. FormField can override one field, and ConfigProvider can set an application or region default.
+Override the column width per `FormField` or set a shared default with `ConfigProvider`.
 
 ```tsx
 <Form layout="settings" settingsControlWidth={240}>
@@ -134,7 +134,7 @@ const formStyle = {
 
 ### Error summary
 
-Place `FormErrorSummary` inside the same `Form` to collect field errors. Submit the empty form, then select an error to focus its control.
+Submit the empty form, then select an error to focus its field.
 
 <ComponentExample exampleId="error-summary" preview={<FormSummary />} fileName="error-summary.tsx" width={600}>
 
@@ -145,7 +145,7 @@ Place `FormErrorSummary` inside the same `Form` to collect field errors. Submit 
 
 ### Custom validation
 
-`useFormValidation` reads `FormData` and manages errors and `pending`. Use `noValidate` to take over validation and pass field-keyed errors to `FormField`. This example validates synchronously and clears the field error on input.
+Use `noValidate` to take over validation. `useFormValidation` reads `FormData` and returns errors by field name.
 
 <ComponentExample exampleId="validation" preview={<FormValidation />} fileName="validation.tsx" width={600}>
 
@@ -160,7 +160,7 @@ Asynchronous `validate` and `onSubmit` callbacks must honor the provided `AbortS
 
 {/* leaf:example react-hook-form */}
 
-This third-party integration is a code-only example: the documentation site does not load React Hook Form. Install it in your application first. Use `register` for native inputs and `Controller` for value-based controls.
+Install `react-hook-form`. Use `register` for native inputs and `Controller` for controls that return values directly.
 
 ```bash
 npm install react-hook-form

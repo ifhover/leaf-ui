@@ -87,18 +87,17 @@ const images = {
     line(30, 95, 200) +
     r(226, 106, 34, 34, '#1e964f', 'none') +
     t(237, 131, '↑', 23, 'white'),
-  descriptions:
-    r(25, 25, 250, 108, '#fff', '#e5e5e5', 8) +
-    t(42, 49, 'Project details', 13, '#0d0d0d') +
-    t(42, 76, 'Name', 10, '#6c6c6c') +
-    t(145, 76, 'Leaf UI', 11, '#0d0d0d') +
-    t(42, 103, 'Status', 10, '#6c6c6c') +
-    t(145, 103, 'Published', 11, '#0d0d0d'),
   image:
-    r(40, 24, 220, 104, '#d9eddf', 'none') +
-    '<path d="M40 128L110 56L165 111L210 71L260 128Z" fill="#81b58f"/><circle cx="210" cy="48" r="13" fill="#fff3b9"/>' +
-    r(235, 107, 22, 18, '#fff', 'none') +
-    t(240, 121, '+', 14),
+    r(54, 8, 192, 140, '#fff', 'none', 10) +
+    line(65, 17, 56) +
+    '<path d="M229 16l7 7m0-7-7 7" stroke="#68686f" stroke-linecap="round"/>' +
+    r(61, 30, 178, 80, '#d9eddf', 'none') +
+    '<path d="M61 104L115 51L160 94L193 61L239 104Q239 110 233 110H67Q61 110 61 104Z" fill="#81b58f"/><circle cx="166" cy="53" r="11" fill="#fff3b9"/>' +
+    r(111, 116, 24, 24, 'none', '#202024', 5) +
+    r(114, 119, 18, 18, '#d9eddf', 'none', 3) +
+    r(141, 119, 18, 18, '#d7e5f7', 'none', 3) +
+    r(168, 119, 18, 18, '#f5e2ce', 'none', 3) +
+    '<path d="M115 135l8-10 8 10" fill="#81b58f"/><path d="M142 135l8-9 8 9" fill="#7b9fc4"/><path d="M169 135l8-7 8 7" fill="#d39072"/><path d="M96 124l-4 4 4 4m108-8 4 4-4 4" stroke="#68686f" stroke-linecap="round" stroke-linejoin="round"/>',
   'qr-code':
     r(94, 22, 112, 112) +
     [0, 1, 2]
@@ -133,23 +132,6 @@ const images = {
           t(70, 43 + i * 25, `Row ${470 + i}`, 10),
       )
       .join(''),
-  transfer:
-    [37, 171]
-      .map(
-        (x) =>
-          r(x, 26, 92, 102) +
-          line(x + 10, 40, 60) +
-          [0, 1, 2]
-            .map(
-              (i) =>
-                r(x + 10, 57 + i * 23, 12, 12, i === 0 ? '#1e964f' : '#fff') +
-                line(x + 31, 61 + i * 23, 45),
-            )
-            .join(''),
-      )
-      .join('') +
-    t(142, 74, '→', 17) +
-    t(142, 98, '←', 17),
   'input-otp': [0, 1, 2, 3, 4, 5]
     .map(
       (i) =>
@@ -173,12 +155,6 @@ const images = {
     t(112, 112, 'View file', 10, '#1e964f'),
   popconfirm: panel('Remove this item?'),
   'error-boundary': panel('Unable to display content'),
-  'loading-bar':
-    r(28, 25, 244, 3, '#eaeaea', 'none') +
-    r(28, 25, 169, 3, '#1e964f', 'none') +
-    line(40, 58, 100) +
-    line(40, 79, 215) +
-    line(40, 100, 190),
   'infinite-scroll':
     r(50, 20, 200, 112) +
     [0, 1, 2].map((i) => line(67, 38 + i * 23, 155)).join('') +
@@ -187,26 +163,24 @@ const images = {
     r(38, 26, 224, 106, '#f5f5f5', '#e5e5e5', 8) +
     '<path d="M112 82V97H188V82M150 45V82M139 56L150 45L161 56" stroke="#0d0d0d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
     t(108, 117, 'Upload files', 11, '#0d0d0d'),
-  'file-list':
-    r(24, 21, 252, 114, '#fff', '#e5e5e8', 8) +
-    [
-      ['Brand direction.pdf', 'PDF · 2.4 MB'],
-      ['Summer cover.svg', 'SVG · 420 KB'],
-      ['Studio assets.zip', 'ZIP · 7.8 MB'],
-    ]
-      .map(([name, meta], i) => {
-        const cy = 40 + i * 38;
-        return (
-          r(36, cy - 11, 22, 22, '#f6f6f7', '#eeeef0', 5) +
-          `<rect x="43" y="${cy - 6}" width="8" height="12" rx="1.5" stroke="#68686f" stroke-width="1.2"/>` +
-          `<path d="M45.2 ${cy - 1}H48.8M45.2 ${cy + 2}H48" stroke="#68686f" stroke-width="1.2" stroke-linecap="round"/>` +
-          t(68, cy + 3.5, name, 10.5) +
-          `<text x="246" y="${cy + 3}" text-anchor="end" font-size="9" fill="#68686f" font-family="system-ui,sans-serif">${meta}</text>` +
-          `<g transform="translate(260 ${cy - 5})" stroke="#68686f" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V7.5M-3 4.5L0 7.5L3 4.5M-4.5 9.5H4.5"/></g>`
-        );
-      })
-      .join('') +
-    '<path d="M68 59H275M68 97H275" stroke="#eeeef0"/>',
+  'file-list': [
+    ['Brand direction.pdf', 'PDF · 2.4 MB'],
+    ['Misty valley.webp', 'WEBP · 50.2 KB'],
+    ['Studio assets.zip', 'ZIP · 7.8 MB'],
+  ]
+    .map(([name, meta], i) => {
+      const cy = 32 + i * 46;
+      return (
+        r(26, cy - 20, 248, 40, '#f5f5f5', 'none', 8) +
+        r(35, cy - 13, 26, 26, '#fff', 'none', 5) +
+        `<rect x="43" y="${cy - 7}" width="10" height="14" rx="2" stroke="#68686f" stroke-width="1.2"/>` +
+        `<path d="M46 ${cy - 1}H50M46 ${cy + 2}H49" stroke="#68686f" stroke-width="1.2" stroke-linecap="round"/>` +
+        t(70, cy - 1, name, 10.5) +
+        t(70, cy + 11, meta, 9, '#68686f') +
+        `<g transform="translate(254 ${cy - 5})" stroke="#68686f" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V7.5M-3 4.5L0 7.5L3 4.5M-4.5 9.5H4.5"/></g>`
+      );
+    })
+    .join(''),
 };
 const selected = new Set(process.argv.slice(2));
 for (const [name, content] of Object.entries(images)) {

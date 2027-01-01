@@ -1,5 +1,6 @@
 import { ComponentExample } from '../../src/components/component-example';
 import { FileListBasic } from '../../src/examples/file-list/basic';
+import { FileListSurface } from '../../src/examples/file-list/surface';
 import { FileListPicture } from '../../src/examples/file-list/picture';
 import { FileListCards } from '../../src/examples/file-list/cards';
 import { FileListStates } from '../../src/examples/file-list/states';
@@ -16,7 +17,7 @@ export const leafDoc = { component: 'FileList', primaryApi: 'FileListProps' };
 
 ## 基础用法
 
-通过 `items` 提供文件信息，并为每项设置稳定的 `uid`。文件大小以字节为单位，省略时尝试读取 `originFile.size`，两者均缺少时不显示大小；不会请求远程文件元信息。
+每个文件需要稳定的 `uid`。大小以字节为单位，省略时取 `originFile.size`，远程文件需自行提供大小。
 
 <ComponentExample exampleId="basic" preview={<FileListBasic />} fileName="basic.tsx" width="100%">
 
@@ -29,9 +30,20 @@ export const leafDoc = { component: 'FileList', primaryApi: 'FileListProps' };
 
 ## 示例
 
+### 灰底容器中的文件
+
+浅灰背景上可为容器设置 `data-leaf-surface="muted"`。`<Card variant="muted">` 已自带此标记，上传列表也会继承。
+
+<ComponentExample exampleId="surface" preview={<FileListSurface />} previewSurface="muted" fileName="surface.tsx" width="100%">
+
+```tsx lineNumbers file="../../src/examples/file-list/surface.tsx"
+```
+
+</ComponentExample>
+
 ### 缩略图列表
 
-设置 `listType="picture"` 展示缩略图。提供有效的 `url` 后，图片、视频与音频可预览，文件可下载；仅传入 `onPreview` 或 `onDownload` 不会为缺少 URL 的文件创建操作按钮。
+预览和下载按钮需要有效的 `url`，仅提供回调无法显示按钮。
 
 <ComponentExample exampleId="picture" preview={<FileListPicture />} fileName="picture.tsx" width="100%">
 
@@ -42,7 +54,7 @@ export const leafDoc = { component: 'FileList', primaryApi: 'FileListProps' };
 
 ### 图片卡片
 
-设置 `listType="picture-card"` 改为卡片网格，文件数据与缩略图示例相同。内置预览支持在同一列表的图片间切换。
+[图片预览](./image)只包含列表中可预览的图片。
 
 <ComponentExample exampleId="cards" preview={<FileListCards />} fileName="cards.tsx" width="100%">
 
@@ -53,7 +65,9 @@ export const leafDoc = { component: 'FileList', primaryApi: 'FileListProps' };
 
 ### 上传状态
 
-传入 `status`、`percent` 和 `error` 展示状态。FileList 不会发送请求、取消或重试上传；需要这些交互时使用 [Upload](./upload.mdx)。
+本例模拟上传结果。发起、取消或重试上传请使用 [Upload](./upload.mdx)。
+
+上传中按 0–100 更新 `percent`，失败时用 `error` 提供原因。
 
 <ComponentExample exampleId="states" preview={<FileListStates />} fileName="states.tsx" width="100%">
 
@@ -64,7 +78,7 @@ export const leafDoc = { component: 'FileList', primaryApi: 'FileListProps' };
 
 ### 移除文件
 
-同时设置 `removable` 与 `onRemove` 显示移除操作。回调中更新 `items` 才会删除该项；返回值本身不会修改列表。此例用短暂延迟模拟异步删除，等待期间按钮不可重复触发；Promise 拒绝时会在对应文件行显示错误，可再次重试。
+移除成功后需自行更新 `items`。`onRemove` 返回的 Promise 被拒绝时，文件会保留并显示错误，可再次重试。
 
 <ComponentExample exampleId="advanced" preview={<FileListActions />} fileName="advanced.tsx" width="100%">
 
@@ -74,8 +88,6 @@ export const leafDoc = { component: 'FileList', primaryApi: 'FileListProps' };
 </ComponentExample>
 
 ### 空列表
-
-没有文件时显示空状态。使用 `emptyContent` 替换默认内容。
 
 <ComponentExample exampleId="empty" preview={<FileListEmpty />} fileName="empty.tsx" width="100%">
 
@@ -92,7 +104,7 @@ export const leafDoc = { component: 'FileList', primaryApi: 'FileListProps' };
 
 #### 文件数据与操作
 
-名称依次取 `name`、`originFile.name`、URL 中的文件名，均不可用时显示默认名称。类型图标与媒体识别使用 MIME 或扩展名，缩略图加载失败时回退为类型图标；这些推断不会回写文件数据。
+名称依次取 `name`、`originFile.name`、URL 中的文件名，均不可用时显示默认名称。列表根据 MIME 类型或扩展名自动选择图标。PDF、文档、表格、演示文稿等常见格式带有不同的标记。缩略图加载失败时回退为类型图标。类型推断只用于展示。
 
 媒体播放取决于浏览器支持的编码。跨域下载可能在新标签打开，可用 `onDownload` 接入下载服务。通过 `renderActions` 添加操作时，为自定义控件提供可访问名称，并处理相应的禁用状态。
 

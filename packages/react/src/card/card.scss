@@ -70,6 +70,9 @@
       var(--leaf-font-family);
     transition: var(--leaf-field-transition);
     @include resting-surface-shadow(card, none);
+    &--muted {
+      --leaf-card-surface: var(--leaf-component-card-background, var(--leaf-color-surface-muted));
+    }
     &--shadowed {
       @include resting-surface-shadow(card);
     }
@@ -162,12 +165,8 @@
       min-width: 0;
       border-radius: inherit;
     }
-    &--shadowless,
-    &--selected {
+    &--shadowless {
       box-shadow: none;
-    }
-    &--selected {
-      border-color: var(--leaf-component-card-border-color, var(--leaf-color-primary));
     }
     &--tabbed > &__header {
       --leaf-card-header-default-padding: var(--leaf-card-heading-gap) var(--leaf-card-padding)
@@ -220,11 +219,6 @@
       display: flex;
       align-items: center;
       gap: var(--leaf-spacing-sm);
-    }
-  }
-  @media (forced-colors: active) {
-    .leaf-card--selected {
-      border-color: Highlight;
     }
   }
 }

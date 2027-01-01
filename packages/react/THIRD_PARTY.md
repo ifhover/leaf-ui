@@ -12,7 +12,9 @@ Leaf UI 的样式、组件接口、主题和语言集成为项目源码。以下
 
 各外部依赖的完整许可证随其 npm 包分发。
 
-图片预览由 Leaf UI 自行实现，界面和交互参考 [Viewer.js](https://github.com/fengyuanchen/viewerjs)，但不引入其脚本、样式或图标，也不依赖其他图片预览引擎。预览操作图标使用已有的 Lucide 依赖。
+文档站的 DataCard 示例使用 [Apache ECharts](https://echarts.apache.org/)（Apache-2.0）绘制趋势图，按需引入折线图、直角坐标系和 SVG 渲染器。该依赖由 `apps/docs` 管理。
+
+Leaf UI 自行实现卡片式图片预览，FileList 和 Upload 复用同一查看器。预览操作图标使用已有的 Lucide 依赖。
 
 其他运行依赖（Lucide、tabbable）的许可证随对应依赖包分发。
 

@@ -15,8 +15,8 @@ import { DataRegion } from '../../src/examples/design-standards/data-region';
 | 组件                         | 当前外观                                                                               | 页面组合方式                                                                                                                                         |
 | ---------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Menu](/components/menu) | 悬停使用轻底，选中使用中性灰阶。 | 用同一个类名控制行内菜单与折叠浮层的样式。 |
-| [Button](/components/button) | 默认描边按钮在悬停和按下时逐步加深中性底色和边框。 | 主要操作使用 solid，轻量强调使用 ghost。 |
-| [Card](/components/card)     | 使用内容面和细边框，可按需开启阴影，支持 `selected` 选中态。            | 独立任务分区需要清晰容器边界时使用，可通过 `description` 或独立 `CardTitle` 补充说明。                                                               |
+| [Button](/components/button) | 描边按钮悬停时阴影淡出，底色微变，边框沿用静止色。按下时底色和边框略微加深。 | 主要操作使用 solid，次要操作使用浅灰底的 ghost。 |
+| [Card](/components/card)     | 默认白底无边框。需要边框时使用 `variant="outline"`，浅灰底使用 `variant="muted"`。 | 独立任务分区需要清晰容器边界时使用，可通过 `description` 或独立 `CardTitle` 补充说明。                                                               |
 | [Table](/components/table)   | 默认使用中性内容表面与浅灰表头（两种尺寸默认字重均为 500）、细行分隔线与柔化边框。     | 筛选与表格相邻，优先给交易号等标识留足列宽，按扫描顺序安排状态、原因和操作。`md`、`sm` 单行分别约 47px、39px。                                                                                             |
 
 “底板”和“内容面”是角色，不是固定浅灰和纯白。用户改变表面色或切换深色外观后，分组关系仍应保留。选中状态沿用组件自身的表面、勾选、边框或指示，不在页面层强制统一成“永远没有背景”或另一套主题色高亮。
@@ -68,9 +68,9 @@ Flex 的 `gap="sm|md|lg"` 直接读取对应变量；使用自定义布局时传
 
 尺寸和密度是两个维度：同一行控件使用一致 `size`；通过 ConfigProvider 统一密度，不逐个缩放。触屏操作应提供更宽松的目标，不因套用紧凑表格而缩小所有按钮。
 
-圆角使用 `--leaf-radius-sm`、`--leaf-control-radius-sm`、`--leaf-radius`、`--leaf-control-radius-lg`、`--leaf-radius-popup`、`--leaf-radius-md`、`--leaf-radius-lg`、`--leaf-radius-xl`，默认为 `4 / 6 / 8 / 10 / 12 / 12 / 14 / 16px`，随基础圆角派生（控件和分段标签按 `sm / md / lg` 对应 `6 / 8 / 10px`，选择浮层默认 `12px` 配 `8px` 选项，卡片和带边框描述列表对应 `10 / 12 / 14px`，气泡浮层 `14px`，弹窗与抽屉 `16px`，直角主题时全数归零）。通常由组件处理内外嵌套，不手工覆盖内部 `.leaf-*` 圆角。
+圆角使用 `--leaf-radius-sm`、`--leaf-control-radius-sm`、`--leaf-radius`、`--leaf-control-radius-lg`、`--leaf-radius-popup`、`--leaf-radius-md`、`--leaf-radius-lg`、`--leaf-radius-xl`，默认为 `4 / 6 / 8 / 10 / 12 / 12 / 14 / 16px`，随基础圆角派生（控件和分段标签按 `sm / md / lg` 对应 `6 / 8 / 10px`，选择浮层默认 `12px` 配 `8px` 选项，卡片对应 `10 / 12 / 14px`，气泡浮层 `14px`，弹窗与抽屉 `16px`，直角主题时全数归零）。通常由组件处理内外嵌套，不手工覆盖内部 `.leaf-*` 圆角。
 
-阴影使用库提供的 `--leaf-shadow-xs`、`--leaf-shadow-sm`、`--leaf-shadow-md`、`--leaf-shadow-lg`：Card 开启 `shadow` 后使用 `shadow-xs`，Segmented Tabs 选中滑块使用 `shadow-sm`，浮层使用更高层级。优先使用组件默认值，不在容器外重复添加阴影；悬停不抬升、不放大、不切换阴影等级。需要覆盖时通过主题配置，保留用户 `controlShadow` / `surfaceShadow` 设置。
+阴影使用库提供的 `--leaf-shadow-xs`、`--leaf-shadow-sm`、`--leaf-shadow-md`、`--leaf-shadow-lg`：Card 开启 `shadow` 后使用 `shadow-xs`，Segmented Tabs 选中滑块使用 `shadow-sm`，浮层使用更高层级。优先使用组件默认值，不在容器外重复添加阴影；悬停不抬升、不放大、不加重阴影。需要覆盖时通过主题配置，保留用户 `controlShadow` / `surfaceShadow` 设置。
 
 Input、InputNumber、InputSearch、Select、AutoComplete、Cascader、TreeSelect 和单值选择器默认宽 240px，选值后不改变宽度。日期区间为 300px，日期时间区间为 380px；较长格式适当加宽。窄容器中自动收缩，FormField 内默认铺满；`style.width` 可显式覆盖，Textarea 保持默认铺满。页面布局不能依赖字段永远等于这些默认宽度。
 
@@ -81,7 +81,7 @@ Input、InputNumber、InputSearch、Select、AutoComplete、Cascader、TreeSelec
 | 正文、说明                 | `--leaf-color-text`、`--leaf-color-text-muted`。不要给整段正文加 opacity 代替文字角色。                   |
 | 内容面、柔和底板、浮起表面 | `--leaf-color-surface`、`--leaf-color-surface-muted`、`--leaf-color-surface-raised`。不把“白色卡片”写成固定白色。                     |
 | 外框、交互边框、分割线     | `--leaf-color-border`、`--leaf-color-border-hover`、`--leaf-color-divider`；不把分割线全部改成外框色。                                |
-| 普通表面上的主题色文字     | `--leaf-color-primary-ink` 或 [LinkButton](/components/link-button)。            |
+| 普通表面上的主题色文字 | 常规文字使用 `--leaf-color-primary-ink`。[LinkButton](/components/link-button) 默认直接使用 `--leaf-color-primary`。 |
 | 主题色实底与其文字         | `--leaf-color-primary` 配 `--leaf-color-on-primary`，优先使用 `Button variant="solid"`，不要自行指定白字。                            |
 | 成功、警告、危险、信息     | 使用对应状态组件；自定义语义文字使用该 family 的 `*-ink`，浅底使用 `*-soft`，实底与 `on-*` 成对使用。状态色表达含义，不装饰普通分区。 |
 
@@ -111,9 +111,15 @@ Input、InputNumber、InputSearch、Select、AutoComplete、Cascader、TreeSelec
 
 ## 选择合适的外观
 
-- 一般操作使用默认描边按钮，主要操作使用 `variant="solid"`，轻量主题色辅助操作使用 `variant="ghost"`；行内链接式操作使用独立 [LinkButton](/components/link-button)，危险操作使用实底红 `variant="danger"`，相关操作分组与切换使用独立 [ButtonGroup](/components/button-group)。
+- 一般操作使用默认描边按钮，主要操作使用 `variant="solid"`，辅助操作使用浅灰底、深色文字的 `variant="ghost"`；行内链接式操作使用独立 [LinkButton](/components/link-button)，危险操作使用实底红 `variant="danger"`，相关操作分组与切换使用独立 [ButtonGroup](/components/button-group)。
 - 不在页面 CSS 中额外叠加悬停抬起、缩放、彩色光晕或装饰渐变。保留组件自身的交互反馈，不在页面中重新设计每种状态。
-- 输入和选择类字段悬停时边框切换至 `--leaf-color-primary-hover`，聚焦或展开时默认使用清晰的 `--leaf-color-primary` 主题色边框并叠加克制的 2px 淡主题色外环；Textarea 和 InputNumber 也遵循同一规则。错误、警告和禁用状态保留各自反馈（其中错误、警告聚焦时同步呈现对应语义外环）；按钮保留中性键盘焦点轮廓。
+- 输入和选择字段的默认描边款 `outline` 悬停时使用 `--leaf-color-primary-hover` 边框，聚焦或展开时使用主题色边框和 2px 淡外环。错误与警告使用对应的语义色。
+- 白色容器内可给 Input、InputSearch、Textarea、InputOTP、AutoComplete、Select、TreeSelect、Cascader、DatePicker、DateRangePicker、ColorPicker、Upload 和 AvatarUpload 设置 `variant="muted"`。InputNumber 使用 `fieldVariant="muted"`。浅灰款通过底色深浅区分悬停、聚焦与展开，键盘焦点使用中性轮廓。
+- Select、Cascader 和 TreeSelect 的已选项使用 `--leaf-color-surface-muted` 浅灰底。InputOTP 聚焦时突出当前输入格，鼠标悬停时各格保持原有边框。
+
+### 动效
+
+小图标切换默认用 120ms，控件变色和面板退场用 200ms，面板入场、展开和列表位移用 320ms。通过 `theme.tokens.motionDuration` 可按比例调整三档时长，`theme.tokens.motionEasing` 控制通用缓动曲线。将 `theme.motion` 设为 `false` 可关闭区域动效。
 
 ## 最小组合
 
@@ -121,7 +127,7 @@ Input、InputNumber、InputSearch、Select、AutoComplete、Cascader、TreeSelec
 
 独立标题负责说明，Card 保留简短分区名称。使用现有排版、间距和按钮，不额外定义卡片皮肤。
 
-<ComponentExample title="内容分区" preview={<ContentRegion />} fileName="content-region.tsx" width={600}>
+<ComponentExample title="内容分区" preview={<ContentRegion />} previewSurface="muted" fileName="content-region.tsx" width={600}>
 
 ```tsx lineNumbers file="../../src/examples/design-standards/content-region.tsx"
 

@@ -25,34 +25,6 @@ async function importLeafResources() {
     variable.setValueForMode(dark, leafPalettes.dark[key]);
     variables[key] = variable;
   }
-  const pressedBackground = figma.variables.createVariable(
-    'button-outline-active-background',
-    colors,
-    'COLOR',
-  );
-  for (const [mode, id] of [
-    ['light', colors.defaultModeId],
-    ['dark', dark],
-  ]) {
-    const surface = leafPalettes[mode].surface;
-    const muted = leafPalettes[mode]['surface-muted'];
-    pressedBackground.setValueForMode(id, {
-      r: (surface.r + muted.r) / 2,
-      g: (surface.g + muted.g) / 2,
-      b: (surface.b + muted.b) / 2,
-      a: 1,
-    });
-  }
-  variables['button-outline-active-background'] = pressedBackground;
-  const textHover = figma.variables.createVariable('button-text-hover-background', colors, 'COLOR');
-  for (const [mode, id] of [
-    ['light', colors.defaultModeId],
-    ['dark', dark],
-  ]) {
-    const gray = leafPalettes[mode]['option-hover'];
-    textHover.setValueForMode(id, { ...gray, a: gray.a * 0.5 });
-  }
-  variables['button-text-hover-background'] = textHover;
   const density = figma.variables.createVariableCollection('Leaf / Density');
   density.renameMode(density.defaultModeId, 'Comfortable');
   const compact = density.addMode('Compact');
@@ -98,54 +70,38 @@ async function importLeafResources() {
           index ? compact : density.defaultModeId,
         );
         component.setBoundVariable('height', dimensions['control-height']);
-        const background =
-          variant === 'solid'
-            ? state === 'pressed'
-              ? 'primary-active'
-              : 'primary'
-            : variant === 'outline'
-              ? state === 'pressed'
-                ? 'button-outline-active-background'
-                : 'surface'
-              : variant === 'text' && (state === 'hover' || state === 'pressed')
-                ? state === 'hover'
-                  ? 'button-text-hover-background'
-                  : 'option-hover'
-                : null;
-        component.fills = background ? [paint(background)] : [];
+        const hovering = state === 'hover';
+        const pressed = state === 'pressed';
+        const primary = pressed ? 'primary-active' : hovering ? 'primary-hover' : 'primary';
+        let background;
+        if (variant === 'solid') background = primary;
+        if (variant === 'text' && (hovering || pressed)) {
+          background = pressed ? 'option-hover' : 'button-text-hover-background';
+        }
         if (variant === 'outline') {
-          component.strokes = [
-            paint(
-              state === 'pressed' ? 'border-hover' : state === 'hover' ? 'border-hover' : 'border',
-            ),
-          ];
+          background = pressed
+            ? 'button-outline-active-background'
+            : hovering
+              ? 'button-outline-hover-background'
+              : 'surface';
+          component.strokes = [paint(pressed ? 'border-hover' : 'border')];
           component.strokeWeight = 1;
           component.effects = [
             {
               type: 'DROP_SHADOW',
-              color: { r: 0, g: 0, b: 0, a: 0.06 },
-              offset: { x: 0, y: 1 },
-              radius: 1,
+              color: { r: 0, g: 0, b: 0, a: 0.02 },
+              offset: { x: 0, y: 2 },
+              radius: 0,
               spread: 0,
-              visible: true,
+              visible: !hovering && !pressed,
               blendMode: 'NORMAL',
             },
           ];
         }
-        component.appendChild(
-          label(
-            'Button',
-            variant === 'solid'
-              ? 'on-primary'
-              : variant === 'link'
-                ? state === 'pressed'
-                  ? 'primary-link-active'
-                  : state === 'hover'
-                    ? 'primary-link-hover'
-                    : 'primary-ink'
-                : 'text',
-          ),
-        );
+        component.fills = background ? [paint(background)] : [];
+        const foreground =
+          variant === 'solid' ? 'on-primary' : variant === 'link' ? primary : 'text';
+        component.appendChild(label('Button', foreground));
         if (state === 'disabled') component.opacity = 0.45;
         component.x = col * 164;
         component.y = (index * 5 + row) * 68;

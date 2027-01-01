@@ -163,14 +163,10 @@ export const ButtonControl = forwardRef<HTMLButtonElement, ButtonControlProps>(
         Math.abs(nextWidth - liveWidth) < 0.5
       )
         return;
-      widthAnimation.current = animateMotion(
-        node,
-        [
-          { width: `${liveWidth}px`, overflow: 'clip' },
-          { width: `${nextWidth}px`, overflow: 'clip' },
-        ],
-        { durationMultiplier: 1.15 },
-      );
+      widthAnimation.current = animateMotion(node, [
+        { width: `${liveWidth}px`, overflow: 'clip' },
+        { width: `${nextWidth}px`, overflow: 'clip' },
+      ]);
     }, [loading, isInlineTransition, enabled, children, size]);
 
     useBrowserLayoutEffect(

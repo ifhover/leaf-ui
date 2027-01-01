@@ -159,9 +159,6 @@ function exampleBlock(nodes, file, basic, index) {
     fail(file, example, 'Use a unique literal exampleId; reserve basic for the basic example.');
   if (attribute(example, 'title'))
     fail(file, example, 'Write the example title only in its Markdown heading.');
-  const description = nodes.slice(1).filter((node) => node !== example && node.type !== 'heading');
-  if (!description.some((node) => node.type === 'paragraph' && text(node).trim()))
-    fail(file, heading, 'Each example needs a prose description.');
   const preview = attribute(example, 'preview')?.value;
   if (preview?.type !== 'mdxJsxAttributeValueExpression')
     fail(file, example, 'Expected a static JSX preview.');

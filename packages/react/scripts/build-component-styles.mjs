@@ -35,7 +35,6 @@ const explicitDependencies = {
   notification: ['alert'],
   filelist: ['image', 'modal'],
   upload: ['filelist'],
-  transfer: ['checkbox', 'input', 'pagination', 'virtuallist'],
   pagination: ['select', 'inputnumber'],
   table: [
     'button',
@@ -49,8 +48,8 @@ const explicitDependencies = {
     'input',
   ],
   virtuallist: ['result', 'scrollbar'],
-  configprovider: ['message', 'confirm', 'notification', 'loadingbar', 'image'],
-  'config-provider': ['message', 'confirm', 'notification', 'loadingbar', 'image'],
+  configprovider: ['message', 'confirm', 'notification', 'image'],
+  'config-provider': ['message', 'confirm', 'notification', 'image'],
   tag: ['checkbox'],
   inputotp: ['input'],
   popover: [],

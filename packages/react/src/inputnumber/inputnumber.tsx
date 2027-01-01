@@ -12,7 +12,7 @@ import { useLeafConfig } from '../config-provider/context';
 import { useFormField } from '../form/form';
 import { useFieldValue, useMergedRef } from '../shared/field';
 import { getNumberFormat } from '../shared/intl';
-import type { ControlSize, ControlStatus } from '../shared/types';
+import type { ControlSize, ControlStatus, FieldVariant } from '../shared/types';
 import { InputNumberFrame } from './frame';
 import { ExactInputNumber, type StringInputNumberProps } from './string';
 
@@ -35,6 +35,7 @@ export interface NumericInputNumberProps
   variant?: InputNumberVariant;
   keyboard?: boolean;
   size?: ControlSize;
+  fieldVariant?: FieldVariant;
   status?: ControlStatus;
   prefix?: ReactNode;
   suffix?: ReactNode;
@@ -71,6 +72,7 @@ const NumericInputNumber = forwardRef<HTMLInputElement, NumericInputNumberProps>
       variant = 'default',
       keyboard = true,
       size = 'md',
+      fieldVariant,
       status: statusProp,
       prefix,
       suffix,
@@ -197,6 +199,7 @@ const NumericInputNumber = forwardRef<HTMLInputElement, NumericInputNumberProps>
     return (
       <InputNumberFrame
         variant={variant}
+        fieldVariant={fieldVariant}
         size={size}
         status={status}
         disabled={disabled}

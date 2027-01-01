@@ -18,8 +18,6 @@ export const leafDoc = { component: 'ColorPicker', primaryApi: 'ColorPickerProps
 
 ## 基础用法
 
-点击色块打开面板并选择颜色。
-
 <ComponentExample exampleId="basic" preview={<ColorPickerBasic />} fileName="basic.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/color-picker/basic.tsx"
@@ -33,7 +31,7 @@ export const leafDoc = { component: 'ColorPicker', primaryApi: 'ColorPickerProps
 
 ### 自定义触发按钮
 
-将按钮作为 `children` 传入，即可替换默认色块控件。纯色和渐变模式均支持；`showText`、`size` 只控制默认触发控件，自定义按钮的内容和尺寸由按钮自身设置。
+自定义触发器自行控制文字和尺寸。
 
 <ComponentExample exampleId="custom-trigger" preview={<ColorPickerCustomTrigger />} fileName="custom-trigger.tsx" width="fit-content">
 
@@ -42,11 +40,11 @@ export const leafDoc = { component: 'ColorPicker', primaryApi: 'ColorPickerProps
 
 </ComponentExample>
 
-触发组件须将 ref、点击事件和 ARIA 属性传给实际按钮；原生 `button` 和 Leaf UI `Button` 可直接使用。原有点击事件仍会执行，调用 `event.preventDefault()` 可阻止弹层展开。
+自定义组件需将 ref、点击事件和 ARIA 属性传给实际按钮。`event.preventDefault()` 可阻止展开。
 
 ### 颜色格式
 
-使用 `showText` 显示颜色文字，`defaultFormat` 设置初始格式。切换格式不改变当前值，下一次调色按新格式输出。
+切换格式会在下次调色时生效，当前值保持原格式。
 
 <ComponentExample exampleId="formats" preview={<ColorPickerFormats />} fileName="formats.tsx" width={360}>
 
@@ -57,7 +55,7 @@ export const leafDoc = { component: 'ColorPicker', primaryApi: 'ColorPickerProps
 
 ### 透明度
 
-默认支持透明度，此时 HEX 可能包含 8 位。设置 `disableAlpha` 隐藏透明度控制并输出不透明颜色。
+含透明度的 HEX 值有 8 位。`disableAlpha` 只输出不透明颜色。
 
 <ComponentExample exampleId="alpha" preview={<ColorPickerAlpha />} fileName="alpha.tsx" width={360}>
 
@@ -68,8 +66,6 @@ export const leafDoc = { component: 'ColorPicker', primaryApi: 'ColorPickerProps
 
 ### 预设颜色
 
-通过 `presets` 提供分组颜色，方便选择常用色。
-
 <ComponentExample exampleId="presets" preview={<ColorPickerPresets />} fileName="presets.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/color-picker/presets.tsx"
@@ -79,7 +75,7 @@ export const leafDoc = { component: 'ColorPicker', primaryApi: 'ColorPickerProps
 
 ### 控件状态
 
-`disabled` 禁用交互，`readOnly` 锁定颜色值，`status` 显示校验外观但不执行校验。
+`status` 只显示校验状态，校验逻辑由应用处理。
 
 <ComponentExample exampleId="states" preview={<ColorPickerStates />} fileName="states.tsx" width={360}>
 
@@ -90,7 +86,7 @@ export const leafDoc = { component: 'ColorPicker', primaryApi: 'ColorPickerProps
 
 ### 渐变色
 
-设置 `mode="gradient"` 编辑角度与色标，颜色值使用 `linear-gradient(...)` 字符串。
+渐变值为 `linear-gradient(...)` 字符串。
 
 <ComponentExample exampleId="gradient" preview={<ColorPickerGradient />} fileName="gradient.tsx" width="fit-content">
 
@@ -105,7 +101,7 @@ export const leafDoc = { component: 'ColorPicker', primaryApi: 'ColorPickerProps
 
 <a id="进阶用法"></a>
 
-通过 `value` 和 `onChange` 管理颜色，`allowClear` 允许清除并返回空字符串。拖动时 `onChange` 实时触发；只需处理最终值时，使用 `onChangeComplete`。
+清除返回空字符串。拖动时 `onChange` 持续触发，只需最终值时使用 `onChangeComplete`。
 
 <ComponentExample exampleId="controlled" preview={<ColorPickerControlled />} fileName="controlled.tsx" width={360}>
 
@@ -144,6 +140,7 @@ export const leafDoc = { component: 'ColorPicker', primaryApi: 'ColorPickerProps
 | `allowClear` | `boolean` | `false` | 允许清除颜色 |
 | `presets` | `readonly `[`ColorPreset`](#colorpreset)`[]` | 内置颜色 | 预设的颜色分组。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 触发控件尺寸 |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
 | `status` | `'error' \| 'warning'` | — | 校验反馈 |
 | `required` | `boolean` | `false` | 要求整体值非空，复合控件只校验一次。 |
 | `readOnly` | `boolean` | — | 锁定业务值，禁止输入、选择、清除和删除。 |

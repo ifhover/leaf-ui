@@ -3,7 +3,7 @@
 @use '../shared/selection';
 
 @mixin cascader-option {
-  @include mixins.choice-option(false, true);
+  @include mixins.choice-option($selected-background: var(--leaf-color-surface-muted));
   @include mixins.choice-option-size;
   justify-content: space-between;
   .leaf-floating__option-label {
@@ -99,29 +99,47 @@
     }
     &__columns {
       display: flex;
-      width: max-content;
-      min-width: 100%;
+      column-gap: 4px;
       align-items: stretch;
     }
     &__column.leaf-scrollbar {
-      flex: 1 0 auto;
-      width: auto;
+      flex: none;
+      width: max-content;
       min-width: 140px;
       max-width: none;
       border-radius: 0;
-      padding: 0 4px;
-      &:first-child {
-        padding-inline-start: 0;
+    }
+    &__panel[data-popup-width='auto'] &__column.leaf-scrollbar {
+      max-width: 240px;
+      // 预留选中字重所需的自然宽度，防止长标签切换字重时整列跳动。
+      [data-sizing-label]::after {
+        display: block;
+        height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        font-weight: var(--leaf-font-weight, 500);
+        content: attr(data-sizing-label);
       }
-      &:last-child {
-        padding-inline-end: 0;
+      // 浮层的最小宽度由第一列承接，展开后续层级时不重新均分。
+      &:first-child {
+        min-width: max(
+          140px,
+          var(--leaf-floating-min-width, 0px) - var(--leaf-surface-padding-left) - var(
+              --leaf-surface-padding-right
+            ) -
+            2 * var(--leaf-surface-border)
+        );
       }
     }
-    &__panel[data-popup-width='auto'] &__column.leaf-scrollbar:not(:only-child),
-    &__panel[data-popup-width='auto']:not([data-searchable]) &__column.leaf-scrollbar {
-      max-width: 240px;
+    &__panel:not([data-popup-width='auto']) &__column.leaf-scrollbar {
+      // 限宽时预留下一列的位置，后续列通过横向滚动查看。
+      width: calc(50% - 2px);
+      &:only-child:not(:has(.leaf-cascader__expand, .leaf-cascader__spinner)) {
+        width: 100%;
+      }
     }
     &__column + &__column {
+      padding-inline-start: 4px;
       border-inline-start: 1px solid var(--leaf-color-divider);
     }
     &__column,
@@ -137,10 +155,7 @@
     }
     &__spinner {
       color: var(--leaf-color-text-muted);
-      animation: var(
-        --leaf-motion-animation,
-        leaf-spin calc(var(--leaf-motion-duration) * 4) linear infinite
-      );
+      animation: var(--leaf-motion-animation, leaf-spin var(--leaf-motion-spin) linear infinite);
       animation-play-state: var(--leaf-motion-play-state);
     }
     &[data-open] &__trigger > svg {

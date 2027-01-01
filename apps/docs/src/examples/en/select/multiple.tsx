@@ -15,6 +15,7 @@ export function SelectMultiple() {
       <Select
         aria-label="Choose teams"
         multiple
+        variant="muted"
         allowClear
         options={options}
         value={value}

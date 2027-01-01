@@ -37,8 +37,6 @@ Associate the default confirm button with the form using `type="submit"` and a f
 
 ### Icon and description
 
-Use `icon` and `description` to add an icon and supporting description to the modal, and `padding` to customize outer or section padding.
-
 <ComponentExample exampleId="description" preview={<ModalDescription />} fileName="description.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/modal/description.tsx"
@@ -48,7 +46,7 @@ Use `icon` and `description` to add an icon and supporting description to the mo
 
 ### Compact confirmation and danger actions
 
-Set `size="mini"` for a narrower centered confirmation layout (defaults `width` to `340` when omitted) with equal-width footer buttons, and add `danger` to highlight destructive confirm actions and the header icon tray. Use this declarative form when you need controlled state or custom dialog slots; for built-in status icons and a lighter `Promise<boolean>` imperative API, prefer [Confirm](/en/components/confirm).
+Use a mini dialog for custom content or controlled visibility. Use [Confirm](/en/components/confirm) to await a decision.
 
 <ComponentExample exampleId="mini" preview={<ModalMini />} fileName="mini.tsx" width="fit-content">
 
@@ -59,7 +57,7 @@ Set `size="mini"` for a narrower centered confirmation layout (defaults `width` 
 
 ### Custom footer
 
-The footer provides built-in spacing between actions, so a `footer` render function can return buttons directly alongside the default buttons without extra spacing wrappers. Set `footer={null}` to hide the footer.
+A `footer` function can reuse the default actions. Pass `footer={null}` to hide the footer.
 
 <ComponentExample exampleId="footer" preview={<ModalFooter />} fileName="footer.tsx" width="fit-content">
 
@@ -70,7 +68,7 @@ The footer provides built-in spacing between actions, so a `footer` render funct
 
 ### Embedded tabs
 
-Embed `line` tabs at the top of the modal with `tabs.items`, placed below the heading when a title is present or replacing the heading when omitted. Visited tab inputs remain mounted by default; see <a href="tabs.html#tabs-api" target="_blank" rel="noopener noreferrer">Tabs API</a> (opens in a new tab) for additional tab props.
+Visited tabs retain input by default. See [Tabs API](./tabs#tabs-api).
 
 <ComponentExample exampleId="tabs" preview={<ModalTabs />} fileName="tabs.tsx" width="fit-content">
 
@@ -83,7 +81,7 @@ Embed `line` tabs at the top of the modal with `tabs.items`, placed below the he
 
 ### Destroy content on close
 
-Content is preserved after the first opening by default. `destroyOnClose` unmounts it after the closing transition, so uncontrolled inputs return to their initial values when reopened. `preserve` takes precedence over `destroyOnClose`, while `forceRender` keeps content mounted. Controlled state held outside the dialog must still be reset by the application.
+Content persists by default. `destroyOnClose` unmounts it after the exit transition. `preserve` takes precedence and `forceRender` keeps content mounted. Reset controlled values in your app.
 
 <ComponentExample exampleId="destroy" preview={<ModalDestroy />} fileName="destroy.tsx" width="fit-content">
 
@@ -94,7 +92,7 @@ Content is preserved after the first opening by default. `destroyOnClose` unmoun
 
 ### Initial focus
 
-Focus moves to the first focusable control by default. Use `initialFocus` to choose a different target. Closing restores the previously focused element; `returnFocus` can specify another destination.
+Focus moves to the first focusable control and returns to its previous location on close.
 
 <ComponentExample exampleId="focus" preview={<ModalFocus />} fileName="focus.tsx" width="fit-content">
 
@@ -105,7 +103,7 @@ Focus moves to the first focusable control by default. Use `initialFocus` to cho
 
 ### Async submission
 
-Return a Promise to show loading and prevent duplicate actions. Default cancellation, close-button, backdrop and Escape dismissal are blocked while it is pending. The application must handle errors and update `open` on its own after `onConfirm` settles.
+While the `onConfirm` promise is pending, the dialog blocks repeat submissions and dismissal. Handle errors and update `open` in your app.
 
 <ComponentExample exampleId="async" preview={<ModalAsync />} fileName="async.tsx" width="fit-content">
 

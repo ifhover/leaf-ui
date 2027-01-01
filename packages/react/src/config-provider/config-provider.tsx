@@ -2,7 +2,6 @@ import { type HTMLAttributes, useContext, useEffect, useMemo, useState } from 'r
 import { ConfirmScope } from '../confirm/provider';
 import { type LeafDensity, leafDensityVariables } from '../density';
 import { ImagePreviewScope } from '../image/provider';
-import { LoadingBarScope } from '../loadingbar/loadingbar';
 import {
   getPendingBuiltinLocales,
   loadBuiltinLocale,
@@ -151,9 +150,7 @@ export function ConfigProvider({
           <MessageScope>
             <ConfirmScope>
               <NotificationScope>
-                <LoadingBarScope>
-                  <ImagePreviewScope>{children}</ImagePreviewScope>
-                </LoadingBarScope>
+                <ImagePreviewScope>{children}</ImagePreviewScope>
               </NotificationScope>
             </ConfirmScope>
           </MessageScope>

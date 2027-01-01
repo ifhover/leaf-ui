@@ -60,8 +60,11 @@ export function useMotionEnabled() {
   return config?.theme.motion !== false && !reduced;
 }
 
+const defaultEasing = 'cubic-bezier(0.4, 0, 0.2, 1)';
+type MotionSpeed = 'fast' | 'standard' | 'slow';
+
 /** Read the actual region, including variables transferred to a portal. */
-export function motionDuration(element: Element, multiplier = 1) {
+export function motionDuration(element: Element, speed: MotionSpeed = 'standard') {
   if (reducedMotion()) return 0;
   const style = getComputedStyle(element);
   if (style.getPropertyValue('--leaf-motion-play-state').trim() === 'paused') return 0;
@@ -70,32 +73,23 @@ export function motionDuration(element: Element, multiplier = 1) {
   const duration = Number.isFinite(numeric)
     ? numeric * (value.endsWith('ms') ? 1 : value.endsWith('s') ? 1000 : 1)
     : 200;
-  return Math.max(0, duration * multiplier);
-}
-
-export interface MotionOptions {
-  durationMultiplier?: number;
-  easing?: string;
+  if (speed === 'standard') return Math.max(0, duration);
+  const factor = Number.parseFloat(style.getPropertyValue(`--leaf-motion-${speed}-scale`));
+  const scale = Number.isFinite(factor) ? factor : speed === 'fast' ? 0.6 : 1.6;
+  return Math.max(0, duration * scale);
 }
 
 /** Never retain a final keyframe: the component's natural layout stays authoritative. */
 export function animateMotion(
   element: HTMLElement | null,
   keyframes: Keyframe[],
-  { durationMultiplier = 1, easing }: MotionOptions = {},
+  speed: MotionSpeed = 'standard',
 ) {
   if (!element?.animate) return;
-  const duration = motionDuration(element, durationMultiplier);
+  const duration = motionDuration(element, speed);
   if (!duration) return;
-  const style = getComputedStyle(element);
-  const curve =
-    easing === 'spring'
-      ? style.getPropertyValue('--leaf-motion-spring').trim()
-      : easing || style.getPropertyValue('--leaf-motion-easing').trim();
-  return element.animate(keyframes, {
-    duration,
-    easing: curve || 'cubic-bezier(0.22, 1, 0.36, 1)',
-  });
+  const easing = getComputedStyle(element).getPropertyValue('--leaf-motion-easing').trim();
+  return element.animate(keyframes, { duration, easing: easing || defaultEasing });
 }
 
 interface LayoutPosition {
@@ -181,7 +175,7 @@ export function useListMotion(
       previous.current = current;
       return;
     }
-    const duration = motionDuration(root, 1.5);
+    const duration = motionDuration(root, 'slow');
     const rootStyle = duration ? getComputedStyle(root) : null;
     const easing = rootStyle?.getPropertyValue('--leaf-motion-easing').trim();
     const canAnimate = Boolean(duration);
@@ -205,7 +199,7 @@ export function useListMotion(
         ],
         {
           duration,
-          easing: easing || 'cubic-bezier(0.22, 1, 0.36, 1)',
+          easing: easing || defaultEasing,
         },
       );
       if (animation) animations.current.push(animation);

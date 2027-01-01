@@ -15,7 +15,7 @@ export const leafDoc = { component: 'AutoComplete', primaryApi: 'AutoCompletePro
 
 ## 基础用法
 
-建议默认进行不区分大小写的包含匹配，仍允许自由填写。`onChange` 响应输入和选择，`onSelect` 只响应选择建议。带 `disabled` 的建议不可选中。
+`onChange` 响应输入和选择，`onSelect` 只在选中建议时触发。
 
 <ComponentExample exampleId="basic" preview={<AutoCompleteBasic />} width={360} fileName="basic.tsx">
 
@@ -24,7 +24,7 @@ export const leafDoc = { component: 'AutoComplete', primaryApi: 'AutoCompletePro
 
 </ComponentExample>
 
-聚焦或输入时展开建议。方向键高亮可用项，Enter 选择，Escape 收起，Tab 继续访问后续控件；输入法合成期间的 Enter 不会选中建议。
+输入法组词时，按 Enter 不会选中建议。
 
 {/* leaf:section examples */}
 
@@ -32,7 +32,7 @@ export const leafDoc = { component: 'AutoComplete', primaryApi: 'AutoCompletePro
 
 ### 动态建议
 
-`onSearch` 接收输入文本，清除时收到空字符串，选择建议时不触发。建议由应用生成或从服务端获取时，设置 `filterOption={false}` 可直接展示结果，不再进行本地过滤。
+清空时 `onSearch` 收到空字符串，选中建议时不触发。使用远程结果时，设置 `filterOption={false}` 跳过本地筛选。
 
 <ComponentExample exampleId="search" preview={<AutoCompleteSearch />} width={360} fileName="search.tsx">
 
@@ -43,7 +43,7 @@ export const leafDoc = { component: 'AutoComplete', primaryApi: 'AutoCompletePro
 
 ### 分组建议
 
-通过分组标题和对应的 `options` 组织建议。富文本名称使用 `searchLabel` 提供搜索文字；选择后写入输入框的是 `value`，不是 `label`。
+选中后输入框显示 `value`。富文本选项用 `searchLabel` 提供搜索文字。
 
 <ComponentExample exampleId="capabilities" preview={<Capabilities />} width={360} fileName="capabilities.tsx">
 
@@ -54,7 +54,7 @@ export const leafDoc = { component: 'AutoComplete', primaryApi: 'AutoCompletePro
 
 ### 加载与重试
 
-本例模拟一次加载失败，重试会异步加载本地建议并替换错误内容。实际远程请求的防抖与响应顺序由应用处理。受控 `open` 需要在 `onOpenChange` 中更新。
+首次请求会失败，点击重试可加载建议。远程搜索需自行处理防抖和响应顺序。
 
 <ComponentExample exampleId="loading" preview={<AutoCompleteLoading />} width={360} fileName="loading.tsx">
 
@@ -65,7 +65,7 @@ export const leafDoc = { component: 'AutoComplete', primaryApi: 'AutoCompletePro
 
 ### 禁用与只读
 
-`disabled` 禁用整个控件；`readOnly` 允许聚焦与复制，但不允许编辑、选择或清除。
+只读时仍可聚焦和复制。
 
 <ComponentExample exampleId="states" preview={<AutoCompleteStates />} width={360} fileName="states.tsx">
 
@@ -74,7 +74,7 @@ export const leafDoc = { component: 'AutoComplete', primaryApi: 'AutoCompletePro
 
 </ComponentExample>
 
-支持 `name`、`required`、`form` 等原生输入属性。非受控值随原生表单重置，受控值由应用重置。字段名称和建议内容需要应用自行翻译。
+非受控值随表单重置，受控值由应用重置。
 
 {/* leaf:section api */}
 
@@ -91,6 +91,7 @@ export const leafDoc = { component: 'AutoComplete', primaryApi: 'AutoCompletePro
 | `onSelect` | `(value: string, option: `[`AutoCompleteOption`](#autocompleteoption)`) => void` | — | 仅选择建议时触发，返回写入的 value 与完整选项。 |
 | `onSearch` | `(query: string) => void` | — | 用户输入时返回查询文字；清除时返回空字符串，选择建议不触发。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 输入框尺寸 |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
 | `status` | `'error' \| 'warning'` | — | 校验状态 |
 | `disabled` | `boolean` | `false` | 禁用交互。 |
 | `readOnly` | `boolean` | `false` | 锁定业务值，禁止输入、选择、清除和删除。 |

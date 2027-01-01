@@ -11,16 +11,13 @@ test('Radio and Checkbox use primary hover borders and retain checked and disabl
   assert.equal(checked['--leaf-choice-hover-border'], 'var(--leaf-choice-border)');
   assert.equal(checked.background, 'var(--leaf-color-primary)');
 
-  assert.equal(
-    radio('.leaf-radio__input').transition,
-    'border-color var(--leaf-motion-duration)ease,background-color var(--leaf-motion-duration)ease',
-  );
+  assert.equal(radio('.leaf-radio__input').transition, 'var(--leaf-field-transition)');
   const mark = radio('.leaf-radio__mark');
   assert.equal(mark.transform, undefined);
   assert.equal(mark['clip-path'], 'circle(0% at 50% 50%)');
   assert.equal(
     mark.transition,
-    'opacity calc(var(--leaf-motion-duration)* 1.5)cubic-bezier(0.78,0.14,0.15,0.86),clip-path calc(var(--leaf-motion-duration)* 1.5)cubic-bezier(0.78,0.14,0.15,0.86)',
+    'opacity var(--leaf-motion-duration)var(--leaf-motion-easing),clip-path var(--leaf-motion-duration)var(--leaf-motion-easing)',
   );
   assert.equal(
     radio('.leaf-radio__input:checked ~ .leaf-radio__mark')['clip-path'],

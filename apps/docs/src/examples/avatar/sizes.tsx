@@ -1,5 +1,5 @@
 import { Avatar, AvatarGroup, Flex } from '@ifhover/leaf-ui';
-import { Fragment } from 'react';
+import { withBase } from '@rspress/core/runtime';
 
 const sizes = [
   { value: 'sm', label: '小' },
@@ -9,28 +9,17 @@ const sizes = [
 
 export function AvatarSizes() {
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-        gap: 16,
-        alignItems: 'center',
-      }}
-    >
+    <Flex direction="column" gap="md">
       {sizes.map(({ value, label }) => (
-        <Fragment key={value}>
-          <span style={{ color: 'var(--leaf-color-text-muted)' }}>{label}</span>
-          <Flex align="center" wrap>
-            <AvatarGroup size={value} aria-label={`${label}号团队成员头像`}>
-              {['Ada', 'Ben', 'Cara'].map((name) => (
-                <Avatar key={name} alt={name}>
-                  {name.slice(0, 1)}
-                </Avatar>
-              ))}
-            </AvatarGroup>
-          </Flex>
-        </Fragment>
+        <Flex key={value} align="center" gap="md">
+          <span style={{ minWidth: '1em', color: 'var(--leaf-color-text-muted)' }}>{label}</span>
+          <AvatarGroup size={value} aria-label={`${label}号团队成员头像`}>
+            <Avatar src={withBase('/media/avatar-an.webp')} alt="安然" />
+            <Avatar src={withBase('/media/avatar-sakura.webp')} alt="小满" />
+            <Avatar src={withBase('/media/avatar-yue.webp')} alt="小悦" />
+          </AvatarGroup>
+        </Flex>
       ))}
-    </div>
+    </Flex>
   );
 }

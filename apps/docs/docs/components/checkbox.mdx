@@ -17,8 +17,6 @@ export const leafDoc = { component: 'Checkbox', primaryApi: 'CheckboxProps' };
 
 ## 基础用法
 
-通过文字内容提供选项名称，用户可独立切换选中状态。
-
 <ComponentExample exampleId="basic" preview={<CheckboxBasic />} fileName="basic.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/checkbox/basic.tsx"
@@ -27,15 +25,13 @@ export const leafDoc = { component: 'Checkbox', primaryApi: 'CheckboxProps' };
 
 </ComponentExample>
 
-受控使用时传入 `checked`，在 `onChange` 中从 `event.target.checked` 读取布尔值。
-
 {/* leaf:section examples */}
 
 ## 示例
 
 ### 选项组
 
-使用 `CheckboxGroup` 管理多个选项。与单个复选框不同，组的 `value` 和 `onChange` 使用字符串数组。
+选项组的值是字符串数组。
 
 <ComponentExample exampleId="group" preview={<CheckboxGroupDemo />} fileName="group.tsx" width="fit-content">
 
@@ -47,8 +43,6 @@ export const leafDoc = { component: 'Checkbox', primaryApi: 'CheckboxProps' };
 
 ### 选项描述
 
-通过 `CheckboxGroup.options` 中的 `description`（或单个 `Checkbox` 的 `description`）为选项添加补充说明。
-
 <ComponentExample exampleId="description" preview={<CheckboxDescriptions />} fileName="description.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/checkbox/description.tsx"
@@ -58,8 +52,6 @@ export const leafDoc = { component: 'Checkbox', primaryApi: 'CheckboxProps' };
 </ComponentExample>
 
 ### 禁用状态
-
-设置 `disabled` 后，选中状态仍可显示，但不能由用户切换。
 
 <ComponentExample exampleId="disabled" preview={<CheckboxDisabled />} fileName="disabled.tsx" width="fit-content">
 
@@ -85,7 +77,7 @@ export const leafDoc = { component: 'Checkbox', primaryApi: 'CheckboxProps' };
 
 <a id="进阶用法"></a>
 
-单个选项和选项组都支持 `render`。把 `indicator` 放在 `label` 后面即可将默认选择图标移到右侧。整项可点击，渲染内容请使用非交互元素。
+整项都可点击，避免嵌套按钮或链接。
 
 <ComponentExample exampleId="layout" preview={<CheckboxLayout />} fileName="layout.tsx" width="fit-content">
 
@@ -97,7 +89,7 @@ export const leafDoc = { component: 'Checkbox', primaryApi: 'CheckboxProps' };
 
 ### 自定义选择图标
 
-用 `renderIndicator` 替换选择图标。使用 `currentColor` 的图标会在悬停和选中时使用主题色。`icon` 用于选项旁的装饰图标。
+`renderIndicator` 替换选中标记，`icon` 在选项旁添加装饰图标。
 
 <ComponentExample exampleId="indicator" preview={<CheckboxIndicator />} fileName="indicator.tsx" width="fit-content">
 

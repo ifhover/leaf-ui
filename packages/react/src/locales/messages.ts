@@ -113,9 +113,6 @@ export interface LocaleMessages {
     readonly moreMembers: string;
     readonly showMore: string;
   };
-  readonly rate: {
-    readonly label: string;
-  };
   readonly result: {
     readonly success: string;
     readonly warning: string;
@@ -215,9 +212,6 @@ export interface LocaleMessages {
   readonly inputOTP: {
     readonly verificationCode: string;
   };
-  readonly loadingBar: {
-    readonly pageLoadingProgress: string;
-  };
   readonly menu: {
     readonly navigationMenu: string;
   };
@@ -227,10 +221,6 @@ export interface LocaleMessages {
   readonly scrollbar: {
     readonly verticalScrollbar: string;
     readonly horizontalScrollbar: string;
-  };
-  readonly splitter: {
-    readonly resizePanel: string;
-    readonly togglePanel: string;
   };
   readonly table: {
     readonly table: string;
@@ -253,16 +243,6 @@ export interface LocaleMessages {
     readonly placeholder: string;
     readonly label: string;
     readonly clear: string;
-  };
-  readonly transfer: {
-    readonly selectAllVisibleItems: string;
-    readonly available: string;
-    readonly selected: string;
-    readonly searchAvailableItems: string;
-    readonly searchSelectedItems: string;
-    readonly noItems: string;
-    readonly moveToSelected: string;
-    readonly moveToAvailable: string;
   };
   readonly upload: {
     readonly uploadUrlCannotBeEmpty: string;

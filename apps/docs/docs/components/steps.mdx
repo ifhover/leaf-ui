@@ -5,7 +5,6 @@ import { StepsVertical } from '../../src/examples/steps/vertical';
 import { StepsError } from '../../src/examples/steps/error';
 import { StepsLabelPlacement } from '../../src/examples/steps/label-placement';
 import { StepsStatuses } from '../../src/examples/steps/statuses';
-import { Capabilities } from '../../src/examples/steps/capabilities';
 import { StepsProgress } from '../../src/examples/steps/progress';
 
 export const leafDoc = { component: 'Steps', primaryApi: 'StepsProps' };
@@ -18,9 +17,9 @@ export const leafDoc = { component: 'Steps', primaryApi: 'StepsProps' };
 
 ## 基础用法
 
-当前步骤索引从 `0` 开始。未指定单项 `status` 时，会根据 `current` 显示已完成、进行中和等待状态。
+`current` 从 0 开始计数。
 
-<ComponentExample exampleId="basic" preview={<StepsBasic />} fileName="basic.tsx">
+<ComponentExample exampleId="basic" preview={<StepsBasic />} width={600} fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../src/examples/steps/basic.tsx"
 ```
@@ -31,11 +30,11 @@ export const leafDoc = { component: 'Steps', primaryApi: 'StepsProps' };
 
 ## 示例
 
-### 受控切换
+### 更新当前步骤
 
-传入 `onChange` 后可点击步骤，由应用将返回的索引写回 `current`，组件不会自动推进步骤。
+点击步骤本身不会切换进度。
 
-<ComponentExample exampleId="controlled" preview={<StepsControlled />} fileName="controlled.tsx">
+<ComponentExample exampleId="controlled" preview={<StepsControlled />} width="fit-content" fileName="controlled.tsx">
 
 ```tsx lineNumbers file="../../src/examples/steps/controlled.tsx"
 ```
@@ -44,31 +43,29 @@ export const leafDoc = { component: 'Steps', primaryApi: 'StepsProps' };
 
 ### 纵向排列
 
-设置 `direction="vertical"`，按纵向排列步骤。
-
-<ComponentExample exampleId="vertical" preview={<StepsVertical />} fileName="vertical.tsx">
+<ComponentExample exampleId="vertical" preview={<StepsVertical />} width="fit-content" fileName="vertical.tsx">
 
 ```tsx lineNumbers file="../../src/examples/steps/vertical.tsx"
 ```
 
 </ComponentExample>
 
-### 居中标签与主题色
+### 图标与标签
 
-设置 `labelPlacement="vertical"` 可将标题居中放在节点下方。默认已完成步骤使用橙红色，当前步骤使用主题色。设置 `variant="primary"` 可让两者都使用主题色。
+空间不足时，标签自动移到图标下方。
 
-<ComponentExample exampleId="label-placement" preview={<StepsLabelPlacement />} fileName="label-placement.tsx">
+<ComponentExample exampleId="label-placement" preview={<StepsLabelPlacement />} width={600} fileName="label-placement.tsx">
 
 ```tsx lineNumbers file="../../src/examples/steps/label-placement.tsx"
 ```
 
 </ComponentExample>
 
-### 警告与跳过状态
+### 跳过步骤
 
-单项 `status` 支持 `warning` 与 `skipped`，分别表示待关注警告和虚线跳过步骤。
+跳过的步骤会隐藏描述。
 
-<ComponentExample exampleId="statuses" preview={<StepsStatuses />} fileName="statuses.tsx">
+<ComponentExample exampleId="statuses" preview={<StepsStatuses />} width={600} fileName="statuses.tsx">
 
 ```tsx lineNumbers file="../../src/examples/steps/statuses.tsx"
 ```
@@ -77,31 +74,16 @@ export const leafDoc = { component: 'Steps', primaryApi: 'StepsProps' };
 
 ### 错误状态
 
-通过 `status="error"` 标记当前步骤的错误状态。
-
-<ComponentExample exampleId="error" preview={<StepsError />} fileName="error.tsx">
+<ComponentExample exampleId="error" preview={<StepsError />} width={600} fileName="error.tsx">
 
 ```tsx lineNumbers file="../../src/examples/steps/error.tsx"
 ```
 
 </ComponentExample>
 
-### 点状步骤
-
-设置 `progressDot`，使用点状标记展示步骤。
-
-<ComponentExample exampleId="capabilities" preview={<Capabilities />} fileName="capabilities.tsx">
-
-```tsx lineNumbers file="../../src/examples/steps/capabilities.tsx"
-```
-
-</ComponentExample>
-
 ### 步骤内进度
 
-`percent` 表示当前步骤图标内的进度，不是整个任务的完成度；点状模式不显示此进度。
-
-<ComponentExample exampleId="progress" preview={<StepsProgress />} fileName="progress.tsx">
+<ComponentExample exampleId="progress" preview={<StepsProgress />} width={600} fileName="progress.tsx">
 
 ```tsx lineNumbers file="../../src/examples/steps/progress.tsx"
 ```
@@ -120,15 +102,12 @@ export const leafDoc = { component: 'Steps', primaryApi: 'StepsProps' };
 | --- | --- | --- | --- |
 | `items` | `readonly `[`StepItem`](#stepitem)`[]` | 必填 | 步骤列表 |
 | `current` | `number` | `0` | 当前步骤的索引，从 0 开始 |
-| `status` | `'process' \| 'finish' \| 'warning' \| 'error'` | `'process'` | 当前步骤状态 |
+| `status` | `'process' \| 'finish' \| 'error'` | `'process'` | 当前步骤状态 |
 | `direction` | `'horizontal' \| 'vertical'` | `'horizontal'` | 排列方向 |
-| `labelPlacement` | `'horizontal' \| 'vertical'` | `'horizontal'` | 横向排列时标签的放置位置；vertical 将标签居中放在步骤圆点下方。 |
-| `variant` | `'default' \| 'neutral' \| 'primary'` | `'default'` | 默认橙红色表示已完成，主题色表示当前步骤。neutral 使用灰阶，primary 统一使用主题色。 |
+| `labelPlacement` | `'horizontal' \| 'vertical'` | `'horizontal'` | 横向排列时标签与图标的相对位置。空间不足或设为 vertical 时，标签显示在图标下方。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 步骤尺寸 |
 | `loading` | `boolean` | `false` | 当前步骤展示加载图标 |
-| `onChange` | `(current: number) => void` | — | 设置后可点击步骤 |
-| `progressDot` | `boolean \| ((dot: ReactNode, info: { index: number; status: string }) => ReactNode)` | — | 使用点状步骤，可自定义点的内容。 |
-| `percent` | `number` | — | 当前步骤图标内的进度（0–100）；点状模式不显示。 |
+| `percent` | `number` | — | 当前步骤下方的完成百分比（0–100）。跳过时隐藏。 |
 
 ### StepItem
 
@@ -138,7 +117,6 @@ export const leafDoc = { component: 'Steps', primaryApi: 'StepsProps' };
 | --- | --- | --- | --- |
 | `key` | `string` | — | 稳定标识 |
 | `title` | `ReactNode` | 必填 | 步骤名称 |
-| `description` | `ReactNode` | — | 补充说明 |
-| `icon` | `ReactNode` | — | 自定义图标 |
-| `status` | `'wait' \| 'process' \| 'finish' \| 'warning' \| 'error' \| 'skipped'` | — | 覆盖该步骤状态 |
-| `disabled` | `boolean` | `false` | 禁用交互。 |
+| `description` | `ReactNode` | — | 步骤说明。跳过时隐藏。 |
+| `icon` | `ReactNode` | — | 步骤图标。纵向排列时默认显示序号，完成后在右下角叠加绿色对勾。 |
+| `status` | `'wait' \| 'process' \| 'finish' \| 'error' \| 'skipped'` | — | 覆盖该步骤状态 |

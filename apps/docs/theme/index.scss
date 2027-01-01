@@ -17,20 +17,21 @@
   --rp-c-brand-dark: #006ee6;
   --rp-c-brand-darker: #0055b3;
   --rp-c-brand-tint: rgba(13, 13, 13, 0.05);
-  --rp-c-bg: #ffffff;
-  --rp-c-bg-soft: #f7f7f7;
+  --rp-c-bg: #f9f9f9;
+  --rp-c-bg-soft: #eeeeee;
   --rp-c-text-1: #0a0a0a;
   --rp-c-text-2: #737373;
   --rp-c-divider-light: #ebebeb;
-  --leaf-site-bg: #ffffff;
+  --leaf-site-bg: #f9f9f9;
+  --leaf-site-tile: #eeeeee;
   --leaf-doc-green: #11783e;
-  --leaf-site-text: #0a0a0a;
-  --leaf-site-body: #525252;
-  --leaf-site-muted: #737373;
-  --leaf-site-nav-text: #525252;
+  --leaf-site-text: #1a1a1a;
+  --leaf-site-body: #474747;
+  --leaf-site-muted: #696969;
+  --leaf-site-nav-text: #696969;
   --leaf-site-panel: #ffffff;
-  --leaf-site-soft: #f7f7f7;
-  --leaf-site-border: #ebebeb;
+  --leaf-site-soft: #f3f3f3;
+  --leaf-site-border: #e6e6e6;
   --leaf-site-divider: #ebebeb;
   --leaf-site-accent: #007aff;
   --leaf-site-control-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
@@ -51,19 +52,20 @@ html.rp-dark {
   --rp-c-brand-light: #2997ff;
   --rp-c-brand-dark: #006ee6;
   --rp-c-brand-tint: rgba(245, 245, 245, 0.08);
-  --rp-c-bg: #0d0d0d;
+  --rp-c-bg: #111111;
   --rp-c-bg-soft: #141414;
   --rp-c-text-1: #f5f5f5;
   --rp-c-text-2: #a1a1a1;
   --rp-c-divider-light: #202020;
-  --leaf-site-bg: #0d0d0d;
+  --leaf-site-bg: #111111;
+  --leaf-site-tile: #202020;
   --leaf-doc-green: #65d78e;
   --leaf-site-text: #f5f5f5;
-  --leaf-site-body: #b5b5b5;
-  --leaf-site-muted: #a1a1a1;
+  --leaf-site-body: #c2c2c2;
+  --leaf-site-muted: #adadad;
   --leaf-site-nav-text: #d4d4d4;
-  --leaf-site-panel: #0d0d0d;
-  --leaf-site-soft: #141414;
+  --leaf-site-panel: #161616;
+  --leaf-site-soft: #1a1a1a;
   --leaf-site-border: #262626;
   --leaf-site-divider: #202020;
   --leaf-site-accent: #007aff;
@@ -83,13 +85,86 @@ html.rp-dark {
   --leaf-doc-width: 1280px;
   --leaf-doc-gutter: 24px;
   --leaf-doc-code: var(--leaf-site-soft);
+  background: var(--leaf-site-bg);
+  color: var(--leaf-site-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-group(.leaf-page) {
+    animation: none;
+  }
+
+  // Keep the outgoing page opaque beneath the incoming page so shared navigation stays visible.
+  ::view-transition-old(.leaf-page):only-child {
+    animation: none;
+  }
+
+  ::view-transition-old(.leaf-page),
+  ::view-transition-new(.leaf-page),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+// API types and Shiki code blocks share the same syntax colors.
+.leaf-docs-shell :is(.rp-codeblock, .leaf-api-type) {
+  --shiki-foreground: #293449;
+  --shiki-token-constant: #145fc8;
+  --shiki-token-string: #086f7c;
+  --shiki-token-comment: #657086;
+  --shiki-token-keyword: #8243c4;
+  --shiki-token-parameter: #ac3c66;
+  --shiki-token-function: #ad4d21;
+  --shiki-token-string-expression: #047763;
+  --shiki-token-punctuation: #52617b;
+  --shiki-token-link: #0d6ab8;
+  --shiki-token-deleted: #c13850;
+  --shiki-token-inserted: #147a46;
+}
+html.rp-dark .leaf-docs-shell :is(.rp-codeblock, .leaf-api-type) {
+  --shiki-foreground: #dbe4f3;
+  --shiki-token-constant: #7fbaff;
+  --shiki-token-string: #78d6e5;
+  --shiki-token-comment: #94a0b5;
+  --shiki-token-keyword: #c4a1ff;
+  --shiki-token-parameter: #f59dbb;
+  --shiki-token-function: #ffb47e;
+  --shiki-token-string-expression: #63d4b8;
+  --shiki-token-punctuation: #a3b1c8;
+  --shiki-token-link: #9fceff;
+  --shiki-token-deleted: #ff8997;
+  --shiki-token-inserted: #76d699;
+}
+
+.leaf-docs-shell .rp-codeblock {
+  --rp-code-block-bg: var(--leaf-doc-code);
+  --rp-code-block-color: var(--shiki-foreground);
+  --shiki-background: transparent;
+
+  .rp-codeblock__content--line-numbers code .line::before {
+    color: var(--shiki-token-comment);
+  }
 }
 
 .rp-doc .rp-codeblock {
-  --rp-code-block-bg: var(--leaf-doc-code);
   border: 0;
-  border-radius: 10px;
-  box-shadow: none;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--leaf-site-border);
 }
 
 .leaf-docs-code-actions .leaf-button {
@@ -133,7 +208,7 @@ html.rp-dark {
     box-shadow: none;
   }
   .rp-outline {
-    --rp-c-brand: var(--leaf-doc-green);
+    --rp-c-brand: var(--leaf-site-text);
     border: 0;
     max-height: 100%;
   }
@@ -144,8 +219,8 @@ html.rp-dark {
     margin-top: 7px;
   }
   .rp-outline .rp-toc-item__text {
-    color: var(--leaf-site-body);
-    font-size: 13.5px;
+    color: var(--leaf-site-muted);
+    font-size: 13px;
     line-height: 1.5;
     transition: color var(--leaf-motion-fast) var(--leaf-motion-easing);
   }
@@ -153,7 +228,7 @@ html.rp-dark {
   .rp-outline .rp-toc-item--active .rp-toc-item__text {
     &,
     code {
-      color: var(--leaf-doc-green);
+      color: var(--leaf-site-text);
     }
   }
   .rp-outline .rp-toc-item--active .rp-toc-item__text {
@@ -163,13 +238,13 @@ html.rp-dark {
     content: none;
   }
   .rp-outline__title {
-    color: var(--leaf-site-text);
-    font-size: 15px;
-    font-weight: 650;
+    color: var(--leaf-site-muted);
+    font-size: 13px;
+    font-weight: 500;
     gap: 8px;
   }
   .rp-outline__divider {
-    height: 0;
+    height: 1px;
     margin-block: 10px;
   }
   .rp-outline__bottom {
@@ -178,6 +253,10 @@ html.rp-dark {
   .rp-outline__action-row {
     font-size: 13px;
     text-align: start;
+    color: var(--leaf-site-muted);
+    &:hover {
+      color: var(--leaf-site-text);
+    }
   }
   @media (width >= 1280px) {
     .rp-outline {
@@ -215,8 +294,8 @@ html.rp-dark {
 .leaf-doc-name {
   position: relative;
   margin-inline-end: 0.28em;
-  font-size: 1.18em;
-  font-weight: 760;
+  font-size: 1em;
+  font-weight: 660;
   letter-spacing: -0.04em;
 
   &::after {
@@ -228,9 +307,9 @@ html.rp-dark {
   }
 }
 .leaf-doc-alias {
-  color: var(--leaf-site-body);
+  color: var(--leaf-site-muted);
   font-size: 0.8em;
-  font-weight: 550;
+  font-weight: 500;
   word-break: keep-all;
   letter-spacing: 0;
 }
@@ -241,25 +320,25 @@ $prose: ':not(:where(.rp-not-doc, .rp-not-doc *))';
   h1#{$prose} {
     margin-bottom: 8px;
     color: var(--leaf-site-text);
-    font-size: clamp(26px, 3vw, 34px);
-    font-weight: 700;
-    line-height: 1.22;
+    font-size: clamp(26px, 3vw, 30px);
+    font-weight: 650;
+    line-height: 1.33;
     letter-spacing: -0.025em;
     overflow-wrap: anywhere;
   }
   h1#{$prose} + p {
     margin: 0 0 24px;
-    color: var(--leaf-site-body);
-    font-size: 15.5px;
-    line-height: 1.65;
+    color: var(--leaf-site-muted);
+    font-size: 16px;
+    line-height: 1.5;
   }
   h2#{$prose} {
     margin: 28px 0 8px;
     padding-top: 0;
     border-top: 0;
     color: var(--leaf-site-text);
-    font-size: 22px;
-    font-weight: 660;
+    font-size: 20px;
+    font-weight: 600;
     line-height: 1.4;
     letter-spacing: -0.015em;
     &::before {
@@ -269,8 +348,8 @@ $prose: ':not(:where(.rp-not-doc, .rp-not-doc *))';
   h3#{$prose} {
     margin: 22px 0 8px;
     color: var(--leaf-site-text);
-    font-size: 18px;
-    font-weight: 620;
+    font-size: 17px;
+    font-weight: 600;
     line-height: 1.45;
   }
   h2 + h3#{$prose} {
@@ -279,7 +358,7 @@ $prose: ':not(:where(.rp-not-doc, .rp-not-doc *))';
   p#{$prose},
   li#{$prose} {
     color: var(--leaf-site-body);
-    font-size: 14.5px;
+    font-size: 15px;
     line-height: 1.7;
   }
   p#{$prose} {
@@ -288,32 +367,48 @@ $prose: ':not(:where(.rp-not-doc, .rp-not-doc *))';
   :not(pre) > code#{$prose} {
     padding: 2px 4px;
     border: 0;
-    border-radius: 4px;
+    border-radius: 6px;
     color: var(--leaf-site-text);
-    background: var(--leaf-site-soft);
+    background: var(--leaf-site-tile);
     font-size: 13px;
   }
   a#{$prose} > code {
     color: var(--leaf-site-accent);
   }
-  code.leaf-api-type#{$prose} {
+  code.leaf-api-type {
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--shiki-token-keyword) 5%, transparent);
+    color: var(--shiki-foreground);
+    font: 400 13px/1.6 var(--rp-font-family-mono);
     white-space: normal;
     overflow-wrap: anywhere;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
-    a {
-      color: var(--leaf-site-accent);
-      font-weight: 500;
-      text-decoration: none;
-      &:hover {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-      &:focus-visible {
-        outline: 2px solid var(--leaf-site-text);
-        outline-offset: 2px;
-        border-radius: 2px;
-      }
+
+    .leaf-api-keyword {
+      color: var(--shiki-token-keyword);
+    }
+    .leaf-api-constant {
+      color: var(--shiki-token-constant);
+    }
+    .leaf-api-string {
+      color: var(--shiki-token-string);
+    }
+  }
+  code.leaf-api-type a,
+  .leaf-api-table a {
+    color: var(--leaf-site-accent);
+    font-weight: inherit;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--leaf-site-text);
+      outline-offset: 2px;
+      border-radius: 2px;
     }
   }
   details.leaf-api-details#{$prose} {
@@ -338,9 +433,14 @@ $prose: ':not(:where(.rp-not-doc, .rp-not-doc *))';
       margin-bottom: 0;
     }
   }
+  .rp-table-scroll-container#{$prose} {
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px var(--leaf-site-border);
+    background: var(--leaf-site-panel);
+  }
   table#{$prose} {
     border: 0;
-    border-radius: 8px;
+    border-radius: 14px;
     font-size: 13.5px;
   }
   .leaf-browser-name {
@@ -355,9 +455,21 @@ $prose: ':not(:where(.rp-not-doc, .rp-not-doc *))';
       height: 20px;
     }
   }
-  table.leaf-api-table#{$prose} {
-    th:last-child,
-    td:last-child {
+  .leaf-api-table {
+    margin-block: 16px;
+    code:not(.leaf-api-type) {
+      font: inherit;
+    }
+    th:first-child:not(:last-child) {
+      min-inline-size: 144px;
+    }
+    th:nth-child(2):not(:last-child) {
+      min-inline-size: 168px;
+    }
+    th:nth-child(3):not(:last-child) {
+      min-inline-size: 128px;
+    }
+    th:last-child:not(:first-child) {
       min-inline-size: 240px;
     }
   }
@@ -379,9 +491,9 @@ $prose: ':not(:where(.rp-not-doc, .rp-not-doc *))';
     }
   }
   th#{$prose} {
-    color: var(--leaf-site-muted);
-    background: var(--leaf-site-soft);
-    font-size: 12.5px;
+    color: var(--leaf-site-body);
+    background: var(--leaf-site-tile);
+    font-size: 13px;
     font-weight: 500;
   }
   th#{$prose},
@@ -406,15 +518,15 @@ $prose: ':not(:where(.rp-not-doc, .rp-not-doc *))';
     min-width: 0;
     max-width: 100%;
     border: 0;
-    border-radius: 8px;
+    border-radius: 14px;
     padding: 10px 12px;
-    background: transparent;
+    background: var(--leaf-site-tile);
     box-shadow: none;
     transition: background-color var(--leaf-motion-fast) var(--leaf-motion-easing);
 
     &:hover {
       opacity: 1;
-      background-color: var(--leaf-site-soft);
+      background-color: var(--leaf-site-border);
     }
   }
 
@@ -456,7 +568,6 @@ html:root {
 }
 
 .leaf-docs-shell {
-  // Center the complete layout. The three columns share the header's outer edges.
   .rp-doc-layout__container {
     max-width: var(--leaf-doc-width);
     width: calc(100% - 2 * var(--leaf-doc-gutter));
@@ -533,107 +644,47 @@ html:root {
   padding: 56px 0 40px;
   text-align: center;
 }
-.leaf-hero__backdrop {
+.leaf-hero__ocean {
+  --grid-line: color-mix(in srgb, var(--leaf-site-text) 9%, transparent);
   position: absolute;
   top: calc(-1 * var(--rp-nav-height, 60px));
-  bottom: -72px;
   left: 50%;
-  z-index: -1;
+  z-index: -2;
   width: 100vw;
+  max-width: none;
+  height: calc(100% + var(--rp-nav-height, 60px) + 36px);
   transform: translateX(-50%);
-  overflow: hidden;
   pointer-events: none;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-}
-.leaf-hero__aurora,
-.leaf-hero__beams,
-.leaf-hero__arc {
-  position: absolute;
-  inset: 0;
-}
-.leaf-hero__aurora {
-  inset: -12% -6% 0;
-  background:
-    radial-gradient(
-      ellipse 46% 52% at 50% 24%,
-      color-mix(in srgb, var(--leaf-color-primary) 16%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(ellipse 34% 48% at 24% 34%, rgba(56, 189, 248, 0.12), transparent 72%),
-    radial-gradient(ellipse 36% 48% at 76% 30%, rgba(129, 140, 248, 0.11), transparent 72%);
-  animation: leaf-hero-aurora-drift 16s ease-in-out infinite alternate;
-}
-.leaf-hero__beams {
-  background:
-    linear-gradient(
-      112deg,
-      transparent 22%,
-      color-mix(in srgb, var(--leaf-color-primary) 8%, transparent) 38%,
-      transparent 52%,
-      rgba(56, 189, 248, 0.06) 66%,
-      transparent 80%
-    ),
-    linear-gradient(
-      -116deg,
-      transparent 18%,
-      rgba(129, 140, 248, 0.06) 36%,
-      transparent 50%,
-      color-mix(in srgb, var(--leaf-color-primary) 7%, transparent) 64%,
-      transparent 78%
-    );
-  mask-image: radial-gradient(ellipse 76% 72% at 50% 28%, #000 18%, transparent 78%);
-}
-.leaf-hero__arc {
-  background: radial-gradient(
-    ellipse 64% 34% at 50% 10%,
-    color-mix(in srgb, var(--leaf-color-primary) 12%, transparent),
-    transparent 74%
-  );
-}
-html.rp-dark {
-  .leaf-hero__aurora {
-    background:
-      radial-gradient(
-        ellipse 46% 54% at 50% 22%,
-        color-mix(in srgb, var(--leaf-color-primary) 22%, transparent),
-        transparent 72%
-      ),
-      radial-gradient(ellipse 34% 48% at 22% 32%, rgba(56, 189, 248, 0.14), transparent 72%),
-      radial-gradient(ellipse 36% 48% at 78% 28%, rgba(129, 140, 248, 0.13), transparent 72%);
-  }
-  .leaf-hero__beams {
-    background:
-      linear-gradient(
-        112deg,
-        transparent 22%,
-        color-mix(in srgb, var(--leaf-color-primary) 11%, transparent) 38%,
-        transparent 52%,
-        rgba(56, 189, 248, 0.08) 66%,
-        transparent 80%
-      ),
-      linear-gradient(
-        -116deg,
-        transparent 18%,
-        rgba(129, 140, 248, 0.08) 36%,
-        transparent 50%,
-        color-mix(in srgb, var(--leaf-color-primary) 9%, transparent) 64%,
-        transparent 78%
-      );
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 8px 11px;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+
+  @media (forced-colors: active) {
+    display: none;
   }
 }
-@keyframes leaf-hero-aurora-drift {
-  0% {
-    transform: translate3d(-1.5%, -1%, 0) scale(1);
-    opacity: 0.92;
-  }
-  100% {
-    transform: translate3d(1.5%, 1.5%, 0) scale(1.04);
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .leaf-hero__aurora {
-    animation: none;
+.leaf-hero__copy {
+  position: relative;
+  max-width: 100%;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -56px max(-10vw, -144px);
+    z-index: -1;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--leaf-site-bg) 44%, transparent);
+    backdrop-filter: blur(10px);
+    mask-image:
+      linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+      linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+    mask-composite: intersect;
+
+    @media (forced-colors: active) {
+      display: none;
+    }
   }
 }
 .leaf-hero h1 {
@@ -651,13 +702,14 @@ html.rp-dark {
   letter-spacing: -0.045em;
 }
 .leaf-hero__headline {
-  color: var(--leaf-color-primary);
+  color: var(--leaf-site-text);
+  font-weight: 550;
   font-size: clamp(28px, 3.8vw, 44px);
   letter-spacing: -0.035em;
 }
-.leaf-hero > p {
+.leaf-hero__copy > p {
   max-width: 580px;
-  margin: 0;
+  margin: 0 auto;
   color: var(--leaf-site-muted);
   font-size: 16px;
   line-height: 1.7;
@@ -689,7 +741,6 @@ html.rp-dark {
     align-items: flex-start;
     min-width: 0;
     padding: 24px;
-    border: 1px solid var(--leaf-site-border);
     border-radius: var(--leaf-radius-md);
     background: var(--leaf-site-panel);
   }
@@ -822,7 +873,7 @@ html.rp-dark {
   .leaf-hero {
     padding: 32px 0 28px;
   }
-  .leaf-hero > p {
+  .leaf-hero__copy > p {
     font-size: 15px;
   }
   .leaf-home-footer {
@@ -835,7 +886,8 @@ html.rp-dark {
   min-height: 32px;
   margin-top: 0;
   padding: 5px 4px;
-  color: var(--leaf-site-body);
+  border-radius: 7px;
+  color: var(--leaf-site-muted);
   font-size: 14px;
   font-weight: 450;
   line-height: 22px;
@@ -848,9 +900,9 @@ html.rp-dark {
 
   &--active,
   &--active:hover {
-    color: var(--leaf-doc-green);
-    background: transparent;
-    font-weight: 650;
+    color: var(--leaf-site-text);
+    background: var(--leaf-site-tile);
+    font-weight: 550;
   }
 
   &--group-item {
@@ -865,10 +917,10 @@ html.rp-dark {
 
   &--active::after {
     @include leaf-mark;
-    width: 12px;
-    height: 10px;
-    left: 1px;
-    top: calc(50% - 5px);
+    width: 8px;
+    height: 7px;
+    left: 6px;
+    top: calc(50% - 3.5px);
   }
 
   &:focus-visible {
@@ -885,8 +937,8 @@ html.rp-dark {
   border-radius: 0;
   background: var(--leaf-site-bg);
   color: var(--leaf-site-text);
-  font-size: 15px;
-  font-weight: 650;
+  font-size: 13px;
+  font-weight: 550;
 
   &:first-child {
     margin-top: 0;
@@ -930,8 +982,8 @@ html.rp-dark {
   }
 
   &.rp-sidebar-item--active .rp-badge:first-child {
-    color: var(--leaf-doc-green);
-    font-weight: 550;
+    color: var(--leaf-site-body);
+    font-weight: 500;
   }
 
   &[href$='/config-provider.html'] {

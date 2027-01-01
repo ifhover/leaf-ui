@@ -28,6 +28,9 @@ export function AutoCompleteBasic() {
         <span style={{ color: 'var(--leaf-color-text-muted)' }}>输入：{value || '空'}</span>
         <span style={{ color: 'var(--leaf-color-text-muted)' }}>最近选中：{selected || '无'}</span>
       </Flex>
+      <FormField label="关联项目">
+        <AutoComplete variant="muted" options={options} placeholder="输入 Leaf 或自由填写" />
+      </FormField>
     </Form>
   );
 }

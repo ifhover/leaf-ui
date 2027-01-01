@@ -20,7 +20,7 @@ import { ThemePresets } from '../../src/examples/theming/presets';
 
 </ComponentExample>
 
-把示例中的 Button 换成你的应用内容即可。按钮、输入框、选择器及浮层会一起使用这份主题；按钮按下和其他交互状态的颜色会自动生成，按钮悬停保持原样。
+把示例中的 Button 换成你的应用内容即可。按钮、输入框、选择器及浮层会一起使用这份主题；悬停、按下与聚焦状态的颜色会自动生成。
 
 `primaryColor` 是基色输入，支持传入具体色值或 `'neutral'`（在浅深模式下自动切换黑/白对比填充与前景）。组件库会在内部计算七档语义色并与中性九档色阶一起映射为实际消费的 `--leaf-color-*` 用途角色（不向全局 CSS 导出零消费的明暗数字矩阵；需要色阶数据时可在 JS 中调用 `generateColorScale` 与 `generateColorShades`）。
 
@@ -59,7 +59,7 @@ import { ThemePresets } from '../../src/examples/theming/presets';
 | `material`     | 参考 MUI 的简洁轮廓、4px 圆角与层次阴影。     |
 | `skeuomorphic` | 柔和底面、双向浮雕阴影与按下时的内凹效果。    |
 
-<ComponentExample title="切换主题风格" preview={<ThemePresets />} fileName="presets.tsx" width={640}>
+<ComponentExample title="切换主题风格" preview={<ThemePresets />} previewSurface="muted" fileName="presets.tsx" width={640}>
 
 ```tsx lineNumbers file="../../src/examples/theming/presets.tsx"
 
@@ -89,7 +89,7 @@ Windows XP 和 Material 是使用 Leaf UI 主题能力制作的风格示例。Wi
 
 组件的文字、背景和边框会一起切换。没有指定 `primaryColor` 时，浅色和深色使用同组默认语义基色（设置为 `'neutral'` 时则会随深浅模式在近黑与近白之间自动反转主要填充和文字前景色）。其他显式主色始终保留原值：黑色按钮在深色模式下仍使用黑底白字，并在需要时添加细微边界。两种外观在内部共享语义与中性算法，按表面切换中性角色和 `soft`、`border`、`ink` 等映射档位。
 
-状态文字使用映射后的可读 `ink`，主要操作、开关和选中日期实底保持原值；输入与选择字段默认使用中性聚焦边框，显式主色字段与状态、前景及交互覆盖优先。CSS 颜色表达式按表达式保留，不通过 DOM 解析回数值。
+状态文字使用映射后的可读 `ink`，主要操作、开关和选中日期实底保持原值；描边字段聚焦时使用主题色边框，浅灰字段聚焦时调整底色并用中性色标出键盘焦点。显式状态、前景及交互覆盖优先。CSS 颜色表达式按表达式保留，不通过 DOM 解析回数值。
 
 ConfigProvider 负责区域内组件的样式，不会给页面的 `body` 自动添加背景。业务页面的背景和文字也需要跟随外观时，可使用下文的 [CSS 变量](#在业务样式中使用主题)。
 
@@ -97,7 +97,7 @@ ConfigProvider 负责区域内组件的样式，不会给页面的 `body` 自动
 
 主题是普通 React 参数，可以用状态更新。打开下面的开关，查看卡片、按钮和文字一起切换：
 
-<ComponentExample title="切换深色模式" preview={<ThemeAppearance />} fileName="appearance.tsx" width={360}>
+<ComponentExample title="切换深色模式" preview={<ThemeAppearance />} previewSurface="muted" fileName="appearance.tsx" width={360}>
 
 ```tsx lineNumbers file="../../src/examples/theming/appearance.tsx"
 
@@ -175,7 +175,7 @@ const theme = {
 } satisfies LeafTheme;
 ```
 
-将这个对象传给 `<ConfigProvider theme={theme}>`。这里的 `borderRadiusLg` 会覆盖自动生成的大圆角；`motionDuration` 的数字单位是毫秒。完整字段和说明见 [LeafThemeTokens](/api/theme-tokens#leafthemetokens)。
+将这个对象传给 `<ConfigProvider theme={theme}>`。这里的 `borderRadiusLg` 会覆盖自动生成的大圆角；`motionDuration` 的数字单位是毫秒。设为 `160` 后，快速反馈用 96ms，颜色过渡用 160ms，面板入场用 256ms。完整字段和说明见 [LeafThemeTokens](/api/theme-tokens#leafthemetokens)。
 
 如果使用很浅的主题色，可通过 `tokens.onPrimaryColor` 设置实色按钮上的文字色。自定义配色后，应检查正常、按下和禁用状态的可读性。`motion: false` 可以关闭区域动效，系统的“减少动态效果”偏好始终优先。
 

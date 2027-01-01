@@ -16,10 +16,6 @@ export const leafDoc = { component: 'Menu', primaryApi: 'MenuProps' };
 
 ## 基础用法
 
-通过 `items` 定义菜单项，使用 `children` 添加子菜单。
-
-通过 `className` 与 `popupClassName` 给行内菜单和折叠浮层传入相同的类名。在该类中设置 `--leaf-menu-selected-color` 与 `--leaf-menu-selected-background` 可突出主题色，设置 `--leaf-menu-selected-border` 与 `--leaf-menu-selected-shadow` 可实现浮起效果。
-
 <ComponentExample exampleId="basic" preview={<MenuBasic />} fileName="basic.tsx" width={240}>
 
 ```tsx lineNumbers file="../../src/examples/menu/basic.tsx"
@@ -33,7 +29,7 @@ export const leafDoc = { component: 'Menu', primaryApi: 'MenuProps' };
 
 ### 菜单分组
 
-设置 `type: 'group'`，通过 `label` 和 `children` 定义分组。分组标题不可选择。
+分组标题不可选中。
 
 <ComponentExample exampleId="groups" preview={<MenuGroups />} fileName="groups.tsx" width={240}>
 
@@ -44,7 +40,9 @@ export const leafDoc = { component: 'Menu', primaryApi: 'MenuProps' };
 
 ### 折叠菜单
 
-通过 `collapsed` 控制折叠。折叠后保留图标，子菜单在浮层中打开。嵌入侧边栏等外层容器时，传入 `embedded` 可去掉菜单自身外边距与背景并自动居中折叠图标。
+折叠菜单的浮层独立挂载。自定义选中样式时，给 `className` 和 `popupClassName` 传入相同的类名。
+
+将菜单嵌入侧栏时，`embedded` 可让菜单沿用侧栏背景。
 
 <ComponentExample exampleId="collapsed" preview={<MenuCollapsed />} fileName="collapsed.tsx" width={240}>
 
@@ -54,8 +52,6 @@ export const leafDoc = { component: 'Menu', primaryApi: 'MenuProps' };
 </ComponentExample>
 
 ### 图标与尾部内容
-
-使用 `icon` 添加图标，`extra` 放置数量、状态等补充内容。
 
 <ComponentExample exampleId="extra" preview={<MenuExtra />} fileName="extra.tsx" width={240}>
 
@@ -68,8 +64,6 @@ export const leafDoc = { component: 'Menu', primaryApi: 'MenuProps' };
 
 <a id="进阶用法"></a>
 
-通过 `selectedKey` 和 `onSelect` 管理选中项。
-
 <ComponentExample exampleId="controlled" preview={<MenuControlled />} fileName="controlled.tsx" width={240}>
 
 ```tsx lineNumbers file="../../src/examples/menu/controlled.tsx"
@@ -77,11 +71,11 @@ export const leafDoc = { component: 'Menu', primaryApi: 'MenuProps' };
 
 </ComponentExample>
 
-链接导航使用菜单项的 `href`。接入路由时，让 `selectedKey` 与当前路径同步；通过 `linkRender` 替换链接时，保留传入的事件、类名和 ARIA 属性。
+使用路由时，让 `selectedKey` 跟随当前路径。自定义 `linkRender` 需保留事件、类名和 ARIA 属性。
 
 ### 自定义分组内容
 
-使用 `MenuGroup` 在菜单旁放置按钮等自定义内容。只有菜单项时优先使用 `items` 分组；`MenuGroup` 不管理选中、展开或折叠状态。
+需要在分组中放置按钮等额外内容时使用 `MenuGroup`。纯菜单分组使用 `items`。
 
 <ComponentExample exampleId="custom-group" preview={<MenuCustomGroup />} fileName="custom-group.tsx" width={240}>
 

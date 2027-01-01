@@ -19,7 +19,7 @@ function Region({ children }: { children: ReactNode }) {
 function currentImage() {
   const image = screen
     .getByRole('dialog')
-    .querySelector<HTMLImageElement>('.leaf-image-viewer__image');
+    .querySelector<HTMLImageElement>('.leaf-image-viewer__image:not([aria-hidden])');
   if (!image) throw new Error('Missing preview image');
   return image;
 }
@@ -30,33 +30,9 @@ async function canvas() {
   return image;
 }
 function button(name: string) {
-  return screen.getByRole('toolbar').querySelector(`[aria-label="${name}"]`) as HTMLButtonElement;
-}
-function scale(image: HTMLImageElement) {
-  return Number(image.style.transform.match(/scale\(([^,]+)/)?.[1]);
-}
-let frames: Map<number, FrameRequestCallback>;
-function flushFrame() {
-  act(() => {
-    const pending = [...frames.values()];
-    frames.clear();
-    for (const callback of pending) callback(0);
-  });
+  return screen.getByRole('button', { name });
 }
 beforeEach(() => {
-  frames = new Map();
-  let frame = 0;
-  vi.stubGlobal(
-    'requestAnimationFrame',
-    vi.fn((callback: FrameRequestCallback) => {
-      frames.set(++frame, callback);
-      return frame;
-    }),
-  );
-  vi.stubGlobal(
-    'cancelAnimationFrame',
-    vi.fn((id: number) => frames.delete(id)),
-  );
   vi.stubGlobal(
     'matchMedia',
     vi.fn(() => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
@@ -66,15 +42,15 @@ beforeEach(() => {
     class extends MouseEvent {
       pointerId: number;
       pointerType: string;
+      isPrimary: boolean;
       constructor(type: string, options: PointerEventInit = {}) {
         super(type, options);
         this.pointerId = options.pointerId ?? 0;
         this.pointerType = options.pointerType ?? 'mouse';
+        this.isPrimary = options.isPrimary ?? true;
       }
     },
   );
-  vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(960);
-  vi.spyOn(HTMLImageElement.prototype, 'naturalHeight', 'get').mockReturnValue(640);
 });
 afterEach(() => {
   vi.useRealTimers();
@@ -83,19 +59,140 @@ afterEach(() => {
 });
 
 describe('self-contained image preview', () => {
-  it('shows the shell and controls before the image loads, with no fullscreen action', async () => {
+  it('opens directly to a picture card with a single row of thumbnails and navigation', async () => {
     render(
       <Region>
         <ImageViewer open items={items} onClose={() => {}} />
       </Region>,
     );
     await screen.findByRole('dialog');
-    expect(screen.getByRole('toolbar')).toBeInTheDocument();
+    expect(screen.queryByRole('toolbar')).toBeNull();
     expect(screen.getByRole('status', { name: '图片' })).toBeInTheDocument();
-    expect(within(screen.getByRole('toolbar')).getAllByRole('button')).toHaveLength(10);
-    expect(screen.queryByRole('button', { name: /幻灯片/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /全屏/ })).not.toBeInTheDocument();
+    const strip = screen.getByRole('navigation', { name: '图片列表' });
+    expect(within(strip).getAllByRole('button')).toHaveLength(items.length);
+    expect(button('查看第 1 张图片: First')).toHaveAttribute('aria-current', 'true');
+    expect(screen.getAllByRole('button')).toHaveLength(items.length + 3);
     expect(currentImage()).toHaveAttribute('fetchpriority', 'high');
+    await canvas();
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+  it('keeps the decoded picture visible while loading and dissolves it over the new image', async () => {
+    render(
+      <ConfigProvider theme={{ motion: true }}>
+        <ImageViewer open items={items} onClose={() => {}} />
+      </ConfigProvider>,
+    );
+    const first = await canvas();
+    const fade = { transitionProperty: 'opacity', onfinish: null as (() => void) | null };
+    Object.defineProperty(first, 'getAnimations', { value: () => [fade] });
+    fireEvent.click(button('下一张'));
+    const second = currentImage();
+    let decoded = () => {};
+    second.decode = () =>
+      new Promise<void>((resolve) => {
+        decoded = resolve;
+      });
+    fireEvent.load(second);
+    expect(first).toHaveAttribute('data-loaded');
+    expect(first).not.toHaveAttribute('data-leaving');
+    expect(first).toHaveAttribute('aria-hidden', 'true');
+    expect(second).toHaveAttribute('data-pending');
+    expect(screen.queryByRole('status')).toBeNull();
+    await act(async () => decoded());
+    expect(first).toHaveAttribute('data-leaving');
+    expect(second).toHaveAttribute('data-loaded');
+    expect(second).not.toHaveAttribute('data-pending');
+    act(() => fade.onfinish?.());
+    expect(first).not.toBeInTheDocument();
+    expect(currentImage()).toBe(second);
+  });
+  it('ignores late decodes and swaps only when ready with motion disabled', async () => {
+    render(
+      <Region>
+        <ImageViewer open items={items} onClose={() => {}} />
+      </Region>,
+    );
+    const first = await canvas();
+    fireEvent.click(button('下一张'));
+    let decoded = () => {};
+    const second = currentImage();
+    second.decode = () =>
+      new Promise<void>((resolve) => {
+        decoded = resolve;
+      });
+    fireEvent.load(second);
+    fireEvent.click(button('下一张'));
+    const third = currentImage();
+    await act(async () => decoded());
+    expect(second).not.toBeInTheDocument();
+    expect(first).toBeInTheDocument();
+    expect(third).toHaveAttribute('data-pending');
+    fireEvent.load(third);
+    expect(first).not.toBeInTheDocument();
+    expect(currentImage()).toBe(third);
+    expect(third).toHaveAttribute('data-loaded');
+  });
+  it('reverses an ongoing dissolve when returning to the original', async () => {
+    render(
+      <ConfigProvider theme={{ motion: true }}>
+        <ImageViewer open items={items} onClose={() => {}} />
+      </ConfigProvider>,
+    );
+    const first = await canvas();
+    const fade = { transitionProperty: 'opacity', onfinish: null as (() => void) | null };
+    Object.defineProperty(first, 'getAnimations', { value: () => [fade] });
+    fireEvent.click(button('下一张'));
+    const second = await canvas();
+    fireEvent.click(button('上一张'));
+    expect(currentImage()).toBe(first);
+    expect(first).not.toHaveAttribute('aria-hidden');
+    expect(second).toBeInTheDocument();
+    act(() => fade.onfinish?.());
+    expect(first).not.toHaveAttribute('data-leaving');
+    expect(second).not.toBeInTheDocument();
+  });
+  it('skips superseded requests while the current pair is dissolving', async () => {
+    const pictures = [...items, { src: '/four.png', alt: 'Fourth' }];
+    render(
+      <ConfigProvider theme={{ motion: true }}>
+        <ImageViewer open items={pictures} onClose={() => {}} />
+      </ConfigProvider>,
+    );
+    const first = await canvas();
+    const fade = { transitionProperty: 'opacity', onfinish: null as (() => void) | null };
+    Object.defineProperty(first, 'getAnimations', { value: () => [fade] });
+    fireEvent.click(button('下一张'));
+    const second = await canvas();
+    fireEvent.click(button('下一张'));
+    const third = await canvas();
+    expect(third).toHaveAttribute('data-pending');
+    fireEvent.click(button('下一张'));
+    const last = await canvas();
+    expect(third).not.toBeInTheDocument();
+    expect(second).toHaveAttribute('data-loaded');
+    act(() => fade.onfinish?.());
+    expect(currentImage()).toBe(last);
+    expect(last).toHaveAttribute('data-loaded');
+    expect(second).not.toBeInTheDocument();
+    expect(first).not.toBeInTheDocument();
+  });
+  it('retains the last good picture behind a load error and lets the failed item retry', async () => {
+    render(
+      <Region>
+        <ImageViewer open items={items} onClose={() => {}} />
+      </Region>,
+    );
+    const first = await canvas();
+    fireEvent.click(button('下一张'));
+    fireEvent.error(currentImage());
+    expect(first).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('图片加载失败');
+    fireEvent.click(button('上一张'));
+    expect(currentImage()).toBe(first);
+    fireEvent.click(button('下一张'));
+    expect(await canvas()).toHaveAttribute('src', '/two.png');
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(first).not.toBeInTheDocument();
   });
   it('wraps navigation and reports changes without repeating the initial index', async () => {
     const changed = vi.fn();
@@ -111,7 +208,7 @@ describe('self-contained image preview', () => {
     expect(await canvas()).toHaveAttribute('src', '/three.png');
     expect(changed.mock.calls).toEqual([[0], [2]]);
   });
-  it('preserves the image and transform during controlled index writeback and locale updates', async () => {
+  it('preserves the loaded image during controlled index writeback and locale updates', async () => {
     function Gallery() {
       const [index, setIndex] = useState(0);
       return (
@@ -135,7 +232,6 @@ describe('self-contained image preview', () => {
     const dialog = screen.getByRole('dialog');
     fireEvent.click(button('下一张'));
     const image = await canvas();
-    fireEvent.click(button('顺时针旋转'));
     rerender(
       <StrictMode>
         <ConfigProvider locale="en-US" theme={{ motion: false }}>
@@ -145,82 +241,27 @@ describe('self-contained image preview', () => {
     );
     expect(screen.getByRole('dialog')).toBe(dialog);
     expect(currentImage()).toBe(image);
-    expect(image.style.transform).toContain('rotate(90deg)');
-    expect(screen.getByRole('button', { name: 'Rotate clockwise' })).toBeInTheDocument();
+    expect(image).toHaveAttribute('data-loaded', 'true');
+    expect(button('View image 2: Second')).toHaveAttribute('aria-current', 'true');
   });
-  it('supports zoom below fit, 1:1, rotations, both flips and complete reset', async () => {
-    render(
-      <Region>
-        <ImageViewer open items={items} onClose={() => {}} />
-      </Region>,
-    );
-    const image = await canvas();
-    const initial = image.style.transform;
-    const ratio = scale(image);
-    fireEvent.click(button('缩小'));
-    expect(scale(image)).toBeLessThan(ratio);
-    fireEvent.click(button('原始尺寸（1:1）'));
-    expect(scale(image)).toBe(1);
-    fireEvent.click(button('顺时针旋转'));
-    fireEvent.click(button('水平翻转'));
-    fireEvent.click(button('垂直翻转'));
-    expect(image.style.transform).toContain('rotate(90deg) scale(-1, -1)');
-    fireEvent.click(button('重置图片'));
-    expect(image.style.transform).toBe(initial);
-    fireEvent.doubleClick(image, { clientX: 400, clientY: 300 });
-    expect(scale(image)).toBe(1);
-  });
-  it('keeps original URLs separate from thumbnails and retains navigation without thumbnails', async () => {
+  it('uses the thumbnail sources for the list and selects duplicate originals by position', async () => {
     render(
       <Region>
         <ImageViewer
           open
-          thumbnails={false}
-          items={[{ ...items[0], src: '/original.png', thumbnailSrc: '/thumb.png' }, items[1]]}
+          items={[items[0], { ...items[0], alt: 'Copy', thumbnailSrc: '/copy-thumb.png' }]}
           onClose={() => {}}
         />
       </Region>,
     );
-    expect(await canvas()).toHaveAttribute('src', '/original.png');
-    expect(screen.queryByRole('navigation', { name: '图片列表' })).toBeNull();
-    fireEvent.click(button('下一张'));
-    expect(await canvas()).toHaveAttribute('src', '/two.png');
-  });
-  it('resets duplicate-URL image selections and handles pointer-captured mouse double-clicks', async () => {
-    render(
-      <Region>
-        <ImageViewer open items={[items[0], items[0]]} onClose={() => {}} />
-      </Region>,
-    );
-    const image = await canvas();
-    const surface = image.parentElement;
-    if (!surface) throw new Error('Missing canvas');
-    fireEvent.pointerDown(image, { pointerId: 1, button: 0 });
-    fireEvent.pointerUp(surface, { pointerId: 1 });
-    fireEvent.click(surface);
-    fireEvent.doubleClick(surface);
-    expect(scale(image)).toBe(1);
-    fireEvent.click(button('顺时针旋转'));
-    fireEvent.click(button('下一张'));
-    const next = await canvas();
-    expect(next).not.toBe(image);
-    expect(next.style.transform).toContain('rotate(0deg)');
-  });
-  it('drags the thumbnail strip without selecting the released button again', async () => {
-    render(
-      <Region>
-        <ImageViewer open items={items} onClose={() => {}} />
-      </Region>,
-    );
     await canvas();
-    const strip = screen.getByRole('navigation');
-    fireEvent.pointerDown(strip, { pointerId: 1, button: 0, clientX: 100 });
-    fireEvent.pointerMove(strip, { pointerId: 1, clientX: 69 });
-    fireEvent.pointerUp(strip, { pointerId: 1, clientX: 69 });
-    fireEvent.click(screen.getByRole('button', { name: '查看第 1 张图片: First' }));
-    expect(await canvas()).toHaveAttribute('src', '/two.png');
-    fireEvent.click(screen.getByRole('button', { name: '查看第 3 张图片: Third' }));
-    expect(await canvas()).toHaveAttribute('src', '/three.png');
+    const copy = button('查看第 2 张图片: Copy');
+    expect(copy.querySelector('img')).toHaveAttribute('src', '/copy-thumb.png');
+    fireEvent.click(copy);
+    expect(await canvas()).toHaveAttribute('src', '/one.png');
+    expect(currentImage()).toHaveAttribute('alt', 'Copy');
+    expect(copy).toHaveAttribute('aria-current', 'true');
+    expect(button('查看第 1 张图片: First')).not.toHaveAttribute('aria-current');
   });
   it('warms at most two adjacent originals at low priority only after the current image loads', async () => {
     const preloads: HTMLImageElement[] = [];
@@ -247,7 +288,7 @@ describe('self-contained image preview', () => {
     ]);
     expect(preloads.every((image) => image.fetchPriority === 'low')).toBe(true);
   });
-  it('selects thumbnails, responds to external order/data changes and resets stale transforms', async () => {
+  it('syncs the selected thumbnail with external index and source changes', async () => {
     const props = { open: true, onClose: () => {} };
     const { rerender } = render(
       <Region>
@@ -257,7 +298,6 @@ describe('self-contained image preview', () => {
     await canvas();
     fireEvent.click(screen.getByRole('button', { name: '查看第 3 张图片: Third' }));
     const image = await canvas();
-    fireEvent.click(button('顺时针旋转'));
     rerender(
       <Region>
         <ImageViewer
@@ -268,53 +308,13 @@ describe('self-contained image preview', () => {
       </Region>,
     );
     expect(await canvas()).toHaveAttribute('src', '/updated.png');
-    expect(currentImage().style.transform).toContain('rotate(0deg)');
     expect(screen.getByRole('button', { name: '查看第 2 张图片: Updated' })).toHaveAttribute(
       'aria-current',
       'true',
     );
     expect(image.isConnected).toBe(false);
   });
-  it('uses left/right for navigation and up/down for zoom even after zooming', async () => {
-    render(
-      <Region>
-        <ImageViewer open items={items} onClose={() => {}} />
-      </Region>,
-    );
-    const first = await canvas();
-    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'ArrowUp' });
-    expect(scale(first)).toBeGreaterThan(1);
-    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'ArrowRight' });
-    expect(await canvas()).toHaveAttribute('src', '/two.png');
-  });
-  it('coalesces wheel/drag transform writes into animation frames without React rerenders', async () => {
-    render(
-      <Region>
-        <ImageViewer open items={items} onClose={() => {}} />
-      </Region>,
-    );
-    const image = await canvas();
-    const surface = image.parentElement;
-    if (!surface) throw new Error('Missing canvas');
-    const initial = image.style.transform;
-    const initialRatio = scale(image);
-    fireEvent.wheel(surface, { deltaY: -100, clientX: 512, clientY: 384 });
-    fireEvent.wheel(surface, { deltaY: -100, clientX: 512, clientY: 384 });
-    expect(image.style.transform).toBe(initial);
-    expect(frames.size).toBe(1);
-    flushFrame();
-    expect(scale(image)).toBeCloseTo(initialRatio * 1.21);
-    fireEvent.pointerDown(image, { pointerId: 1, button: 0, clientX: 100, clientY: 100 });
-    fireEvent.pointerMove(surface, { pointerId: 1, clientX: 140, clientY: 120 });
-    fireEvent.pointerMove(surface, { pointerId: 1, clientX: 180, clientY: 150 });
-    expect(frames.size).toBe(1);
-    flushFrame();
-    expect(image.style.transform).toContain('translate3d(80px, 50px, 0)');
-    fireEvent.pointerUp(surface, { pointerId: 1, clientX: 180, clientY: 150 });
-    expect(currentImage()).toBe(image);
-    expect(screen.getByRole('dialog')).not.toHaveAttribute('data-moving');
-  });
-  it('handles touch pinch/rotation, cancellation and swipe without accidentally closing', async () => {
+  it('switches only on a deliberate horizontal touch swipe and ignores cancellation', async () => {
     const closed = vi.fn();
     render(
       <Region>
@@ -322,58 +322,35 @@ describe('self-contained image preview', () => {
       </Region>,
     );
     const image = await canvas();
-    const initialRatio = scale(image);
-    const surface = image.parentElement;
-    if (!surface) throw new Error('Missing canvas');
-    fireEvent.pointerDown(image, {
-      pointerId: 1,
-      pointerType: 'touch',
-      button: 0,
-      clientX: 100,
-      clientY: 100,
-    });
-    fireEvent.pointerDown(image, {
-      pointerId: 2,
-      pointerType: 'touch',
-      button: 0,
-      clientX: 200,
-      clientY: 100,
-    });
-    fireEvent.pointerMove(surface, {
-      pointerId: 2,
-      pointerType: 'touch',
-      clientX: 100,
-      clientY: 300,
-    });
-    flushFrame();
-    expect(scale(image)).toBeCloseTo(initialRatio * 2);
-    expect(image.style.transform).toContain('rotate(90deg)');
-    fireEvent.pointerCancel(surface, { pointerId: 2, pointerType: 'touch' });
-    fireEvent.pointerCancel(surface, { pointerId: 1, pointerType: 'touch' });
-    expect(screen.getByRole('dialog')).not.toHaveAttribute('data-moving');
-    fireEvent.click(button('重置图片'));
-    fireEvent.pointerDown(image, {
-      pointerId: 3,
-      pointerType: 'touch',
-      button: 0,
-      clientX: 200,
-      clientY: 100,
-    });
-    fireEvent.pointerMove(surface, {
-      pointerId: 3,
-      pointerType: 'touch',
-      clientX: 100,
-      clientY: 100,
-    });
-    fireEvent.pointerUp(surface, {
-      pointerId: 3,
-      pointerType: 'touch',
-      clientX: 100,
-      clientY: 100,
-    });
-    fireEvent.click(surface);
-    expect(closed).not.toHaveBeenCalled();
+    const touch = { pointerType: 'touch', pointerId: 1, clientX: 180, clientY: 100 };
+    fireEvent.pointerDown(image, touch);
+    fireEvent.pointerCancel(image, touch);
+    fireEvent.pointerUp(image, { ...touch, clientX: 20 });
+    fireEvent.pointerDown(image, touch);
+    fireEvent.pointerUp(image, { ...touch, clientX: 90, clientY: 250 });
+    fireEvent.pointerDown(image, touch);
+    fireEvent.pointerUp(image, { ...touch, clientX: 160 });
+    expect(currentImage()).toBe(image);
+    fireEvent.pointerDown(image, touch);
+    fireEvent.pointerUp(image, { ...touch, clientX: 60 });
     expect(await canvas()).toHaveAttribute('src', '/two.png');
+    expect(closed).not.toHaveBeenCalled();
+  });
+  it('moves the current thumbnail and focus together in RTL reading order', async () => {
+    render(
+      <ConfigProvider direction="rtl" theme={{ motion: false }}>
+        <ImageViewer open items={items} onClose={() => {}} />
+      </ConfigProvider>,
+    );
+    await canvas();
+    const first = button('查看第 1 张图片: First');
+    first.focus();
+    fireEvent.keyDown(first, { key: 'ArrowLeft' });
+    const second = button('查看第 2 张图片: Second');
+    expect(second).toHaveFocus();
+    expect(currentImage()).toHaveAttribute('src', '/two.png');
+    fireEvent.keyDown(second, { key: 'ArrowRight' });
+    expect(first).toHaveFocus();
   });
   it('renders only a bounded thumbnail window for a large gallery', async () => {
     const many = Array.from({ length: 10000 }, (_, index) => ({ src: `/${index}.png` }));
@@ -394,7 +371,7 @@ describe('self-contained image preview', () => {
       fireEvent.keyDown(document.activeElement ?? selected, { key: 'ArrowRight' });
     expect(screen.getByRole('button', { name: '查看第 5009 张图片' })).toHaveFocus();
   });
-  it('supports side navigation without thumbnails, wraps at both ends and never dismisses on navigation', async () => {
+  it('keeps looping navigation when thumbnails are hidden and closes with Escape', async () => {
     const closed = vi.fn();
     render(
       <Region>
@@ -402,12 +379,9 @@ describe('self-contained image preview', () => {
       </Region>,
     );
     await canvas();
-    const dialog = screen.getByRole('dialog');
-    const previous = dialog.querySelector('.leaf-image-viewer__navigation--previous');
-    const next = dialog.querySelector('.leaf-image-viewer__navigation--next');
-    if (!previous || !next) throw new Error('Missing side navigation');
-    expect(previous).toHaveAccessibleName('上一张');
-    expect(next).toHaveAccessibleName('下一张');
+    expect(screen.queryByRole('navigation')).toBeNull();
+    const previous = button('上一张');
+    const next = button('下一张');
     fireEvent.click(previous);
     expect(await canvas()).toHaveAttribute('src', '/three.png');
     fireEvent.click(next);
@@ -434,20 +408,20 @@ describe('self-contained image preview', () => {
     await waitFor(() => expect(closed).toHaveBeenCalledOnce());
     expect(screen.queryByRole('dialog')).toBeNull();
   });
-  it('hides side navigation for one image and never advances automatically', async () => {
+  it('shows only a close button for a single image and dismisses only on the backdrop', async () => {
     render(
       <Region>
         <ImageViewer open items={[items[0]]} onClose={() => {}} />
       </Region>,
     );
     const image = await canvas();
-    expect(screen.getByRole('dialog').querySelector('.leaf-image-viewer__navigation')).toBeNull();
-    expect(button('上一张')).toBeDisabled();
-    expect(button('下一张')).toBeDisabled();
-    vi.useFakeTimers();
-    act(() => vi.advanceTimersByTime(15000));
-    expect(currentImage()).toBe(image);
-    expect(image).toHaveAttribute('src', '/one.png');
+    expect(screen.queryByRole('navigation')).toBeNull();
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(button('关闭预览')).toBeInTheDocument();
+    fireEvent.click(image);
+    const dialog = screen.getByRole('dialog');
+    fireEvent.click(dialog);
+    expect(dialog).not.toBeInTheDocument();
   });
   it('cancels downloads on navigation, hides exclusions and offers an original link on failure', async () => {
     const fetcher = vi.fn((_url: string, _options: RequestInit) => new Promise<Response>(() => {}));
@@ -487,7 +461,7 @@ describe('self-contained image preview', () => {
     expect(await canvas()).toHaveAttribute('src', '/two.png');
     expect(screen.queryByRole('alert')).toBeNull();
   });
-  it('replaces identical-image sessions and releases frames and body locks on StrictMode unmount', async () => {
+  it('replaces identical-image sessions and releases body locks on StrictMode unmount', async () => {
     const closed = vi.fn();
     const props = { open: true, items, onClose: closed };
     const { rerender, unmount } = render(
@@ -498,7 +472,6 @@ describe('self-contained image preview', () => {
       </StrictMode>,
     );
     const image = await canvas();
-    fireEvent.click(button('水平翻转'));
     rerender(
       <StrictMode>
         <Region>
@@ -510,7 +483,6 @@ describe('self-contained image preview', () => {
     expect(screen.getAllByRole('dialog')).toHaveLength(1);
     unmount();
     expect(document.documentElement.style.overflow).not.toBe('hidden');
-    expect(frames.size).toBe(0);
     expect(closed).not.toHaveBeenCalled();
   });
   it('connects the actual service to navigation, external close and focus return', async () => {

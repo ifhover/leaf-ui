@@ -18,8 +18,6 @@ Choose solid colors or linear gradients.
 
 ## Basic usage
 
-Click the swatch to open the panel and choose a color.
-
 <ComponentExample exampleId="basic" preview={<ColorPickerBasic />} fileName="basic.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/color-picker/basic.tsx"
@@ -33,7 +31,7 @@ Click the swatch to open the panel and choose a color.
 
 ### Custom trigger button
 
-Pass a button as `children` to replace the default swatch control. Both solid and gradient modes support this. `showText` and `size` apply only to the default trigger; configure the custom button's content and size on the button itself.
+Custom triggers control their own labels and sizes.
 
 <ComponentExample exampleId="custom-trigger" preview={<ColorPickerCustomTrigger />} fileName="custom-trigger.tsx" width="fit-content">
 
@@ -42,11 +40,11 @@ Pass a button as `children` to replace the default swatch control. Both solid an
 
 </ComponentExample>
 
-The trigger component must forward its ref, click events and ARIA attributes to the actual button. Native `button` and Leaf UI `Button` work directly. Existing click handlers still run; call `event.preventDefault()` to prevent the panel from opening.
+Forward the ref, click handler and ARIA attributes to the button. Call `event.preventDefault()` to keep the popup closed.
 
 ### Color formats
 
-Show the color text with `showText` and set its initial format with `defaultFormat`. Switching formats preserves the current value; the next adjustment uses the new format.
+Changing the format takes effect on the next color edit.
 
 <ComponentExample exampleId="formats" preview={<ColorPickerFormats />} fileName="formats.tsx" width={360}>
 
@@ -57,7 +55,7 @@ Show the color text with `showText` and set its initial format with `defaultForm
 
 ### Opacity
 
-Opacity is supported by default, so HEX values may contain eight digits. Set `disableAlpha` to hide the opacity control and output opaque colors.
+HEX values with alpha have eight digits. `disableAlpha` outputs opaque colors only.
 
 <ComponentExample exampleId="alpha" preview={<ColorPickerAlpha />} fileName="alpha.tsx" width={360}>
 
@@ -68,8 +66,6 @@ Opacity is supported by default, so HEX values may contain eight digits. Set `di
 
 ### Preset colors
 
-Provide grouped colors with `presets` for quick selection.
-
 <ComponentExample exampleId="presets" preview={<ColorPickerPresets />} fileName="presets.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/color-picker/presets.tsx"
@@ -79,7 +75,7 @@ Provide grouped colors with `presets` for quick selection.
 
 ### Control states
 
-`disabled` disables interaction, `readOnly` locks the value, and `status` displays a validation appearance without performing validation.
+`status` displays validation feedback. Your app performs validation.
 
 <ComponentExample exampleId="states" preview={<ColorPickerStates />} fileName="states.tsx" width={360}>
 
@@ -90,7 +86,7 @@ Provide grouped colors with `presets` for quick selection.
 
 ### Gradients
 
-Set `mode="gradient"` to edit the angle and color stops. The value is a `linear-gradient(...)` string.
+Gradient values are `linear-gradient(...)` strings.
 
 <ComponentExample exampleId="gradient" preview={<ColorPickerGradient />} fileName="gradient.tsx" width="fit-content">
 
@@ -105,7 +101,7 @@ For structured stops, `gradientString` converts a [`ColorGradient`](#colorgradie
 
 <a id="advanced-usage"></a>
 
-Manage the color with `value` and `onChange`. `allowClear` clears the value to an empty string. `onChange` fires while dragging; use `onChangeComplete` when you only need the final value.
+Clearing returns an empty string. `onChange` fires throughout a drag. Use `onChangeComplete` for the final value.
 
 <ComponentExample exampleId="controlled" preview={<ColorPickerControlled />} fileName="controlled.tsx" width={360}>
 
@@ -144,6 +140,7 @@ Configuration for color values, output formats, presets and panel interactions.
 | `allowClear` | `boolean` | `false` | Allow clearing |
 | `presets` | `readonly `[`ColorPreset`](#colorpreset)`[]` | Built-in colors | Groups of preset colors. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Trigger size |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `status` | `'error' \| 'warning'` | — | Validation status |
 | `required` | `boolean` | `false` | Require a non-empty value; compound controls validate once. |
 | `readOnly` | `boolean` | — | Lock the value against typing, selection, clearing and removal. |

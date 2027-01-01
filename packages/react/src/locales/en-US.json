@@ -112,9 +112,6 @@
     "moreMembers": "More members",
     "showMore": "Show {count, plural, one {# more member} other {# more members}}"
   },
-  "rate": {
-    "label": "Rating"
-  },
   "result": {
     "success": "Success",
     "warning": "Attention needed",
@@ -214,9 +211,6 @@
   "inputOTP": {
     "verificationCode": "Verification code"
   },
-  "loadingBar": {
-    "pageLoadingProgress": "Page loading progress"
-  },
   "menu": {
     "navigationMenu": "Navigation menu"
   },
@@ -226,10 +220,6 @@
   "scrollbar": {
     "verticalScrollbar": "Vertical scrollbar",
     "horizontalScrollbar": "Horizontal scrollbar"
-  },
-  "splitter": {
-    "resizePanel": "Resize panel {index}",
-    "togglePanel": "Toggle panel"
   },
   "table": {
     "table": "Table",
@@ -252,16 +242,6 @@
     "placeholder": "Start time ~ End time",
     "label": "Choose time range",
     "clear": "Clear time range"
-  },
-  "transfer": {
-    "selectAllVisibleItems": "Select all visible items",
-    "available": "Available",
-    "selected": "Selected",
-    "searchAvailableItems": "Search available items",
-    "searchSelectedItems": "Search selected items",
-    "noItems": "No items",
-    "moveToSelected": "Move to selected",
-    "moveToAvailable": "Move to available"
   },
   "upload": {
     "uploadUrlCannotBeEmpty": "Upload URL cannot be empty",

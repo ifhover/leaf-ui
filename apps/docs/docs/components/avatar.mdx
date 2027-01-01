@@ -1,4 +1,5 @@
 import { AvatarSizes } from '../../src/examples/avatar/sizes';
+import { AvatarRadius } from '../../src/examples/avatar/radius';
 import { AvatarShapes } from '../../src/examples/avatar/shapes';
 import { ExtensionDemo } from '../../src/examples/avatar/extensions';
 import { ComponentExample } from '../../src/components/component-example';
@@ -10,13 +11,15 @@ export const leafDoc = { component: 'AvatarGroup', primaryApi: 'AvatarGroupProps
 
 # AvatarGroup 头像组
 
-成组展示成员头像，支持文字头像与人数折叠。使用 `Avatar` 定义每个成员。
+展示团队成员或文档协作者。
 
 {/* leaf:section basic */}
 
 ## 基础用法
 
-将成员头像放入 `AvatarGroup`，通过每个 `Avatar` 的 `alt` 提供成员名称。
+<a id="交错彩框"></a>
+
+<a id="右下角角标"></a>
 
 <ComponentExample exampleId="basic" preview={<AvatarBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -25,7 +28,7 @@ export const leafDoc = { component: 'AvatarGroup', primaryApi: 'AvatarGroupProps
 
 </ComponentExample>
 
-组内文字头像的颜色用于区分成员，不表示状态。
+彩框从跨域图片取色时，图片服务器需开启 CORS，`Avatar` 需设置 `imageProps={{ crossOrigin: 'anonymous' }}`。
 
 {/* leaf:section examples */}
 
@@ -33,7 +36,7 @@ export const leafDoc = { component: 'AvatarGroup', primaryApi: 'AvatarGroupProps
 
 ### 尺寸
 
-通过 `AvatarGroup.size` 统一设置组内头像尺寸。
+单个头像的尺寸优先于整组设置。
 
 <ComponentExample exampleId="sizes" preview={<AvatarSizes />} fileName="sizes.tsx" width="fit-content">
 
@@ -44,8 +47,6 @@ export const leafDoc = { component: 'AvatarGroup', primaryApi: 'AvatarGroupProps
 
 ### 图片头像
 
-通过 `alt` 为头像提供成员名称；只显示首字母时，也应提供完整名称。
-
 <ComponentExample exampleId="image" preview={<AvatarImage />} fileName="image.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/avatar/image.tsx"
@@ -55,7 +56,7 @@ export const leafDoc = { component: 'AvatarGroup', primaryApi: 'AvatarGroupProps
 
 ### 加载失败与默认头像
 
-图片加载失败时显示 `children`、`icon` 或默认图标。更换图片地址后会重试加载。
+更换图片地址后会重试加载。
 
 <ComponentExample exampleId="fallback" preview={<AvatarFallback />} fileName="fallback.tsx" width="fit-content">
 
@@ -66,7 +67,7 @@ export const leafDoc = { component: 'AvatarGroup', primaryApi: 'AvatarGroupProps
 
 ### 头像组折叠
 
-设置 `maxCount` 限制可见成员数量，通过 `+N` 查看其余成员。
+悬停在 `+N` 上可查看其余成员。
 
 <ComponentExample exampleId="extensions" preview={<ExtensionDemo />} fileName="extensions.tsx" width="fit-content">
 
@@ -77,11 +78,18 @@ export const leafDoc = { component: 'AvatarGroup', primaryApi: 'AvatarGroupProps
 
 ### 形状
 
-通过 `Avatar.shape` 设置圆形或方形头像。
-
 <ComponentExample exampleId="shapes" preview={<AvatarShapes />} fileName="shapes.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/avatar/shapes.tsx"
+```
+
+</ComponentExample>
+
+### 调整圆角
+
+<ComponentExample exampleId="radius" preview={<AvatarRadius />} fileName="radius.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../src/examples/avatar/radius.tsx"
 ```
 
 </ComponentExample>
@@ -98,9 +106,11 @@ export const leafDoc = { component: 'AvatarGroup', primaryApi: 'AvatarGroupProps
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
+| `variant` | `'default' \| 'tilted'` | `'default'` | 默认叠放。`tilted` 让头像交替倾斜，按图片取色绘制外框。 |
 | `maxCount` | `number` | `Infinity` | 最多展示的头像数，超出部分折叠为 +N。 |
 | `size` | [`AvatarProps`](#avatar-api)`['size']` | — | 头像尺寸预设；数字为像素值。 |
-| `shape` | [`AvatarProps`](#avatar-api)`['shape']` | — | 裁剪形状 |
+| `shape` | [`AvatarProps`](#avatar-api)`['shape']` | — | 组内头像形状。默认圆形，`tilted` 默认圆角方形。 |
+| `radius` | [`AvatarProps`](#avatar-api)`['radius']` | — | 组内头像与折叠人数的圆角。数字按像素，也可传 CSS 圆角值。 |
 | `maxContent` | `(hiddenCount: number) => ReactNode` | — | 自定义溢出人数 |
 
 ### Avatar API
@@ -115,6 +125,8 @@ export const leafDoc = { component: 'AvatarGroup', primaryApi: 'AvatarGroupProps
 | `alt` | `string` | 文字或语言默认值 | 可访问名称 |
 | `size` | `'sm' \| 'md' \| 'lg' \| number` | `'md'` | 预设尺寸或像素值 |
 | `shape` | `'circle' \| 'square'` | `'circle'` | 形状 |
+| `radius` | `CSSProperties['borderRadius']` | — | 覆盖组内圆角和 `shape`。数字按像素，也可传 CSS 圆角值。 |
+| `badge` | `ReactNode` | — | 右下角的自定义角标。请将状态含义写入 `alt`。 |
 | `icon` | `ReactNode` | — | 没有图片时显示的图标。 |
 | `onError` | `() => void` | — | 图片加载失败回调 |
 | `children` | `ReactNode` | — | 没有图片时显示的文字或内容。 |

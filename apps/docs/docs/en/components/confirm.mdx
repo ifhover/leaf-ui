@@ -10,11 +10,11 @@ export const leafDoc = { component: 'Confirm', primaryApi: 'useConfirm' };
 
 # Confirm
 
-Ask for confirmation before an important action, or display a brief result or failure notice in a single-action dialog.
+Ask for confirmation before an important action or report its outcome.
 
-Confirm builds on [Modal](/en/components/modal)'s compact confirmation layout (`size="mini"`) with built-in status icons and the imperative `useConfirm()` queue API. Use [Modal](/en/components/modal) when managing controlled dialog slots, forms or tabs directly, or [Popconfirm](/en/components/popconfirm) for a quick confirmation anchored to a trigger.
+Use [Popconfirm](/en/components/popconfirm) beside a trigger or [Modal](/en/components/modal) for forms and controlled dialogs.
 
-Set up [ConfigProvider](/en/components/config-provider) at the application entry, then call `useConfirm()` in a child component. Each confirmation inherits the caller's theme and language.
+Call `useConfirm()` inside [ConfigProvider](/en/components/config-provider).
 
 ```tsx
 import { ConfigProvider } from '@ifhover/leaf-ui';
@@ -34,7 +34,7 @@ export function Root() {
 
 <a id="basic-confirmation"></a>
 
-`confirm()` returns `Promise<boolean>`: confirmation resolves to `true`, while cancellation or pressing `Escape` resolves to `false`. When `type` is omitted, it defaults to a neutral appearance with an icon tray.
+Await `confirm()` for `true` on confirmation or `false` on cancellation or Escape.
 
 <ComponentExample exampleId="basic" preview={<ConfirmSimple />} fileName="simple.tsx" width="fit-content">
 
@@ -49,7 +49,7 @@ export function Root() {
 
 ### States and failure notice
 
-Choose a built-in `type` across `'default'` (default), `'success'`, `'warning'` and `'danger'` (`'info'` has been removed). `success` hides the Cancel button by default. For a single-button failure notice, combine `type="danger"`, `showCancel={false}` and an explicit `icon`.
+Success dialogs hide Cancel by default. Set `showCancel={false}` to hide it for other types.
 
 <ComponentExample exampleId="status" preview={<ConfirmStatus />} fileName="status.tsx" width="fit-content">
 
@@ -60,7 +60,7 @@ Choose a built-in `type` across `'default'` (default), `'success'`, `'warning'` 
 
 ### Custom icons and actions
 
-Replace the header tray icon with `icon`, or pass `icon={null}` to omit it. Set `showCancel` to override whether the Cancel button is shown for any state, and customize labels with `confirmText` and `cancelText`.
+Pass `icon={null}` to hide the icon.
 
 <ComponentExample exampleId="custom-icon" preview={<ConfirmIcon />} fileName="icon.tsx" width="fit-content">
 
@@ -73,7 +73,7 @@ Replace the header tray icon with `icon`, or pass `icon={null}` to omit it. Set 
 
 <a id="advanced-usage"></a>
 
-Place an async action in `onConfirm`. When the Promise fulfills, the dialog closes automatically and resolves to `true`. While pending, the confirm button shows loading and blocks duplicate confirmation, cancellation, backdrop clicks and `Escape`.
+Confirmation and cancellation are disabled while `onConfirm` is pending.
 
 <ComponentExample exampleId="async-confirm" preview={<ConfirmBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -84,7 +84,7 @@ Place an async action in `onConfirm`. When the Promise fulfills, the dialog clos
 
 ### Async failure handling
 
-When `onConfirm` throws or returns a rejected Promise, the confirmation dialog closes, resolves `confirm()` to `false`, and opens a single-action `danger` failure notice showing the error message once the closing transition completes.
+If `onConfirm` throws or rejects, the dialog closes, `confirm()` resolves to `false` and an error dialog opens.
 
 <ComponentExample exampleId="failure" preview={<ConfirmFailure />} fileName="failure.tsx" width="fit-content">
 
@@ -95,7 +95,7 @@ When `onConfirm` throws or returns a rejected Promise, the confirmation dialog c
 
 ### Sequential queue
 
-Multiple requests triggered within the same `ConfirmProvider` (or `ConfigProvider`) queue in order, opening each dialog only after the previous one finishes closing.
+Confirmation requests in the same scope appear in order.
 
 <ComponentExample exampleId="queue" preview={<ConfirmQueue />} fileName="queue.tsx" width="fit-content">
 

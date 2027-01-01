@@ -30,14 +30,14 @@ import {
   rgbaToHsv,
   rgbaToRgbString,
 } from '../shared/color';
-import { FormValue, useFieldValue } from '../shared/field';
+import { FormValue, useFieldValue, useMutedFieldFocus } from '../shared/field';
 import {
   FloatingPanel,
   type PopupOptions,
   useFloatingDismiss,
   usePopupState,
 } from '../shared/floating';
-import type { ControlSize, ControlStatus } from '../shared/types';
+import type { ControlSize, ControlStatus, FieldVariant } from '../shared/types';
 import { TabsControl } from '../tabs/tabs';
 import { GradientColorPicker } from './gradient';
 import { ColorPickerTrigger } from './trigger';
@@ -67,6 +67,7 @@ export interface ColorPickerProps
   allowClear?: boolean;
   presets?: readonly ColorPreset[];
   size?: ControlSize;
+  variant?: FieldVariant;
   status?: ControlStatus;
   required?: boolean;
   readOnly?: boolean;
@@ -98,6 +99,7 @@ export function SolidColorPicker({
   allowClear = false,
   presets,
   size = 'md',
+  variant,
   status: statusProp,
   required: requiredProp,
   popupWidth = 280,
@@ -127,6 +129,7 @@ export function SolidColorPicker({
   const status = statusProp ?? (field?.error ? 'error' : undefined);
   const trigger = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLSpanElement>(null);
+  useMutedFieldFocus(root, variant);
   const panel = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useFieldValue(value, defaultValue, trigger, form);
   const [internalFormat, setFormat] = useState(defaultFormat);
@@ -235,6 +238,7 @@ export function SolidColorPicker({
           className,
         )}
         style={style}
+        data-variant={variant}
         data-status={status}
         data-disabled={disabled || undefined}
         data-readonly={readOnly || undefined}
@@ -420,6 +424,7 @@ export function SolidColorPicker({
         />
         <FieldScope>
           <Input
+            variant={variant}
             className="leaf-color-picker__input"
             aria-label={messages.colorPicker.value}
             status={invalid ? 'error' : undefined}

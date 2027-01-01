@@ -70,6 +70,8 @@ export type { LeafDirection } from './config-provider/context';
 export { colorContrast, useBreakpoint, useSystemAppearance } from './config-provider/helpers';
 export type { ConfirmApi, ConfirmOptions, ConfirmProviderProps } from './confirm';
 export { ConfirmProvider, useConfirm } from './confirm';
+export type { DataCardProps } from './datacard';
+export { DataCard } from './datacard';
 export type {
   DatePickerProps,
   SingleDatePickerProps,
@@ -84,8 +86,6 @@ export type {
 } from './daterangepicker';
 export { DateRangePicker } from './daterangepicker';
 export type { OpenDateRange } from './daterangepicker/daterangepicker';
-export type { DescriptionItem, DescriptionsProps } from './descriptions';
-export { Descriptions } from './descriptions';
 export type { DividerProps } from './divider';
 export { Divider } from './divider';
 export type { DrawerProps, DrawerTabsProps } from './drawer';
@@ -138,8 +138,6 @@ export type {
 export { LinkButton } from './linkbutton';
 export type { LoadingProps, LoadingVariant } from './loading';
 export { Loading } from './loading';
-export type { LoadingBarApi, LoadingBarProps, LoadingBarProviderProps } from './loadingbar';
-export { LoadingBar, LoadingBarProvider, useLoadingBar } from './loadingbar';
 export type { MenuGroupProps, MenuItem, MenuProps } from './menu';
 export { Menu, MenuGroup } from './menu';
 export type { MessageApi, MessageOptions, MessageProps, MessageProviderProps } from './message';
@@ -163,8 +161,6 @@ export type { ProgressProps, ProgressSegment } from './progress';
 export { Progress } from './progress';
 export type { RadioGroupProps, RadioOption, RadioProps } from './radio';
 export { Radio, RadioGroup } from './radio';
-export type { RateProps } from './rate';
-export { Rate } from './rate';
 export type { ResultProps } from './result';
 export { Result } from './result';
 export type { ScrollbarProps } from './scrollbar';
@@ -184,6 +180,7 @@ export type {
   ContainerPadding,
   ControlSize,
   ControlStatus,
+  FieldVariant,
   PaddingValue,
   SectionPadding,
 } from './shared/types';
@@ -203,8 +200,6 @@ export {
 } from './skeleton';
 export type { SliderMark, SliderProps } from './slider';
 export { Slider } from './slider';
-export type { SplitterPanel, SplitterProps } from './splitter';
-export { Splitter } from './splitter';
 export type { StepItem, StepStatus, StepsProps } from './steps';
 export { Steps } from './steps';
 export type { SwitchProps } from './switch';
@@ -240,8 +235,6 @@ export type { TextareaAutoSize } from './textarea/textarea';
 export type { LeafComponentStateTokens, LeafComponentTokens, LeafThemeStyle } from './theme';
 export type { TooltipProps } from './tooltip';
 export { Tooltip } from './tooltip';
-export type { TransferChangeInfo, TransferItem, TransferProps } from './transfer';
-export { Transfer } from './transfer';
 export type {
   TreeCheckInfo,
   TreeDropInfo,

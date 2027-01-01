@@ -1,4 +1,4 @@
-import { TreeSelect, type TreeSelectOption } from '@ifhover/leaf-ui';
+import { Flex, TreeSelect, type TreeSelectOption } from '@ifhover/leaf-ui';
 
 const treeOptions: readonly TreeSelectOption[] = [
   {
@@ -24,11 +24,20 @@ const treeOptions: readonly TreeSelectOption[] = [
 
 export function TreeSelectBasic() {
   return (
-    <TreeSelect
-      aria-label="Team"
-      options={treeOptions}
-      defaultExpandAll
-      placeholder="Select a team"
-    />
+    <Flex direction="column" align="start" gap="md">
+      <TreeSelect
+        aria-label="Team"
+        options={treeOptions}
+        defaultExpandAll
+        placeholder="Select a team"
+      />
+      <TreeSelect
+        variant="muted"
+        aria-label="Collaborating team"
+        options={treeOptions}
+        defaultExpandAll
+        placeholder="Select a team"
+      />
+    </Flex>
   );
 }

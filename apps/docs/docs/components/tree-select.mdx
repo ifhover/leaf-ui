@@ -23,7 +23,7 @@ export const leafDoc = { component: 'TreeSelect', primaryApi: 'TreeSelectProps' 
 
 <a id="基础选择与搜索"></a>
 
-默认支持搜索和清除。`value` 应唯一且稳定；`selectable={false}` 的分类节点不能被选中，点击该行可展开分支。
+`value` 应唯一且稳定。不可选的分类节点仍可展开。
 
 <ComponentExample exampleId="basic" preview={<TreeSelectBasic />} fileName="basic.tsx">
 
@@ -40,7 +40,7 @@ export const leafDoc = { component: 'TreeSelect', primaryApi: 'TreeSelectProps' 
 
 ### 受控值与重置
 
-单选使用 `string | null`，清除返回 `null`。受控字段需要由应用更新值，表单重置也要同步重置应用状态。
+单选清除时返回 `null`。重置表单时需同步重置受控值。
 
 <ComponentExample exampleId="controlled" preview={<TreeSelectControlled />} fileName="controlled.tsx">
 
@@ -84,7 +84,7 @@ export const leafDoc = { component: 'TreeSelect', primaryApi: 'TreeSelectProps' 
 
 ### 限制选择数量
 
-`maxCount` 按最终输出值的数量检查上限。一次父子联动若会超出上限，整次变更会被拒绝，不会只勾选其中一部分。
+上限按最终输出值计数。父子联动会超出上限时，整次选择都不会生效。
 
 <ComponentExample exampleId="select-limit" preview={<SelectLimit />} fileName="select-limit.tsx">
 
@@ -106,7 +106,7 @@ export const leafDoc = { component: 'TreeSelect', primaryApi: 'TreeSelectProps' 
 
 ### 单行标签
 
-设置 `tagWrap={false}` 后，放不下的标签折叠为 `+N`。打开浮层可查看和修改全部选择。
+单行放不下的标签折叠为 `+N`。打开浮层可查看全部选择。
 
 <ComponentExample exampleId="single-line" preview={<SingleLine />} fileName="single-line.tsx">
 
@@ -119,7 +119,7 @@ export const leafDoc = { component: 'TreeSelect', primaryApi: 'TreeSelectProps' 
 
 ### 异步加载分支
 
-`loadData` 在展开未加载分支时请求子项，返回结果会被缓存。示例用延迟模拟请求并在返回前检查取消状态；真实请求应把 `signal` 传给 `fetch`。通过 `onLoadError` 处理失败，再次展开可重试；数据版本变化时更新 `cacheKey`，清空缓存并取消旧请求。
+`loadData` 的结果会缓存。请求时将 `signal` 传给 `fetch`，加载失败可重新展开重试。更新 `cacheKey` 会清空缓存并取消旧请求。
 
 <ComponentExample exampleId="lazy" preview={<LazyLoad />} fileName="lazy.tsx">
 
@@ -130,7 +130,7 @@ export const leafDoc = { component: 'TreeSelect', primaryApi: 'TreeSelectProps' 
 
 ### 受控展开
 
-通过 `treeExpandedKeys` 与 `onExpand` 保存展开状态。重新打开会保留展开分支，搜索只临时展开匹配路径，不改写保存的状态。
+搜索只临时展开匹配路径，清空后恢复原来的展开状态。
 
 <ComponentExample exampleId="expanded" preview={<Expanded />} fileName="expanded.tsx">
 
@@ -141,7 +141,7 @@ export const leafDoc = { component: 'TreeSelect', primaryApi: 'TreeSelectProps' 
 
 ### 浮层宽度
 
-浮层默认跟随控件宽度。设置 `popupWidth="auto"` 按内容定宽，通过 `popupMaxWidth` 指定最大宽度；也可以用数字指定固定像素宽度。
+浮层默认与控件等宽，`popupWidth="auto"` 按内容定宽。
 
 <ComponentExample exampleId="popup-width" preview={<PopupWidth />} fileName="popup-width.tsx">
 
@@ -171,6 +171,7 @@ export const leafDoc = { component: 'TreeSelect', primaryApi: 'TreeSelectProps' 
 | `checkStrictly` | `boolean` | `false` | 父子节点独立勾选 |
 | `showCheckedStrategy` | `'child' \| 'parent' \| 'all'` | `'child'` | 联动勾选时输出子节点、父节点或全部节点；同时影响标签、回调和表单值，checkStrictly 时不生效。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 控件尺寸 |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
 | `status` | `'error' \| 'warning'` | — | 校验反馈 |
 | `disabled` | `boolean` | `false` | 禁用交互。 |
 | `allowClear` | `boolean` | `true` | 允许清除可用选项 |

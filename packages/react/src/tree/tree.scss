@@ -75,6 +75,7 @@
       background: transparent;
       color: var(--leaf-color-text-muted);
       cursor: pointer;
+      transition: var(--leaf-action-transition);
       svg {
         transition: transform var(--leaf-motion-slow) var(--leaf-motion-easing);
       }
@@ -151,10 +152,7 @@
   }
 
   .leaf-tree__spinner {
-    animation: var(
-      --leaf-motion-animation,
-      leaf-spin calc(var(--leaf-motion-duration) * 5) linear infinite
-    );
+    animation: var(--leaf-motion-animation, leaf-spin var(--leaf-motion-spin) linear infinite);
   }
   .leaf-tree__drag-row {
     position: relative;

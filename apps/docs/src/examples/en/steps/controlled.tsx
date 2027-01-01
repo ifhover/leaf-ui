@@ -1,16 +1,26 @@
-import { Flex, Steps } from '@ifhover/leaf-ui';
+import { Button, Flex, Steps } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
-const items = [{ title: 'Create' }, { title: 'Review' }, { title: 'Done' }];
+const items = [{ title: 'Details' }, { title: 'Permissions' }, { title: 'Review' }];
 
 export function StepsControlled() {
-  const [current, setCurrent] = useState(0);
+  const [current, setCurrent] = useState(1);
+
   return (
-    <Flex direction="column" gap="md">
-      <Steps aria-label="Selectable steps" items={items} current={current} onChange={setCurrent} />
-      <span role="status" style={{ color: 'var(--leaf-color-text-muted)' }}>
-        Current step: {items[current]?.title}
-      </span>
+    <Flex direction="column" gap={20}>
+      <Steps aria-label="Team setup" direction="vertical" items={items} current={current} />
+      <Flex gap={8}>
+        <Button disabled={current === 0} onClick={() => setCurrent(current - 1)}>
+          Previous
+        </Button>
+        <Button
+          variant="solid"
+          disabled={current === items.length - 1}
+          onClick={() => setCurrent(current + 1)}
+        >
+          Next
+        </Button>
+      </Flex>
     </Flex>
   );
 }

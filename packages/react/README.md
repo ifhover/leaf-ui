@@ -50,12 +50,12 @@ Browser component entries automatically load theme variables, shared popup style
 - Message / useMessage: transient feedback, loading and keyed updates.
 - Layout / Grid / Row / Col / Space / ScrollArea / Masonry: page structure, responsive columns, spacing and scrolling.
 - Tabs / Menu / BackTop: content and view switching, nested navigation and scroll-to-top.
-- Descriptions / Timeline / QRCode: details, event histories, QR codes.
-- useImagePreview: self-contained imperative image previews with zoom, looping galleries, side navigation, thumbnails, rotation and flips, without slideshow or fullscreen modes. Use native img elements for inline images.
+- Timeline / QRCode: event histories and QR codes.
+- useImagePreview: open a single image or a gallery with a thumbnail strip, keyboard and swipe navigation, and optional downloads. FileList and Upload share this viewer. Use native img elements for inline images.
 - VirtualList / InfiniteScroll: measured virtual rows and abortable loading.
 - DataTable: sorting, filtering, selection, grouping, pagination and virtualization through a TanStack Table instance. Import it from `@ifhover/leaf-ui/table`.
-- Transfer / InputOTP / InputMask: transfers, code autofill/paste, formatted values and time ranges.
-- Notification / useNotification / Popconfirm / ErrorBoundary / LoadingBar / useLoadingBar: scoped notifications, async confirmations, recovery and concurrent task progress.
+- InputOTP / InputMask: code autofill/paste, formatted values and time ranges.
+- Notification / useNotification / Popconfirm / ErrorBoundary: scoped notifications, async confirmations and recovery.
 - Upload / FileList: upload progress and cancellation, file metadata, downloads and browser media previews.
 
 Existing families also include ButtonGroup, CheckboxGroup, AvatarGroup, CheckableTag, TagGroup, InputSearch, InputGroup, Textarea auto-sizing, FormList and FormErrorSummary. Select supports groups, creation and virtualization; DatePicker supports year/quarter/month/week; Tree and TreeSelect support async children and virtualization, and Tree and Tabs support reordering.
@@ -150,7 +150,7 @@ Form keeps native onSubmit, onReset and FormData behavior. Wrap each control in 
 
 Use Steps, Breadcrumb, Pagination and Tabs for navigation; Tag and Badge for classifications and notifications; Drawer, Loading, Progress and Tooltip for contextual feedback. Calendar supports compact and full layouts with custom schedule content. InputNumber handles numeric ranges, precision and stepping; Input with type="password" supports controlled visibility and custom toggle icons. See the [component overview](https://ifhover.github.io/leaf-ui/en/components/index.html) for examples and API details.
 
-Avatar, Card, Collapse and Tree organize content; Divider separates it. Result presents success, warning, danger, information and empty states. The legacy Empty export remains compatible. TreeSelect chooses hierarchical values, and ColorPicker supports color formats, opacity and presets. Skeleton supplies loading placeholders, Popover offers nearby details or actions, and Slider and Rate collect numeric values and ratings. Select popups fit their content by default; popupWidth and popupMaxWidth customize the width. Input supports clear actions and character counts, Tabs supports closable items, and Progress can show indeterminate loading.
+DataCard shows a metric with an optional chart or percentage change. Avatar, Card, Collapse and Tree organize content; Divider separates it. Result presents success, warning, danger, information and empty states. The legacy Empty export remains compatible. TreeSelect chooses hierarchical values, and ColorPicker supports color formats, opacity and presets. Skeleton supplies loading placeholders, Popover offers nearby details or actions, and Slider collects numeric values. Select popups fit their content by default; popupWidth and popupMaxWidth customize the width. Input supports clear actions and character counts, Tabs supports closable items, and Progress can show indeterminate loading.
 
 ## Icons
 

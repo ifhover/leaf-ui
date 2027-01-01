@@ -43,8 +43,6 @@
     padding: 0;
     background: var(--leaf-overlay-background);
     @include backdrop.blur('.leaf-drawer-mask');
-    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
-    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
     cursor: default;
   }
   .leaf-drawer {
@@ -76,7 +74,7 @@
     transform: var(--leaf-drawer-swipe-transform, translate3d(0, 0, 0));
     opacity: 1;
     // 参考 shadcn / Vaul Drawer 的长减速曲线与纯位移动效，避免半透明渐隐破坏滑入质感。
-    transition: transform calc(var(--leaf-motion-duration) * 2.5) cubic-bezier(0.32, 0.72, 0, 1);
+    transition: transform var(--leaf-motion-slow) var(--leaf-motion-easing);
     @starting-style {
       transform: var(--leaf-drawer-enter);
     }
@@ -142,11 +140,7 @@
   }
   .leaf-drawer-mask[data-state='closing'] .leaf-drawer {
     transform: var(--leaf-drawer-enter);
-  }
-  .leaf-drawer-mask[data-state='closing'] .leaf-drawer-backdrop,
-  .leaf-drawer-mask[data-state='closing'] .leaf-drawer {
-    transition-duration: calc(var(--leaf-motion-duration) * 1.5);
-    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    transition-duration: var(--leaf-motion-duration);
   }
 
   .leaf-drawer-mask[hidden] {

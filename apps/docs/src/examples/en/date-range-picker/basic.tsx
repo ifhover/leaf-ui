@@ -1,5 +1,10 @@
-import { DateRangePicker } from '@ifhover/leaf-ui';
+import { DateRangePicker, Flex } from '@ifhover/leaf-ui';
 
 export function DateRangePickerBasic() {
-  return <DateRangePicker aria-label="Date range" />;
+  return (
+    <Flex direction="column" align="start" gap="md">
+      <DateRangePicker aria-label="Date range" />
+      <DateRangePicker variant="muted" aria-label="Comparison range" />
+    </Flex>
+  );
 }

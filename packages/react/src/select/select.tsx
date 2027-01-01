@@ -19,7 +19,7 @@ import { estimateControlHeight } from '../density';
 import { useFormField } from '../form/form';
 import { classes } from '../shared/classes';
 import { ClearButton } from '../shared/clear-button';
-import { FormValue, useFieldValue, useMergedRef } from '../shared/field';
+import { FormValue, useFieldValue, useMergedRef, useMutedFieldFocus } from '../shared/field';
 import {
   FloatingPanel,
   type PopupOptions,
@@ -30,7 +30,7 @@ import {
 import { FloatingFeedback } from '../shared/floating-feedback';
 import { createLazyModule } from '../shared/lazy-module';
 import { SelectionContent } from '../shared/selection-content';
-import type { ControlSize, ControlStatus } from '../shared/types';
+import type { ControlSize, ControlStatus, FieldVariant } from '../shared/types';
 import { useFormattedText } from '../shared/use-formatted-text';
 
 const useSelectVirtualModule = createLazyModule(() => import('./virtual-list'));
@@ -57,6 +57,7 @@ interface SelectBaseProps
     PopupOptions {
   options: readonly (SelectOption | SelectOptionGroup)[];
   size?: ControlSize;
+  variant?: FieldVariant;
   status?: ControlStatus;
   allowClear?: boolean;
   showSearch?: boolean;
@@ -246,6 +247,7 @@ export const SelectControl = forwardRef<HTMLInputElement, SelectProps>(function 
   const {
     options: suppliedOptions,
     size = 'md',
+    variant,
     status: statusProp,
     placeholder,
     value,
@@ -334,6 +336,7 @@ export const SelectControl = forwardRef<HTMLInputElement, SelectProps>(function 
   const required = requiredProp ?? field?.required;
   const status = statusProp ?? (field?.error ? 'error' : undefined);
   const root = useRef<HTMLDivElement>(null);
+  useMutedFieldFocus(root, variant);
   const input = useRef<HTMLInputElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const merged = useMergedRef(input, forwardedRef);
@@ -573,6 +576,7 @@ export const SelectControl = forwardRef<HTMLInputElement, SelectProps>(function 
       )}
       style={style}
       dir={props.dir ?? configuredDirection}
+      data-variant={variant}
       data-status={status}
       data-disabled={disabled ? '' : undefined}
       data-open={open ? '' : undefined}

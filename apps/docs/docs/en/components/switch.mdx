@@ -14,8 +14,6 @@ Turn a setting on or off immediately.
 
 ## Basic usage
 
-Use the switch to toggle on/off state and provide an associated label.
-
 <ComponentExample exampleId="basic" preview={<SwitchBasic />} fileName="basic.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/switch/basic.tsx"
@@ -29,7 +27,7 @@ Use the switch to toggle on/off state and provide an associated label.
 
 ### Disabled and loading
 
-`disabled` prevents interaction. Set `loading` while saving to prevent repeated changes; the application performs the async operation.
+Use `loading` to block repeated changes while saving.
 
 <ComponentExample exampleId="states" preview={<SwitchStates />} fileName="states.tsx" width="fit-content">
 
@@ -40,8 +38,6 @@ Use the switch to toggle on/off state and provide an associated label.
 
 ### Sizes
 
-Use `size` to set the switch size.
-
 <ComponentExample exampleId="sizes" preview={<SwitchSizes />} fileName="sizes.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/switch/sizes.tsx"
@@ -51,7 +47,7 @@ Use `size` to set the switch size.
 
 ### Controlled state
 
-Pass `checked` and read the boolean from `event.target.checked` in `onChange`.
+Read the boolean state from `event.target.checked`.
 
 <ComponentExample exampleId="controlled" preview={<SwitchControlled />} fileName="controlled.tsx" width="fit-content">
 

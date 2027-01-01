@@ -14,7 +14,7 @@ export const leafDoc = { component: 'Tooltip', primaryApi: 'TooltipProps' };
 
 ## 基础用法
 
-悬停或键盘聚焦可展示提示，Escape 关闭。提示只放简短说明；需要交互内容时使用 [Popover](popover)。
+悬停或聚焦时显示提示。需要按钮、链接等交互内容时请用 [Popover](popover)。
 
 <ComponentExample exampleId="basic" preview={<TooltipBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -29,7 +29,7 @@ export const leafDoc = { component: 'Tooltip', primaryApi: 'TooltipProps' };
 
 ### 提示位置
 
-支持 `top`、`bottom`、`left`、`right` 以及各自搭配 `-start`、`-end` 的共 12 个方向（如右上角触发常用 `bottom-end`），空间不足时会自动调整；箭头默认自动指向触发元素，可通过 `arrow={false}` 隐藏。
+空间不足时，提示会自动调整位置。
 
 <ComponentExample exampleId="placements" preview={<TooltipPlacements />} fileName="placements.tsx" width="fit-content">
 
@@ -40,7 +40,7 @@ export const leafDoc = { component: 'Tooltip', primaryApi: 'TooltipProps' };
 
 ### 禁用提示
 
-Tooltip 的 `disabled` 只关闭提示，不会禁用按钮。禁用按钮本身不能接收焦点；如需解释原因，可使用外层可聚焦的元素作为提示触发器。
+`Tooltip` 的 `disabled` 只关闭提示。禁用按钮无法聚焦，可用外层可聚焦元素触发提示。
 
 <ComponentExample exampleId="disabled" preview={<TooltipDisabled />} fileName="disabled.tsx" width="fit-content">
 
@@ -50,8 +50,6 @@ Tooltip 的 `disabled` 只关闭提示，不会禁用按钮。禁用按钮本身
 </ComponentExample>
 
 ### 受控展开
-
-使用 `open` 与 `onOpenChange` 管理显示状态。不传 `open` 时，`defaultOpen` 只设置初始状态。
 
 <ComponentExample exampleId="controlled" preview={<TooltipControlled />} fileName="controlled.tsx" width="fit-content">
 
@@ -80,8 +78,8 @@ Tooltip 的 `disabled` 只关闭提示，不会禁用按钮。禁用按钮本身
 | `open` | `boolean` | — | 受控的展开状态。 |
 | `defaultOpen` | `boolean` | `false` | 非受控模式的初始展开状态。 |
 | `onOpenChange` | `(open: boolean) => void` | — | 展开状态变化 |
-| `enterDelay` | `number` | `100` | 悬停后等待多少毫秒再打开。 |
-| `leaveDelay` | `number` | `100` | 指针离开后等待多少毫秒再关闭。 |
+| `enterDelay` | `number` | `0` | 悬停后等待多少毫秒再打开。 |
+| `leaveDelay` | `number` | `0` | 指针离开后等待多少毫秒再关闭。 |
 | `className` | `string` | — | 提示浮层类名 |
 | `popupPlacement` | `'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' \| 'left' \| 'left-start' \| 'left-end' \| 'right' \| 'right-start' \| 'right-end'` | — | 浮层相对触发控件的位置。 |
 | `popupClassName` | `string` | — | 浮层的自定义类名。 |

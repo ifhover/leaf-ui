@@ -6,13 +6,13 @@
     --leaf-link-button-gap: 4px;
     --leaf-link-button-font-size: var(--leaf-font-size);
     --leaf-link-button-icon-size: 16px;
-    --leaf-link-button-rest-color: var(--leaf-color-primary-ink);
+    --leaf-link-button-rest-color: var(--leaf-color-primary);
     --leaf-link-button-hover-color: var(
-      --leaf-color-primary-link-hover,
+      --leaf-color-primary-hover,
       var(--leaf-link-button-rest-color)
     );
     --leaf-link-button-active-color: var(
-      --leaf-color-primary-link-active,
+      --leaf-color-primary-active,
       var(--leaf-link-button-hover-color)
     );
     box-sizing: border-box;
@@ -37,7 +37,9 @@
     cursor: pointer;
     user-select: none;
     appearance: none;
-    transition: color var(--leaf-motion-color) cubic-bezier(0.645, 0.045, 0.355, 1);
+    transition:
+      var(--leaf-action-transition),
+      text-decoration-color var(--leaf-motion-color) var(--leaf-motion-easing);
 
     &--xs {
       --leaf-link-button-font-size: max(1px, calc(var(--leaf-font-size) - 2px));
@@ -90,8 +92,12 @@
       text-decoration: underline;
     }
 
-    &--underline-hover:hover:not(:disabled):not([aria-disabled='true']):not([data-loading]) {
-      text-decoration: underline;
+    &--underline-hover {
+      text-decoration-line: underline;
+      text-decoration-color: transparent;
+      &:hover:not(:disabled):not([aria-disabled='true']):not([data-loading]) {
+        text-decoration-color: currentColor;
+      }
     }
 
     &--underline-none {
@@ -121,10 +127,7 @@
     }
 
     &__spinner {
-      animation: var(
-        --leaf-motion-animation,
-        leaf-spin calc(var(--leaf-motion-duration) * 4.5) linear infinite
-      );
+      animation: var(--leaf-motion-animation, leaf-spin var(--leaf-motion-spin) linear infinite);
       animation-play-state: var(--leaf-motion-play-state);
     }
   }

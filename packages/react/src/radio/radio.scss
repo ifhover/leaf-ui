@@ -9,16 +9,13 @@ $selected-border: var(--leaf-component-radio-border-color, var(--leaf-color-prim
     &__input {
       border-radius: 50%;
       box-shadow: var(--leaf-shadow-xs);
-      transition:
-        border-color var(--leaf-motion-duration) ease,
-        background-color var(--leaf-motion-duration) ease;
     }
     &__mark {
       opacity: 0;
       clip-path: circle(0% at 50% 50%);
       transition:
-        opacity calc(var(--leaf-motion-duration) * 1.5) cubic-bezier(0.78, 0.14, 0.15, 0.86),
-        clip-path calc(var(--leaf-motion-duration) * 1.5) cubic-bezier(0.78, 0.14, 0.15, 0.86);
+        opacity var(--leaf-motion-duration) var(--leaf-motion-easing),
+        clip-path var(--leaf-motion-duration) var(--leaf-motion-easing);
       position: absolute;
       width: 7px;
       height: 7px;

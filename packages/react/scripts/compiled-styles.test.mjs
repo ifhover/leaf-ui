@@ -201,16 +201,32 @@ test('attached button group carries outer frame, selection states and filled spl
   assert.equal(filledDivider['inset-block'], 'calc(-1 * var(--leaf-button-border-width))');
   assert.match(
     styles(
-      '.leaf-button-group--attached.leaf-button-group--filled > :is(.leaf-button-group__item, .leaf-button) + .leaf-button:not(.leaf-button--outline):is(.leaf-button--solid, .leaf-button--danger)::before',
+      '.leaf-button-group--attached.leaf-button-group--filled > :is(.leaf-button-group__item, .leaf-button) + .leaf-button:not(.leaf-button--outline):is(.leaf-button--solid, .leaf-button--danger, .leaf-button--ghost)::before',
     ).background,
     /var\(--leaf-button-on-color\)/,
   );
   assert.equal(
-    styles(
-      '.leaf-button-group--attached.leaf-button-group--filled > :is(.leaf-button-group__item, .leaf-button) + .leaf-button:not(.leaf-button--outline).leaf-button--ghost::before',
-    ).background,
-    'var(--leaf-color-primary-border)',
+    filledDivider.background,
+    'var(--leaf-component-button-border-color,var(--leaf-frame-border-color,var(--leaf-color-border)))',
   );
+});
+
+test('input hover shares the regional color transition with actions and OTP cells', async () => {
+  const tokens = await compiledStyles('styles/tokens.scss');
+  const region = tokens('[data-leaf-scope]');
+  assert.equal(region['--leaf-field-transition'], 'var(--leaf-action-transition)');
+  assert.equal(region['--leaf-motion-color'], 'var(--leaf-motion-duration)');
+  for (const property of ['background-color', 'border-color', 'color', 'box-shadow', 'opacity']) {
+    assert.ok(
+      region['--leaf-action-transition']
+        .split(',')
+        .includes(`${property} var(--leaf-motion-color)var(--leaf-motion-easing)`),
+    );
+  }
+  const input = await compiledStyles('input/input.scss');
+  assert.equal(input('.leaf-input').transition, 'var(--leaf-field-transition)');
+  const otp = await compiledStyles('inputotp/inputotp.scss');
+  assert.equal(otp('.leaf-input-otp__slot').transition, 'var(--leaf-field-transition)');
 });
 
 test('select and dropdown popups reduce outer padding while dropdown tightens row height, group padding and submenu arrow gap', async () => {
@@ -293,7 +309,10 @@ test('calendar cells keep row spacing without changing weekday header spacing', 
 
 test('shared clear button hovers over trailing edges with left fade and reserves no field width', async () => {
   const clear = await compiledStyles('shared/_clear.scss');
-  assert.equal(clear('.leaf-clear').transition, 'opacity var(--leaf-motion-duration,200ms)ease');
+  assert.equal(
+    clear('.leaf-clear').transition,
+    'opacity var(--leaf-motion-fast)var(--leaf-motion-easing)',
+  );
   const overlay = clear('.leaf-clear:not(.leaf-clear--anchored):not(.leaf-clear--inline)');
   assert.equal(overlay.position, 'absolute');
   assert.equal(overlay['inset-inline-end'], 'var(--leaf-clear-end,0px)');
@@ -350,7 +369,7 @@ test('shared clear button hovers over trailing edges with left fade and reserves
   );
 });
 
-test('select multiple reduces start padding and sizes internal tags as small tags', async () => {
+test('select multiple keeps field padding until a selection or overflow tag is present', async () => {
   const select = await compiledStyles('select/select.scss');
   assert.equal(
     select('.leaf-select:where(:dir(rtl))').padding,
@@ -361,14 +380,25 @@ test('select multiple reduces start padding and sizes internal tags as small tag
     treeSelect('.leaf-tree-select:where(:dir(rtl))').padding,
     'var(--leaf-component-tree-select-padding,0 var(--leaf-density-field-padding)0 var(--leaf-tree-select-end-padding))',
   );
-  assert.equal(
-    select('.leaf-select--multiple')['padding-inline'],
-    'var(--leaf-component-select-padding-left,var(--leaf-density-field-padding))var(--leaf-component-select-padding-right,var(--leaf-select-end-padding))',
-  );
-  assert.equal(
-    select('.leaf-select--multiple:has(.leaf-selection__tag)')['padding-inline-start'],
-    'var(--leaf-component-select-padding-left,var(--leaf-selection-block-padding))',
-  );
+  for (const [styles, component] of [
+    [select, 'select'],
+    [treeSelect, 'tree-select'],
+  ]) {
+    const multiple = `.leaf-${component}--multiple`;
+    const withTags = `${multiple}:has([data-selection-item], [data-selection-overflow])`;
+    assert.equal(
+      styles(multiple)['padding-inline'],
+      `var(--leaf-component-${component}-padding-left,var(--leaf-density-field-padding))var(--leaf-component-${component}-padding-right,var(--leaf-${component}-end-padding))`,
+    );
+    assert.equal(
+      styles(withTags)['padding-inline-start'],
+      `var(--leaf-component-${component}-padding-left,var(--leaf-selection-block-padding))`,
+    );
+    assert.equal(
+      styles(`${withTags}:where(:dir(rtl))`)['padding-inline-start'],
+      `var(--leaf-component-${component}-padding-right,var(--leaf-selection-block-padding))`,
+    );
+  }
   assert.match(select('.leaf-select--multiple')['--leaf-selection-tag-height'], /min\(28px,/);
   assert.match(
     select('.leaf-select--multiple')['--leaf-selection-tag-radius'],
@@ -393,6 +423,14 @@ test('select multiple reduces start padding and sizes internal tags as small tag
 
 test('cascader popups reduce outer padding and space options cleanly inside columns and search results', async () => {
   const cascader = await compiledStyles('cascader/cascader.scss');
+  const column = cascader('.leaf-cascader__column.leaf-scrollbar');
+  assert.equal(column.flex, '0 0 auto');
+  assert.equal(column.width, 'max-content');
+  assert.equal(cascader('.leaf-cascader__columns')['column-gap'], '4px');
+  assert.equal(
+    cascader('.leaf-cascader__column + .leaf-cascader__column')['padding-inline-start'],
+    '4px',
+  );
   assert.equal(
     cascader('.leaf-floating.leaf-cascader__panel')['--leaf-surface-padding'],
     'var(--leaf-component-floating-padding,4px)',
@@ -554,6 +592,13 @@ test('pagination uses icon-only nav controls and keeps the neutral active page s
     '0px 8px',
   );
   assert.equal(styles('.leaf-pagination__jump').padding, '0px');
+  const jump = '.leaf-pagination__jump';
+  assert.equal(styles(`${jump} .leaf-button__content`).display, 'grid');
+  assert.equal(styles(`${jump} svg`).opacity, '0');
+  for (const state of [':hover:not(:disabled)', ':focus-visible']) {
+    assert.equal(styles(`${jump}${state} .leaf-pagination__ellipsis`).opacity, '0');
+    assert.equal(styles(`${jump}${state} svg`).opacity, '1');
+  }
   assert.equal(
     styles('.leaf-pagination > .leaf-button:not([aria-current=page])')['--leaf-button-rest-color'],
     'var(--leaf-component-pagination-color,var(--leaf-color-text))',
@@ -578,16 +623,30 @@ test('pagination uses icon-only nav controls and keeps the neutral active page s
   assert.equal(disabledActive.cursor, 'not-allowed');
 });
 
-test('compiled styles keep steps/progress fixes, Popconfirm error typography, Avatar border, and virtual Tree lines', async () => {
+test('compiled Steps align horizontal tracks, vertical nodes and completion checks', async () => {
   const steps = await compiledStyles('steps/steps.scss');
-  assert.equal(steps('.leaf-steps--sm')['--leaf-steps-icon-size'], '24px');
-  assert.equal(steps('.leaf-steps--lg')['--leaf-steps-icon-size'], '28px');
-  assert.equal(steps('.leaf-steps--dot .leaf-steps__icon').width, 'var(--leaf-steps-icon-size)');
-  assert.equal(
-    steps('.leaf-steps--dot [data-status=error] .leaf-steps__icon').color,
-    'var(--leaf-color-danger)',
-  );
+  for (const [selector, icon, track] of [
+    ['.leaf-steps--sm', '16px', '3px'],
+    ['.leaf-steps', '18px', '4px'],
+    ['.leaf-steps--lg', '20px', '5px'],
+  ]) {
+    assert.equal(steps(selector)['--leaf-steps-icon-size'], icon);
+    assert.equal(steps(selector)['--leaf-steps-track-size'], track);
+  }
+  assert.equal(steps('.leaf-steps__content')['text-align'], 'center');
+  assert.equal(steps('.leaf-steps__progress')['inline-size'], 'var(--leaf-steps-percent)');
+  assert.equal(steps('.leaf-steps--vertical .leaf-steps__content')['text-align'], 'start');
+  const node = steps('.leaf-steps--vertical .leaf-steps__icon');
+  assert.equal(node.position, 'relative');
+  assert.equal(node.width, 'var(--leaf-steps-node-size)');
+  assert.equal(node.height, node.width);
+  const check = steps('.leaf-steps__check');
+  assert.equal(check.position, 'absolute');
+  assert.equal(check['inset-inline-end'], '-2px');
+  assert.equal(check['inset-block-end'], '-2px');
+});
 
+test('compiled styles keep progress fixes, Popconfirm error typography, Avatar border, and virtual Tree lines', async () => {
   const progress = await compiledStyles('progress/progress.scss');
   assert.equal(progress('.leaf-progress__fill--success').background, 'var(--leaf-color-success)');
   assert.equal(
@@ -611,11 +670,6 @@ test('compiled styles keep steps/progress fixes, Popconfirm error typography, Av
     tree('.leaf-tree--lines .leaf-tree__indent-line')['border-inline-start'],
     '1px dashed var(--leaf-color-border)',
   );
-
-  const rateCss = (await import('sass-embedded')).compile(
-    path.resolve(import.meta.dirname, '../src/rate/rate.scss'),
-  ).css;
-  assert.match(rateCss, /@media \(forced-colors: active\)[\s\S]*\.leaf-rate__empty/u);
 });
 
 test('button isolates ghost and text variants from frame borders and keeps neutral borderColor scoped to outline', async () => {

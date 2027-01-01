@@ -1,4 +1,4 @@
-import { Button, Descriptions, Drawer } from '@ifhover/leaf-ui';
+import { Button, Drawer } from '@ifhover/leaf-ui';
 import { useState } from 'react';
 
 export function DrawerTabs() {
@@ -17,13 +17,16 @@ export function DrawerTabs() {
               key: 'overview',
               label: '概览',
               children: (
-                <Descriptions
-                  items={[
-                    { key: 'region', label: '区域', children: 'cn-east-1' },
-                    { key: 'version', label: '版本', children: 'v2.4.0' },
-                    { key: 'owner', label: '负责人', children: '基础平台组' },
-                  ]}
-                />
+                <dl
+                  style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 12, margin: 0 }}
+                >
+                  <dt>区域</dt>
+                  <dd style={{ margin: 0 }}>cn-east-1</dd>
+                  <dt>版本</dt>
+                  <dd style={{ margin: 0 }}>v2.4.0</dd>
+                  <dt>负责人</dt>
+                  <dd style={{ margin: 0 }}>基础平台组</dd>
+                </dl>
               ),
             },
             {

@@ -37,6 +37,7 @@ export const ExactInputNumber = forwardRef<HTMLInputElement, StringInputNumberPr
       variant = 'default',
       keyboard = true,
       size = 'md',
+      fieldVariant,
       status: statusProp,
       prefix,
       suffix,
@@ -165,6 +166,7 @@ export const ExactInputNumber = forwardRef<HTMLInputElement, StringInputNumberPr
     return (
       <InputNumberFrame
         variant={variant}
+        fieldVariant={fieldVariant}
         size={size}
         status={resolvedStatus}
         disabled={disabled}

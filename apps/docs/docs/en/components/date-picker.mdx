@@ -20,7 +20,7 @@ Choose a date, time or date and time. Calendar modes use local `Date` values; `p
 
 ## Basic usage
 
-Set an initial date with `defaultValue`; choosing a date closes the panel. Use `null` for an empty value.
+Use `null` for an empty value.
 
 <ComponentExample exampleId="basic" preview={<DatePickerBasic />} fileName="basic.tsx">
 
@@ -35,7 +35,7 @@ Set an initial date with `defaultValue`; choosing a date closes the panel. Use `
 
 ### Controlled value and clearing
 
-Manage selection with `value` and `onChange`. Calendar modes provide both a `Date` and a formatted string; clearing returns `null` and `''`. Reset application state when resetting a controlled form field.
+Clearing calls `onChange` with `null` and `''`. Update the controlled value on form reset.
 
 <ComponentExample exampleId="controlled" preview={<DatePickerControlled />} fileName="controlled.tsx">
 
@@ -46,7 +46,7 @@ Manage selection with `value` and `onChange`. Calendar modes provide both a `Dat
 
 ### Interaction states
 
-`disabled` disables the whole control. `readOnly` keeps a read-only value that cannot be changed. `inputReadOnly` prevents typing but still allows panel selection.
+`inputReadOnly` still allows panel selection. `readOnly` prevents all changes.
 
 <ComponentExample exampleId="states" preview={<DatePickerStates />} fileName="states.tsx">
 
@@ -68,7 +68,7 @@ Use `picker` to select a year, quarter, month or week. The returned `Date` is th
 
 ### Restrict selectable dates
 
-`minDate` / `maxDate` include their boundaries, and returning `true` from `disabledDate` disables a date. This example allows weekdays in October only. Restrictions apply to typing and panel selection without clearing an existing value; revalidate it in the application when business rules change. Datetime mode compares complete timestamps against its bounds.
+Bounds are inclusive and use full timestamps in datetime mode. Limits apply to typing and panel selection. Recheck existing values when rules change.
 
 <ComponentExample exampleId="disabled-dates" preview={<DisabledDates />} fileName="disabled-dates.tsx">
 
@@ -79,7 +79,7 @@ Use `picker` to select a year, quarter, month or week. The returned `Date` is th
 
 ### Date and time
 
-With `picker="datetime"`, choose a date and time, then select OK to commit. This mode defaults to `needConfirm={true}`; an outside click discards an unconfirmed date and time.
+Dates with times require confirmation by default. Clicking outside discards pending edits.
 
 <ComponentExample exampleId="datetime" preview={<DatePickerDateTime />} fileName="datetime.tsx">
 
@@ -129,7 +129,7 @@ String formats support `YYYY`, `MM`, `DD`, `HH`, `mm`, `ss` and `Q`. Escape lite
 
 ### Date shortcuts
 
-Use `presets` for common dates. Values may be a `Date` or a function that synchronously returns a `Date`, not a Promise. Choosing a valid preset commits immediately and closes the panel without waiting for OK. Configure Today with `showToday` / `todayText`; use `renderExtraFooter` for custom footer content and handle its business actions in the application.
+Presets take a `Date` or a synchronous function returning one. Valid presets commit immediately, even with `needConfirm`.
 
 <ComponentExample exampleId="presets" preview={<DatePickerPresets />} fileName="presets.tsx">
 
@@ -159,6 +159,7 @@ The main table includes props for different `picker` modes: `format`, `parse`, `
 | `defaultValue` | `Date \| null \| string` | `null` | Initial uncontrolled value, matching picker, restored on form reset. |
 | `onChange` | `((value: Date \| null, dateString: string) => void) \| ((value: string \| null) => void)` | — | Called on commit: Date and formatted string for date modes, only HH:mm[:ss] or null for time. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `status` | `'error' \| 'warning'` | — | Validation appearance |
 | `disabled` | `boolean` | `false` | Disable interaction. |
 | `inputReadOnly` | `boolean` | — | Disable typing while retaining panel selection. |
@@ -230,6 +231,7 @@ Props and callbacks for `picker="time"`; values always use 24-hour strings.
 | `defaultValue` | `string \| null` | `null` | Initial value; uncontrolled fields support native form reset. |
 | `onChange` | `(value: string \| null) => void` | — | Return only a 24-hour string on commit, or null on clear. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Presentation size. |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `status` | `'error' \| 'warning'` | — | Show an error or warning appearance without performing validation. |
 | `allowClear` | `boolean` | `true` | Show a clear action. |
 | `inputReadOnly` | `boolean` | — | Disable typing while retaining panel selection. |

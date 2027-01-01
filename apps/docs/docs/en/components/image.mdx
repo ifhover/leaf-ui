@@ -6,15 +6,15 @@ export const leafDoc = { component: 'useImagePreview', primaryApi: 'ImagePreview
 
 # useImagePreview
 
-Open a single image or a gallery from an event handler. Use native `img` elements for inline images; no image trigger component is required.
+Open an image or gallery from an event handler.
 
 {/* leaf:section basic */}
 
 ## Basic usage
 
-Call `useImagePreview()` inside [ConfigProvider](./config-provider). Without ConfigProvider, wrap the caller in `ImagePreviewProvider`. `preview` accepts a URL, an image object, or an array of either.
+Call `useImagePreview()` inside [ConfigProvider](./config-provider) or `ImagePreviewProvider`.
 
-Example images live in the documentation site's `public/media/` directory. `withBase` only handles the documentation deployment path; replace these URLs with your own image paths in an application.
+Replace `withBase(...)` with your image URLs when copying the example.
 
 <ComponentExample exampleId="basic" preview={<ImageBasic />} width="fit-content" fileName="basic.tsx">
 
@@ -29,7 +29,7 @@ Example images live in the documentation site's `public/media/` directory. `with
 
 ### Galleries and downloads
 
-Set a zero-based `index` to choose the initial image. `downloadable` enables downloading; individual images can use `download={false}` to hide that action. Cross-origin downloads require CORS.
+`index` starts at zero. Cross-origin downloads require CORS on the image server.
 
 <ComponentExample exampleId="service" preview={<ImageService />} width="fit-content" fileName="service.tsx">
 
@@ -38,15 +38,13 @@ Set a zero-based `index` to choose the initial image. `downloadable` enables dow
 
 </ComponentExample>
 
-Use the arrows on either side of the canvas or in the bottom toolbar, left/right arrow keys, or thumbnails to change images, wrapping at either end. You can also drag the thumbnail strip. Drag the image to pan; use the wheel or up/down arrow keys to zoom. Touch supports two-finger pinch and rotation, plus swipe navigation at the initial size. Double-click the image or choose “1:1” to toggle between original and initial size. “Reset image” restores zoom, position, rotation, and flips together.
+Use the arrow keys or swipe to switch images. Navigation arrows remain available when thumbnails are hidden.
 
-The toolbar also offers rotation in both directions and horizontal/vertical flips, without slideshow or browser fullscreen modes. Escape, the top-right button, or clicking the backdrop closes the preview and returns focus to the opener.
+Focus returns to the trigger when the preview closes.
 
-`thumbnails: false` hides thumbnails without removing the previous / next buttons.
+Supply a separate `thumbnailSrc` for large images.
 
-For large originals, provide `thumbnailSrc` so thumbnails do not also download the full-size images. `width` / `height` supply initial layout hints; the loaded image's natural dimensions take precedence.
-
-`preview` returns an idempotent close function. A new request on the same Provider replaces the current gallery. Closing, replacing, or unmounting the caller invokes that gallery's `onClose`. `onIndexChange` reports the current zero-based index; the service manages navigation state for you.
+`preview` returns a close function you can call repeatedly. A new preview in the same Provider replaces the current gallery. Closing the preview, replacing it, or unmounting the caller triggers `onClose`. The viewer manages the current position and passes the zero-based index to `onIndexChange`.
 
 {/* leaf:section api */}
 

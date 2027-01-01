@@ -3,27 +3,34 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   Alert,
+  AutoComplete,
   Badge,
   Card,
+  Cascader,
   Checkbox,
   CheckboxGroup,
+  ColorPicker,
   ConfigProvider,
+  DatePicker,
+  DateRangePicker,
   Form,
   Input,
   InputNumber,
+  InputOTP,
+  InputSearch,
   Pagination,
   Progress,
   RadioGroup,
+  Select,
   Skeleton,
   Switch,
   Tabs,
   Tag,
-  Transfer,
+  Textarea,
+  TreeSelect,
   useConfirm,
-  useLoadingBar,
   useMessage,
   useNotification,
-  VirtualList,
 } from '../index';
 
 afterEach(() => {
@@ -35,7 +42,6 @@ function ServiceActions() {
   const { message } = useMessage();
   const notification = useNotification();
   const confirm = useConfirm();
-  const loading = useLoadingBar();
   return (
     <>
       <button
@@ -58,31 +64,90 @@ function ServiceActions() {
       >
         Confirm request
       </button>
-      <button type="button" onClick={() => loading.start()}>
-        Start scoped bar
-      </button>
-      <button type="button" onClick={() => loading.reset()}>
-        Reset scoped bar
-      </button>
     </>
   );
 }
 
 describe('component defaults rollout', () => {
-  it('isolates Transfer virtual lists from standalone generic list defaults', () => {
+  it('applies muted defaults to field shells, including composed inputs and picker modes', () => {
+    const muted = { variant: 'muted' } as const;
     const { container } = render(
       <ConfigProvider
-        components={{ VirtualList: { horizontal: true, className: 'standalone-list' } }}
+        components={{
+          Input: muted,
+          Select: muted,
+          Textarea: muted,
+          InputOTP: muted,
+          InputNumber: { fieldVariant: 'muted' },
+          AutoComplete: muted,
+          Cascader: muted,
+          TreeSelect: muted,
+          DatePicker: muted,
+          DateRangePicker: muted,
+          ColorPicker: muted,
+        }}
       >
-        <VirtualList items={['Standalone row']} itemKey={(row) => row} renderItem={(row) => row} />
-        <Transfer virtual items={[{ key: 'a', label: 'Transfer row' }]} />
+        <Input />
+        <InputSearch />
+        <InputOTP />
+        <Textarea />
+        <InputNumber />
+        <InputNumber variant="split" stringMode />
+        <Select options={[]} multiple />
+        <TreeSelect options={[]} />
+        <Cascader options={[]} />
+        <AutoComplete options={[]} />
+        <DatePicker />
+        <DatePicker picker="time" />
+        <DateRangePicker />
+        <DateRangePicker picker="time" />
+        <ColorPicker />
+        <ColorPicker mode="gradient" />
+        <Input variant="outline" aria-label="Outlined" />
+        <Select variant="outline" options={[]} />
       </ConfigProvider>,
     );
-    expect(container.querySelectorAll('.standalone-list')).toHaveLength(1);
-    expect(container.querySelector('.leaf-transfer .leaf-virtual-list__canvas')).toHaveStyle({
-      width: '100%',
-    });
+    const fields = (selector: string) =>
+      container.querySelectorAll(`${selector}[data-variant="muted"]`);
+    expect(fields('.leaf-input')).toHaveLength(2);
+    expect(fields('.leaf-input-number__field')).toHaveLength(2);
+    expect(fields('.leaf-input-number--split .leaf-input-number__field')).toHaveLength(1);
+    expect(fields('.leaf-date-picker')).toHaveLength(4);
+    expect(fields('.leaf-color-picker')).toHaveLength(2);
+    for (const selector of [
+      '.leaf-input-otp',
+      '.leaf-textarea',
+      '.leaf-select',
+      '.leaf-tree-select',
+      '.leaf-cascader',
+      '.leaf-autocomplete',
+    ]) {
+      expect(fields(selector), selector).toHaveLength(1);
+    }
+    expect(container.querySelectorAll('[data-variant="outline"]')).toHaveLength(2);
+    expect(container.querySelector('[variant], [fieldvariant]')).toBeNull();
   });
+
+  it('carries the picker appearance into search, color and gradient fields in portals', () => {
+    render(
+      <ConfigProvider
+        components={{ Input: { variant: 'outline' }, InputNumber: { fieldVariant: 'outline' } }}
+      >
+        <Cascader variant="muted" options={[]} showSearch defaultOpen />
+        <ColorPicker variant="muted" defaultOpen />
+        <ColorPicker variant="muted" mode="gradient" defaultOpen />
+      </ConfigProvider>,
+    );
+    for (const selector of [
+      '.leaf-cascader__search .leaf-input',
+      '.leaf-color-picker__panel .leaf-input',
+      '.leaf-color-picker__gradient-field .leaf-color-picker',
+      '.leaf-color-picker__gradient-field .leaf-input-number__field',
+    ]) {
+      expect(document.querySelector(selector), selector).toHaveAttribute('data-variant', 'muted');
+    }
+  });
+
   it('keeps embedded tabs and pagination controls isolated from standalone defaults', () => {
     render(
       <ConfigProvider
@@ -143,7 +208,6 @@ describe('component defaults rollout', () => {
             Confirm: { confirmText: 'Proceed', showCancel: false },
             Tag: { variant: 'solid' },
             Input: { size: 'sm' },
-            LoadingBar: { height: 5, position: 'bottom' },
           }}
         >
           <ServiceActions />
@@ -183,21 +247,6 @@ describe('component defaults rollout', () => {
     ).toHaveClass('leaf-input--sm');
   });
 
-  it('keeps loading presentation stable until the task batch completes', () => {
-    const view = (height: number) => (
-      <ConfigProvider components={{ LoadingBar: { height, position: 'bottom' } }}>
-        <ServiceActions />
-      </ConfigProvider>
-    );
-    const { rerender } = render(view(5));
-    fireEvent.click(screen.getByText('Start scoped bar'));
-    expect(screen.getByRole('progressbar')).toHaveStyle({ height: '5px' });
-    rerender(view(9));
-    expect(screen.getByRole('progressbar')).toHaveStyle({ height: '5px' });
-    fireEvent.click(screen.getByText('Reset scoped bar'));
-    fireEvent.click(screen.getByText('Start scoped bar'));
-    expect(screen.getByRole('progressbar')).toHaveStyle({ height: '9px' });
-  });
   it('keeps group values and field identities independent from individual control defaults', () => {
     const changed = vi.fn();
     render(

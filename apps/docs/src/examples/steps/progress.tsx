@@ -1,7 +1,11 @@
 import { Steps } from '@ifhover/leaf-ui';
 
-const items = [{ title: '创建' }, { title: '确认', description: '65%' }, { title: '完成' }];
+const items = [
+  { title: '选择文件' },
+  { title: '上传文件', description: '65%' },
+  { title: '核对数据' },
+];
 
 export function StepsProgress() {
-  return <Steps aria-label="步骤内进度" current={1} percent={65} items={items} />;
+  return <Steps aria-label="导入数据" current={1} percent={65} items={items} />;
 }

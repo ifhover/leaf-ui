@@ -1,4 +1,5 @@
 import { AvatarSizes } from '../../../src/examples/en/avatar/sizes';
+import { AvatarRadius } from '../../../src/examples/en/avatar/radius';
 import { AvatarShapes } from '../../../src/examples/en/avatar/shapes';
 import { ExtensionDemo } from '../../../src/examples/en/avatar/extensions';
 import { ComponentExample } from '../../../src/components/component-example';
@@ -10,13 +11,15 @@ export const leafDoc = { component: 'AvatarGroup', primaryApi: 'AvatarGroupProps
 
 # AvatarGroup
 
-Display member avatars together, with text fallbacks and overflow counts. Use `Avatar` for each member.
+Show who’s on a team or collaborating on a document.
 
 {/* leaf:section basic */}
 
 ## Basic usage
 
-Place member avatars inside `AvatarGroup` and provide each member name through `Avatar.alt`.
+<a id="tilted-frames"></a>
+
+<a id="status-badges"></a>
 
 <ComponentExample exampleId="basic" preview={<AvatarBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -25,7 +28,7 @@ Place member avatars inside `AvatarGroup` and provide each member name through `
 
 </ComponentExample>
 
-Text avatar colors distinguish members; they do not indicate status.
+To sample frame colors from cross-origin images, enable CORS on the image server and set `imageProps={{ crossOrigin: 'anonymous' }}` on `Avatar`.
 
 {/* leaf:section examples */}
 
@@ -33,7 +36,7 @@ Text avatar colors distinguish members; they do not indicate status.
 
 ### Sizes
 
-Use `AvatarGroup.size` to set the size of avatars in the group.
+An individual avatar’s size takes precedence over the group size.
 
 <ComponentExample exampleId="sizes" preview={<AvatarSizes />} fileName="sizes.tsx" width="fit-content">
 
@@ -44,8 +47,6 @@ Use `AvatarGroup.size` to set the size of avatars in the group.
 
 ### Image avatars
 
-Provide the member's name through `alt`, including when only initials are visible.
-
 <ComponentExample exampleId="image" preview={<AvatarImage />} fileName="image.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/avatar/image.tsx"
@@ -55,7 +56,7 @@ Provide the member's name through `alt`, including when only initials are visibl
 
 ### Fallbacks and defaults
 
-Failed images fall back to `children`, `icon` or the default icon. Changing the image source retries loading.
+Changing the image URL triggers a new load attempt.
 
 <ComponentExample exampleId="fallback" preview={<AvatarFallback />} fileName="fallback.tsx" width="fit-content">
 
@@ -66,7 +67,7 @@ Failed images fall back to `children`, `icon` or the default icon. Changing the 
 
 ### Avatar group overflow
 
-Set `maxCount` to limit visible members, then use `+N` to view the remaining members.
+Hover over `+N` to see the remaining members.
 
 <ComponentExample exampleId="extensions" preview={<ExtensionDemo />} fileName="extensions.tsx" width="fit-content">
 
@@ -77,11 +78,18 @@ Set `maxCount` to limit visible members, then use `+N` to view the remaining mem
 
 ### Shapes
 
-Use `Avatar.shape` to choose circular or square avatars.
-
 <ComponentExample exampleId="shapes" preview={<AvatarShapes />} fileName="shapes.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/avatar/shapes.tsx"
+```
+
+</ComponentExample>
+
+### Corner radius
+
+<ComponentExample exampleId="radius" preview={<AvatarRadius />} fileName="radius.tsx" width="fit-content">
+
+```tsx lineNumbers file="../../../src/examples/en/avatar/radius.tsx"
 ```
 
 </ComponentExample>
@@ -98,9 +106,11 @@ Props for displaying member avatars as a group with overflow counts.
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
+| `variant` | `'default' \| 'tilted'` | `'default'` | Stack avatars by default. `tilted` alternates their tilt and samples a frame color from each image. |
 | `maxCount` | `number` | `Infinity` | Maximum visible avatars; the rest collapse into +N. |
 | `size` | [`AvatarProps`](#avatar-api)`['size']` | — | Avatar size preset; a number is treated as pixels. |
-| `shape` | [`AvatarProps`](#avatar-api)`['shape']` | — | Crop shape |
+| `shape` | [`AvatarProps`](#avatar-api)`['shape']` | — | Avatar shape. Defaults to circles, or rounded squares for `tilted`. |
+| `radius` | [`AvatarProps`](#avatar-api)`['radius']` | — | Corner radius for members and the overflow count, in pixels or as a CSS radius. |
 | `maxContent` | `(hiddenCount: number) => ReactNode` | — | Custom overflow count content |
 
 ### Avatar API
@@ -115,6 +125,8 @@ Props for an individual member avatar within a group.
 | `alt` | `string` | Text or localized default | Accessible name |
 | `size` | `'sm' \| 'md' \| 'lg' \| number` | `'md'` | Preset size or pixel value |
 | `shape` | `'circle' \| 'square'` | `'circle'` | Shape |
+| `radius` | `CSSProperties['borderRadius']` | — | Override the group radius and `shape` with a pixel number or CSS radius. |
+| `badge` | `ReactNode` | — | Custom badge at the bottom right. Include its meaning in `alt`. |
 | `icon` | `ReactNode` | — | Icon displayed without an image. |
 | `onError` | `() => void` | — | Image loading error callback |
 | `children` | `ReactNode` | — | Text or content displayed without an image. |

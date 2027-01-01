@@ -15,8 +15,6 @@ export const leafDoc = { component: 'Skeleton', primaryApi: 'SkeletonProps' };
 
 ## 基础用法
 
-在内容加载期间显示默认骨架占位。
-
 <ComponentExample exampleId="basic" preview={<SkeletonBasic />} fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../src/examples/skeleton/basic.tsx"
@@ -30,7 +28,7 @@ export const leafDoc = { component: 'Skeleton', primaryApi: 'SkeletonProps' };
 
 ### 展示加载结果
 
-由应用维护 `loading`。加载期间不渲染 `children`，设为 `false` 后才显示内容。若需要保留原内容的挂载状态，请使用 [Loading 加载](/components/loading)。
+加载期间 `children` 不会挂载。需要保留内容状态时可用 [Loading](/components/loading)。
 
 <ComponentExample exampleId="content" preview={<SkeletonContent />} fileName="content.tsx">
 
@@ -41,7 +39,7 @@ export const leafDoc = { component: 'Skeleton', primaryApi: 'SkeletonProps' };
 
 ### 头像与圆角
 
-使用 `avatar` 增加头像占位。`round` 只改变标题和正文条目的圆角，不影响头像。
+`round` 只影响标题和正文，头像形状单独设置。
 
 <ComponentExample exampleId="shapes" preview={<SkeletonShapes />} fileName="shapes.tsx">
 
@@ -52,8 +50,6 @@ export const leafDoc = { component: 'Skeleton', primaryApi: 'SkeletonProps' };
 
 ### 行数与宽度
 
-通过 `rows` 设置正文行数，`rowWidths` 设置各行宽度；未指定的行保留默认宽度。
-
 <ComponentExample exampleId="rows" preview={<SkeletonRows />} fileName="rows.tsx">
 
 ```tsx lineNumbers file="../../src/examples/skeleton/rows.tsx"
@@ -62,8 +58,6 @@ export const leafDoc = { component: 'Skeleton', primaryApi: 'SkeletonProps' };
 </ComponentExample>
 
 ### 独立占位元素
-
-使用 `Skeleton.Avatar`、`Skeleton.Button`、`Skeleton.Input` 和 `Skeleton.Image` 组合单个控件或工具栏的骨架结构。
 
 <ComponentExample exampleId="elements" preview={<SkeletonElements />} fileName="elements.tsx" width="fit-content">
 

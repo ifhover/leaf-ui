@@ -17,7 +17,6 @@ import {
   Select,
   Tabs,
   Textarea,
-  Transfer,
   Tree,
   type TreeNode,
 } from './index';
@@ -154,38 +153,6 @@ describe('Extended inputs and form integration', () => {
     expect(screen.getByText('5 / 10')).toBeInTheDocument();
     fireEvent.reset(container.querySelector('form') as HTMLFormElement);
     await waitFor(() => expect(screen.getByText('3 / 10')).toBeInTheDocument());
-  });
-  it('moves only enabled Transfer items and resets its submitted value', async () => {
-    const { container } = render(
-      <ConfigProvider locale="en-US">
-        <form>
-          <Transfer
-            name="people"
-            items={[
-              { key: 'a', label: 'Ada' },
-              { key: 'b', label: 'Ben', disabled: true },
-            ]}
-          />
-        </form>
-      </ConfigProvider>,
-    );
-    await userEvent.click(
-      screen.getAllByRole('checkbox', { name: 'Select all visible items' })[0] as HTMLElement,
-    );
-    await userEvent.click(screen.getByRole('button', { name: 'Move to selected' }));
-    expect(
-      within(screen.getByRole('region', { name: /Selected/ })).getByText('Ada'),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: 'Ben' })).toBeDisabled();
-    expect(new FormData(container.querySelector('form') as HTMLFormElement).get('people')).toBe(
-      '["a"]',
-    );
-    fireEvent.reset(container.querySelector('form') as HTMLFormElement);
-    await waitFor(() =>
-      expect(new FormData(container.querySelector('form') as HTMLFormElement).get('people')).toBe(
-        '',
-      ),
-    );
   });
   it('preserves field DOM and values when FormList moves rows, and resets the list', async () => {
     function Demo() {

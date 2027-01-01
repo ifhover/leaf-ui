@@ -15,8 +15,6 @@ export const leafDoc = { component: 'Alert', primaryApi: 'AlertProps' };
 
 ## 基础用法
 
-使用 `title` 设置提示内容，`description` 补充说明。
-
 <ComponentExample exampleId="basic" preview={<AlertBasic />} fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../src/examples/alert/basic.tsx"
@@ -31,7 +29,7 @@ export const leafDoc = { component: 'Alert', primaryApi: 'AlertProps' };
 
 ### 提示类型
 
-默认展示中性样式，也可通过 `type` 区分成功、警告和危险提示。新代码使用 `danger`；`error` 仅作为兼容别名保留。
+新代码使用 `danger`。`error` 是兼容别名。
 
 <ComponentExample exampleId="types" preview={<AlertTypes />} fileName="types.tsx">
 
@@ -43,8 +41,6 @@ export const leafDoc = { component: 'Alert', primaryApi: 'AlertProps' };
 
 ### 右侧内容
 
-通过 `extra` 在右侧放置按钮、链接等元素，可与关闭按钮同时使用；内容显示在关闭按钮之前。
-
 <ComponentExample exampleId="extra" preview={<AlertExtra />} fileName="extra.tsx">
 
 ```tsx lineNumbers file="../../src/examples/alert/extra.tsx"
@@ -55,7 +51,7 @@ export const leafDoc = { component: 'Alert', primaryApi: 'AlertProps' };
 
 ### 可关闭提示
 
-设置 `closable` 显示关闭按钮。关闭后需重新挂载才能再次显示，本例通过改变 `key` 实现。
+关闭后需要重新挂载才能再次显示，例如更换 `key`。
 
 <ComponentExample exampleId="closable" preview={<AlertClosable />} fileName="closable.tsx">
 
@@ -66,8 +62,6 @@ export const leafDoc = { component: 'Alert', primaryApi: 'AlertProps' };
 </ComponentExample>
 
 ### 图标
-
-使用 `icon` 替换图标，或设置 `showIcon={false}` 隐藏图标。
 
 <ComponentExample exampleId="icons" preview={<AlertIcons />} fileName="icons.tsx">
 

@@ -14,8 +14,6 @@ export const leafDoc = { component: 'Badge', primaryApi: 'BadgeProps' };
 
 ## 基础用法
 
-使用 `count` 设置数量，传入 `children` 将角标附着到内容上；省略 `children` 时将在文档流中独立渲染，传入 `false` 可隐藏。
-
 <ComponentExample exampleId="basic" preview={<BadgeBasic />} fileName="basic.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/badge/basic.tsx"
@@ -29,7 +27,7 @@ export const leafDoc = { component: 'Badge', primaryApi: 'BadgeProps' };
 
 ### 数值规则
 
-超过 `max` 的数值展示为上限加号。零值默认隐藏，设置 `showZero` 后显示。
+省略 `children` 可单独显示角标。数量为零时默认隐藏，设置 `showZero` 可显示零值。
 
 <ComponentExample exampleId="counts" preview={<BadgeCounts />} fileName="counts.tsx" width="fit-content">
 
@@ -40,7 +38,7 @@ export const leafDoc = { component: 'Badge', primaryApi: 'BadgeProps' };
 
 ### 红点提醒
 
-设置 `dot` 只提示有新内容。请通过 `aria-label` 说明提醒的含义。
+用 `aria-label` 说明红点的含义。
 
 <ComponentExample exampleId="dot" preview={<BadgeDot />} fileName="dot.tsx" width="fit-content">
 
@@ -51,7 +49,7 @@ export const leafDoc = { component: 'Badge', primaryApi: 'BadgeProps' };
 
 ### 内置角标
 
-设置 `placement="inside"`，将提醒放在内容内部。为角标留出空间，避免遮挡文字或图标。
+为角标留出空间，避免遮挡内容。
 
 <ComponentExample exampleId="inside" preview={<BadgeInside />} fileName="inside.tsx" width="fit-content">
 

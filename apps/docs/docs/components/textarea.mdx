@@ -15,8 +15,6 @@ export const leafDoc = { component: 'Textarea', primaryApi: 'TextareaProps' };
 
 ## 基础用法
 
-使用多行输入框编辑文本，并为字段提供关联名称。
-
 <ComponentExample exampleId="basic" preview={<TextareaBasic />} fileName="basic.tsx" width={360}>
 
 ```tsx lineNumbers file="../../src/examples/textarea/basic.tsx"
@@ -30,8 +28,6 @@ export const leafDoc = { component: 'Textarea', primaryApi: 'TextareaProps' };
 
 ### 状态
 
-使用 `readOnly`、`disabled` 或 `FormField` 的错误信息表达字段状态。
-
 <ComponentExample exampleId="states" preview={<TextareaStates />} fileName="states.tsx" width={360}>
 
 ```tsx lineNumbers file="../../src/examples/textarea/states.tsx"
@@ -41,7 +37,7 @@ export const leafDoc = { component: 'Textarea', primaryApi: 'TextareaProps' };
 
 ### 自动高度
 
-`autoSize` 根据内容调整高度，`minRows` 与 `maxRows` 限制行数；达到最大高度后在文本域内滚动。
+达到 `maxRows` 后，内容在文本域内滚动。
 
 <ComponentExample exampleId="auto-size" preview={<TextareaAutoHeight />} fileName="auto-size.tsx" width={360}>
 
@@ -51,8 +47,6 @@ export const leafDoc = { component: 'Textarea', primaryApi: 'TextareaProps' };
 </ComponentExample>
 
 ### 字数统计
-
-设置 `showCount` 显示统计，搭配 `maxLength` 限制输入长度。
 
 <ComponentExample exampleId="count" preview={<TextareaCount />} fileName="count.tsx" width={360}>
 
@@ -64,8 +58,6 @@ export const leafDoc = { component: 'Textarea', primaryApi: 'TextareaProps' };
 <a id="进阶用法"></a>
 
 ### 受控输入
-
-通过 `value` 和 `onChange` 管理内容，示例用当前值更新长度提示。
 
 <ComponentExample exampleId="controlled" preview={<TextareaControlled />} fileName="controlled.tsx" width={360}>
 
@@ -89,15 +81,17 @@ export const leafDoc = { component: 'Textarea', primaryApi: 'TextareaProps' };
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 文本域尺寸 |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
 | `status` | `'error' \| 'warning'` | — | 校验状态 |
-| `rows` | `number` | `3` | 初始可见行数 |
 | `resize` | `'none' \| 'vertical' \| 'both'` | `'vertical'` | 允许的手动缩放方向 |
-| `value` / `defaultValue` | `string \| number \| readonly string[]` | — | 受控值 / 非受控初始值 |
-| `onChange` | `ChangeEventHandler<HTMLTextAreaElement>` | — | 从 `event.target.value` 读取内容 |
-| `disabled` / `readOnly` | `boolean` | `false` | 禁用 / 只读 |
-| `ref` | `Ref<HTMLTextAreaElement>` | — | 文本域引用 |
-| `autoSize` | [`boolean \| TextareaAutoSize`](#textareaautosize-api) | `false` | 根据内容调整高度，可限制行数 |
+| `autoSize` | `boolean \| `[`TextareaAutoSize`](#textareaautosize-api) | `false` | 根据内容调整高度，可限制行数 |
 | `showCount` | `boolean \| ((value: string, maxLength?: number) => ReactNode)` | `false` | 显示字数，可自定义渲染 |
+| `value` | `string \| number \| readonly string[]` | — | 受控值。 |
+| `defaultValue` | `string \| number \| readonly string[]` | — | 初始值；非受控模式支持表单重置。 |
+| `onChange` | `ChangeEventHandler<HTMLTextAreaElement>` | — | 值发生变化时调用。 |
+| `disabled` | `boolean` | `false` | 禁用交互。 |
+| `readOnly` | `boolean` | `false` | 锁定业务值，禁止输入、选择、清除和删除。 |
+| `ref` | `Ref<HTMLTextAreaElement>` | — | 文本域引用 |
 
 ### TextareaAutoSize API
 

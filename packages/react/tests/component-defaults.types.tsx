@@ -26,7 +26,6 @@ type InfrastructureOrAlias =
   | 'ImagePreviewProvider'
   | 'MessageProvider'
   | 'NotificationProvider'
-  | 'LoadingBarProvider'
   | 'FAB'
   | 'ResizablePanels';
 type MissingDefaults = Exclude<
@@ -192,7 +191,6 @@ export function expandedComponentDefaultsContracts() {
     Confirm: { confirmText: 'Continue' },
     Message: { duration: 5 },
     Notification: { placement: 'bottom-right' },
-    LoadingBar: { height: 4 },
   };
   // @ts-expect-error Required pagination data stays instance-owned.
   const pagination: LeafComponentDefaults = { Pagination: { total: 100 } };
@@ -226,8 +224,6 @@ export function expandedComponentDefaultsContracts() {
   const removedDataTable: LeafComponentDefaults = { DataTable: { size: 'sm' } };
   // @ts-expect-error A table element ref cannot be shared through regional defaults.
   const tableRef: LeafComponentDefaults = { Table: { tableRef: { current: null } } };
-  // @ts-expect-error Task state is owned by the loading bar instance or service.
-  const loading: LeafComponentDefaults = { LoadingBar: { active: true } };
   // @ts-expect-error Required notification titles remain request-owned.
   const notification: LeafComponentDefaults = { Notification: { title: 'Shared title' } };
   // @ts-expect-error Service identifiers stay request-owned.
@@ -272,7 +268,6 @@ export function expandedComponentDefaultsContracts() {
     scrollRef,
     removedDataTable,
     tableRef,
-    loading,
     notification,
     message,
     provider,

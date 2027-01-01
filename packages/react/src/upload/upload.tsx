@@ -3,6 +3,7 @@ import {
   forwardRef,
   type HTMLAttributes,
   type ReactNode,
+  type RefObject,
   useEffect,
   useId,
   useImperativeHandle,
@@ -13,10 +14,13 @@ import { ButtonControl } from '../button/button';
 import { useComponentProps } from '../config-provider/component-defaults';
 import type { FileItem } from '../filelist';
 import { FileListControl as FileList } from '../filelist/filelist';
-import { fileName, safeFileUrl } from '../filelist/model';
+import { fileName, safeFileUrl, uploadPercent } from '../filelist/model';
+import { UploadParticles } from '../filelist/upload-particles';
 import { FieldScope, useFormField } from '../form/form';
 import { classes } from '../shared/classes';
 import { FormValue } from '../shared/field';
+import { useNaturalHeightTransition, usePresence } from '../shared/presence';
+import type { FieldVariant } from '../shared/types';
 import { useFormattedText } from '../shared/use-formatted-text';
 import { useText } from '../shared/use-text';
 import { acceptsFile, type UploadRequest, type UploadResult, uploadRequest } from './request';
@@ -41,6 +45,7 @@ export interface UploadProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCha
   accept?: string;
   multiple?: boolean;
   disabled?: boolean;
+  variant?: FieldVariant;
   drag?: boolean;
   maxCount?: number;
   maxSize?: number;
@@ -113,6 +118,51 @@ export const AvatarUpload = forwardRef<UploadHandle, AvatarUploadProps>(
   },
 );
 
+function AvatarProgress({
+  file,
+  image,
+}: {
+  file: UploadFile;
+  image: RefObject<HTMLImageElement | null>;
+}) {
+  const t = useText();
+  const format = useFormattedText();
+  const layer = useRef<HTMLSpanElement>(null);
+  const [animatedPercent, setAnimatedPercent] = useState<number>();
+  const uploading = file.status === 'uploading';
+  const present = usePresence(uploading, layer);
+  if (!present) return null;
+  const percent = uploading ? uploadPercent(file.percent) : 100;
+  const shown = Math.min(animatedPercent ?? percent, percent);
+  return (
+    <span
+      ref={layer}
+      className="leaf-upload__avatar-progress"
+      {...(uploading
+        ? {
+            role: 'progressbar',
+            'aria-label': format('fileList.uploadProgress', { name: fileName(file) }),
+            'aria-valuemin': 0,
+            'aria-valuemax': 100,
+            'aria-valuenow': Math.round(percent),
+          }
+        : { 'aria-hidden': true })}
+    >
+      <UploadParticles
+        avatarImage={image}
+        percent={percent}
+        exiting={!uploading}
+        onDisplayChange={setAnimatedPercent}
+      />
+      <span className="leaf-upload__avatar-cover" style={{ height: `${100 - shown}%` }} />
+      <span className="leaf-upload__avatar-overlay">
+        <bdi>{Math.round(shown)}%</bdi>
+        {uploading || shown < 100 ? t('fileList.uploading') : t('fileList.uploadComplete')}
+      </span>
+    </span>
+  );
+}
+
 interface UploadControlProps extends UploadProps {
   avatar?: boolean;
   reuploadText?: string;
@@ -128,6 +178,7 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
     accept,
     multiple = false,
     disabled: disabledProp,
+    variant,
     drag = false,
     maxCount,
     maxSize,
@@ -169,20 +220,26 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
   const count = useRef(0);
   const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const waiting = useRef(new Map<string, UploadFile>());
+  const avatarImage = useRef<HTMLImageElement>(null);
+  const waiting = useRef(new Set<string>());
   const generation = useRef(0);
   const [internal, setInternal] = useState<readonly UploadFile[]>(defaultFileList);
   const [dragging, setDragging] = useState(false);
   const [validating, setValidating] = useState(false);
   const [errors, setErrors] = useState<readonly UploadRejection[]>([]);
   const current = fileList ?? internal;
+  const listFrame = useRef<HTMLDivElement>(null);
+  const listContent = useRef<HTMLDivElement>(null);
+  useNaturalHeightTransition(listFrame, listContent, !avatar, true);
   const avatarFile = current.at(-1);
-  const avatarBusy = avatar && (validating || avatarFile?.status === 'uploading');
+  const avatarUploading = avatar && avatarFile?.status === 'uploading';
+  const avatarBusy = avatar && (validating || avatarUploading);
   const avatarUrl =
-    avatarFile && (!avatarFile.status || avatarFile.status === 'done')
+    avatarFile && (!avatarFile.status || avatarFile.status === 'done' || avatarUploading)
       ? safeFileUrl(avatarFile.url)
       : undefined;
   const [failedAvatarUrl, setFailedAvatarUrl] = useState<string>();
+  if (failedAvatarUrl && failedAvatarUrl !== avatarUrl) setFailedAvatarUrl(undefined);
   const avatarPreview = avatarUrl && avatarUrl !== failedAvatarUrl ? avatarUrl : undefined;
   const avatarLabel = avatarPreview
     ? (reuploadText ?? t('upload.reuploadAvatar'))
@@ -194,6 +251,7 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
       queueMicrotask(() => {
         if (event.defaultPrevented) return;
         generation.current++;
+        serial.current = Promise.resolve();
         for (const job of jobs.current.values()) job.abort();
         jobs.current.clear();
         waiting.current.clear();
@@ -218,19 +276,9 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
       owner?.removeEventListener('formdata', serialize);
     };
   }, [fileList, defaultFileList, form, name, disabled]);
-  const latest = useRef({
-    current,
-    fileList,
-    onChange,
-    action,
-    customRequest,
-    method,
-    headers,
-    data,
-    withCredentials,
-    fieldName,
-  });
-  latest.current = {
+  const settings = {
+    disabled,
+    concurrency: Math.max(1, Math.floor(concurrency) || 1),
     current,
     fileList,
     onChange,
@@ -242,6 +290,8 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
     withCredentials,
     fieldName,
   };
+  const latest = useRef(settings);
+  latest.current = settings;
   const jobs = useRef(new Map<string, AbortController>());
   const urls = useRef(new Map<string, string>());
   const mounted = useRef(true);
@@ -250,6 +300,7 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
     mounted.current = true;
     return () => {
       mounted.current = false;
+      waiting.current.clear();
       for (const job of jobs.current.values()) job.abort();
       jobs.current.clear();
       for (const url of urls.current.values()) URL.revokeObjectURL(url);
@@ -258,6 +309,7 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
   }, []);
   useEffect(() => {
     const present = new Set(current.map((file) => file.uid));
+    for (const uid of waiting.current) if (!present.has(uid)) waiting.current.delete(uid);
     for (const [uid, job] of jobs.current)
       if (!present.has(uid)) {
         job.abort();
@@ -284,22 +336,28 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
       { file: next, reason },
     );
   };
-  const start = async (file: UploadFile) => {
-    if (
-      disabled ||
-      !file.originFile ||
-      jobs.current.has(file.uid) ||
-      !mounted.current ||
-      !latest.current.current.some((item) => item.uid === file.uid)
-    )
-      return;
-    if (jobs.current.size >= Math.max(1, Math.floor(concurrency))) {
-      waiting.current.set(file.uid, file);
-      return;
-    }
-    waiting.current.delete(file.uid);
+  function drainQueue() {
     const config = latest.current;
-    if (!config.action && !config.customRequest) return;
+    if (!mounted.current || config.disabled) return;
+    for (const uid of waiting.current) {
+      if (jobs.current.size >= config.concurrency) break;
+      waiting.current.delete(uid);
+      const file = config.current.find((item) => item.uid === uid);
+      if (file && !jobs.current.has(uid)) void start(file);
+    }
+  }
+  // Controlled removals, re-enabling and concurrency changes can all free a slot.
+  useEffect(() => {
+    if (waiting.current.size) drainQueue();
+  });
+  const enqueue = (uid: string) => {
+    if (latest.current.disabled || jobs.current.has(uid)) return;
+    waiting.current.add(uid);
+    drainQueue();
+  };
+  const start = async (file: UploadFile) => {
+    const config = latest.current;
+    if (!file.originFile || (!config.action && !config.customRequest)) return;
     const request = new AbortController();
     jobs.current.set(file.uid, request);
     update(file.uid, { status: 'uploading', percent: 0, error: undefined }, 'progress');
@@ -362,30 +420,35 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
           'error',
         );
     } finally {
-      if (jobs.current.get(file.uid) === request) jobs.current.delete(file.uid);
-      const next = waiting.current.values().next().value;
-      if (next) void start(next);
+      if (jobs.current.get(file.uid) === request) {
+        jobs.current.delete(file.uid);
+        drainQueue();
+      }
     }
+  };
+  const abort = (uid?: string) => {
+    if (uid === undefined) waiting.current.clear();
+    else waiting.current.delete(uid);
+    for (const file of latest.current.current) {
+      if (uid !== undefined && file.uid !== uid) continue;
+      const job = jobs.current.get(file.uid);
+      if (!job && file.status !== 'uploading') continue;
+      job?.abort();
+      jobs.current.delete(file.uid);
+      update(file.uid, { status: 'cancelled' }, 'cancel');
+    }
+    drainQueue();
   };
   useImperativeHandle(ref, () => ({
     upload: (uid) => {
       for (const file of latest.current.current)
         if (
-          (!uid || file.uid === uid) &&
+          (uid === undefined || file.uid === uid) &&
           ['ready', 'error', 'cancelled'].includes(file.status ?? 'ready')
         )
-          void start(file);
+          enqueue(file.uid);
     },
-    abort: (uid) => {
-      for (const [key, job] of jobs.current)
-        if (!uid || key === uid) {
-          job.abort();
-          jobs.current.delete(key);
-          update(key, { status: 'cancelled' }, 'cancel');
-        }
-      if (uid) waiting.current.delete(uid);
-      else waiting.current.clear();
-    },
+    abort,
     focus: () => trigger.current?.focus(),
   }));
   const addFiles = (files: readonly File[]) => {
@@ -397,7 +460,7 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
         setValidating(true);
         setErrors([]);
         const rejected: UploadRejection[] = [];
-        const accepted: UploadFile[] = [];
+        const accepted: File[] = [];
         for (const original of files) {
           let file = original;
           const reject = (reason: UploadRejection['reason'], message: string) =>
@@ -431,20 +494,25 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
             }
             if (result instanceof File) file = result;
           } catch (reason) {
+            if (!mounted.current || batchGeneration !== generation.current) return;
             reject(
               'validation',
               reason instanceof Error ? reason.message : t('upload.fileValidationFailed'),
             );
             continue;
           }
-          if (!mounted.current || batchGeneration !== generation.current) return;
+          accepted.push(file);
+        }
+        if (!mounted.current || batchGeneration !== generation.current) return;
+        // Allocate preview URLs only once the entire batch is ready to commit.
+        const entries = accepted.map((file): UploadFile => {
           const uid = `${id}-${++count.current}`;
           let url: string | undefined;
           if (/^(image|video|audio)\//.test(file.type)) {
             url = URL.createObjectURL(file);
             urls.current.set(uid, url);
           }
-          accepted.push({
+          return {
             uid,
             name: file.name,
             size: file.size,
@@ -452,28 +520,27 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
             originFile: file,
             status: 'ready',
             url,
-          });
-        }
-        if (!mounted.current || batchGeneration !== generation.current) return;
-        if (accepted.length) {
+          };
+        });
+        if (entries.length) {
           if (avatar) {
             setFailedAvatarUrl(undefined);
             for (const job of jobs.current.values()) job.abort();
             jobs.current.clear();
             waiting.current.clear();
           }
-          commit(avatar ? accepted : [...latest.current.current, ...accepted], {
-            file: accepted.at(-1),
+          commit(avatar ? entries : [...latest.current.current, ...entries], {
+            file: entries.at(-1),
             reason: 'add',
           });
-          if (autoUpload) for (const file of accepted) void start(file);
+          if (autoUpload) for (const file of entries) enqueue(file.uid);
         }
         setErrors(rejected);
         setValidating(false);
         if (rejected.length) onReject?.(rejected);
       })
       .catch((reason) => {
-        if (mounted.current) {
+        if (mounted.current && batchGeneration === generation.current) {
           setValidating(false);
           setErrors([{ file: files[0] as File, reason: 'validation', message: String(reason) }]);
         }
@@ -495,6 +562,7 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
       latest.current.current.filter((item) => item.uid !== entry.uid),
       { file: entry, reason: 'remove' },
     );
+    drainQueue();
   };
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: Drop handling augments the keyboard-accessible choose-file button inside this surface.
@@ -507,6 +575,7 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
         `leaf-upload--${listType}`,
         className,
       )}
+      data-variant={variant}
       data-disabled={disabled || undefined}
       data-dragging={dragging || undefined}
       onDragEnter={(event) => {
@@ -553,37 +622,49 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
         }}
       />
       {avatar ? (
-        <button
-          ref={trigger}
-          id={idProp ?? field?.id}
-          type="button"
-          className="leaf-upload__avatar"
-          data-filled={(!!avatarPreview && !avatarBusy) || undefined}
-          disabled={disabled || avatarBusy}
-          aria-busy={avatarBusy}
-          aria-label={avatarBusy ? t('common.loading') : avatarLabel}
-          onClick={() => input.current?.click()}
-        >
-          {avatarPreview && !avatarBusy ? (
-            <>
-              <img src={avatarPreview} alt="" onError={() => setFailedAvatarUrl(avatarPreview)} />
-              <span className="leaf-upload__avatar-overlay">{avatarLabel}</span>
-            </>
-          ) : (
-            <>
-              {avatarBusy ? (
-                <LoaderCircle
-                  className="leaf-upload__avatar-spinner"
-                  size={20}
-                  aria-hidden="true"
+        <div className="leaf-upload__avatar-frame">
+          <button
+            ref={trigger}
+            id={idProp ?? field?.id}
+            type="button"
+            className="leaf-upload__avatar"
+            data-filled={(!!avatarPreview && !validating) || undefined}
+            data-uploading={avatarUploading || undefined}
+            disabled={disabled || avatarBusy}
+            aria-busy={avatarBusy}
+            aria-label={avatarBusy ? t('common.loading') : avatarLabel}
+            onClick={() => input.current?.click()}
+          >
+            {avatarPreview && !validating ? (
+              <>
+                <img
+                  key={avatarPreview}
+                  ref={avatarImage}
+                  src={avatarPreview}
+                  alt=""
+                  onError={() => setFailedAvatarUrl(avatarPreview)}
                 />
-              ) : (
-                <Plus size={20} aria-hidden="true" />
-              )}
-              <span>{children ?? t('upload.uploadAvatar')}</span>
-            </>
+                <span className="leaf-upload__avatar-overlay">{avatarLabel}</span>
+              </>
+            ) : avatarUploading ? null : (
+              <>
+                {validating ? (
+                  <LoaderCircle
+                    className="leaf-upload__avatar-spinner"
+                    size={20}
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Plus size={20} aria-hidden="true" />
+                )}
+                <span>{children ?? t('upload.uploadAvatar')}</span>
+              </>
+            )}
+          </button>
+          {!validating && avatarFile && (avatarUploading || avatarFile.status === 'done') && (
+            <AvatarProgress key={avatarFile.uid} file={avatarFile} image={avatarImage} />
           )}
-        </button>
+        </div>
       ) : drag ? (
         <button
           ref={trigger}
@@ -637,50 +718,54 @@ const UploadControl = forwardRef<UploadHandle, UploadControlProps>(function Uplo
           ))}
         </ul>
       )}
-      {showFileList && current.length > 0 && (
-        <FieldScope>
-          <FileList
-            items={current}
-            listType={listType}
-            disabled={disabled}
-            removable
-            onRemove={remove}
-            renderActions={(file, actions) => (
-              <>
-                {file.status === 'uploading' && (
-                  <ButtonControl
-                    variant="text"
-                    size="icon-sm"
-                    disabled={disabled}
-                    aria-label={format('upload.cancelUpload', { name: fileName(file) })}
-                    onClick={() => {
-                      if (!file.uid) return;
-                      jobs.current.get(file.uid)?.abort();
-                      jobs.current.delete(file.uid);
-                      update(file.uid, { status: 'cancelled' }, 'cancel');
-                    }}
-                  >
-                    <X aria-hidden="true" />
-                  </ButtonControl>
-                )}
-                {['error', 'cancelled', 'ready'].includes(file.status ?? '') &&
-                  (action || customRequest) &&
-                  file.originFile && (
-                    <ButtonControl
-                      variant="text"
-                      size="icon-sm"
-                      disabled={disabled}
-                      aria-label={format('upload.retryUpload', { name: fileName(file) })}
-                      onClick={() => void start(file as UploadFile)}
-                    >
-                      <RotateCw aria-hidden="true" />
-                    </ButtonControl>
+      {!avatar && (
+        <div ref={listFrame}>
+          <div ref={listContent} className="leaf-upload__list">
+            {showFileList && current.length > 0 && (
+              <FieldScope>
+                <FileList
+                  items={current}
+                  listType={listType}
+                  disabled={disabled}
+                  removable
+                  onRemove={remove}
+                  renderActions={(file, actions) => (
+                    <>
+                      {file.status === 'uploading' && (
+                        <ButtonControl
+                          variant="text"
+                          size="icon-sm"
+                          disabled={disabled}
+                          aria-label={format('upload.cancelUpload', { name: fileName(file) })}
+                          onClick={() => {
+                            if (!file.uid) return;
+                            abort(file.uid);
+                          }}
+                        >
+                          <X aria-hidden="true" />
+                        </ButtonControl>
+                      )}
+                      {['error', 'cancelled', 'ready'].includes(file.status ?? '') &&
+                        (action || customRequest) &&
+                        file.originFile && (
+                          <ButtonControl
+                            variant="text"
+                            size="icon-sm"
+                            disabled={disabled}
+                            aria-label={format('upload.retryUpload', { name: fileName(file) })}
+                            onClick={() => file.uid && enqueue(file.uid)}
+                          >
+                            <RotateCw aria-hidden="true" />
+                          </ButtonControl>
+                        )}
+                      {actions}
+                    </>
                   )}
-                {actions}
-              </>
+                />
+              </FieldScope>
             )}
-          />
-        </FieldScope>
+          </div>
+        </div>
       )}
     </div>
   );

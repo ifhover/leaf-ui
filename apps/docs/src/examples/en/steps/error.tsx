@@ -1,7 +1,11 @@
 import { Steps } from '@ifhover/leaf-ui';
 
-const items = [{ title: 'Create' }, { title: 'Review' }, { title: 'Done' }];
+const items = [
+  { title: 'Add domain', description: 'Enter a domain' },
+  { title: 'Verify', description: 'Check DNS' },
+  { title: 'Connect', description: 'Set up TLS' },
+];
 
 export function StepsError() {
-  return <Steps aria-label="Failed step" current={1} status="error" items={items} />;
+  return <Steps aria-label="Domain setup" current={1} status="error" items={items} />;
 }

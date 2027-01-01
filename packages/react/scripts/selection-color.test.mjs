@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { compiledStyles } from './compiled-styles.mjs';
 
-test('standalone LinkButton uses readable primary text and interaction roles while Button danger is solid fill and ghost uses primary-soft', async () => {
+test('Button variants and LinkButton use their theme colors and respect state overrides', async () => {
   const button = await compiledStyles('button/button.scss');
   const base = button('.leaf-button');
   assert.equal(base['--leaf-button-hover-color'], 'var(--leaf-button-base-color)');
@@ -19,33 +19,35 @@ test('standalone LinkButton uses readable primary text and interaction roles whi
   assert.equal(danger['--leaf-button-active-background'], 'var(--leaf-color-danger-active)');
 
   const ghost = button('.leaf-button:is(.leaf-button--ghost)');
-  assert.equal(ghost['--leaf-button-rest-color'], 'var(--leaf-color-primary-ink)');
-  assert.equal(ghost['--leaf-button-rest-background'], 'var(--leaf-color-primary-soft)');
+  assert.equal(ghost['--leaf-button-on-color'], 'var(--leaf-color-text)');
+  assert.equal(ghost['--leaf-button-rest-color'], 'var(--leaf-button-on-color)');
+  assert.equal(ghost['--leaf-button-rest-background'], 'var(--leaf-color-surface-muted)');
   assert.equal(ghost['--leaf-button-rest-border'], 'transparent');
   assert.equal(ghost['--leaf-button-rest-shadow'], 'none');
+  assert.equal(ghost['--leaf-button-active-color'], 'var(--leaf-button-base-color)');
   assert.equal(
     ghost['--leaf-button-hover-background'],
-    'color-mix(in srgb,var(--leaf-color-primary-soft-hover)25%,var(--leaf-button-base-background))',
+    'var(--leaf-component-button-background,color-mix(in srgb,var(--leaf-color-option-hover),var(--leaf-color-surface-muted)))',
   );
   assert.equal(
     ghost['--leaf-button-active-background'],
-    'color-mix(in srgb,var(--leaf-color-primary-soft-hover)50%,var(--leaf-button-base-background))',
+    'var(--leaf-component-button-background,var(--leaf-color-option-hover))',
   );
 
   const linkButton = await compiledStyles('linkbutton/linkbutton.scss');
   const linkBase = linkButton('.leaf-link-button');
   assert.equal(
     linkBase.transition,
-    'color var(--leaf-motion-color)cubic-bezier(0.645,0.045,0.355,1)',
+    'var(--leaf-action-transition),text-decoration-color var(--leaf-motion-color)var(--leaf-motion-easing)',
   );
-  assert.equal(linkBase['--leaf-link-button-rest-color'], 'var(--leaf-color-primary-ink)');
+  assert.equal(linkBase['--leaf-link-button-rest-color'], 'var(--leaf-color-primary)');
   assert.equal(
     linkBase['--leaf-link-button-hover-color'],
-    'var(--leaf-color-primary-link-hover,var(--leaf-link-button-rest-color))',
+    'var(--leaf-color-primary-hover,var(--leaf-link-button-rest-color))',
   );
   assert.equal(
     linkBase['--leaf-link-button-active-color'],
-    'var(--leaf-color-primary-link-active,var(--leaf-link-button-hover-color))',
+    'var(--leaf-color-primary-active,var(--leaf-link-button-hover-color))',
   );
   const linkSecondary = linkButton('.leaf-link-button--secondary');
   assert.equal(linkSecondary['--leaf-link-button-rest-color'], 'var(--leaf-color-text-muted)');
@@ -60,35 +62,66 @@ test('standalone LinkButton uses readable primary text and interaction roles whi
   );
   assert.equal(solid['--leaf-button-active-background'], 'var(--leaf-button-active)');
 
-  const outline = button('.leaf-button:is(.leaf-button--outline)');
+  const outline = { ...base, ...button('.leaf-button:is(.leaf-button--outline)') };
   assert.equal(outline['--leaf-button-rest-color'], 'var(--leaf-color-text)');
   assert.equal(outline['--leaf-button-rest-background'], 'var(--leaf-color-surface)');
   assert.equal(outline['--leaf-button-rest-border'], 'var(--leaf-color-border)');
   assert.equal(outline['--leaf-button-rest-shadow'], 'var(--leaf-shadow-control)');
-  for (const state of ['hover', 'active']) {
-    assert.equal(outline[`--leaf-button-${state}-color`], 'var(--leaf-button-base-color)');
-    assert.match(outline[`--leaf-button-${state}-border`], /--leaf-color-border-hover/u);
-    assert.match(outline[`--leaf-button-${state}-background`], /--leaf-color-text/u);
-  }
+  assert.equal(outline['--leaf-button-hover-color'], 'var(--leaf-button-base-color)');
+  assert.equal(outline['--leaf-button-active-color'], 'var(--leaf-button-base-color)');
+  assert.equal(outline['--leaf-button-hover-border'], 'var(--leaf-button-base-border)');
+  assert.equal(
+    outline['--leaf-button-active-border'],
+    'var(--leaf-component-button-border-color,var(--leaf-frame-border-color,var(--leaf-color-border-hover)))',
+  );
+  assert.equal(
+    outline['--leaf-button-hover-background'],
+    'color-mix(in srgb,var(--leaf-color-text)2%,var(--leaf-button-base-background))',
+  );
+  assert.equal(
+    outline['--leaf-button-active-background'],
+    'color-mix(in srgb,var(--leaf-color-text)4%,var(--leaf-button-base-background))',
+  );
+  const interacting = button(
+    '.leaf-button:is(.leaf-button--outline):where(:hover:not(:focus-visible), :active):not(:disabled):not([data-loading])',
+  );
+  assert.equal(interacting['--leaf-button-rest-shadow'], 'none');
+  const group = await compiledStyles('buttongroup/buttongroup.scss');
+  assert.equal(
+    group('.leaf-button-group')['--leaf-button-group-hover'],
+    'color-mix(in srgb,var(--leaf-color-text)2%,var(--leaf-component-button-group-background,var(--leaf-color-surface)))',
+  );
   const variants =
     '.leaf-button:is(.leaf-button--solid, .leaf-button--outline, .leaf-button--ghost, .leaf-button--text, .leaf-button--danger)';
   assert.throws(() => button('.leaf-button--link'), /missing compiled rule/u);
-  assert.equal(
-    button(`${variants}:active:not(:disabled):not([data-loading])`).translate,
-    undefined,
+  const hover = button(
+    `${variants}:hover:not(:disabled):not([data-loading]):where(:not(:focus-visible))`,
   );
+  const active = button(`${variants}:active:not(:disabled):not([data-loading])`);
+  assert.equal(active.translate, undefined);
   assert.equal(
-    button(`${variants}:hover:not(:disabled):not([data-loading]):where(:not(:focus-visible))`)
-      .color,
+    hover.color,
     'var(--leaf-component-button-hover-color,var(--leaf-button-hover-color))',
   );
   assert.equal(
-    button(`${variants}:active:not(:disabled):not([data-loading])`).color,
+    hover['border-color'],
+    'var(--leaf-component-button-hover-border-color,var(--leaf-button-hover-border))',
+  );
+  assert.equal(
+    hover['box-shadow'],
+    'var(--leaf-component-button-hover-shadow,var(--leaf-button-base-shadow))',
+  );
+  assert.equal(
+    active.color,
     'var(--leaf-component-button-active-color,var(--leaf-button-active-color))',
   );
   assert.equal(
-    button(`${variants}:active:not(:disabled):not([data-loading])`)['border-color'],
+    active['border-color'],
     'var(--leaf-component-button-active-border-color,var(--leaf-button-active-border))',
+  );
+  assert.equal(
+    active['box-shadow'],
+    'var(--leaf-component-button-active-shadow,var(--leaf-button-active-shadow))',
   );
   assert.equal(
     button(`${variants}:disabled`).color,
@@ -121,7 +154,7 @@ test('line Tabs use primary selection feedback and sliding indicator without sol
   for (const state of ['hover', 'active']) {
     assert.equal(selected[`--leaf-tabs-tab-${state}-color`], 'var(--leaf-tabs-tab-color)');
   }
-  assert.equal(line.transition, 'color calc(var(--leaf-motion-color)* 1.5)ease');
+  assert.equal(line.transition, 'color var(--leaf-motion-color)var(--leaf-motion-easing)');
   assert.equal(selected['text-shadow'], '0 0 0.25px currentColor');
   for (const state of ['hover', 'active']) {
     const selector =
@@ -245,7 +278,7 @@ test('line Tabs share 0.17.x spacing, bottom hairline divider, and sliding indic
   assert.match(
     tabs('.leaf-tabs--line > .leaf-tabs__header .leaf-tabs__indicator[data-animate=true]')
       .transition,
-    /transform calc\(var\(--leaf-motion-color\)\* 1\.5\)/,
+    /transform var\(--leaf-motion-slow\)var\(--leaf-motion-easing\)/,
   );
   const headerDivider = tabs('.leaf-tabs--line > .leaf-tabs__header::before');
   assert.equal(headerDivider['border-block-end'], '1px solid');
@@ -327,14 +360,29 @@ test('compiled solid selections retain base fills, foregrounds and visible bound
     assert.equal(selected.color, 'var(--leaf-color-on-primary)');
     assert.ok(selected[border].includes('--leaf-color-primary'), `${file}: selected boundary`);
   }
+});
+
+test('compiled Steps match titles to segments and use success for completion checks', async () => {
   const steps = await compiledStyles('steps/steps.scss');
-  const finished = steps('[data-status=finish] .leaf-steps__icon');
-  assert.equal(steps('.leaf-steps__icon').border, '0px');
-  assert.equal(finished.color, 'var(--leaf-steps-finish-color)');
-  assert.match(finished.background, /--leaf-steps-finish-color/u);
-  const processIcon = steps('[data-status=process] .leaf-steps__icon');
-  assert.equal(processIcon.background, 'var(--leaf-steps-process-color)');
-  assert.equal(processIcon.color, 'var(--leaf-steps-process-foreground)');
+  for (const [state, color] of [
+    ['finish', 'var(--leaf-color-primary)'],
+    ['process', 'var(--leaf-color-primary)'],
+    ['error', 'var(--leaf-color-danger)'],
+  ]) {
+    const item = steps(`.leaf-steps__item[data-status=${state}]`);
+    assert.equal(item['--leaf-steps-track-color'], color);
+    assert.equal(item.color, 'var(--leaf-steps-track-color)');
+  }
+  assert.equal(steps('.leaf-steps__content').color, 'inherit');
+  assert.equal(steps('.leaf-steps__description').color, 'var(--leaf-color-text-muted)');
+  assert.equal(steps('.leaf-steps__track').background, 'var(--leaf-steps-track-color)');
+  assert.equal(steps('.leaf-steps__progress').background, 'var(--leaf-steps-track-color)');
+  assert.equal(steps('.leaf-steps__check').background, 'var(--leaf-color-success)');
+  assert.equal(steps('.leaf-steps__check').color, 'var(--leaf-color-on-success)');
+  assert.equal(
+    steps('.leaf-steps--vertical .leaf-steps__item:not(:last-child)::before').background,
+    'var(--leaf-color-border)',
+  );
 });
 
 test('compiled tree drag preview keeps the medium shadow role', async () => {
@@ -438,14 +486,15 @@ test('Input fills its shell and only rounds native edges that meet the outer fra
         '0px',
       );
     }
-    assert.equal(
-      input(`.leaf-input > :${child}-child:not(.leaf-input__native)`)[`margin-inline-${side}`],
-      'var(--leaf-density-field-padding)',
-    );
+    const affix =
+      child === 'first'
+        ? '.leaf-input > :first-child:not(.leaf-input__native)'
+        : '.leaf-input > :last-child:not(.leaf-input__native, .leaf-clear)';
+    assert.equal(input(affix)[`margin-inline-${side}`], 'var(--leaf-density-field-padding)');
   }
 });
 
-test('choice rows retain neutral hover while accent-selected popups keep primary-soft selection immune to hover', async () => {
+test('choice rows retain neutral hover and preserve their selected surface during hover', async () => {
   for (const [file, selector, selectedAccent] of [
     ['select/select.scss', '.leaf-select__panel .leaf-floating__option', true],
     ['cascader/cascader.scss', '.leaf-cascader__panel .leaf-floating__option', true],
@@ -479,7 +528,9 @@ test('choice rows retain neutral hover while accent-selected popups keep primary
     if (selectedAccent) {
       assert.equal(
         rule(`${selector}:is([aria-selected=true], [data-selected])::before`).background,
-        'var(--leaf-color-primary-soft)',
+        file === 'timepicker/timepicker.scss'
+          ? 'var(--leaf-color-primary-soft)'
+          : 'var(--leaf-color-surface-muted)',
         file,
       );
     }
@@ -495,15 +546,16 @@ test('choice rows retain neutral hover while accent-selected popups keep primary
     );
   }
   const treeSelect = await compiledStyles('treeselect/treeselect.scss');
-  const treeSelectRow = '.leaf-tree-select__panel .leaf-tree__row';
+  const treeSelectRow =
+    '.leaf-tree-select__panel .leaf-tree__row:is([aria-selected=true], [data-selected], .leaf-tree__item[aria-checked=true] > *)';
   assert.equal(
-    treeSelect(`${treeSelectRow}:is([aria-selected=true], [data-selected])::before`).background,
-    'var(--leaf-color-primary-soft)',
+    treeSelect(`${treeSelectRow}::before`).background,
+    'var(--leaf-color-surface-muted)',
   );
   assert.equal(
     treeSelect(
-      `${treeSelectRow}:is([aria-selected=true], [data-selected]):is(:hover, :focus-visible, :active, [data-highlighted=true]):not(:disabled):not([aria-disabled=true]):not([data-disabled])::before`,
+      `${treeSelectRow}:is(:hover, :focus-visible, :active, [data-highlighted=true]):not(:disabled):not([aria-disabled=true]):not([data-disabled])::before`,
     ).background,
-    'var(--leaf-color-primary-soft)',
+    'var(--leaf-color-surface-muted)',
   );
 });

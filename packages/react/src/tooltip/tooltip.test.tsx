@@ -5,6 +5,26 @@ import { describe, expect, it, vi } from 'vitest';
 import { Button, Tooltip } from '../index';
 
 describe('Tooltip', () => {
+  it('opens and closes on hover with zero delay by default', async () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <Tooltip content="Help">
+          <Button>Hover</Button>
+        </Tooltip>,
+      );
+      const button = screen.getByRole('button');
+      fireEvent.pointerEnter(button, { pointerType: 'mouse' });
+      await act(() => vi.advanceTimersByTimeAsync(0));
+      expect(screen.getByRole('tooltip')).toBeVisible();
+      fireEvent.pointerLeave(button);
+      await act(() => vi.advanceTimersByTimeAsync(0));
+      expect(screen.queryByRole('tooltip')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('shows an arrow by default and allows it to be disabled', () => {
     const { rerender } = render(
       <Tooltip open content="Help">

@@ -14,8 +14,6 @@ export const leafDoc = { component: 'Switch', primaryApi: 'SwitchProps' };
 
 ## 基础用法
 
-使用开关切换开启和关闭状态，并提供关联名称。
-
 <ComponentExample exampleId="basic" preview={<SwitchBasic />} fileName="basic.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/switch/basic.tsx"
@@ -29,7 +27,7 @@ export const leafDoc = { component: 'Switch', primaryApi: 'SwitchProps' };
 
 ### 禁用与加载
 
-`disabled` 禁用交互。保存期间设置 `loading` 可阻止重复操作，异步请求由应用处理。
+保存期间可用 `loading` 阻止重复操作。
 
 <ComponentExample exampleId="states" preview={<SwitchStates />} fileName="states.tsx" width="fit-content">
 
@@ -40,8 +38,6 @@ export const leafDoc = { component: 'Switch', primaryApi: 'SwitchProps' };
 
 ### 尺寸
 
-通过 `size` 设置开关尺寸。
-
 <ComponentExample exampleId="sizes" preview={<SwitchSizes />} fileName="sizes.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/switch/sizes.tsx"
@@ -51,7 +47,7 @@ export const leafDoc = { component: 'Switch', primaryApi: 'SwitchProps' };
 
 ### 受控状态
 
-通过 `checked` 控制状态，在 `onChange` 中从 `event.target.checked` 读取布尔值。
+从 `event.target.checked` 读取开关状态。
 
 <ComponentExample exampleId="controlled" preview={<SwitchControlled />} fileName="controlled.tsx" width="fit-content">
 

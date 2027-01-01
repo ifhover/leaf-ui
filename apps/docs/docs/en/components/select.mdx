@@ -45,7 +45,7 @@ Use unique, nonempty strings for option values. Give the control an associated l
 
 <a id="common-usage"></a>
 
-Manage the selection with `value` and `onChange`. Clearing a single selection returns `""` and `undefined`. For controlled fields, a form reset must also reset application state.
+Clearing a single selection returns `""` and `undefined`. Reset the controlled value when the form resets.
 
 <ComponentExample exampleId="controlled" preview={<SelectControlled />} fileName="controlled.tsx">
 
@@ -57,8 +57,6 @@ Manage the selection with `value` and `onChange`. Clearing a single selection re
 
 ### Control sizes
 
-Use `size` to select the control size.
-
 <ComponentExample exampleId="control-sizes" preview={<ControlSizes />} fileName="control-sizes.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/guide/control-sizes.tsx"
@@ -69,7 +67,7 @@ Use `size` to select the control size.
 
 ### Search
 
-Enable local filtering with `showSearch`. Default substring matching reads string, numeric, and simple intrinsic JSX labels (override with `searchLabel`), sorts prefix matches first, and highlights matched text. Custom `filterOption` callbacks and `filterOption={false}` remote filtering preserve the caller-supplied order.
+Local search prioritizes prefix matches. Supply `searchLabel` for complex labels. For remote search, update options in `onSearch` and set `filterOption={false}` to preserve server order.
 
 <ComponentExample exampleId="search" preview={<SelectSearch />} fileName="search.tsx">
 
@@ -93,8 +91,6 @@ Multiple selection uses a string array; clearing returns `[]`. With `name`, nati
 
 ### States
 
-Use `loading` while options are being requested. Customize the empty message with `notFoundContent`.
-
 <ComponentExample exampleId="states" preview={<SelectStates />} fileName="states.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/select/states.tsx"
@@ -105,7 +101,7 @@ Use `loading` while options are being requested. Customize the empty message wit
 
 ### Grouped options
 
-Group labels organize options and cannot be selected. Options within a group still participate in search.
+Group headings are not selectable. Their options remain searchable.
 
 <ComponentExample exampleId="grouped-options" preview={<GroupedOptions />} fileName="grouped-options.tsx">
 
@@ -117,7 +113,7 @@ Group labels organize options and cannot be selected. Options within a group sti
 
 ### Selection limit
 
-`maxCount` limits the number of selected values. Existing selections can still be removed at the limit.
+Selected items can still be removed at the limit.
 
 <ComponentExample exampleId="limits" preview={<SelectLimits />} fileName="limits.tsx">
 
@@ -129,7 +125,7 @@ Group labels organize options and cannot be selected. Options within a group sti
 
 ### Tag wrapping
 
-Tags stay on a single line by default and overflow items collapse into `+N`. Set `tagWrap` to allow wrapping; `maxTagCount` limits visible tags, not selected values, and `maxTagCount="responsive"` also collapses tags to a single line based on the available width.
+`maxTagCount` limits displayed tags only. `maxTagCount="responsive"` fits tags to the available width. `tagWrap` allows wrapping.
 
 <ComponentExample exampleId="single-line" preview={<SingleLine />} fileName="single-line.tsx">
 
@@ -143,7 +139,7 @@ Tags stay on a single line by default and overflow items collapse into `+N`. Set
 
 <a id="advanced-usage"></a>
 
-With `allowCreate`, a creation candidate appears when the input has no exact match in an existing value or search label. The option is created only after choosing that candidate. Update `options` in `onCreate` to keep created options in application state.
+Choose the create option to confirm a new entry. Update `options` in `onCreate` to keep it.
 
 <ComponentExample exampleId="create-option" preview={<CreateOption />} fileName="create-option.tsx">
 
@@ -155,7 +151,7 @@ With `allowCreate`, a creation candidate appears when the input has no exact mat
 
 ### Large lists
 
-Virtual scrolling is enabled automatically above 100 options; no explicit `virtual` is needed. Set `virtual={false}` to opt out.
+Virtual scrolling starts automatically above 100 options.
 
 <ComponentExample exampleId="virtual-list" preview={<VirtualList />} fileName="virtual-list.tsx">
 
@@ -167,7 +163,7 @@ Virtual scrolling is enabled automatically above 100 options; no explicit `virtu
 
 ### Custom option content
 
-Use `optionRender` to add option details; the second parameter supplies `{ query, highlight }` to reuse query highlighting inside custom layouts. The selected value still displays its `label`.
+`optionRender` changes the list only. The selected value still displays `label`.
 
 <ComponentExample exampleId="rich-options" preview={<SelectRichOptions />} fileName="rich-options.tsx">
 
@@ -191,7 +187,7 @@ Call the `remove` callback supplied to `tagRender` when a custom tag closes, so 
 
 ### Popup width
 
-The popup matches the field by default. `popupWidth="auto"` fits the content, and a number sets a fixed pixel width. Set `popupMaxWidth` when a maximum is needed. All modes remain bounded by the available viewport.
+The popup matches the control width by default and fits the viewport.
 
 <ComponentExample exampleId="popup" preview={<SelectPopup />} fileName="popup.tsx">
 
@@ -203,7 +199,7 @@ The popup matches the field by default. `popupWidth="auto"` fits the content, an
 
 ### Controlled popup and extra actions
 
-Control expansion with `open` and `onOpenChange`. When adding actions with `popupRender`, retain the supplied `content` rather than replacing the option list.
+Keep the supplied `content` when adding actions with `popupRender`.
 
 <ComponentExample exampleId="popup-action" preview={<PopupAction />} fileName="popup-action.tsx">
 
@@ -231,6 +227,7 @@ Use `name`, `required`, `form` and uncontrolled reset behavior for [forms](form)
 | `onChange` | `((value: string, option?: `[`SelectOption`](#selectoption)`) => void) \| ((value: string[], options: `[`SelectOption`](#selectoption)`[]) => void)` | — | Single mode returns the value and option, or an empty string and undefined when cleared; multiple mode returns value and option arrays, both empty when cleared. |
 | `multiple` | `false \| true` | `false` | Use arrays for multiple values; default [] |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `status` | `'error' \| 'warning'` | — | Validation appearance |
 | `disabled` | `boolean` | `false` | Disable interaction. |
 | `allowClear` | `boolean` | `false` | Show a clear button |

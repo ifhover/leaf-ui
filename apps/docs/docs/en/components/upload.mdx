@@ -16,7 +16,7 @@ Choose files and manage upload progress, cancellation and retries. Use [FileList
 
 ## Basic usage
 
-Without `action` or `customRequest`, files are selected and remain ready; no request is sent.
+Files stay pending until you supply `action` or `customRequest`.
 
 <ComponentExample exampleId="basic" preview={<UploadBasic />} fileName="basic.tsx" width={480}>
 
@@ -25,7 +25,7 @@ Without `action` or `customRequest`, files are selected and remain ready; no req
 
 </ComponentExample>
 
-Upload examples use simulated local requests and do not send files to a server.
+The examples simulate requests locally. Files stay on your device.
 
 {/* leaf:section examples */}
 
@@ -35,7 +35,7 @@ Upload examples use simulated local requests and do not send files to a server.
 
 <a id="drag-progress-and-cancellation" />
 
-Set `drag` to show the dropzone and `concurrency={2}` to upload at most two files at a time while the rest wait in a queue. Select at least three files to see the queue. Cancel an active upload, or retry a cancelled or failed file from the list.
+Choose at least three files to see the queue. Retry canceled or failed uploads from the list.
 
 <a id="concurrent-uploads" />
 
@@ -48,7 +48,7 @@ Set `drag` to show the dropzone and `concurrency={2}` to upload at most two file
 
 ### Avatar upload
 
-Use `AvatarUpload` to upload a single avatar image automatically after selection. Click the uploaded image to choose a replacement.
+Selecting a photo starts the upload. Click the avatar to replace it.
 
 <ComponentExample exampleId="avatar" preview={<UploadAvatar />} fileName="avatar.tsx" width="fit-content">
 
@@ -57,13 +57,11 @@ Use `AvatarUpload` to upload a single avatar image automatically after selection
 
 </ComponentExample>
 
-Invalid selections keep the current file. Once validation passes, the list switches to the new file; update your saved avatar URL only after upload succeeds. On failure, an error appears and you can choose again.
-
-This example displays a temporary local preview URL. In a real integration, return a persistent `url` from the upload result.
+A failed validation keeps the old image. A valid photo replaces the preview immediately. After upload succeeds, store the `url` returned by the server.
 
 ### File restrictions
 
-Use `accept`, `maxSize` and `maxCount` to limit file types, size and total count. Rejected files show an error and trigger `onReject`; valid files in the same selection are still accepted. Validate files on the server as well.
+Rejected files trigger `onReject`. Valid files in the same batch are accepted. Validate files on the server too.
 
 <ComponentExample exampleId="restrictions" preview={<UploadRestrictions />} fileName="restrictions.tsx" width={480}>
 
@@ -76,7 +74,7 @@ Validation runs in this order: format, size, count, then `beforeUpload`. Returni
 
 ### Controlled file list
 
-Use `fileList` to display existing files and write back the complete list on every `onChange`, including status updates and removal. This example uses an inline text URL for the existing file; replace it with a URL returned by your service. Newly selected files remain ready for upload.
+Write back the complete list on every `onChange`, including status updates and removals.
 
 <ComponentExample exampleId="controlled" preview={<UploadControlled />} fileName="controlled.tsx" width={480}>
 
@@ -87,7 +85,7 @@ Use `fileList` to display existing files and write back the complete list on eve
 
 ### Manual upload
 
-Set `autoUpload={false}`, then call `upload()` on the ref to start. `abort()` cancels active requests and clears the queue while keeping the file list. Buttons disable unavailable actions based on file status; cancelled files can be started again.
+`abort()` cancels active requests and clears the queue. Files stay listed for another attempt.
 
 <ComponentExample exampleId="manual-upload" preview={<ManualUpload />} fileName="manual-upload.tsx" width={480}>
 
@@ -109,6 +107,7 @@ Configure file selection, upload requests and file-list feedback.
 | `fileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | — | Controlled file list; the internal uncontrolled list is used when omitted. |
 | `defaultFileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | `[]` | Initial file list for uncontrolled usage; native form reset is supported. |
 | `onChange` | `(files: `[`UploadFile`](#uploadfile-api)`[], info: `[`UploadChangeInfo`](#uploadchangeinfo-api)`) => void` | — | File list and status changes |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `accept` | `string` | — | Accepted MIME types or extensions, e.g. image/*,.pdf |
 | `multiple` | `boolean` | `false` | Allow multiple files per selection; use maxCount to limit total entries. |
 | `maxCount` | `number` | — | Maximum total file count |
@@ -162,6 +161,7 @@ Requests, validation and form fields follow [UploadProps](#uploadprops-api). A c
 | `fileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | — | Controlled file list; the internal uncontrolled list is used when omitted. |
 | `defaultFileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | `[]` | Initial file list for uncontrolled usage; native form reset is supported. |
 | `onChange` | `(files: `[`UploadFile`](#uploadfile-api)`[], info: `[`UploadChangeInfo`](#uploadchangeinfo-api)`) => void` | — | File list and status changes |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `accept` | `string` | `'image/*'` | Accepted MIME types or extensions, e.g. image/*,.pdf |
 | `maxSize` | `number` | — | Maximum bytes per file |
 | `beforeUpload` | `(file: File) => boolean \| File \| Promise<boolean \| File>` | — | Validate or transform before acceptance; false or rejection refuses the file. Replacement files are not rechecked for type and size. |

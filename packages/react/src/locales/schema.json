@@ -432,16 +432,6 @@
         }
       }
     },
-    "rate": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "label": {
-          "type": "string",
-          "description": "English: Rating"
-        }
-      }
-    },
     "result": {
       "type": "object",
       "additionalProperties": false,
@@ -818,16 +808,6 @@
         }
       }
     },
-    "loadingBar": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "pageLoadingProgress": {
-          "type": "string",
-          "description": "English: Page loading progress"
-        }
-      }
-    },
     "menu": {
       "type": "object",
       "additionalProperties": false,
@@ -859,20 +839,6 @@
         "horizontalScrollbar": {
           "type": "string",
           "description": "English: Horizontal scrollbar"
-        }
-      }
-    },
-    "splitter": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "resizePanel": {
-          "type": "string",
-          "description": "English: Resize panel {index}"
-        },
-        "togglePanel": {
-          "type": "string",
-          "description": "English: Toggle panel"
         }
       }
     },
@@ -957,44 +923,6 @@
         "clear": {
           "type": "string",
           "description": "English: Clear time range"
-        }
-      }
-    },
-    "transfer": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "selectAllVisibleItems": {
-          "type": "string",
-          "description": "English: Select all visible items"
-        },
-        "available": {
-          "type": "string",
-          "description": "English: Available"
-        },
-        "selected": {
-          "type": "string",
-          "description": "English: Selected"
-        },
-        "searchAvailableItems": {
-          "type": "string",
-          "description": "English: Search available items"
-        },
-        "searchSelectedItems": {
-          "type": "string",
-          "description": "English: Search selected items"
-        },
-        "noItems": {
-          "type": "string",
-          "description": "English: No items"
-        },
-        "moveToSelected": {
-          "type": "string",
-          "description": "English: Move to selected"
-        },
-        "moveToAvailable": {
-          "type": "string",
-          "description": "English: Move to available"
         }
       }
     },

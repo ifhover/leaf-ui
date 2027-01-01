@@ -43,9 +43,11 @@ const { outputFiles } = await build({
 const {
   deriveColors,
   generateColorShades,
+  mixColors,
   neutralColorScale,
   parseColor,
   rgbaToHex,
+  rgbaToRgbString,
   semanticColorFamilies,
   semanticColorShadeSteps,
 } = await import(
@@ -131,10 +133,22 @@ for (const mode of ['light', 'dark']) {
       const outlineHover = dom.window.document.querySelector('#button-outline-hover');
       const outlinePressed = dom.window.document.querySelector('#button-outline-pressed');
       assert.ok(outlineDefault?.querySelector('rect')?.getAttribute('filter'));
-      assert.equal(
-        outlineHover?.querySelector('rect')?.getAttribute('fill'),
-        outlineDefault.querySelector('rect').getAttribute('fill'),
-      );
+      const tintSurface = (percent) =>
+        rgbaToRgbString(
+          parseColor(
+            mixColors(runtime['--leaf-color-text'], runtime['--leaf-color-surface'], percent),
+          ),
+        );
+      assert.equal(outlineHover?.querySelector('rect')?.getAttribute('fill'), tintSurface(2));
+      assert.equal(outlinePressed?.querySelector('rect')?.getAttribute('fill'), tintSurface(4));
+      for (const [state, key] of [
+        ['default', 'primary'],
+        ['hover', 'primary-hover'],
+        ['pressed', 'primary-active'],
+      ]) {
+        const link = dom.window.document.querySelector(`#button-link-${state} text`);
+        assert.equal(link?.getAttribute('fill'), runtime[`--leaf-color-${key}`]);
+      }
       assert.equal(
         outlineHover?.querySelector('text')?.getAttribute('fill'),
         outlineDefault.querySelector('text').getAttribute('fill'),
@@ -143,18 +157,16 @@ for (const mode of ['light', 'dark']) {
         outlinePressed?.querySelector('rect')?.getAttribute('stroke'),
         outlineDefault.querySelector('rect').getAttribute('stroke'),
       );
-      assert.notEqual(
+      assert.equal(
         outlineHover?.querySelector('rect')?.getAttribute('stroke'),
         outlineDefault.querySelector('rect').getAttribute('stroke'),
       );
       assert.equal(
         outlinePressed?.querySelector('rect')?.getAttribute('stroke'),
-        outlineHover?.querySelector('rect')?.getAttribute('stroke'),
+        runtime['--leaf-color-border-hover'],
       );
-      assert.equal(
-        outlinePressed?.querySelector('rect')?.getAttribute('filter'),
-        outlineDefault.querySelector('rect').getAttribute('filter'),
-      );
+      assert.equal(outlineHover?.querySelector('rect')?.getAttribute('filter'), null);
+      assert.equal(outlinePressed?.querySelector('rect')?.getAttribute('filter'), null);
       assert.notEqual(
         outlinePressed?.querySelector('rect')?.getAttribute('fill'),
         outlineDefault.querySelector('rect').getAttribute('fill'),

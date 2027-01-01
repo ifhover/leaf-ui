@@ -307,30 +307,6 @@
         }
       ]
     },
-    "image/image.scss": {
-      "hardcodedColors": [
-        {
-          "expression": "#fff",
-          "count": 1,
-          "reason": "Self-contained photographic preview keeps fixed white foreground independently of application appearance."
-        },
-        {
-          "expression": "#0008",
-          "count": 1,
-          "reason": "Photographic preview shares one translucent black backdrop and resting control fill."
-        },
-        {
-          "expression": "#000c",
-          "count": 1,
-          "reason": "Photographic preview uses a darker media-owned hover and zoom-tooltip fill."
-        },
-        {
-          "expression": "#0003",
-          "count": 1,
-          "reason": "The thumbnail strip uses a separate translucent photographic overlay."
-        }
-      ]
-    },
     "autocomplete/autocomplete.scss": {
       "fieldFamilyBorders": [
         {
@@ -427,29 +403,9 @@
     "button/button.scss": {
       "mixFormulas": [
         {
-          "expression": "color-mix(in srgb,var(--leaf-color-primary-soft-hover)25%,var(--leaf-button-base-background))",
+          "expression": "color-mix(in srgb,var(--leaf-color-text)4%,var(--leaf-button-base-background))",
           "count": 1,
-          "reason": "Subtle ghost hover relative to the actual resting fill."
-        },
-        {
-          "expression": "color-mix(in srgb,var(--leaf-color-primary-soft-hover)50%,var(--leaf-button-base-background))",
-          "count": 1,
-          "reason": "Ghost press stays halfway to the stronger soft hover surface."
-        },
-        {
-          "expression": "color-mix(in srgb,var(--leaf-color-text)12%,var(--leaf-color-border-hover))",
-          "count": 1,
-          "reason": "The pressed outline deepens the neutral hover edge."
-        },
-        {
-          "expression": "color-mix(in srgb,var(--leaf-color-text)3%,var(--leaf-button-base-background))",
-          "count": 1,
-          "reason": "Outline hover adapts to both light and dark resting fills."
-        },
-        {
-          "expression": "color-mix(in srgb,var(--leaf-color-text)7%,var(--leaf-button-base-background))",
-          "count": 1,
-          "reason": "Outline press increases neutral feedback without adding a brand accent."
+          "reason": "Outline buttons mix twice the hover tint into their own background on press, including custom surfaces."
         }
       ]
     },
@@ -458,7 +414,7 @@
         {
           "expression": "color-mix(in srgb,var(--leaf-button-on-color)32%,transparent)",
           "count": 1,
-          "reason": "Solid and danger split-action separators follow their own on-fill foreground; not an ordinary border or standalone action color."
+          "reason": "Solid, danger and ghost split-action separators follow their own on-fill foreground."
         }
       ]
     },
@@ -480,59 +436,12 @@
         }
       ]
     },
-    "steps/steps.scss": {
-      "mixFormulas": [
-        {
-          "expression": "color-mix(in srgb,var(--leaf-color-danger)70%,var(--leaf-color-warning))",
-          "count": 1,
-          "reason": "The orange-red completion accent follows the regional warm palette."
-        },
-        {
-          "expression": "color-mix(in srgb,var(--leaf-steps-finish-color)12%,var(--leaf-color-surface))",
-          "count": 1,
-          "reason": "Completed nodes keep the check mark stronger than their tinted surface."
-        },
-        {
-          "expression": "color-mix(in srgb,var(--leaf-steps-finish-color)45%,var(--leaf-color-border))",
-          "count": 1,
-          "reason": "Completed connectors carry less emphasis than their nodes."
-        }
-      ]
-    },
     "progress/progress.scss": {
       "hardcodedColors": [
         {
           "expression": "rgb(255 255 255/0.35)",
           "count": 1,
           "reason": "The moving light band is a shine effect over the progress fill, not a foreground/background role."
-        }
-      ]
-    },
-    "rate/rate.scss": {
-      "hardcodedColors": [
-        {
-          "expression": "#ffc53d",
-          "count": 1,
-          "reason": "Rating gold is an independent rating semantic, not warning feedback."
-        }
-      ]
-    },
-    "rate/rate.tsx": {
-      "hardcodedColors": [
-        {
-          "expression": "#ef5350",
-          "count": 1,
-          "reason": "Public colorByValue default belongs to the rating scale, not danger status feedback."
-        },
-        {
-          "expression": "#f49b23",
-          "count": 1,
-          "reason": "Public colorByValue default belongs to the rating scale, not warning status feedback."
-        },
-        {
-          "expression": "#ffc53d",
-          "count": 1,
-          "reason": "Public colorByValue gold is the same documented rating default, not a theme status alias."
         }
       ]
     },
@@ -700,6 +609,11 @@
         "expression": "color-mix(in srgb,var(--leaf-table-text)2%,var(--leaf-table-surface))",
         "count": 2,
         "reason": "Table row hover/selected tint and stripes follow component-local text and surface with a subtle 2% neutral step."
+      },
+      {
+        "expression": "color-mix(in srgb,var(--leaf-color-text)2%,#{$surface})",
+        "count": 1,
+        "reason": "Outlined buttons and grouped actions share a light neutral hover relative to their resting surface."
       }
     ],
     "derivedTokenUsages": [

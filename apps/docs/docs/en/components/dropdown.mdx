@@ -20,8 +20,6 @@ Group additional actions in a menu.
 
 <a id="action-menu"></a>
 
-Provide menu actions through `items` and use a button as the trigger.
-
 <ComponentExample exampleId="basic" preview={<DropdownBasic />} fileName="basic.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../../src/examples/en/dropdown/basic.tsx"
@@ -35,7 +33,7 @@ Provide menu actions through `items` and use a button as the trigger.
 
 ### Trailing content
 
-Use an item's `extra` for shortcuts, labels or other supplementary information. It shares the row's click target; do not nest buttons or links inside it.
+`extra` shares the menu item’s click target. Keep buttons and links outside it.
 
 <ComponentExample exampleId="extra" preview={<DropdownExtra />} fileName="extra.tsx" width="fit-content">
 
@@ -46,7 +44,7 @@ Use an item's `extra` for shortcuts, labels or other supplementary information. 
 
 ### Menu sizes
 
-Set the menu size with Dropdown's `size`; submenus inherit it. The trigger Button has its own `size`.
+Submenus inherit the menu size. Size the trigger separately.
 
 <ComponentExample exampleId="sizes" preview={<DropdownSizes />} fileName="sizes.tsx" width="fit-content">
 
@@ -57,7 +55,7 @@ Set the menu size with Dropdown's `size`; submenus inherit it. The trigger Butto
 
 ### Submenus and groups
 
-Use `children` for submenus, and `type: 'group'` with `label` for a group heading. `onSelect` runs when an item is selected, not when a submenu opens.
+Opening a submenu does not fire `onSelect`.
 
 <ComponentExample exampleId="hierarchy" preview={<DropdownHierarchy />} fileName="hierarchy.tsx" width="fit-content">
 
@@ -68,7 +66,7 @@ Use `children` for submenus, and `type: 'group'` with `label` for a group headin
 
 ### Radio menu
 
-Set `type: 'radio'` and use the same `group` identifier for mutually exclusive choices. This example manages the view through `checked` and `onCheckedChange`.
+Radio items in the same `group` are mutually exclusive.
 
 <ComponentExample exampleId="radio" preview={<DropdownRadio />} fileName="radio.tsx" width="fit-content">
 
@@ -92,7 +90,7 @@ Radio and checkbox items keep the menu open after selection by default. Override
 
 <a id="advanced-usage"></a>
 
-With `trigger="hover"`, pointer hover opens the menu. The focused button still supports opening with arrow keys.
+Keyboard users can also focus the trigger and press an arrow key.
 
 <ComponentExample exampleId="hover" preview={<DropdownHover />} fileName="hover.tsx" width="fit-content">
 
@@ -103,7 +101,7 @@ With `trigger="hover"`, pointer hover opens the menu. The focused button still s
 
 ### Context menu
 
-With `trigger="contextMenu"`, the menu opens at the right-click position. Keyboard users can focus the button and press Down or Up to open it.
+Focus the trigger and press ↑ or ↓ to open the context menu from the keyboard.
 
 <ComponentExample exampleId="context-menu" preview={<DropdownContextMenu />} fileName="context-menu.tsx" width="fit-content">
 

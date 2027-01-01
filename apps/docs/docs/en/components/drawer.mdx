@@ -16,7 +16,7 @@ Open content from a page edge to view details or complete an action.
 
 ## Basic usage
 
-Use `title` and `description` for the heading and supporting subtitle, and handle `onClose` to update `open`. Provide `aria-label` when omitting `title`.
+Give an untitled drawer an `aria-label`.
 
 <ComponentExample exampleId="basic" preview={<DrawerBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -32,7 +32,7 @@ Use `title` and `description` for the heading and supporting subtitle, and handl
 
 ### Placement and swipe handle
 
-Use `width` for left and right drawers, and `height` for top and bottom drawers. Every placement floats with inset spacing and rounded corners; `placement="bottom"` enables `showSwipeHandle` by default so dragging the handle downward closes the drawer, and you can override `showSwipeHandle` on any edge.
+Use `width` for side drawers and `height` for top and bottom drawers. Bottom drawers support swiping down to close by default.
 
 <ComponentExample exampleId="placement" preview={<DrawerPlacement />} fileName="placement.tsx" width="fit-content">
 
@@ -44,7 +44,7 @@ Use `width` for left and right drawers, and `height` for top and bottom drawers.
 
 ### Footer submission
 
-Associate the footer submit button with the form using its `form` attribute to retain native validation. Submission and closing are handled by the application. The `footer` area already includes spacing between action buttons; use `padding` to override drawer or section (`header` / `body` / `footer`) padding.
+Use `form` to associate the footer submit button with the form and keep native validation.
 
 <ComponentExample exampleId="sections" preview={<DrawerSections />} fileName="sections.tsx" width="fit-content">
 
@@ -56,7 +56,7 @@ Associate the footer submit button with the form using its `form` attribute to r
 
 ### Embedded tabs
 
-Embed `line` tabs at the top of the drawer with `tabs.items`, placed below the heading when a title is present or replacing the heading and moving `extra` to the tab bar when omitted. See <a href="tabs.html#tabs-api" target="_blank" rel="noopener noreferrer">Tabs API</a> (opens in a new tab) for additional tab props.
+Without a title, tabs take its place and `extra` appears on the right. See [Tabs API](./tabs#tabs-api).
 
 <ComponentExample exampleId="tabs" preview={<DrawerTabs />} fileName="tabs.tsx" width="fit-content">
 
@@ -69,7 +69,7 @@ Embed `line` tabs at the top of the drawer with `tabs.items`, placed below the h
 
 <a id="advanced-usage"></a>
 
-Enable `resizable` to drag the edge or focus the separator and use arrow keys. `minSize` and `maxSize` limit the resize value reported by `onResize`; the visible size remains constrained by the viewport. Changing `width` or `height` resets the manual adjustment.
+Drag the edge or focus the separator and use arrow keys. The viewport limits the size. Changing `width` or `height` resets manual adjustments.
 
 <ComponentExample exampleId="resize" preview={<DrawerResize />} fileName="resize.tsx" width="fit-content">
 
@@ -81,7 +81,7 @@ Enable `resizable` to drag the edge or focus the separator and use arrow keys. `
 
 ### Nested push
 
-Set `push` on the child drawer to shift its nearest parent overlay. `true` means 40px, or pass a distance directly. Escape closes only the topmost drawer, then focus returns to its opener. Reset the child's `open` when closing the parent to avoid reopening both layers.
+Escape closes the top drawer only. Reset the child’s `open` when closing the parent so they don’t reopen together.
 
 <ComponentExample exampleId="nested" preview={<DrawerNested />} fileName="nested.tsx" width="fit-content">
 

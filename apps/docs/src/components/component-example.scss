@@ -2,9 +2,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   margin: 14px 0 24px;
-  border: 1px solid var(--leaf-site-border);
-  border-radius: 12px;
-  background: var(--leaf-site-panel);
+  --preview-frame: 6px;
+  border: 1px solid var(--leaf-site-tile);
+  border-radius: 18px;
+  background: var(--leaf-site-tile);
 }
 
 .leaf-component-example__preview {
@@ -14,6 +15,9 @@
   min-width: 0;
   min-height: 104px;
   padding: 22px 16px;
+  border-radius: 17px;
+  background: var(--leaf-container-surface, var(--leaf-site-panel));
+  box-shadow: inset 0 0 0 var(--preview-frame) var(--leaf-site-tile);
   color: var(--leaf-color-text);
   font: var(--leaf-font-size)/var(--leaf-line-height) var(--leaf-font-family);
 }
@@ -59,7 +63,7 @@
 .leaf-component-example__code {
   position: relative;
   min-width: 0;
-  border-radius: 0 0 11px 11px;
+  border-radius: 0 0 17px 17px;
   background: var(--leaf-doc-code);
   scroll-margin-top: calc(
     var(--rp-nav-height) + var(--rp-sidebar-menu-height, 0px) + var(--rp-banner-height, 0px) + 12px
@@ -79,7 +83,7 @@
   gap: 6px;
   min-width: 0;
   margin-inline-end: auto;
-  color: var(--leaf-site-body);
+  color: var(--leaf-site-muted);
   font: 12px/20px var(--rp-font-family-mono);
   overflow-wrap: anywhere;
 }
@@ -100,6 +104,7 @@
   .rp-codeblock {
     margin: 0;
     border-radius: 0;
+    box-shadow: none;
   }
   .rp-code-button-group {
     display: none;
@@ -118,17 +123,23 @@
     }
   }
 
-  // Keep wrapped lines aligned with the source, leaving room for three digits.
-  .rp-codeblock__content--line-numbers code {
-    padding-inline-start: 8px;
+  .rp-codeblock__content--line-numbers .shiki code {
+    --line-number-width: calc(8px + 4.5ch);
+    padding-inline-start: 0;
 
+    // Short and blank lines need the same sticky range as the longest line.
     .line {
-      padding-inline-start: 4.5ch;
+      width: 100%;
+      padding-inline-start: var(--line-number-width);
     }
     .line::before {
-      width: 3ch;
-      margin-inline: -4.5ch 1.5ch;
-      color: var(--leaf-site-muted);
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      width: var(--line-number-width);
+      margin-inline: calc(-1 * var(--line-number-width)) 0;
+      padding-inline-end: 1.5ch;
+      background: var(--rp-code-block-bg);
       user-select: none;
     }
   }
@@ -183,6 +194,7 @@
 }
 @media (width <= 640px) {
   .leaf-component-example__preview {
+    --preview-frame: 4px;
     min-height: 88px;
     padding: 18px 12px;
   }

@@ -6,6 +6,28 @@ import { ConfigProvider } from '../config-provider';
 import { Input } from './input';
 
 describe('Input', () => {
+  it('keeps muted pointer focus borderless through typing and restores keyboard focus on Tab', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Input variant="muted" aria-label="Name" />);
+    const input = screen.getByLabelText('Name');
+    const shell = input.parentElement as HTMLElement;
+    await user.click(shell);
+    await user.keyboard('Leaf');
+    expect(input).toHaveValue('Leaf');
+    expect(shell).toHaveAttribute('data-pointer-focus');
+    await user.tab();
+    expect(shell).not.toHaveAttribute('data-pointer-focus');
+    await user.tab();
+    expect(input).toHaveFocus();
+    expect(shell).not.toHaveAttribute('data-pointer-focus');
+    await user.click(input);
+    expect(shell).toHaveAttribute('data-pointer-focus');
+    rerender(<Input variant="outline" aria-label="Name" />);
+    expect(shell).not.toHaveAttribute('data-pointer-focus');
+    expect(input).toHaveFocus();
+    expect(input).toHaveValue('Leaf');
+  });
+
   it('focuses from the shell border and gaps without redirecting child interactions', async () => {
     const mouseDown = vi.fn();
     const { rerender } = render(

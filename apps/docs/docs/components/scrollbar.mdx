@@ -31,9 +31,7 @@ export const leafDoc = { component: 'Scrollbar', primaryApi: 'ScrollbarProps' };
 
 ### 横向滚动
 
-设置 `orientation="horizontal"`，为横向内容提供滚动条。
-
-<ComponentExample exampleId="horizontal" preview={<ScrollbarHorizontal />} fileName="horizontal.tsx" width={600}>
+<ComponentExample exampleId="horizontal" previewSurface="muted" preview={<ScrollbarHorizontal />} fileName="horizontal.tsx" width={600}>
 
 ```tsx lineNumbers file="../../src/examples/scrollbar/horizontal.tsx"
 ```
@@ -42,7 +40,7 @@ export const leafDoc = { component: 'Scrollbar', primaryApi: 'ScrollbarProps' };
 
 ### 显示方式
 
-默认的 `auto` 模式下，鼠标移入时滚动条淡入，移出时淡出。按住滑块拖出容器时，滚动条会保持可见，松手后淡出。键盘聚焦或触屏滚动时也会显示滚动条。`hidden` 隐藏滚动条，内容仍可滚动。
+`hidden` 只隐藏滚动条，内容仍可滚动。
 
 <ComponentExample exampleId="visibility" preview={<ScrollbarVisibility />} fileName="visibility.tsx" width={600}>
 
@@ -53,7 +51,7 @@ export const leafDoc = { component: 'Scrollbar', primaryApi: 'ScrollbarProps' };
 
 ### 覆盖与占位
 
-`persistent` 为滚动条预留独立空间。单独设置 `scrollbar="always"` 仍覆盖内容；`hidden` 不占位。
+`persistent` 为滚动条预留空间。仅设置 `scrollbar="always"` 时，滚动条仍覆盖内容。
 
 <ComponentExample exampleId="persistent" preview={<ScrollbarPersistent />} fileName="persistent.tsx" width={600}>
 
@@ -63,8 +61,6 @@ export const leafDoc = { component: 'Scrollbar', primaryApi: 'ScrollbarProps' };
 </ComponentExample>
 
 ### 滚动条尺寸
-
-通过 `size` 对比默认和小号滚动条。
 
 <ComponentExample exampleId="size" preview={<ScrollbarSize />} fileName="size.tsx" width={600}>
 

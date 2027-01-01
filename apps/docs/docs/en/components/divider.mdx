@@ -14,8 +14,6 @@ Separate content, paragraphs or inline information.
 
 ## Basic usage
 
-Place `Divider` between content sections; the default divider is horizontal.
-
 <ComponentExample exampleId="basic" preview={<DividerBasic />} fileName="basic.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/divider/basic.tsx"
@@ -29,7 +27,7 @@ Place `Divider` between content sections; the default divider is horizontal.
 
 ### Text alignment
 
-Use `children` for a label and `align` for its position. Labels are only rendered on horizontal dividers.
+Only horizontal dividers support text.
 
 <ComponentExample exampleId="alignment" preview={<DividerAlignment />} fileName="alignment.tsx">
 
@@ -40,8 +38,6 @@ Use `children` for a label and `align` for its position. Labels are only rendere
 
 ### Dashed line
 
-Set `dashed` to use a dashed divider.
-
 <ComponentExample exampleId="dashed" preview={<DividerDashed />} fileName="dashed.tsx">
 
 ```tsx lineNumbers file="../../../src/examples/en/divider/dashed.tsx"
@@ -50,8 +46,6 @@ Set `dashed` to use a dashed divider.
 </ComponentExample>
 
 ### Vertical divider
-
-Use `type="vertical"` between inline content.
 
 <ComponentExample exampleId="vertical" preview={<DividerVertical />} fileName="vertical.tsx" width="fit-content">
 

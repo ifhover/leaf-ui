@@ -22,7 +22,7 @@ export const leafDoc = { component: 'Cascader', primaryApi: 'CascaderProps' };
 
 <a id="基础选择"></a>
 
-`children` 定义子选项。展开父项后选择末级选项，确认完整路径；`disabled` 禁用整个分支。
+默认选到末级才提交路径。禁用父项会禁用整个分支。
 
 <ComponentExample exampleId="basic" preview={<CascaderBasic />} fileName="basic.tsx" width={360}>
 
@@ -50,7 +50,7 @@ export const leafDoc = { component: 'Cascader', primaryApi: 'CascaderProps' };
 
 ### 搜索
 
-`showSearch` 按完整路径展示匹配结果。搜索只覆盖已提供或已加载的选项，不会自动请求远程数据。
+搜索只匹配已加载的路径，不会请求新数据。
 
 <ComponentExample exampleId="search" preview={<CascaderSearch />} fileName="search.tsx" width={360}>
 
@@ -74,7 +74,7 @@ export const leafDoc = { component: 'Cascader', primaryApi: 'CascaderProps' };
 
 ### 单行多选
 
-`tagWrap={false}` 将标签保留在一行，超出空间的选项折叠为 `+N`；也可通过 `maxTagCount` 限制可见标签数。打开浮层可查看和修改全部选择。
+折叠的选项仍可在浮层中查看和修改。
 
 <ComponentExample exampleId="single-line" preview={<CascaderSingleLine />} fileName="single-line.tsx" width={360}>
 
@@ -86,7 +86,7 @@ export const leafDoc = { component: 'Cascader', primaryApi: 'CascaderProps' };
 
 ### 禁用与只读
 
-`disabled` 禁止交互；`readOnly` 保留触发控件的聚焦能力，但不允许打开浮层、清除或修改值。
+只读时仍可聚焦，但不能展开或清除。
 
 <ComponentExample exampleId="states" preview={<CascaderStates />} fileName="states.tsx" width={360}>
 
@@ -100,7 +100,7 @@ export const leafDoc = { component: 'Cascader', primaryApi: 'CascaderProps' };
 
 <a id="进阶用法"></a>
 
-`changeOnSelect` 允许提交中间层级的路径。选择仍有子项的节点时，浮层保持打开，可以继续向下选择。
+选中中间层级会提交当前路径，浮层保持打开，方便继续选择。
 
 <ComponentExample exampleId="intermediate" preview={<CascaderIntermediate />} fileName="intermediate.tsx" width={360}>
 
@@ -126,7 +126,7 @@ export const leafDoc = { component: 'Cascader', primaryApi: 'CascaderProps' };
 
 ### 刷新缓存
 
-数据版本变化时更新 `cacheKey`，清空已加载的子选项并取消旧请求。此例保持选项和加载函数不变；刷新后重新展开分类，加载新版本。
+更换 `cacheKey` 会清空子项缓存并取消旧请求。再次展开时加载新数据。
 
 <ComponentExample exampleId="cache" preview={<CascaderCache />} fileName="cache.tsx" width={360}>
 
@@ -138,7 +138,7 @@ export const leafDoc = { component: 'Cascader', primaryApi: 'CascaderProps' };
 
 ### 浮层宽度
 
-浮层默认按展开层级与内容自然增宽（`popupWidth="auto"`）。可通过 `popupWidth="trigger"` 与触发控件等宽，或用 `popupMaxWidth` 限制最大宽度并由横向滚动条承载超出列。其他浮层配置见[共享浮层参数](/api/popup-options)。
+浮层默认随层级增宽。达到 `popupMaxWidth` 后可横向滚动，详见[共享浮层参数](/api/popup-options)。
 
 <ComponentExample exampleId="popup" preview={<CascaderPopup />} fileName="popup.tsx" width={360}>
 
@@ -167,6 +167,7 @@ export const leafDoc = { component: 'Cascader', primaryApi: 'CascaderProps' };
 | `multiple` | `false \| true` | `false` | 启用多选；value 和回调的类型随之变化。 |
 | `placeholder` | `string` | `'请选择'` | 未选择时的提示文字 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 选择器尺寸 |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
 | `status` | `'error' \| 'warning'` | — | 校验状态 |
 | `disabled` | `boolean` | `false` | 禁用交互。 |
 | `readOnly` | `boolean` | — | 锁定业务值，禁止输入、选择、清除和删除。 |

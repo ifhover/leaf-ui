@@ -1,5 +1,10 @@
-import { Upload } from '@ifhover/leaf-ui';
+import { Flex, Upload } from '@ifhover/leaf-ui';
 
 export function UploadBasic() {
-  return <Upload />;
+  return (
+    <Flex direction="column" gap="md">
+      <Upload />
+      <Upload variant="muted" />
+    </Flex>
+  );
 }

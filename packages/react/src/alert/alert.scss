@@ -220,10 +220,7 @@
     overflow-wrap: anywhere;
   }
   .leaf-feedback-spinner {
-    animation: var(
-      --leaf-motion-animation,
-      leaf-spin calc(var(--leaf-motion-duration) * 4.5) linear infinite
-    );
+    animation: var(--leaf-motion-animation, leaf-spin var(--leaf-motion-spin) linear infinite);
     animation-play-state: var(--leaf-motion-play-state);
   }
 }

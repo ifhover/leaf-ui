@@ -15,7 +15,7 @@ export const leafDoc = { component: 'Radio', primaryApi: 'RadioProps' };
 
 ## 基础用法
 
-通过 `RadioGroup.options` 定义选项，使用 `label`、`aria-label` 或 `aria-labelledby` 为分组提供名称。选中边框使用主题色，按下时保持控件尺寸；选中圆点默认以 300ms 过渡显示。
+为整组选项提供名称。
 
 <ComponentExample exampleId="basic" preview={<RadioBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -31,7 +31,7 @@ export const leafDoc = { component: 'Radio', primaryApi: 'RadioProps' };
 
 ### 受控选择
 
-通过 `value` 控制选中的字符串，在 `onChange` 中读取 `event.target.value`。
+从 `event.target.value` 读取选中项的字符串值。
 
 <ComponentExample exampleId="controlled" preview={<RadioControlled />} fileName="controlled.tsx" width="fit-content">
 
@@ -42,8 +42,6 @@ export const leafDoc = { component: 'Radio', primaryApi: 'RadioProps' };
 </ComponentExample>
 
 ### 纵向排列
-
-设置 `direction="vertical"` 纵向排列选项；普通选项也支持通过选项的 `description`（或单个 `Radio` 的 `description`）添加说明文字。
 
 <ComponentExample exampleId="vertical" preview={<RadioVertical />} fileName="vertical.tsx" width="fit-content">
 
@@ -57,7 +55,7 @@ export const leafDoc = { component: 'Radio', primaryApi: 'RadioProps' };
 
 ### 自定义布局
 
-单个选项和选项组都支持 `render`。把 `indicator` 放在 `label` 后面即可将默认选择图标移到右侧。整项可点击，渲染内容请使用非交互元素。
+整项都可点击，避免嵌套按钮或链接。
 
 <ComponentExample exampleId="layout" preview={<RadioLayout />} fileName="layout.tsx" width="fit-content">
 
@@ -69,7 +67,7 @@ export const leafDoc = { component: 'Radio', primaryApi: 'RadioProps' };
 
 ### 自定义选择图标
 
-用 `renderIndicator` 替换选择图标。使用 `currentColor` 的图标会在悬停和选中时使用主题色。`icon` 用于选项旁的装饰图标。
+`renderIndicator` 替换选中标记，`icon` 在选项旁添加装饰图标。
 
 <ComponentExample exampleId="indicator" preview={<RadioIndicator />} fileName="indicator.tsx" width="fit-content">
 

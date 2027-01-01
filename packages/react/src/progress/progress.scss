@@ -37,7 +37,7 @@
       background: var(--leaf-progress-color);
       transition:
         width var(--leaf-motion-slow) var(--leaf-motion-easing),
-        background-color var(--leaf-motion-duration) var(--leaf-motion-easing);
+        background-color var(--leaf-motion-color) var(--leaf-motion-easing);
       &--success {
         position: absolute;
         inset-block: 0;
@@ -138,16 +138,13 @@
         width: 35% !important;
         animation: var(
           --leaf-motion-animation,
-          var(--leaf-progress-travel-animation) calc(var(--leaf-motion-duration) * 7) ease-in-out
-            infinite
+          var(--leaf-progress-travel-animation) calc(var(--leaf-motion-duration) * 7)
+            var(--leaf-motion-cycle-easing) infinite
         );
         animation-play-state: var(--leaf-motion-play-state);
       }
       &.leaf-progress--circle > svg {
-        animation: var(
-          --leaf-motion-animation,
-          leaf-spin calc(var(--leaf-motion-duration) * 5) linear infinite
-        );
+        animation: var(--leaf-motion-animation, leaf-spin var(--leaf-motion-spin) linear infinite);
         animation-play-state: var(--leaf-motion-play-state);
       }
     }

@@ -22,11 +22,12 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>
   cover?: ReactNode;
   footer?: ReactNode;
   loading?: boolean;
+  /** The card surface and its default border. @default 'plain' */
+  variant?: 'outline' | 'plain' | 'muted';
+  /** Override the border provided by the variant. */
   bordered?: boolean;
   /** Show the card's resting shadow. */
   shadow?: boolean;
-  /** Visual selection only; use explicit buttons or selection controls for interaction. */
-  selected?: boolean;
   /** Card spacing, heading typography and height, and the default size of embedded tabs. */
   size?: 'sm' | 'md' | 'lg';
   /** Customize inner padding for the card or individual header/body/footer regions. */
@@ -44,9 +45,9 @@ export function CardControl({
   cover,
   footer,
   loading = false,
-  bordered = true,
+  variant = 'plain',
+  bordered = variant === 'outline',
   shadow,
-  selected = false,
   size = 'md',
   padding,
   titleId: customTitleId,
@@ -129,15 +130,16 @@ export function CardControl({
   );
   return (
     <div
+      data-leaf-surface={variant === 'muted' ? 'muted' : 'plain'}
       {...props}
       aria-busy={loading || undefined}
       className={classes(
         'leaf-card',
         `leaf-card--${size}`,
+        variant === 'muted' && 'leaf-card--muted',
         bordered && 'leaf-card--bordered',
         shadow === false && 'leaf-card--shadowless',
         shadow === true && 'leaf-card--shadowed',
-        selected && 'leaf-card--selected',
         hasHeading && 'leaf-card--headed',
         hasTabs && 'leaf-card--tabbed',
         className,

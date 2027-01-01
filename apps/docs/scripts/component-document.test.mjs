@@ -256,17 +256,27 @@ test('API generation moves the whole primary block first and remains idempotent'
   assert.equal(orderPrimaryComponentApi(ordered), ordered);
 });
 
-test('examples require stable IDs, prose, source fences and a single title source', () => {
+test('live previews can stand alone while source-only recipes need context', () => {
+  const withoutProse = (source) =>
+    source
+      .replace('Basic description.', '')
+      .replace('Use a controlled value.', '')
+      .replace('Keep this trailing responsibility with the example.', '')
+      .replace('#### Additional notes', '')
+      .replace('Nested notes belong to the same example.', '');
+  const model = parseComponentDocument(withoutProse(fixture), 'demo.mdx');
+  assert.equal(model.basic.id, 'basic');
+  assert.equal(model.examples[0].id, 'controlled');
+  assert.throws(
+    () => parseComponentDocument(withoutProse(sourceOnlyFixture()), 'demo.mdx'),
+    /prose description/,
+  );
+});
+
+test('examples require stable IDs, source fences and a single title source', () => {
   for (const [source, error] of [
     [fixture.replace('exampleId="controlled"', 'exampleId="basic"'), /exampleId/],
     [fixture.replace('exampleId="controlled"', 'exampleId={name}'), /exampleId/],
-    [
-      fixture
-        .replace('Use a controlled value.', '')
-        .replace('Keep this trailing responsibility with the example.', '')
-        .replace('Nested notes belong to the same example.', ''),
-      /prose description/,
-    ],
     [
       fixture.replace('exampleId="controlled"', 'exampleId="controlled" title="Duplicate"'),
       /title only/,

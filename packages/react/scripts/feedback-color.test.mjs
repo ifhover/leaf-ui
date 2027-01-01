@@ -461,19 +461,16 @@ test('modal heading icons use compact borderless theme-radius surfaces and small
   assert.equal(drawer('.leaf-drawer')['will-change'], 'transform');
   assert.equal(
     drawer('.leaf-drawer').transition,
-    'transform calc(var(--leaf-motion-duration)* 2.5)cubic-bezier(0.32,0.72,0,1)',
+    'transform var(--leaf-motion-slow)var(--leaf-motion-easing)',
   );
   assert.equal(
     drawer('.leaf-drawer-mask[data-state=closing] .leaf-drawer')['transition-duration'],
-    'calc(var(--leaf-motion-duration)* 1.5)',
+    'var(--leaf-motion-duration)',
   );
-  assert.equal(
-    drawer('.leaf-drawer-mask[data-state=closing] .leaf-drawer')['transition-timing-function'],
-    'cubic-bezier(0.32,0.72,0,1)',
-  );
+  assert.match(drawer('.leaf-drawer-backdrop').transition, /var\(--leaf-motion-easing\)/);
   assert.equal(
     drawer('.leaf-drawer-mask[data-state=closing] .leaf-drawer-backdrop')['transition-duration'],
-    'calc(var(--leaf-motion-duration)* 1.5)',
+    'var(--leaf-motion-duration)',
   );
   assert.equal(drawer('.leaf-drawer__swipe-bar')['border-radius'], '999px');
 });
@@ -492,15 +489,17 @@ test('modal dividers use the shared divider role and medium radius across modal 
   );
   assert.equal(shared.transform, 'scale(1)');
   assert.equal(shared.filter, 'blur(0px)');
-  assert.match(shared.transition, /cubic-bezier\(0\.32,0\.72,0,1\)/u);
+  assert.match(
+    shared.transition,
+    /transform var\(--leaf-motion-slow\)var\(--leaf-motion-easing\)/u,
+  );
   const closingModal = modal('.leaf-modal-mask[data-state=closing] .leaf-modal');
   assert.equal(closingModal.transform, 'scale(0.9)');
   assert.equal(closingModal.filter, 'blur(4px)');
-  assert.equal(closingModal['transition-duration'], 'calc(var(--leaf-motion-duration)* 1.2)');
-  assert.equal(closingModal['transition-timing-function'], 'cubic-bezier(0.32,0.72,0,1)');
+  assert.equal(closingModal['transition-duration'], 'var(--leaf-motion-duration)');
   const closingBackdrop = modal('.leaf-modal-mask[data-state=closing] .leaf-modal-backdrop');
-  assert.equal(closingBackdrop['transition-duration'], 'calc(var(--leaf-motion-duration)* 1.2)');
-  assert.equal(closingBackdrop['transition-timing-function'], 'cubic-bezier(0.32,0.72,0,1)');
+  assert.equal(closingBackdrop['transition-duration'], 'var(--leaf-motion-duration)');
+  assert.match(modal('.leaf-modal-backdrop').transition, /var\(--leaf-motion-easing\)/);
   const confirm = await compiledStyles('alert/alert.scss');
   assert.equal(
     confirm('.leaf-confirm')['border-radius'],

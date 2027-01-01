@@ -771,6 +771,7 @@ const DataRow = memo(function DataRow<TData>({
 function TablePaginationBar({
   config,
   tableSize,
+  defaultShowTotal,
   loading,
   total,
   current,
@@ -779,6 +780,7 @@ function TablePaginationBar({
 }: {
   config: TablePaginationProps;
   tableSize: 'sm' | 'md';
+  defaultShowTotal: boolean;
   loading: boolean;
   total: number;
   current: number;
@@ -854,6 +856,7 @@ function TablePaginationBar({
         showSizeChanger
         size={tableSize}
         {...rest}
+        showTotal={rest.showTotal ?? defaultShowTotal}
         className={classes('leaf-table__pagination', className)}
         total={total}
         current={current}
@@ -886,6 +889,7 @@ function TableRoot<TData = Record<string, unknown>>({
   onRow,
   rowGroup,
   size = 'md',
+  variant = 'default',
   bordered = false,
   headerSplit = true,
   headerFontWeight,
@@ -911,6 +915,7 @@ function TableRoot<TData = Record<string, unknown>>({
   const effectiveDirection = dir === 'rtl' || dir === 'ltr' ? dir : direction;
   const t = useText();
   const tableSize: 'sm' | 'md' = size === 'sm' ? 'sm' : 'md';
+  const isCard = variant === 'card';
   const effectiveMaxHeight = maxHeight ?? (virtual ? 400 : undefined);
 
   // 列标准化
@@ -1469,7 +1474,17 @@ function TableRoot<TData = Record<string, unknown>>({
 
   return (
     <FieldScope>
-      <div {...restProps} dir={dir} className={classes('leaf-table-wrapper', className)}>
+      <div
+        data-leaf-surface={isCard ? 'plain' : undefined}
+        {...restProps}
+        dir={dir}
+        className={classes(
+          'leaf-table-wrapper',
+          isCard && 'leaf-table-wrapper--card',
+          isCard && `leaf-table-wrapper--${tableSize}`,
+          className,
+        )}
+      >
         <div className="leaf-table__content">
           <TableFrame
             ref={(el) => {
@@ -1712,6 +1727,7 @@ function TableRoot<TData = Record<string, unknown>>({
             <TablePaginationBar
               config={paginationConfig}
               tableSize={tableSize}
+              defaultShowTotal={isCard}
               loading={loading}
               total={totalCount}
               current={currentPage}

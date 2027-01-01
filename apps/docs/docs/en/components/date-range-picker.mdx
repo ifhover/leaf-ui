@@ -20,7 +20,7 @@ Choose a date, datetime or time range. Calendar modes use local `Date` tuples; t
 
 ## Basic usage
 
-Select the start, then the end to commit a complete range and close the panel. Date mode supports reversed selection and orders the result from start to end. Set an initial uncontrolled range with `defaultValue`.
+Dates can be selected in reverse order. The committed range is chronological.
 
 <ComponentExample exampleId="basic" preview={<DateRangePickerBasic />} fileName="basic.tsx">
 
@@ -35,7 +35,7 @@ Select the start, then the end to commit a complete range and close the panel. D
 
 ### Controlled value and selection progress
 
-`onChange` receives the committed range and two formatted strings; clearing returns `null` and `['', '']`. `onCalendarChange` observes panel-selection drafts and the edited endpoint, not a committed range, and does not cover every text or preset change. Update application state when resetting a controlled field.
+`onChange` returns the committed range and formatted strings, or `null` and `['', '']` on clear. Use `onCalendarChange` only for panel drafts and the active endpoint. Reset controlled values in your app.
 
 <ComponentExample exampleId="controlled" preview={<DateRangePickerControlled />} fileName="controlled.tsx">
 
@@ -57,7 +57,7 @@ Set `picker` to select years, quarters, months or weeks. Both `Date` values repr
 
 ### Date-time ranges
 
-With `picker="datetime"`, choose the start date and time, select Next to edit the end, then OK to commit. The datetime panel requires the end not to precede the start. `defaultTime` supplies times for newly picked endpoints, not an initial range.
+The end cannot precede the start. `defaultTime` supplies a time only for newly selected endpoints.
 
 <ComponentExample exampleId="datetime" preview={<DateRangePickerDateTime />} fileName="datetime.tsx">
 
@@ -70,7 +70,7 @@ This mode defaults to `needConfirm={true}` and discards an unconfirmed range on 
 
 ### Restrict selectable endpoints
 
-`minDate` / `maxDate` include their boundaries. `disabledDate` receives `position` to distinguish start and end. This example restricts endpoints to October and excludes Sundays as endpoints; a range may still span a Sunday. Validate whole-range availability in the application if required.
+`disabledDate` checks endpoints by `position`. Bounds are inclusive. Validate the entire range in your app to exclude dates within it.
 
 <ComponentExample exampleId="disabled-dates" preview={<DisabledDates />} fileName="disabled-dates.tsx">
 
@@ -83,7 +83,7 @@ Restrictions apply to typing and panel selection without clearing existing value
 
 ### Open endpoints
 
-`allowEmpty` permits empty endpoints independently. This example uses `[false, true]` for a required start and optional end, with `OpenDateRange` imported from the root entry. At least one endpoint must remain non-empty; use `null`, not `[null, null]`, to clear the whole control.
+`allowEmpty={[false, true]}` makes the end date optional. Use `OpenDateRange` with at least one endpoint, or `null` to clear the range.
 
 <ComponentExample exampleId="open-end" preview={<OpenEnd />} fileName="open-end.tsx">
 
@@ -120,7 +120,7 @@ By default, the end must not precede the start. Set `allowOvernight` to allow 22
 
 <a id="advanced-usage"></a>
 
-`presets` provides common ranges, previewed on hover or focus. Choosing a valid range commits it immediately and closes the panel. `value` may be a range or a function returning one synchronously, not a Promise. Functions may run multiple times and must have no side effects.
+Presets commit immediately. Use a synchronous, side-effect-free function for dynamic ranges because previews may evaluate it repeatedly.
 
 <ComponentExample exampleId="presets" preview={<Presets />} fileName="presets.tsx">
 
@@ -161,6 +161,7 @@ The main table covers calendar and time-only branches, but not every prop applie
 | `onCalendarChange` | `(range: readonly [Date \| null, Date \| null], info: { position: 'start' \| 'end' }) => void` | — | Called for date-panel draft, time and endpoint-clear changes, not a commit; text input and presets do not necessarily call it. |
 | `allowEmpty` | `false \| true \| readonly [boolean, boolean]` | `false` | Explicitly allow open range endpoints. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `status` | `'error' \| 'warning'` | — | Validation appearance |
 | `disabled` | `boolean` | `false` | Disable interaction. |
 | `inputReadOnly` | `boolean` | — | Disable typing while retaining panel selection. |
@@ -220,6 +221,7 @@ Props for `picker="time"`; `TimeRange` is `readonly [string, string]`.
 | `defaultValue` | `readonly [string, string] \| null` | `null` | Initial value; uncontrolled fields support native form reset. |
 | `onChange` | `(value: readonly [string, string] \| null) => void` | — | Return a tuple of 24-hour strings on commit, or null on clear. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Presentation size. |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
 | `status` | `'error' \| 'warning'` | — | Show an error or warning appearance without performing validation. |
 | `allowClear` | `boolean` | `true` | Show a clear action. |
 | `inputReadOnly` | `boolean` | — | Disable typing while retaining panel selection. |

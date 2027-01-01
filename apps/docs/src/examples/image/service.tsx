@@ -1,12 +1,11 @@
 import { Button, useImagePreview } from '@ifhover/leaf-ui';
 import { withBase } from '@rspress/core/runtime';
 
-const items = [1, 2, 3].map((number) => ({
-  src: withBase(`/media/landscape-${number}.svg`),
-  width: 960,
-  height: 640,
-  alt: `风景 ${number}`,
-}));
+const items = [
+  { src: withBase('/media/artwork-valley.webp'), alt: '雾中山谷' },
+  { src: withBase('/media/artwork-coast.webp'), alt: '海岸灯塔' },
+  { src: withBase('/media/artwork-botanical.webp'), alt: '白山茶' },
+].map((item) => ({ ...item, width: 512, height: 512 }));
 
 export function ImageService() {
   const { preview } = useImagePreview();

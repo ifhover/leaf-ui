@@ -6,15 +6,15 @@ export const leafDoc = { component: 'useImagePreview', primaryApi: 'ImagePreview
 
 # useImagePreview 图片预览
 
-在事件处理中打开单张图片或图片组。页面内的图片使用原生 `img`，无需搭配图片触发组件。
+在点击等事件中打开单张图片或图片组预览。
 
 {/* leaf:section basic */}
 
 ## 基础用法
 
-在 [ConfigProvider](./config-provider) 内调用 `useImagePreview()`。未使用 ConfigProvider 时，在调用组件外包裹 `ImagePreviewProvider`。`preview` 接受图片地址、图片对象或它们组成的数组。
+在 [ConfigProvider](./config-provider) 或 `ImagePreviewProvider` 内调用 `useImagePreview()`。
 
-示例图片保存在文档站的 `public/media/`，`withBase` 仅用于适配文档站部署路径；接入项目时替换为自己的图片地址即可。
+复制示例时，将 `withBase(...)` 换成自己的图片地址。
 
 <ComponentExample exampleId="basic" preview={<ImageBasic />} width="fit-content" fileName="basic.tsx">
 
@@ -29,7 +29,7 @@ export const leafDoc = { component: 'useImagePreview', primaryApi: 'ImagePreview
 
 ### 图片组与下载
 
-通过从 0 开始的 `index` 指定初始图片。`downloadable` 开启下载操作，单张图片可用 `download={false}` 隐藏下载。跨域下载需要地址允许 CORS。
+`index` 从 0 开始。跨域下载需要图片服务器开启 CORS。
 
 <ComponentExample exampleId="service" preview={<ImageService />} width="fit-content" fileName="service.tsx">
 
@@ -38,15 +38,13 @@ export const leafDoc = { component: 'useImagePreview', primaryApi: 'ImagePreview
 
 </ComponentExample>
 
-点击画布两侧或底部的箭头、左右方向键或缩略图切图，首尾循环；也可拖动缩略图条切换。拖动图片可平移，滚轮或上下方向键可缩放；触屏支持双指捏合与旋转，初始尺寸下左右滑动切图。双击图片或点击“1:1”在原始尺寸与初始尺寸之间切换；“重置图片”同时恢复缩放、位置、旋转和翻转。
+可用方向键或左右滑动切图。隐藏缩略图后仍可使用切换箭头。
 
-工具栏还提供左右旋转和水平 / 垂直翻转，不提供幻灯片播放或浏览器全屏。按 Escape、点击右上角按钮或背景关闭预览，关闭后焦点返回打开预览的元素。
+关闭预览后，焦点会回到触发元素。
 
-`thumbnails: false` 隐藏缩略图，但保留上一张 / 下一张按钮。
+大图可用 `thumbnailSrc` 单独提供缩略图。
 
-大图组建议提供 `thumbnailSrc`，避免缩略图也下载原图。`width` / `height` 可用于载入前的尺寸提示；实际显示以原图加载后的自然尺寸为准。
-
-`preview` 返回可重复调用的关闭函数。同一 Provider 再次打开预览会替换当前图片组；主动关闭、替换或调用组件卸载时都会触发这一组的 `onClose`。`onIndexChange` 返回从 0 开始的当前索引，服务自行管理切换状态，无需应用回写索引。
+`preview` 返回可重复调用的关闭函数。同一 Provider 再次打开预览会替换当前图片组。关闭预览、替换图片组或卸载调用组件时，都会触发当前图片组的 `onClose`。预览自行管理切换状态，`onIndexChange` 接收从 0 开始的当前索引。
 
 {/* leaf:section api */}
 

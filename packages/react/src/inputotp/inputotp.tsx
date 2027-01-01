@@ -9,8 +9,8 @@ import {
 import { useComponentProps } from '../config-provider/component-defaults';
 import { useFormField } from '../form/form';
 import { classes } from '../shared/classes';
-import { useFieldValue, useMergedRef } from '../shared/field';
-import type { ControlSize, ControlStatus } from '../shared/types';
+import { useFieldValue, useMergedRef, useMutedFieldFocus } from '../shared/field';
+import type { ControlSize, ControlStatus, FieldVariant } from '../shared/types';
 import { useText } from '../shared/use-text';
 export interface InputOTPProps
   extends Omit<
@@ -26,6 +26,7 @@ export interface InputOTPProps
   mask?: boolean | string;
   separator?: (index: number) => ReactNode;
   size?: ControlSize;
+  variant?: FieldVariant;
   status?: ControlStatus;
 }
 export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function InputOTP(
@@ -42,6 +43,7 @@ export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function Inp
     mask = false,
     separator,
     size = 'md',
+    variant,
     status,
     className,
     style,
@@ -57,6 +59,7 @@ export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function Inp
   const input = useRef<HTMLInputElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const merged = useMergedRef(input, ref);
+  useMutedFieldFocus(root, variant);
   const count = Math.max(1, Math.min(32, Math.floor(length)));
   const normalize = (text: string) =>
     text.replace(mode === 'numeric' ? /\D/g : /[^a-z0-9]/gi, '').slice(0, count);
@@ -90,6 +93,7 @@ export const InputOTP = forwardRef<HTMLInputElement, InputOTPProps>(function Inp
       className={classes('leaf-input-otp', `leaf-input-otp--${size}`, className)}
       style={style}
       data-disabled={disabled ? '' : undefined}
+      data-variant={variant}
       data-status={status ?? (field?.error ? 'error' : undefined)}
     >
       <input

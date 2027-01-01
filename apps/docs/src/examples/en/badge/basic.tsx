@@ -1,11 +1,15 @@
-import { Badge, Button } from '@ifhover/leaf-ui';
-import { Bell } from 'lucide-react';
+import { Badge, Flex } from '@ifhover/leaf-ui';
+import { Bell, Mail } from 'lucide-react';
+
 export function BadgeBasic() {
   return (
-    <Badge count={8} aria-label="8 unread notifications">
-      <Button variant="outline" size="icon" aria-label="Notifications">
-        <Bell />
-      </Button>
-    </Badge>
+    <Flex align="center" gap="lg">
+      <Badge count={8} aria-label="8 unread notifications">
+        <Bell aria-hidden="true" />
+      </Badge>
+      <Badge dot aria-label="Unread messages">
+        <Mail aria-hidden="true" />
+      </Badge>
+    </Flex>
   );
 }

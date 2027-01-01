@@ -43,7 +43,11 @@ describe('Pagination', () => {
         <Pagination total={1000} defaultCurrent={20} onChange={change} />
       </ConfigProvider>,
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Jump forward 5 pages' }));
+    const forward = screen.getByRole('button', { name: 'Jump forward 5 pages' });
+    const content = forward.querySelector('.leaf-button__content');
+    expect(content?.querySelector('.leaf-pagination__ellipsis')).toHaveTextContent('…');
+    expect(content?.querySelector('svg')).toBeInTheDocument();
+    await userEvent.click(forward);
     expect(change).toHaveBeenLastCalledWith(25, 10);
     await userEvent.click(screen.getByRole('button', { name: 'Jump back 5 pages' }));
     expect(change).toHaveBeenLastCalledWith(20, 10);

@@ -69,7 +69,7 @@
         padding: 0;
         border: 0;
         color: var(--leaf-color-text-muted);
-        background: var(--leaf-color-surface);
+        background: var(--leaf-field-background);
         &:disabled {
           opacity: 0.4;
           cursor: not-allowed;

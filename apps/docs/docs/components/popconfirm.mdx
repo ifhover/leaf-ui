@@ -15,8 +15,6 @@ export const leafDoc = { component: 'Popconfirm', primaryApi: 'PopconfirmProps' 
 
 <a id="基本用法"></a>
 
-将需要确认的操作放在 Popconfirm 内，在 `onConfirm` 中处理确认结果。
-
 <ComponentExample exampleId="basic" preview={<PopconfirmBasic />} fileName="basic.tsx" width="fit-content">
 
 ```tsx lineNumbers file="../../src/examples/popconfirm/basic.tsx"
@@ -30,7 +28,7 @@ export const leafDoc = { component: 'Popconfirm', primaryApi: 'PopconfirmProps' 
 
 ### 异步确认
 
-`onConfirm` 可返回 Promise。等待期间显示加载，取消按钮不可用；重复确认、点击外部和 Escape 不会打断操作，成功后自动关闭。受控模式下，应用仍可主动修改 `open`。
+异步确认成功后自动关闭。等待时无法重复确认或取消，受控模式仍可更新 `open`。
 
 <ComponentExample exampleId="advanced" preview={<PopconfirmAsync />} fileName="advanced.tsx" width="fit-content">
 
@@ -41,7 +39,7 @@ export const leafDoc = { component: 'Popconfirm', primaryApi: 'PopconfirmProps' 
 
 ### 失败与重试
 
-失败时保持打开并显示内置错误提示，可再次确认以重试。通过 `onError` 补充应用需要的错误信息；本例模拟首次失败、重试成功。
+失败后提示框保持打开，可直接重试。本例首次确认会失败。
 
 <ComponentExample exampleId="retry" preview={<PopconfirmRetry />} fileName="retry.tsx" width="fit-content">
 

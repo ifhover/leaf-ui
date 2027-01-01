@@ -1,109 +1,216 @@
-.leaf-component-overview__empty {
-  padding-block: 32px;
-  color: var(--leaf-site-muted);
-  text-align: center;
+.leaf-component-overview {
+  container-type: inline-size;
+  margin-block: 20px 40px;
+
+  &__empty {
+    padding-block: 32px;
+    color: var(--leaf-site-muted);
+    text-align: center;
+  }
+}
+
+.leaf-component-group {
+  margin-block-start: 36px;
+
+  > h2 {
+    margin: 0 0 16px;
+    color: var(--leaf-site-text);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+  }
 }
 
 .leaf-component-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(175px, 100%), 1fr));
-  gap: 14px;
-  margin: 16px 0 32px;
-}
-.leaf-component-group > h2 {
-  margin-top: 28px;
-  font-size: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 20px;
+
+  @container (width < 820px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+
+  @container (width < 532px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .leaf-component-card {
-  display: block;
+  position: relative;
   min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--leaf-site-border);
-  border-radius: 12px;
-  color: var(--leaf-site-text);
-  background: var(--leaf-site-panel);
-  text-decoration: none;
-  transition:
-    border-color var(--leaf-motion-duration) var(--leaf-motion-easing),
-    background-color var(--leaf-motion-duration) var(--leaf-motion-easing);
+  border-radius: 16px;
+  container-type: inline-size;
 
-  &:hover {
-    border-color: var(--leaf-color-border-hover);
-    background: var(--leaf-site-soft);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--leaf-color-text);
-    outline-offset: 3px;
-  }
   &__preview {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px;
-    aspect-ratio: 2 / 1;
-    border-bottom: 1px solid var(--leaf-site-border);
-    background: var(--leaf-site-soft);
-    > svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    height: 200px;
+    overflow: clip;
+    isolation: isolate;
+    border-radius: inherit;
+    background: var(--leaf-site-tile);
+    color: var(--leaf-color-text);
+    font: var(--leaf-font-size) / var(--leaf-line-height) var(--leaf-font-family);
+    pointer-events: none;
+    user-select: none;
   }
-  &__body {
-    padding: 14px;
-    h3 {
+
+  > h3 {
+    margin: 10px 2px 0;
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 500;
+
+    > a {
       display: flex;
-      align-items: flex-start;
-      gap: 5px;
-      margin: 5px 0 8px;
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.5;
+      align-items: baseline;
+      gap: 8px;
       color: var(--leaf-site-text);
-      .leaf-component-card__title {
-        flex: 1;
-        min-width: 0;
+      text-decoration: none;
+      transition: color var(--leaf-motion-fast) var(--leaf-motion-easing);
+
+      // Keep interactive example markup outside the link while making the entire tile clickable.
+      &::after {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        content: '';
+        border-radius: 16px;
       }
-      .leaf-component-card__label {
-        display: inline-block;
+
+      &:is(:hover, :focus-visible) {
+        color: var(--leaf-color-primary-ink);
+      }
+
+      &:focus-visible {
+        outline: none;
+      }
+
+      &:focus-visible::after {
+        outline: 2px solid var(--leaf-color-text);
+        outline-offset: 4px;
+      }
+
+      > span {
         color: var(--leaf-site-muted);
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 400;
       }
-      svg {
-        flex: 0 0 auto;
-        margin-top: 3px;
-        margin-left: auto;
-        color: var(--leaf-site-muted);
-      }
-    }
-    p {
-      margin: 0;
-      color: var(--leaf-site-muted);
-      font-size: 13px;
-      line-height: 1.7;
     }
   }
 }
-@media (max-width: 480px) {
-  .leaf-component-grid {
+
+.leaf-catalog-sample {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  width: 240px;
+  max-width: calc(100% - 24px);
+  min-width: 0;
+
+  @container (width < 290px) {
+    zoom: 0.9;
+  }
+
+  &[data-preview='button'] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
+    width: 206px;
   }
-  .leaf-component-card__body {
-    padding: 12px 10px;
+
+  &:is([data-preview='table'], [data-preview='input-otp'], [data-preview='date-range-picker']) {
+    width: 268px;
   }
-  .leaf-component-card__body h3 {
-    gap: 3px;
-    font-size: 13px;
+
+  &:is(
+    [data-preview='tabs'],
+    [data-preview='card'],
+    [data-preview='data-card'],
+    [data-preview='file-list'],
+    [data-preview='tree'],
+    [data-preview='notification'],
+    [data-preview='steps']
+  ) {
+    width: 256px;
   }
-  .leaf-component-card__body h3 svg {
-    display: none;
+
+  &[data-preview='image'] {
+    width: 364px;
+    zoom: 0.67;
+
+    .leaf-catalog-cover {
+      height: 114px;
+    }
+  }
+
+  &:is([data-preview='modal'], [data-preview='drawer'], [data-preview='confirm']) {
+    width: 320px;
+    zoom: 0.8;
+  }
+
+  &[data-preview='drawer'] {
+    width: 258px;
+    height: 226px;
+    justify-self: end;
+    margin-inline-end: 12px;
+    align-items: stretch;
+  }
+
+  &[data-preview='result'] {
+    zoom: 0.8;
+  }
+
+  @media (width <= 320px) {
+    &[data-preview='confirm'] {
+      zoom: 0.7;
+    }
+  }
+
+  .leaf-floating {
+    position: relative;
+    z-index: auto;
+    overflow: visible;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .leaf-component-card {
-    transition: none;
+
+.leaf-catalog-feedback {
+  contain: layout;
+
+  .leaf-notification-region,
+  .leaf-message-region {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    transform: none;
   }
+}
+
+.leaf-catalog-block {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--leaf-radius);
+  background: var(--leaf-color-primary);
+
+  &:nth-child(2) {
+    width: 58px;
+    opacity: 0.66;
+  }
+  &:last-child {
+    opacity: 0.35;
+  }
+}
+
+.leaf-catalog-cover {
+  display: block;
+  width: 100%;
+  height: 94px;
+  object-fit: cover;
+}
+
+.leaf-catalog-calendar {
+  display: grid;
+  justify-items: center;
+  zoom: 0.56;
 }

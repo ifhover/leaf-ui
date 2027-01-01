@@ -27,8 +27,8 @@
       color: inherit;
       border-radius: var(--leaf-radius-sm);
       transition:
-        color var(--leaf-motion-fast) var(--leaf-motion-easing),
-        text-decoration-color var(--leaf-motion-duration) var(--leaf-motion-easing);
+        color var(--leaf-motion-color) var(--leaf-motion-easing),
+        text-decoration-color var(--leaf-motion-color) var(--leaf-motion-easing);
       text-decoration: underline;
       text-decoration-color: transparent;
       text-underline-offset: 4px;

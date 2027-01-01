@@ -10,6 +10,8 @@ export type FileKind =
   | 'code'
   | 'file';
 
+export type FileFormat = FileKind | 'pdf' | 'presentation' | 'text';
+
 const IMAGE_EXTENSIONS = new Set([
   'png',
   'jpg',
@@ -23,22 +25,10 @@ const IMAGE_EXTENSIONS = new Set([
 ]);
 const VIDEO_EXTENSIONS = new Set(['mp4', 'webm', 'ogv', 'mov', 'm4v']);
 const AUDIO_EXTENSIONS = new Set(['mp3', 'wav', 'ogg', 'm4a', 'aac', 'flac', 'opus']);
-const DOCUMENT_EXTENSIONS = new Set([
-  'pdf',
-  'doc',
-  'docx',
-  'rtf',
-  'txt',
-  'md',
-  'mdx',
-  'odt',
-  'ppt',
-  'pptx',
-  'pages',
-  'key',
-  'epub',
-]);
-const SHEET_EXTENSIONS = new Set(['xls', 'xlsx', 'csv', 'tsv', 'ods', 'numbers']);
+const DOCUMENT_EXTENSIONS = new Set(['doc', 'docx', 'docm', 'rtf', 'odt', 'pages', 'epub']);
+const PRESENTATION_EXTENSIONS = new Set(['ppt', 'pptx', 'pptm', 'pps', 'ppsx', 'odp', 'key']);
+const TEXT_EXTENSIONS = new Set(['txt', 'md', 'mdx', 'log']);
+const SHEET_EXTENSIONS = new Set(['xls', 'xlsx', 'xlsm', 'csv', 'tsv', 'ods', 'numbers']);
 const ARCHIVE_EXTENSIONS = new Set(['zip', 'rar', '7z', 'tar', 'gz', 'tgz', 'bz2', 'xz']);
 const CODE_EXTENSIONS = new Set([
   'js',
@@ -112,7 +102,7 @@ export function fileExtension(file: FileItem): string {
   return dot > 0 && dot < name.length - 1 ? name.slice(dot + 1).toLowerCase() : '';
 }
 
-export function fileKind(file: FileItem): FileKind {
+export function fileFormat(file: FileItem): FileFormat {
   const type = (file.type ?? file.originFile?.type ?? '').toLowerCase();
   const extension = fileExtension(file);
   if (
@@ -126,26 +116,33 @@ export function fileKind(file: FileItem): FileKind {
   )
     return 'video';
   if (/^audio\//.test(type) || AUDIO_EXTENSIONS.has(extension)) return 'audio';
+  if (extension === 'pdf' || type === 'application/pdf') return 'pdf';
   if (SHEET_EXTENSIONS.has(extension) || /(?:spreadsheet|excel|text\/csv|tab-separated)/.test(type))
     return 'sheet';
+  if (
+    PRESENTATION_EXTENSIONS.has(extension) ||
+    /(?:presentationml|powerpoint|opendocument\.presentation)/.test(type)
+  )
+    return 'presentation';
+  if (
+    DOCUMENT_EXTENSIONS.has(extension) ||
+    /(?:msword|wordprocessingml|opendocument\.text|rtf)/.test(type)
+  )
+    return 'document';
   if (
     ARCHIVE_EXTENSIONS.has(extension) ||
     /(?:zip|compressed|x-tar|gzip|x-7z|x-rar|bzip2)/.test(type)
   )
     return 'archive';
-  if (
-    CODE_EXTENSIONS.has(extension) ||
-    (/(?:json|javascript|typescript|xml|yaml|x-sh)/.test(type) && type !== 'image/svg+xml')
-  )
+  if (CODE_EXTENSIONS.has(extension) || /(?:json|javascript|typescript|xml|yaml|x-sh)/.test(type))
     return 'code';
-  if (
-    DOCUMENT_EXTENSIONS.has(extension) ||
-    /(?:application\/pdf|msword|wordprocessingml|presentationml|powerpoint|opendocument\.text|rtf|^text\/)/.test(
-      type,
-    )
-  )
-    return 'document';
+  if (TEXT_EXTENSIONS.has(extension) || type.startsWith('text/')) return 'text';
   return 'file';
+}
+
+export function fileKind(file: FileItem): FileKind {
+  const format = fileFormat(file);
+  return format === 'pdf' || format === 'presentation' || format === 'text' ? 'document' : format;
 }
 
 export function safeFileUrl(url?: string): string | undefined {
@@ -157,6 +154,10 @@ export function safeFileUrl(url?: string): string | undefined {
     if (/^data:image\/svg\+xml/i.test(trimmed) && !isSafeSvgDataUrl(trimmed)) return undefined;
   }
   return url;
+}
+
+export function uploadPercent(value?: number) {
+  return Number.isFinite(value) ? Math.max(0, Math.min(100, value ?? 0)) : 0;
 }
 
 export function formatFileSize(size: number): string {

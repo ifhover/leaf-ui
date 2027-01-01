@@ -18,24 +18,20 @@
 
     .leaf-input:not(:focus-within, :hover) {
       border-color: transparent;
-      background: var(--leaf-site-soft);
+      background: var(--leaf-site-tile);
       box-shadow: none;
     }
   }
 
   &__body {
     flex: 1;
-    min-height: 0;
+  }
+
+  &__viewport {
+    padding-inline-end: 8px;
     padding-bottom: 28px;
-    overflow: auto;
     overscroll-behavior: contain;
     scroll-padding-block: 36px 12px;
-    scrollbar-width: thin;
-    scrollbar-color: transparent transparent;
-
-    &:is(:hover, :focus-within) {
-      scrollbar-color: var(--leaf-site-border) transparent;
-    }
 
     [role='status'] {
       padding: 8px;
@@ -50,7 +46,7 @@
     padding-inline: 14px;
     padding-top: 12px;
 
-    &__body {
+    &__viewport {
       padding-bottom: 100px;
     }
   }

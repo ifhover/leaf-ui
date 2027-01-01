@@ -22,14 +22,11 @@
     > :first-child:not(.leaf-input__native) {
       margin-inline-start: var(--leaf-density-field-padding);
     }
-    > :last-child:not(.leaf-input__native) {
+    > :last-child:not(.leaf-input__native, .leaf-clear) {
       margin-inline-end: var(--leaf-density-field-padding);
     }
     > .leaf-input__visibility:last-child {
       margin-inline-end: calc(var(--leaf-density-field-padding) - 3px);
-    }
-    > .leaf-clear {
-      margin-inline-end: 0;
     }
 
     &__native {

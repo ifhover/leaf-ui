@@ -14,7 +14,7 @@ Show details or actions next to an element.
 
 ## Basic usage
 
-Click the trigger to open. Escape, an outside click or focus leaving dismisses the panel. For plain short text hints, use [Tooltip](tooltip) instead.
+Use a click trigger for interactive content. For a short text hint, use [Tooltip](tooltip).
 
 <ComponentExample exampleId="basic" preview={<PopoverBasic />} fileName="basic.tsx" width="fit-content">
 
@@ -30,7 +30,7 @@ Click the trigger to open. Escape, an outside click or focus leaving dismisses t
 
 ### Hover details
 
-Hover mode is for descriptive content and also supports keyboard focus. Use the default click mode for forms or buttons.
+Focusing the trigger also opens a hover popup.
 
 <ComponentExample exampleId="hover" preview={<PopoverHover />} fileName="hover.tsx" width="fit-content">
 
@@ -42,7 +42,7 @@ Hover mode is for descriptive content and also supports keyboard focus. Use the 
 
 ### Controlled editing
 
-Control visibility with `open` and `onOpenChange`. Saving updates the project name; reopening after an unsaved close restores the saved value. Click mode moves focus into the panel by default; saving or pressing Escape returns it to the trigger.
+Save to update the name. Closing without saving discards the draft.
 
 <ComponentExample exampleId="controlled" preview={<PopoverControlled />} fileName="controlled.tsx" width="fit-content">
 
@@ -54,7 +54,7 @@ Control visibility with `open` and `onOpenChange`. Saving updates the project na
 
 ### Panel placement
 
-Supports 12 placements across `top`, `bottom`, `left`, `right` and their `-start` and `-end` edges (for example, `bottom-end` for a top-right trigger), adjusting automatically when space is limited. The arrow points to the trigger element by default and can be hidden with `arrow={false}`.
+The popup repositions when space is limited.
 
 <ComponentExample exampleId="placements" preview={<PopoverPlacements />} fileName="placements.tsx" width="fit-content">
 

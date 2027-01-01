@@ -17,8 +17,6 @@ Choose a number or range by sliding.
 
 ## Basic usage
 
-Choose a numeric value with the slider and provide an associated field label.
-
 <ComponentExample exampleId="basic" preview={<SliderBasic />} fileName="basic.tsx" width={360}>
 
 ```tsx lineNumbers file="../../../src/examples/en/slider/basic.tsx"
@@ -65,8 +63,6 @@ Both prevent changes. Use `readOnly` when the value must still be included in fo
 
 ### Vertical
 
-Set `vertical` to adjust the value along a vertical track.
-
 <ComponentExample exampleId="vertical" preview={<SliderVertical />} fileName="vertical.tsx" width={360}>
 
 ```tsx lineNumbers file="../../../src/examples/en/slider/vertical.tsx"
@@ -78,8 +74,6 @@ Set `vertical` to adjust the value along a vertical track.
 
 ### Value tooltip
 
-`tooltip` shows the value when the thumb is hovered or focused. Use `formatter` to customize its text.
-
 <ComponentExample exampleId="tooltip" preview={<SliderTooltip />} fileName="tooltip.tsx" width={360}>
 
 ```tsx lineNumbers file="../../../src/examples/en/slider/tooltip.tsx"
@@ -89,7 +83,7 @@ Set `vertical` to adjust the value along a vertical track.
 
 ### Controlled value and completion
 
-`onChange` reports each value change: a number for a single value or a tuple for a range. `onChangeComplete` runs after an interaction that changed the value, for example to save the final value. Reset controlled fields by also restoring `value` in application state.
+`onChange` fires as the value changes. Use `onChangeComplete` to save a changed value when interaction ends.
 
 <ComponentExample exampleId="controlled" preview={<SliderControlled />} fileName="controlled.tsx" width={360}>
 

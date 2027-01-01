@@ -146,10 +146,7 @@
       width: max(8px, calc(var(--leaf-switch-thumb) - 8px));
       height: max(8px, calc(var(--leaf-switch-thumb) - 8px));
       color: currentColor;
-      animation: var(
-        --leaf-motion-animation,
-        leaf-spin calc(var(--leaf-motion-duration) * 4.5) linear infinite
-      );
+      animation: var(--leaf-motion-animation, leaf-spin var(--leaf-motion-spin) linear infinite);
       animation-play-state: var(--leaf-motion-play-state);
     }
     @media (forced-colors: active) {
