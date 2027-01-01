@@ -29,10 +29,7 @@
           );
         border-radius: var(--leaf-component-collapse-radius, var(--leaf-collapse-radius));
         background: var(--leaf-component-collapse-background, var(--leaf-color-surface));
-        box-shadow: var(
-          --leaf-component-collapse-shadow,
-          var(--leaf-surface-shadow, var(--leaf-shadow-xs))
-        );
+        @include mixins.resting-surface-shadow(collapse);
       }
 
       .leaf-collapse__item + .leaf-collapse__item {
@@ -87,10 +84,7 @@
             --leaf-component-collapse-border-color,
             var(--leaf-frame-border-color, var(--leaf-color-border))
           );
-        box-shadow: var(
-          --leaf-component-collapse-shadow,
-          var(--leaf-surface-shadow, var(--leaf-shadow-xs))
-        );
+        @include mixins.resting-surface-shadow(collapse);
       }
 
       .leaf-collapse__trigger {

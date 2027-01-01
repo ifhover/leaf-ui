@@ -158,8 +158,8 @@ export const componentCatalog = [
     'card',
     '数据展示',
     'Data display',
-    '用带框或无边框卡片组织相关内容和操作，标题可通过 CardTitle 单独使用。',
-    'Group content and actions in outlined, plain or muted cards. Use CardTitle for standalone headings.',
+    '用卡片组织相关内容和操作，标题可通过 CardTitle 单独使用。',
+    'Group related content and actions in a card. Use CardTitle for standalone headings.',
   ],
   [
     'DataCard',

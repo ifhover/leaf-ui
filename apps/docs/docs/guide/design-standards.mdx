@@ -16,7 +16,7 @@ import { DataRegion } from '../../src/examples/design-standards/data-region';
 | ---------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Menu](/components/menu) | 悬停使用轻底，选中使用中性灰阶。 | 用同一个类名控制行内菜单与折叠浮层的样式。 |
 | [Button](/components/button) | 描边按钮悬停时阴影淡出，底色微变，边框沿用静止色。按下时底色和边框略微加深。 | 主要操作使用 solid，次要操作使用浅灰底的 ghost。 |
-| [Card](/components/card)     | 默认白底无边框。需要边框时使用 `variant="outline"`，浅灰底使用 `variant="muted"`。 | 独立任务分区需要清晰容器边界时使用，可通过 `description` 或独立 `CardTitle` 补充说明。                                                               |
+| [Card](/components/card)     | 默认白底带轻阴影，`variant="muted"` 使用无阴影的浅灰底。 | 独立任务分区需要清晰容器边界时使用，可通过 `description` 或独立 `CardTitle` 补充说明。                                                               |
 | [Table](/components/table)   | 默认使用中性内容表面与浅灰表头（两种尺寸默认字重均为 500）、细行分隔线与柔化边框。     | 筛选与表格相邻，优先给交易号等标识留足列宽，按扫描顺序安排状态、原因和操作。`md`、`sm` 单行分别约 47px、39px。                                                                                             |
 
 “底板”和“内容面”是角色，不是固定浅灰和纯白。用户改变表面色或切换深色外观后，分组关系仍应保留。选中状态沿用组件自身的表面、勾选、边框或指示，不在页面层强制统一成“永远没有背景”或另一套主题色高亮。
@@ -70,7 +70,7 @@ Flex 的 `gap="sm|md|lg"` 直接读取对应变量；使用自定义布局时传
 
 圆角使用 `--leaf-radius-sm`、`--leaf-control-radius-sm`、`--leaf-radius`、`--leaf-control-radius-lg`、`--leaf-radius-popup`、`--leaf-radius-md`、`--leaf-radius-lg`、`--leaf-radius-xl`，默认为 `4 / 6 / 8 / 10 / 12 / 12 / 14 / 16px`，随基础圆角派生（控件和分段标签按 `sm / md / lg` 对应 `6 / 8 / 10px`，选择浮层默认 `12px` 配 `8px` 选项，卡片对应 `10 / 12 / 14px`，气泡浮层 `14px`，弹窗与抽屉 `16px`，直角主题时全数归零）。通常由组件处理内外嵌套，不手工覆盖内部 `.leaf-*` 圆角。
 
-阴影使用库提供的 `--leaf-shadow-xs`、`--leaf-shadow-sm`、`--leaf-shadow-md`、`--leaf-shadow-lg`：Card 开启 `shadow` 后使用 `shadow-xs`，Segmented Tabs 选中滑块使用 `shadow-sm`，浮层使用更高层级。优先使用组件默认值，不在容器外重复添加阴影；悬停不抬升、不放大、不加重阴影。需要覆盖时通过主题配置，保留用户 `controlShadow` / `surfaceShadow` 设置。
+输入框、Card、DataCard、卡片式 Table 与带框的 Collapse 默认使用相同的轻阴影。白底输入框和卡片在白色与浅灰色背景上都保留轻阴影，浅灰款靠底色区分层次。分段式 Tabs 的选中项使用 `--leaf-shadow-sm`，浮层使用更高层级。可通过 `controlShadow` 和 `surfaceShadow` 分别设置控件与内容区域的阴影。
 
 Input、InputNumber、InputSearch、Select、AutoComplete、Cascader、TreeSelect 和单值选择器默认宽 240px，选值后不改变宽度。日期区间为 300px，日期时间区间为 380px；较长格式适当加宽。窄容器中自动收缩，FormField 内默认铺满；`style.width` 可显式覆盖，Textarea 保持默认铺满。页面布局不能依赖字段永远等于这些默认宽度。
 
@@ -113,7 +113,7 @@ Input、InputNumber、InputSearch、Select、AutoComplete、Cascader、TreeSelec
 
 - 一般操作使用默认描边按钮，主要操作使用 `variant="solid"`，辅助操作使用浅灰底、深色文字的 `variant="ghost"`；行内链接式操作使用独立 [LinkButton](/components/link-button)，危险操作使用实底红 `variant="danger"`，相关操作分组与切换使用独立 [ButtonGroup](/components/button-group)。
 - 不在页面 CSS 中额外叠加悬停抬起、缩放、彩色光晕或装饰渐变。保留组件自身的交互反馈，不在页面中重新设计每种状态。
-- 输入和选择字段的默认描边款 `outline` 悬停时使用 `--leaf-color-primary-hover` 边框，聚焦或展开时使用主题色边框和 2px 淡外环。错误与警告使用对应的语义色。
+- 输入、选择和上传控件默认用轻微阴影区分边界。需要描边时使用 `variant="outline"`，InputNumber 使用 `fieldVariant="outline"`。输入和选择字段聚焦或展开时显示主题色边框和淡外环，错误与警告使用对应的语义色。
 - 白色容器内可给 Input、InputSearch、Textarea、InputOTP、AutoComplete、Select、TreeSelect、Cascader、DatePicker、DateRangePicker、ColorPicker、Upload 和 AvatarUpload 设置 `variant="muted"`。InputNumber 使用 `fieldVariant="muted"`。浅灰款通过底色深浅区分悬停、聚焦与展开，键盘焦点使用中性轮廓。
 - Select、Cascader 和 TreeSelect 的已选项使用 `--leaf-color-surface-muted` 浅灰底。InputOTP 聚焦时突出当前输入格，鼠标悬停时各格保持原有边框。
 

@@ -632,7 +632,7 @@ const fieldVariantProperties = [
 const specificDefaults = {
   'AvatarGroupProps.variant': "`'default'`",
   'CardProps.variant': "`'plain'`",
-  ...Object.fromEntries(fieldVariantProperties.map((key) => [key, "`'outline'`"])),
+  ...Object.fromEntries(fieldVariantProperties.map((key) => [key, "`'shadow'`"])),
   'FormFieldProps.controlAlign': ['继承 Form', 'Inherited from Form'],
   'FormFieldProps.settingsControlWidth': ['继承 Form', 'Inherited from Form'],
   'FormProps.settingsControlWidth': ['—', '—'],
@@ -729,11 +729,6 @@ const specificDefaults = {
   'LinkButtonProps.loading': '`false`',
   'LeafTheme.primaryColor': "`'#007aff'`",
   'LeafTheme.borderRadius': '`8`',
-  'CardProps.bordered': [
-    '`outline` 为 `true`，其余为 `false`',
-    '`true` for `outline`, otherwise `false`',
-  ],
-  'CardProps.shadow': ['默认跟随主题，无主题阴影时关闭', 'Off unless provided by the theme'],
   'LeafThemeTokens.choiceBorderRadius': [
     '`基础圆角 − 4px`（默认 `4px`）',
     '`Base − 4px` (default `4px`)',
@@ -1816,8 +1811,8 @@ const specific = {
     fieldVariantProperties.map((key) => [
       key,
       [
-        '字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。',
-        'Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest.',
+        '字段外观。`shadow` 使用轻阴影，`outline` 使用描边，`muted` 使用浅灰底。',
+        'Field appearance. `shadow` adds a subtle shadow, `outline` adds a border and `muted` uses a light gray background.',
       ],
     ]),
   ),
@@ -3334,14 +3329,9 @@ const specific = {
     'Replace body and tab-page content with skeletons; headings, tabs and actions remain enabled.',
   ],
   'CardProps.variant': [
-    '卡片外观。`outline` 带边框，`plain` 为无边框白底，`muted` 为无边框浅灰底。背景随明暗主题切换。',
-    'Card appearance. `outline` adds a border. `plain` and `muted` use borderless white and light gray backgrounds in the light theme. Both adapt to dark mode.',
+    '卡片外观。`plain` 使用带轻阴影的默认底色，`muted` 使用无阴影的浅灰底。底色随明暗主题切换。',
+    'Card appearance. `plain` uses the default surface with a subtle shadow. `muted` uses a flat gray surface. Both adapt to dark mode.',
   ],
-  'CardProps.bordered': [
-    '覆盖 `variant` 的默认边框设置。',
-    'Override the border set by `variant`.',
-  ],
-  'CardProps.shadow': ['显示卡片的静止阴影。', "Show the card's resting shadow."],
   'CardProps.size': [
     '卡片尺寸；内嵌标签页默认跟随此尺寸，其他子组件独立配置。',
     'Card size; embedded tabs follow it by default, while other children use their own sizes.',

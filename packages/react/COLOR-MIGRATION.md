@@ -43,14 +43,14 @@ Single-consumer paint stays on direct semantic tokens or remains a documented lo
 | 6 | `button` | `button` | Neutral outline surfaces and edges, solid primary and danger fills, muted ghost fill with the body text color | Reviewed + exception |
 | 7 | `button-group` | `buttongroup` | Neutral `surface` / `border` / `surface-muted` / `option-hover` outer frame with `text` foreground and `data-selected` neutral fill; `--filled` splits follow `on-color` / neutral dividers | Reviewed + exception |
 | 8 | `calendar` | `calendar` | `calendar-selection-family` and `segmented-surface-family`; `divider` hairline grid on `surface`; selected numeral uses `primary`, `on-primary`, and a `primary` boundary; today uses `primary` only; hover / press use the shared choice-option and `option-hover` backgrounds without overriding selected state | Reviewed |
-| 9 | `card` | `card` | Direct border role, `surface` for plain (default) and outline, `surface-muted` for muted, `softened-frame-color` tab divider; optional `resting-surface-shadow`; transparent undivided footer | Reviewed |
+| 9 | `card` | `card` | Borderless `surface` with `resting-surface-shadow` for plain (default) and flat `surface-muted` for muted. `softened-frame-color` tab divider and transparent undivided footer | Reviewed |
 | 10 | `cascader` | `cascader` | Primary `field` focus; `floating-paint`; `choice-option` (`primary-soft` selection without trailing checks, immune to hover); controlled structural borders | Inherited |
 | 11 | `checkbox` | `checkbox` | `choice` (`border-hover` resting border, `primary` unchecked hover for Checkbox and Radio); checked fill and border use `primary`, and content uses `on-primary` | Reviewed |
-| 12 | `collapse` | `collapse` | `control-size`; direct surface, divider, and text roles | Reviewed |
+| 12 | `collapse` | `collapse` | `control-size`; direct surface, divider, and text roles; `resting-surface-shadow` on bordered panels | Reviewed |
 | 13 | `color-picker` | `colorpicker` | Primary `field` focus; shared Input for color text and segmented Tabs for formats; intrinsic hue/alpha/checker/preset paint | Reviewed + exception |
 | 14 | `config-provider` | `config-provider` | Contrast-calculation canvas only; no component paint | Exception |
 | 15 | `confirm` | `confirm` | Inherits dialog/modal and button actions; danger-soft error detail | Inherited |
-| 16 | `data-card` | `datacard` | Static `surface` with `text` for title and value, muted descriptions and extra, solid semantic icon tiles with matching `on-*` foregrounds, primary chart and success / danger changes with a neutral zero state | Reviewed |
+| 16 | `data-card` | `datacard` | Static `surface` with `resting-surface-shadow`, `text` for title and value, muted descriptions and extra, solid semantic icon tiles with matching `on-*` foregrounds, primary chart and success / danger changes with a neutral zero state | Reviewed |
 | 17 | `date-picker` | `datepicker`, private `timepicker` | Primary `field` focus; info/on-info native selection; `floating-paint`; shared calendar selection and `choice-option` time columns; persistent scrollbar | Reviewed |
 | 18 | `date-range-picker` | `daterangepicker`, private `timerangepicker` | Shared DateInput field/selection, calendar range and TimePanel option paint; persistent scrollbar | Reviewed |
 | 19 | `divider` | `divider` | Dedicated divider role | Reviewed |
@@ -81,7 +81,7 @@ Single-consumer paint stays on direct semantic tokens or remains a documented lo
 | 44 | `slider` | `slider` | `accent-halo-family`; fill and thumb use `primary` | Reviewed |
 | 45 | `steps` | `steps` | Matching primary labels and segments, neutral vertical connectors, success checks and error states | Reviewed |
 | 46 | `switch` | `switch` | `choice`; unchecked `option-hover` track; checked `primary` track and `primary` border; `on-primary` thumb with `primary` spinner | Reviewed |
-| 47 | `table` | `table` | `softened-frame-color` & `table-family`: `subtle-action-background` headers (`--leaf-table-text`), softened `70% divider` frames & rules, `2%` hover & stripes, hover-matched selection (unchanged on hover), `primary` active sort/resize indicators; scrollbar | Reviewed |
+| 47 | `table` | `table` | `resting-surface-shadow` on the card wrapper; `softened-frame-color` & `table-family`: `subtle-action-background` headers (`--leaf-table-text`), softened `70% divider` frames & rules, `2%` hover & stripes, hover-matched selection (unchanged on hover), `primary` active sort/resize indicators; scrollbar | Reviewed |
 | 48 | `tabs` | `tabs` | Primary line selection, indicator and count. Neutral card and segmented surfaces | Reviewed |
 | 49 | `tag` | `tag` | `status-label-family`; soft backgrounds and foregrounds come from matching semantic roles (including `primary-ink`); close feedback keeps `currentColor` translucency | Reviewed + exception |
 | 50 | `textarea` | `textarea` | `field`; native resize remains component-owned | Inherited |

@@ -471,9 +471,14 @@
           "reason": "Shared control resting bottom shadow (Ant Design button elevation); not a semantic fill or text color. Exact expressions and counts remain guarded."
         },
         {
+          "expression": "rgb(0 0 0/0.03)",
+          "count": 1,
+          "reason": "Soft one-pixel edge for light fields and card surfaces on white and muted backgrounds."
+        },
+        {
           "expression": "rgb(0 0 0/0.04)",
-          "count": 2,
-          "reason": "Shared optical shadow opacity; not a semantic fill or text color. Exact expressions and counts remain guarded."
+          "count": 3,
+          "reason": "Lower layers of small and medium shadows and the diffuse drop shadow shared by light fields and card surfaces."
         },
         {
           "expression": "rgb(0 0 0/0.05)",
@@ -494,6 +499,16 @@
           "expression": "rgb(0 0 0/0.1)",
           "count": 1,
           "reason": "Shared optical shadow opacity; not a semantic fill or text color. Exact expressions and counts remain guarded."
+        },
+        {
+          "expression": "rgb(0 0 0/0.4)",
+          "count": 1,
+          "reason": "Short drop shadow under dark fields for separation from a near-black canvas."
+        },
+        {
+          "expression": "rgb(255 255 255/0.14)",
+          "count": 1,
+          "reason": "One-pixel outer highlight on dark fields to distinguish their edges from dark surfaces."
         }
       ]
     }

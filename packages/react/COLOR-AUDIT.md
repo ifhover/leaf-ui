@@ -22,7 +22,7 @@ Snapshot: 0.9.0 development sources, generated from a static source scan. The ch
 | Numeric derived-token debt | 0 | 0 |
 | Color-scale step debt | 0 | 0 |
 | Field-family border debt | 0 | 0 |
-| Legal hardcoded-color exceptions | 32 | 46 |
+| Legal hardcoded-color exceptions | 35 | 50 |
 | Legal color-mix exceptions | 4 | 4 |
 | Reviewed derived-token exceptions | 2 | 2 |
 | Reviewed color-scale step exceptions | 0 | 0 |
@@ -84,7 +84,7 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 
 | Token | Component files | Shared/infrastructure files | Occurrences |
 | --- | ---: | ---: | ---: |
-| `--leaf-color-border` | 23 | 2 | 47 |
+| `--leaf-color-border` | 22 | 2 | 46 |
 | `--leaf-color-border-hover` | 4 | 1 | 8 |
 | `--leaf-color-danger` | 8 | 1 | 9 |
 | `--leaf-color-danger-active` | 1 | 0 | 1 |
@@ -122,8 +122,8 @@ Counts are direct static `var(--leaf-color-*)` consumers. Generated definitions,
 | `--leaf-color-surface` | 26 | 5 | 53 |
 | `--leaf-color-surface-alpha-55` | 1 | 0 | 1 |
 | `--leaf-color-surface-alpha-90` | 0 | 0 | 0 |
-| `--leaf-color-surface-muted` | 24 | 4 | 46 |
-| `--leaf-color-surface-raised` | 4 | 2 | 6 |
+| `--leaf-color-surface-muted` | 24 | 4 | 47 |
+| `--leaf-color-surface-raised` | 5 | 2 | 9 |
 | `--leaf-color-text` | 41 | 3 | 95 |
 | `--leaf-color-text-muted` | 40 | 6 | 101 |
 | `--leaf-color-text-subtle` | 12 | 1 | 17 |
@@ -242,11 +242,14 @@ These entries are controlled exceptions, not compliance claims. Their exact expr
 
 ### `styles/tokens.scss`
 - hardcodedColors: `rgb(0 0 0/0.02)` x1 - Shared control resting bottom shadow (Ant Design button elevation); not a semantic fill or text color. Exact expressions and counts remain guarded.
-- hardcodedColors: `rgb(0 0 0/0.04)` x2 - Shared optical shadow opacity; not a semantic fill or text color. Exact expressions and counts remain guarded.
+- hardcodedColors: `rgb(0 0 0/0.03)` x1 - Soft one-pixel edge for light fields and card surfaces on white and muted backgrounds.
+- hardcodedColors: `rgb(0 0 0/0.04)` x3 - Lower layers of small and medium shadows and the diffuse drop shadow shared by light fields and card surfaces.
 - hardcodedColors: `rgb(0 0 0/0.05)` x1 - Shared optical shadow opacity; not a semantic fill or text color. Exact expressions and counts remain guarded.
 - hardcodedColors: `rgb(0 0 0/0.06)` x2 - Shared optical shadow opacity; not a semantic fill or text color. Exact expressions and counts remain guarded.
 - hardcodedColors: `rgb(0 0 0/0.07)` x1 - Shared optical shadow opacity; not a semantic fill or text color. Exact expressions and counts remain guarded.
 - hardcodedColors: `rgb(0 0 0/0.1)` x1 - Shared optical shadow opacity; not a semantic fill or text color. Exact expressions and counts remain guarded.
+- hardcodedColors: `rgb(0 0 0/0.4)` x1 - Short drop shadow under dark fields for separation from a near-black canvas.
+- hardcodedColors: `rgb(255 255 255/0.14)` x1 - One-pixel outer highlight on dark fields to distinguish their edges from dark surfaces.
 
 ### `theme.ts`
 - hardcodedColors: `rgb(0 0 0/${theme.elevation === 'soft' ? '.08':'.16'})` x1 - Infrastructure generates the existing soft/strong elevation shadow inputs; this is not per-component paint.

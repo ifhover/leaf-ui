@@ -38,10 +38,10 @@
 
 ### 阴影与边框
 
-- 纯白内容面在白色背景上通过清晰而不过重的中性外框区分边界：`Card`（outline）、`Collapse`（bordered）、`Modal` 与 `Drawer` 外框统一使用 `--leaf-color-border`（浅色 `#e5e5e5`，深色 `#262626`）；`Card` 显式开启 `shadow` 时使用最轻的朝下静止阴影（`shadow-xs`），内嵌标签栏分割线复用基于 `--leaf-color-divider` 柔化 70% 的 `softened-frame-color`；`Table` 保持平面、默认无外框，网格与分隔线同样使用 70% `softened-frame-color`。
-- `Button`（`outline`、`solid` 与 `danger`）及默认外框形态的 `ButtonGroup` 使用极轻的 `--leaf-shadow-control`（`0 2px 0 rgb(0 0 0 / 0.02)`）；`Collapse`（bordered）与 `Upload` 符号徽标共用朝下的 `shadow-xs` 静止阴影，悬停不抬起；`Pagination` 当前页使用中性选中面且无阴影。
+- 默认 `Card` 通过轻阴影区分内容面与页面背景。`Collapse`（bordered）、`Modal` 与 `Drawer` 外框统一使用 `--leaf-color-border`（浅色 `#e5e5e5`，深色 `#262626`）；`Card` 内嵌标签栏分割线复用基于 `--leaf-color-divider` 柔化 70% 的 `softened-frame-color`；`Table` 默认平面无外框，网格与分隔线同样使用 70% `softened-frame-color`。
+- `Button`（`outline`、`solid` 与 `danger`）及默认外框形态的 `ButtonGroup` 使用极轻的 `--leaf-shadow-control`（`0 2px 0 rgb(0 0 0 / 0.02)`）；`Upload` 符号徽标使用朝下的 `shadow-xs` 静止阴影，悬停不抬起；`Pagination` 当前页使用中性选中面且无阴影。
 - 普通内部分割线、`Modal` / `Drawer` 内嵌线形标签栏底线使用更轻的 `--leaf-color-divider`（浅色 `#eaeaea`，深色 `#212121`），形成“外框清、内线轻”的层级。
-- 更强的阴影只用于浮起的层和手柄：分段 `Tabs` 轨道保持扁平无阴影、选中滑块使用 `shadow-sm`；浮层、`Modal` 与 `Confirm` 使用 `shadow-md`；`Drawer` `shadow-lg`；滑块手柄使用各自抬起阴影。
+- 默认字段、上传入口、`Card variant="plain"`、DataCard、卡片式 Table 和带框的 Collapse 共用 `--leaf-shadow-rest`，包含 1px 贴边阴影与向下偏移 1px 的底影。底影在浅色模式下模糊 5px，深色模式下模糊 2px。分段 `Tabs` 轨道保持扁平无阴影、选中滑块使用 `shadow-sm`；浮层、`Modal` 与 `Confirm` 使用 `shadow-md`；`Drawer` `shadow-lg`；滑块手柄使用各自抬起阴影。
 
 ### 像素网格
 
@@ -57,7 +57,7 @@
 | 默认        | 文字清晰、图标对齐一致、几何稳定                                                                                                                                                                                                                                         |
 | 悬停        | 普通操作与悬浮按钮通过颜色、边框或阴影淡出反馈，位置与尺寸保持稳定                                                                                                                                                                                                           |
 | 按下        | 立即的颜色反馈；`Button` 与其余控件、条目按下均使用克制的变色、透明度或阴影收敛（零按压位移、零按压缩放、零外缘波纹、不改变外围几何）                                                                                                                                    |
-| 键盘焦点    | 焦点可见且无布局位移。描边字段聚焦或展开时使用清晰边框与 2px 10% 外环。浅灰字段通过底色和中性轮廓提示焦点。校验态跟随语义色。按钮使用中性键盘轮廓。强制颜色模式使用系统轮廓。 |
+| 键盘焦点    | 焦点可见且无布局位移。默认和描边字段聚焦或展开时使用清晰边框与 2px 10% 外环。浅灰字段通过底色和中性轮廓提示焦点。校验态跟随语义色。按钮使用中性键盘轮廓。强制颜色模式使用系统轮廓。 |
 | 选中        | 语义化的选中背景 / 指示加 ARIA 状态；不能只靠颜色，且已选状态的样式不受悬停或高亮覆盖                                                                                                                                                                                    |
 | 禁用        | 不可操作，原生 / ARIA 状态正确；与 loading 区分                                                                                                                                                                                                                          |
 | 加载        | 尽量保持标签与宽度；暴露 busy 状态；防止重复提交                                                                                                                                                                                                                         |
@@ -66,11 +66,11 @@
 
 ### 颜色
 
-- 输入与选择字段默认使用 `variant="outline"`。`variant="muted"` 共用浅灰卡片底色，悬停时微调底色，按下、聚焦和展开时进一步增强对比。鼠标或触摸点入时保持透明边框，键盘聚焦时补充中性边框和淡外环。InputNumber 的步进布局由 `variant` 控制，字段外观由 `fieldVariant` 控制。
+- 输入与选择字段默认使用 `variant="shadow"`，静止时以轻投影区分边界，悬停仅微调底色。`variant="outline"` 使用描边。`variant="muted"` 共用浅灰卡片底色，默认无静止阴影，悬停时微调底色，按下、聚焦和展开时进一步增强对比。鼠标或触摸点入时保持透明边框，键盘聚焦时补充中性边框和淡外环。InputNumber 的步进布局由 `variant` 控制，字段外观由 `fieldVariant` 控制。
 - 主题色用于可操作的强调；success / info / warning / danger 表达含义。弱化文字保持可读；自定义色板须对实际前景 / 背景组合满足 WCAG 对比度。透明派生色使用预乘 sRGB alpha。
 - 默认语义基色在 `colors.ts` 声明一次，浅深外观共享，经由 JS `generateColorShades` 与 `resolveColorRoles` 映射为 `--leaf-color-*` 用途角色输出；组件不得重新声明。基色：primary `#007aff`（支持 `'neutral'` 自适应黑白灰单色主色）、success `#4bb418`、danger `#ff4d4f`、warning `#e69f12`、info `#1677ff`。用户提供的具体 primary 保持原值，不改写、不强制为 500 档。
 - 浅深模式都保留显式主色实底；外观切换只换用途映射与 `'neutral'` 单色主色（浅 `#0d0d0d` / 深 `#f5f5f5`，对应 `on-primary` `#ffffff` / `#0d0d0d`），不重新着色具体基色。语义 `ink` 与实底前景（`on-*`）的默认值见 [颜色系统：角色映射与选阶](COLOR-SYSTEM.md#角色映射与选阶)；主色实底与指示使用 `--leaf-color-primary`。不要为了让主色文字可读而提亮所有主色实底；显式组件 / 状态、前景和焦点覆盖优先。
-- 键盘焦点反馈以清晰中性轮廓与主题色字段边框为主：按钮与常见控件复用 `--leaf-color-text-muted` 轮廓（可通过 `--leaf-color-focus` 显式覆盖），描边款输入与选择字段悬停切换边框至 `--leaf-color-primary-hover`、聚焦或展开时默认采用 `--leaf-color-primary` 边框配 2px（10%）半透明主题色外环（校验态与显式中性字段分别跟随语义色或 `--leaf-color-border-hover` / `--leaf-color-text-muted`），`Slider` 滑块在 `:focus-visible` 时叠加 `accent-halo-focus-color`。
+- 键盘焦点反馈以清晰中性轮廓与主题色字段边框为主：按钮与常见控件复用 `--leaf-color-text-muted` 轮廓（可通过 `--leaf-color-focus` 显式覆盖），描边款输入与选择字段悬停切换边框至 `--leaf-color-primary-hover`。默认款和描边款聚焦或展开时采用 `--leaf-color-primary` 边框配 2px（10%）半透明主题色外环（校验态与显式中性字段分别跟随语义色或 `--leaf-color-border-hover` / `--leaf-color-text-muted`），`Slider` 滑块在 `:focus-visible` 时叠加 `accent-halo-focus-color`。
 - 实底 Button 默认透明边框，即使基色与周围表面相同也不自动补对比边框（常规 `tokens.borderColor` 不改变其透明边框；显式 `tokens.frameBorderColor`、组件和状态边框覆盖及系统强制颜色模式仍有效）。保留独立的 on-primary / on-success / on-danger / on-warning / on-info 角色，即使取值相同。浅深模式可以共享取值；只有确有视觉或对比需要时才区分，不复制完整矩阵。
 - Checkbox、Radio、Switch 的选中实底与边界统一使用原 primary 与 on-primary 内容。Checkbox 和 Radio 未选中时使用 `border-hover` 边框，悬停切换到主题色；不得把派生色阶用作实底却沿用另一颜色的前景。显式组件绘制覆盖优先。
 - Checkbox 与 Radio 按下不缩放控件；选中边框与填充使用主题基色，显式组件边框与状态覆盖优先。Checkbox 对号与半选横线使用 SVG `stroke-dashoffset` 绘制过渡；Radio 圆点使用常规时长的中心裁剪和透明度过渡，圆框复用字段颜色过渡；时长随区域 motionDuration 缩放，遵守减少动态效果设置。
@@ -141,7 +141,7 @@
 
 ### 多选标签
 
-- Select、TreeSelect、Cascader 共用多选标签：按控件高度与边框派生高度（高度随密度和尺寸派生，圆角减去内边距和边框，直角主题归零），使用无内描边标签与 `4px` 统一间距。标签在描边字段上用 `surface-muted`，在浅灰字段上用 `surface`，可移除标签尾端收窄为 `4px` 内边距以对称包裹 `16px` 关闭按钮（悬停背景为 `option-hover`），溢出 `+N` 计数使用弱化文字与 `tabular-nums`。Select 与 TreeSelect 多选空态行内起点保留 `var(--leaf-density-field-padding)`（`10px` / 紧凑 `8px`）以对齐单选字段，存在标签时切换为与上下内边距一致的对称行内起点；Cascader 在存在选区时共用该对称内边距。行内终点预留清除与箭头的实际空间；显式组件内边距优先。
+- Select、TreeSelect、Cascader 共用多选标签：按控件高度与边框派生高度（高度随密度和尺寸派生，圆角减去内边距和边框，直角主题归零），使用无内描边标签与 `4px` 统一间距。标签在默认和描边字段上用 `surface-muted`，在浅灰字段上用 `surface`，可移除标签尾端收窄为 `4px` 内边距以对称包裹 `16px` 关闭按钮（悬停背景为 `option-hover`），溢出 `+N` 计数使用弱化文字与 `tabular-nums`。Select 与 TreeSelect 多选空态行内起点保留 `var(--leaf-density-field-padding)`（`10px` / 紧凑 `8px`）以对齐单选字段，存在标签时切换为与上下内边距一致的对称行内起点；Cascader 在存在选区时共用该对称内边距。行内终点预留清除与箭头的实际空间；显式组件内边距优先。
 - `Select` 默认不换行（`tagWrap={false}`，放不下的标签折叠为 `+N`，传入 `tagWrap` 允许换行）；`TreeSelect`、`Cascader` 默认换行（`tagWrap={true}`，传入 `tagWrap={false}` 或 `maxTagCount="responsive"` 保持单行、截断长标签并把多余值折叠为 `+N`）。放不下标签时只显示计数。
 - 折叠只影响展示，不改变选择或 FormData；按宽度折叠不重放选择入场动画。
 - TreeSelect 在浮层卸载后保留展开分支；搜索展开是临时的，方向键只展开；checkbox 行的标签与空白区域都可激活。
@@ -252,8 +252,8 @@
 
 ### Card
 
-- 不提供 `hoverable`，不做悬停抬起；`variant` 默认是无边框内容面 `plain`，`outline` 显示细边框，`muted` 使用无边框浅灰底，背景随主题切换。显式 `bordered` 覆盖该外观的默认边框设置。省略 `shadow` 时尊重主题阴影，默认平面，显式开启后使用轻投影，`shadow={false}` 可关闭阴影。
-- `size` 为 small / default / large：内边距默认 `16 / 20 / 24 px`（基于 `var(--leaf-spacing) * 2 / 2.5 / 3`），标题文字 `14 / 16 / 18 px`（行高 `20 / 22 / 24 px`），标题颜色使用 `--leaf-color-text`（浅色 `#0d0d0d`，深色 `#f5f5f5`）；`theme.components.Card.color` 可显式覆盖。`sm / md` 标题使用 `fontWeight`（默认 500），`lg` 标题使用 `headingWeight`（默认 700）；描述使用 `13 px` 次要文字并在标题下方间隔 `2 px`，头部操作垂直居中对齐；页脚默认透明无分割线、按留白自然衔接（正文下方 `0 var(--leaf-card-padding) var(--leaf-card-padding)`，仅封面或无正文标签栏后补足四周 `var(--leaf-card-padding)`）。支持纯视觉的 `selected?: boolean`（主题色外框且移除阴影，不添加交互语义）。保留 `padding?: ContainerPadding`（`number | string | 'none' | { header?, body?, footer? }`）按整体或分区独立覆盖内边距；显式组件内边距与页脚背景覆盖优先。
+- 卡片外层无边框。默认 `plain` 使用普通内容面与轻阴影，适用于白色和浅灰色画布。`muted` 使用无阴影的柔和内容面，适用于白色画布。两种外观都随明暗主题切换，组件和全局表面阴影设置优先。悬停时保持静止。
+- `size` 为 small / default / large：内边距默认 `16 / 20 / 24 px`（基于 `var(--leaf-spacing) * 2 / 2.5 / 3`），标题文字 `14 / 16 / 18 px`（行高 `20 / 22 / 24 px`），标题颜色使用 `--leaf-color-text`（浅色 `#0d0d0d`，深色 `#f5f5f5`）；`theme.components.Card.color` 可显式覆盖。`sm / md` 标题使用 `fontWeight`（默认 500），`lg` 标题使用 `headingWeight`（默认 700）；描述使用 `13 px` 次要文字并在标题下方间隔 `2 px`，头部操作垂直居中对齐；页脚默认透明无分割线、按留白自然衔接（正文下方 `0 var(--leaf-card-padding) var(--leaf-card-padding)`，仅封面或无正文标签栏后补足四周 `var(--leaf-card-padding)`）。保留 `padding?: ContainerPadding`（`number | string | 'none' | { header?, body?, footer? }`）按整体或分区独立覆盖内边距；显式组件内边距与页脚背景覆盖优先。
 - 标题与页脚约定：标题栏下方和页脚顶部均不默认绘制分隔线；内容分区通过留白组织。
 - 内嵌 Tabs 跟随 Card 尺寸，除非显式覆盖；子控件保持各自尺寸。
 
@@ -261,7 +261,7 @@
 
 - 通过 `tabs` 配置集成顶部 line 标签。有标题时，导航位于标题和描述下方，中间无分割线；无标题时，导航替代标题区域，Card 操作移到行尾。
 - 标签尺寸默认跟随 Card 尺寸，除非显式设置；高度、字号、内边距、项间距与独立的同尺寸 line Tabs 一致，Card 不再增减标签高度，也不根据标题行设置最小高度。
-- 一条全宽分割线贯穿整个标签栏（包括操作区），沿用 Card 分区线颜色且在 `bordered={false}` 时同样保留；选中下划线覆盖在该分割线上，厚度与独立 line 标签一致。标签栏与面板对齐 Card 内容边；面板内缩与页眉表面继承 Card token。页脚保持间距式处理。
+- 一条全宽分割线贯穿整个标签栏（包括操作区），沿用 Card 分区线颜色；选中下划线覆盖在该分割线上，厚度与独立 line 标签一致。标签栏与面板对齐 Card 内容边；面板内缩与页眉表面继承 Card token。页脚保持间距式处理。
 - 复用 Tabs 的导航、溢出、内容保留与动画，不另建标签状态；loading 只替换面板内容，导航保持挂载。
 
 ### CardTitle
@@ -277,7 +277,7 @@
 - 排序表头右侧放置上下双三角排序图标（`.leaf-table__sort-icons`），激活排序三角高亮为 `--leaf-color-primary`；调整列宽时直接复用列头右侧原有分割线（`.leaf-table__resize` 作为透明交互热区，静止态不新增额外拖拽指示条），悬停、聚焦及拖拽时将其高亮为 `--leaf-color-primary`。默认显示细行分割线，包括末行；设置 `striped` 后省略所有表体与表尾横向分割线，并从第二行数据开始展示基于 `2% --leaf-table-text` 的浅灰交替背景（`bordered` 下同样隐藏内部横向分割线）。详情行与虚拟占位行不影响条纹奇偶。选择列与独立展开列左对齐、右内边距归零，并通过独立的 `--leaf-table-utility-padding-start`（默认承接 `--leaf-table-edge-start`）与首业务列数据内边距解耦，存在起始固定列时随起始侧同步固定；纯树形数据在首业务列内联展开按钮并按层缩进（默认每层 `16px`），无子行节点自动占位对齐。
 - 普通行悬停基于 `2% --leaf-table-text` 混合浅灰底；选中行复用相同的 `2%` 浅灰底，且已选中行悬停时保持颜色不变。展开操作复用内部小号纯图标文字操作（`ButtonControl` `text` 形态）及其中性反馈；空数据与加载失败状态在传入文本或空值时复用 `Result` 组件渲染，传入任意有效 React 元素时直接原样渲染。显式组件状态覆盖优先。
 - 默认内容布局填满容器；尺寸布局遵循固定列宽与弹性分配（`flex` + `minWidth` / `maxWidth`），全部固定或达到最大宽度时允许右侧留白。内容区域的最小宽度只是下限。
-- `variant="card"` 将表头、表体和分页栏放在同一个圆角内容面上，表头默认沿用表体底色，显式表头背景优先。分页栏两侧与首末列的内容边缘对齐，已知总条数时默认在起始侧显示总数，翻页控件靠末端排列。
+- `variant="card"` 将表头、表体和分页栏放在同一个圆角内容面上，由最外层容器绘制一次轻投影。表头默认沿用表体底色，显式表头背景优先。分页栏两侧与首末列的内容边缘对齐，已知总条数时默认在起始侧显示总数，翻页控件靠末端排列。
 - 自动分页在默认每页条数下隐藏单页控件。主动调整条数后保留翻页入口。显式传入分页对象时由 `hideOnSinglePage` 控制。
 - 内部结构与实现见 [Table 实现说明](packages/react/src/table/README.md)。
 
@@ -298,7 +298,7 @@
 ### 其他复合表面
 
 - Form 的 `settings` 布局左侧标签列使用 `labelWidth`，右侧控件列默认占用扣除列间距后的剩余宽度；可通过 `settingsControlWidth` 按表单或字段覆盖为固定宽度。控件默认左对齐，也可按表单或字段切换为右对齐。标签和说明与控件顶部对齐；只有标签且右侧是单行控件时，标签保留一个控件高度并在该高度内垂直居中；窄容器仍改为上下排列。
-- `Collapse`（`bordered` 外框及 `variant="separated"` 独立卡片）外框统一使用 `--leaf-color-border` 保持纯白边界清晰，`Collapse`（`bordered` 形态）使用 `--leaf-shadow-xs` 与 `10 / 12 / 14px`（`sm / md / lg`）容器圆角；`Collapse` 默认分割线样式（`variant="default"`，无外框透明底）使用 `1px` `--leaf-color-divider` 隔断条目；触发头采用“可选前置 `icon` + `label` 标题（`sm / md / lg` 对应 `14 / 16 / 18px`）与可选 `description` 副标题 + 右侧指示器（`chevron` 180° 翻转或 `plus` 45° 旋转）”，触发头悬停仅加深指示器颜色而保持表面静止；触发头无框时使用 `6px` `--leaf-control-radius-sm` 焦点圆角，内容展开保持 `grid-template-rows` 与平移动效，组件圆角与内容绘制作用到可见表面。
+- `Collapse`（`bordered` 外框及 `variant="separated"` 独立卡片）外框统一使用 `--leaf-color-border` 保持纯白边界清晰，`Collapse`（`bordered` 形态）使用共享轻投影与 `10 / 12 / 14px`（`sm / md / lg`）容器圆角；`Collapse` 默认分割线样式（`variant="default"`，无外框透明底）使用 `1px` `--leaf-color-divider` 隔断条目；触发头采用“可选前置 `icon` + `label` 标题（`sm / md / lg` 对应 `14 / 16 / 18px`）与可选 `description` 副标题 + 右侧指示器（`chevron` 180° 翻转或 `plus` 45° 旋转）”，触发头悬停仅加深指示器颜色而保持表面静止；触发头无框时使用 `6px` `--leaf-control-radius-sm` 焦点圆角，内容展开保持 `grid-template-rows` 与平移动效，组件圆角与内容绘制作用到可见表面。
 - 窄屏下 Form 按自身容器宽度响应。
 - Checkbox、Radio 和对应 Group 的 `render` 接收状态、文字、补充信息和可摆放的 `indicator`。`renderIndicator` 可替换指示图标，默认继承当前状态颜色。原生输入保留在 label 内，负责焦点、键盘交互和表单提交。
 - Alert 仅保留 `default`、`success`、`warning` 与 `danger`（`error` 为兼容别名，移除 `info`）：默认 `default` 采用 shadcn 风格的白底（`--leaf-color-surface`）、`1px` `--leaf-color-border` 边框与 `--leaf-color-text` 黑字/图标；其余语义状态采用 `1px` 语义淡色边框（`25%` 反馈基色混入 `--leaf-color-border`）与减淡浅底（`50%` 对应状态 `*-soft` 混入当前表面），图标与 `14px`（`500` 字重）标题均消费对应状态深化文字色（`status-ink-family`，即 `*-ink`）；统一使用基础圆角（`--leaf-radius`，与输入框一致）与统一内边距（`10px 12px`，有无描述一致），带描述时收紧描述间距（`4px`），内置图标与关闭图标为 `16px / 14px`。显式组件颜色、背景、边框、圆角和内边距覆盖优先，保留播报 role。
@@ -314,10 +314,10 @@
 ### Upload、ColorPicker、InputOTP 与 Slider
 
 - ColorPicker 显示颜色文字时，HEX / RGB / HSL / 渐变模式默认宽度分别为 144 / 272 / 296 / 160px，透明度变化不改变宽度；显式 style.width 优先，最大宽度不超过容器。不显示文字时保持当前尺寸的方形色块控件，清除操作额外预留空间。格式切换复用内部 segmented Tabs。
-- Upload 的文件选择按钮、拖拽区和 AvatarUpload 头像入口支持 `variant="muted"`。静止时使用浅灰字段的底色和透明边框，悬停、按下和拖入时共用字段的两档底色。键盘聚焦显示中性轮廓。浅灰拖拽区内的图标底座使用 `surface`。
-- Upload 增删文件时，上传区高度随列表展开或收起，包含首项加入和末项移除。默认描边款的拖拽图标徽标（`.leaf-upload__symbol`）使用 `--leaf-color-surface` 白色圆形底座配细边框与 `--leaf-shadow-xs`（悬停 / 拖拽时切至 `--leaf-color-surface-muted` 与 `--leaf-color-text`，拖拽区外框切为 `--leaf-color-text-muted` 配 `--leaf-color-surface-muted` 浅灰底）；ColorPicker 色块 / 预设保持几何稳定。
-- AvatarUpload 默认使用 128px 的虚线圆角方形上传入口：初始底色为 `--leaf-color-surface`、加号和上传文字，悬停切换 `--leaf-color-border-hover` 边框、按下切换为 `--leaf-color-text-muted` 边框与 `--leaf-color-surface-muted` 浅灰底（不做按压缩放），校验期间以转圈图标替换加号。上传时，头像随进度从底部向上逐渐显现，图片粒子从上方不同位置沿弧线向下飘落到波面，媒体遮罩显示状态和同步缓动的百分比。减少动态效果时按上报进度静态显示。成功后图片铺满并淡出进度遮罩；悬停或键盘聚焦时显示深色媒体遮罩与白色“重新上传”文字。禁用时不可操作，失败后显示错误并允许重新选择。
-- InputOTP 悬停保持各格原有边框，描边款激活格使用 `--leaf-color-primary` 边框和共享 2px 10% 半透明外环，浅灰款激活格与选区沿用浅灰字段的聚焦底色和键盘轮廓，校验状态沿用 `danger` / `warning`；Slider 滑块仅在 `:focus-visible` 键盘聚焦时显示 3px `accent-halo-focus-color` 聚焦环，悬停不放大、拖拽仅加深描边至 `--leaf-color-primary-active` 而不缩滑块也不扩张大光晕；Progress 默认 `active={false}`（需循环扫光时显式传入 `active`）。
+- Upload 的文件选择按钮、拖拽区和 AvatarUpload 头像入口默认使用轻阴影，`variant="outline"` 显示原有边框。`variant="muted"` 静止时使用浅灰字段的底色和透明边框，悬停、按下和拖入时共用字段的两档底色。键盘聚焦显示中性轮廓。浅灰拖拽区内的图标底座使用 `surface`。
+- Upload 增删文件时，上传区高度随列表展开或收起，包含首项加入和末项移除。描边款的拖拽图标徽标（`.leaf-upload__symbol`）使用 `--leaf-color-surface` 白色圆形底座配细边框与 `--leaf-shadow-xs`（悬停 / 拖拽时切至 `--leaf-color-surface-muted` 与 `--leaf-color-text`，拖拽区外框切为 `--leaf-color-text-muted` 配 `--leaf-color-surface-muted` 浅灰底）；ColorPicker 色块 / 预设保持几何稳定。
+- AvatarUpload 使用 128px 的圆角方形上传入口。描边款使用虚线边框，初始底色为 `--leaf-color-surface`，显示加号和上传文字，悬停切换 `--leaf-color-border-hover` 边框、按下切换为 `--leaf-color-text-muted` 边框与 `--leaf-color-surface-muted` 浅灰底（不做按压缩放），校验期间以转圈图标替换加号。上传时，头像随进度从底部向上逐渐显现，图片粒子从上方不同位置沿弧线向下飘落到波面，媒体遮罩显示状态和同步缓动的百分比。减少动态效果时按上报进度静态显示。成功后图片铺满并淡出进度遮罩；悬停或键盘聚焦时显示深色媒体遮罩与白色“重新上传”文字。禁用时不可操作，失败后显示错误并允许重新选择。
+- InputOTP 悬停保持各格原有边框，默认款和描边款的激活格使用 `--leaf-color-primary` 边框和共享 2px 10% 半透明外环，浅灰款激活格与选区沿用浅灰字段的聚焦底色和键盘轮廓，校验状态沿用 `danger` / `warning`；Slider 滑块仅在 `:focus-visible` 键盘聚焦时显示 3px `accent-halo-focus-color` 聚焦环，悬停不放大、拖拽仅加深描边至 `--leaf-color-primary-active` 而不缩滑块也不扩张大光晕；Progress 默认 `active={false}`（需循环扫光时显式传入 `active`）。
 
 ## 配置
 

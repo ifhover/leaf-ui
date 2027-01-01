@@ -15,6 +15,7 @@
     font-size: var(--leaf-font-size);
 
     &--card {
+      @include resting-surface-shadow(table);
       border-radius: var(--leaf-component-table-radius, var(--leaf-radius-md));
       background: var(--leaf-component-table-background, var(--leaf-color-surface));
 

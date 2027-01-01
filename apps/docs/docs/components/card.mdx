@@ -18,7 +18,7 @@ export const leafDoc = { component: 'Card', primaryApi: 'CardProps' };
 
 ## 基础用法
 
-默认卡片适合浅灰背景。
+卡片默认使用轻阴影区分内容与页面背景。
 
 <ComponentExample exampleId="basic" preview={<CardBasic />} previewSurface="muted" fileName="basic.tsx">
 
@@ -34,7 +34,7 @@ export const leafDoc = { component: 'Card', primaryApi: 'CardProps' };
 
 ### 卡片外观
 
-在白色页面上，可用描边或浅灰底区分卡片。
+白底和浅灰底页面都可以使用默认卡片。在白底页面上，也可以用 `variant="muted"` 展示无阴影的浅灰卡片。
 
 <ComponentExample exampleId="variants" preview={<CardVariants />} fileName="variants.tsx">
 
@@ -131,9 +131,7 @@ export const leafDoc = { component: 'Card', primaryApi: 'CardProps' };
 | `cover` | `ReactNode` | — | 顶部封面。 |
 | `footer` | `ReactNode` | — | 底部内容或操作。 |
 | `loading` | `boolean` | `false` | 将正文和标签页内容替换为骨架屏；不会禁用标题、标签页或操作。 |
-| `variant` | `'outline' \| 'plain' \| 'muted'` | `'plain'` | 卡片外观。`outline` 带边框，`plain` 为无边框白底，`muted` 为无边框浅灰底。背景随明暗主题切换。 |
-| `bordered` | `boolean` | `outline` 为 `true`，其余为 `false` | 覆盖 `variant` 的默认边框设置。 |
-| `shadow` | `boolean` | 默认跟随主题，无主题阴影时关闭 | 显示卡片的静止阴影。 |
+| `variant` | `'plain' \| 'muted'` | `'plain'` | 卡片外观。`plain` 使用带轻阴影的默认底色，`muted` 使用无阴影的浅灰底。底色随明暗主题切换。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 卡片尺寸；内嵌标签页默认跟随此尺寸，其他子组件独立配置。 |
 | `padding` | `number \| string \| 'none' \| { header?: number \| string \| 'none'; body?: number \| string \| 'none'; footer?: number \| string \| 'none' }` | — | 整体或按 header / body / footer 分区覆盖内边距；数字按 px，'none' 为 0。 |
 

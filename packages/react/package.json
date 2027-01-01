@@ -1,6 +1,6 @@
 {
   "name": "@ifhover/leaf-ui",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "description": "A lightweight React component library with CSS variable theming.",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://ifhover.github.io/leaf-ui/",

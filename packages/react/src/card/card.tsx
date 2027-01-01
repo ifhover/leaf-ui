@@ -22,12 +22,8 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>
   cover?: ReactNode;
   footer?: ReactNode;
   loading?: boolean;
-  /** The card surface and its default border. @default 'plain' */
-  variant?: 'outline' | 'plain' | 'muted';
-  /** Override the border provided by the variant. */
-  bordered?: boolean;
-  /** Show the card's resting shadow. */
-  shadow?: boolean;
+  /** Plain cards use a subtle shadow. Muted cards use a flat background. @default 'plain' */
+  variant?: 'plain' | 'muted';
   /** Card spacing, heading typography and height, and the default size of embedded tabs. */
   size?: 'sm' | 'md' | 'lg';
   /** Customize inner padding for the card or individual header/body/footer regions. */
@@ -46,8 +42,6 @@ export function CardControl({
   footer,
   loading = false,
   variant = 'plain',
-  bordered = variant === 'outline',
-  shadow,
   size = 'md',
   padding,
   titleId: customTitleId,
@@ -56,6 +50,9 @@ export function CardControl({
   style,
   ...props
 }: CardControlProps) {
+  // 旧版调用可能仍带有这两个属性，避免透传给原生 div。
+  Reflect.deleteProperty(props, 'bordered');
+  Reflect.deleteProperty(props, 'shadow');
   const paddingStyle = resolvePaddingVars('card', padding);
   const generatedTitleId = useId();
   const titleId = customTitleId ?? generatedTitleId;
@@ -137,9 +134,6 @@ export function CardControl({
         'leaf-card',
         `leaf-card--${size}`,
         variant === 'muted' && 'leaf-card--muted',
-        bordered && 'leaf-card--bordered',
-        shadow === false && 'leaf-card--shadowless',
-        shadow === true && 'leaf-card--shadowed',
         hasHeading && 'leaf-card--headed',
         hasTabs && 'leaf-card--tabbed',
         className,

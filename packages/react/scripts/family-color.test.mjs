@@ -71,7 +71,7 @@ test('fields default to primary focus while retaining validation and explicit ne
   assert.equal(styles('.default')['--leaf-field-color'], 'var(--leaf-color-primary)');
   assert.equal(styles('.default')['--leaf-field-hover-color'], 'var(--leaf-color-primary-hover)');
   assert.equal(
-    styles('.default')['--leaf-field-hover-border'],
+    styles('.default[data-variant=outline]')['--leaf-field-hover-border'],
     'var(--leaf-component-example-border-color,var(--leaf-frame-border-color,var(--leaf-field-hover-color)))',
   );
   assert.equal(
@@ -123,10 +123,7 @@ test('fields default to primary focus while retaining validation and explicit ne
     slot['--leaf-field-ring'],
     'color-mix(in srgb,var(--leaf-otp-focus-color)10%,transparent)',
   );
-  assert.equal(
-    slot['box-shadow'],
-    'var(--leaf-component-input-otp-shadow,var(--leaf-control-shadow,0 0 0 0 transparent))',
-  );
+  assert.equal(slot['box-shadow'], 'var(--leaf-field-shadow)');
   assert.equal(
     otp('.leaf-input-otp__slot[data-active]')['border-color'],
     'var(--leaf-otp-focus-color)',
@@ -145,26 +142,95 @@ test('fields default to primary focus while retaining validation and explicit ne
   );
 });
 
+test('fields, verification slots and upload controls default to a light shadow with no stroke', async () => {
+  const tokens = await compiledStyles('styles/tokens.scss');
+  for (const selector of [':root', ':host', '[data-leaf-theme=light]']) {
+    assert.equal(
+      tokens(selector)['--leaf-shadow-rest'],
+      '0 0 0 1px rgb(0 0 0/0.03),0 1px 5px rgb(0 0 0/0.04)',
+    );
+  }
+  assert.equal(
+    tokens('[data-leaf-theme=dark]')['--leaf-shadow-rest'],
+    '0 0 0 1px rgb(255 255 255/0.14),0 1px 2px rgb(0 0 0/0.4)',
+  );
+  const input = await compiledStyles('input/input.scss');
+  const otp = await compiledStyles('inputotp/inputotp.scss');
+  const upload = await compiledStyles('upload/upload.scss');
+  const root = '.leaf-upload:not([data-variant=outline])';
+  for (const [component, surface] of [
+    ['input', input('.leaf-input')],
+    ['input-otp', otp('.leaf-input-otp__slot')],
+    ['upload', upload(root)],
+  ]) {
+    assert.equal(
+      surface['--leaf-field-shadow'],
+      `var(--leaf-component-${component}-shadow,var(--leaf-control-shadow,var(--leaf-shadow-rest)))`,
+    );
+    assert.equal(
+      surface['--leaf-field-rest-border'],
+      `var(--leaf-component-${component}-border-color,var(--leaf-frame-border-color,transparent))`,
+    );
+    assert.equal(
+      surface['--leaf-field-background'],
+      `var(--leaf-component-${component}-background,var(--leaf-color-surface-raised))`,
+    );
+  }
+  assert.equal(input('.leaf-input')['--leaf-field-hover-border'], 'var(--leaf-field-rest-border)');
+  const outlined = input('.leaf-input[data-variant=outline]');
+  assert.equal(
+    outlined['--leaf-field-rest-border'],
+    'var(--leaf-component-input-border-color,var(--leaf-frame-border-color,var(--leaf-color-border)))',
+  );
+  assert.equal(
+    outlined['--leaf-field-shadow'],
+    'var(--leaf-component-input-shadow,var(--leaf-control-shadow,none))',
+  );
+  assert.equal(
+    otp(':where(.leaf-input-otp[data-variant=outline]) .leaf-input-otp__slot[data-filled]')[
+      'border-color'
+    ],
+    'var(--leaf-component-input-otp-border-color,var(--leaf-frame-border-color,var(--leaf-color-border-hover)))',
+  );
+  const trigger = upload(`${root} .leaf-upload__trigger > .leaf-button`);
+  assert.equal(trigger['--leaf-button-rest-shadow'], 'var(--leaf-field-shadow)');
+  assert.equal(trigger['--leaf-button-frame-border'], 'var(--leaf-field-rest-border)');
+  assert.equal(trigger['--leaf-button-rest-background'], 'var(--leaf-upload-fill)');
+  for (const name of ['dropzone', 'avatar']) {
+    const control = `${root} .leaf-upload__${name}`;
+    assert.equal(upload(control)['border-color'], 'var(--leaf-field-rest-border)');
+    assert.equal(upload(control)['box-shadow'], 'var(--leaf-field-shadow)');
+    assert.equal(
+      upload(`${control}:hover:not(:disabled)`).background,
+      'var(--leaf-upload-hover-fill)',
+    );
+  }
+  assert.equal(
+    upload(`${root}[data-dragging] .leaf-upload__dropzone:not(:disabled)`).background,
+    'var(--leaf-upload-active-fill)',
+  );
+});
+
 test('muted fields share the card surface and preserve explicit overrides and validation', async () => {
   const { css } = await compile(
     `@use 'mixins' as colors; .field { @include colors.field(input); }`,
   );
   const styles = styleDeclarations(css);
-  const base = styles('.field');
   const muted = styles('.field[data-variant=muted]');
   assert.equal(
-    base['--leaf-field-background'],
+    styles('.field[data-variant=outline]')['--leaf-field-background'],
     'var(--leaf-component-input-background,var(--leaf-color-surface))',
   );
   assert.equal(
     muted['--leaf-field-background'],
     'var(--leaf-component-input-background,var(--leaf-color-surface-muted))',
   );
-  assert.equal(
-    muted['--leaf-field-rest-border'],
-    'var(--leaf-component-input-border-color,var(--leaf-frame-border-color,transparent))',
-  );
-  assert.equal(muted['--leaf-field-hover-border'], 'var(--leaf-field-rest-border)');
+  for (const field of [muted, styles('.field[data-disabled]'), styles('.field:disabled')]) {
+    assert.equal(
+      field['--leaf-field-shadow'],
+      'var(--leaf-component-input-shadow,var(--leaf-control-shadow,none))',
+    );
+  }
   assert.equal(muted['--leaf-field-color'], 'var(--leaf-field-rest-border)');
   const enabled = '.field[data-variant=muted]:where(:not([data-disabled], :disabled))';
   const focusFill =
@@ -192,12 +258,14 @@ test('muted fields share the card surface and preserve explicit overrides and va
   const otp = await compiledStyles('inputotp/inputotp.scss');
   const mutedSlot = ':where(.leaf-input-otp[data-variant=muted]) .leaf-input-otp__slot';
   assert.equal(
-    otp(mutedSlot).background,
-    'var(--leaf-component-input-otp-background,var(--leaf-color-surface-muted))',
+    otp(
+      ':where(.leaf-input-otp[data-variant=outline], .leaf-input-otp[data-variant=muted]) .leaf-input-otp__slot',
+    )['--leaf-field-shadow'],
+    'var(--leaf-component-input-otp-shadow,var(--leaf-control-shadow,none))',
   );
   assert.equal(
-    otp(mutedSlot)['--leaf-otp-rest-border'],
-    'var(--leaf-component-input-otp-border-color,var(--leaf-frame-border-color,transparent))',
+    otp(mutedSlot).background,
+    'var(--leaf-component-input-otp-background,var(--leaf-color-surface-muted))',
   );
   assert.equal(
     otp(mutedSlot)['--leaf-otp-focus-color'],
@@ -207,7 +275,7 @@ test('muted fields share the card surface and preserve explicit overrides and va
     otp(':where(.leaf-input-otp[data-variant=muted][data-pointer-focus]) .leaf-input-otp__slot')[
       '--leaf-otp-focus-color'
     ],
-    'var(--leaf-otp-rest-border)',
+    'var(--leaf-field-rest-border)',
   );
   assert.equal(
     otp(`${mutedSlot}:is([data-active], [data-selected])`).background,
@@ -228,21 +296,7 @@ test('muted fields share the card surface and preserve explicit overrides and va
     upload(root)['--leaf-upload-active-fill'],
     `var(--leaf-component-upload-background,${focusFill})`,
   );
-  const trigger = upload(`${root} .leaf-upload__trigger > .leaf-button`);
-  assert.equal(trigger['--leaf-button-rest-background'], 'var(--leaf-upload-fill)');
-  assert.equal(trigger['--leaf-button-frame-border'], 'var(--leaf-upload-border)');
-  for (const name of ['dropzone', 'avatar']) {
-    const control = `${root} .leaf-upload__${name}`;
-    assert.equal(upload(control)['border-color'], 'var(--leaf-upload-border)');
-    assert.equal(
-      upload(`${control}:hover:not(:disabled)`).background,
-      'var(--leaf-upload-hover-fill)',
-    );
-  }
-  assert.equal(
-    upload(`${root}[data-dragging] .leaf-upload__dropzone:not(:disabled)`).background,
-    'var(--leaf-upload-active-fill)',
-  );
+  assert.equal(upload(root)['--leaf-field-shadow'], 'var(--leaf-component-upload-shadow,none)');
 });
 
 test('reviewed exception budgets have no dormant permission to reintroduce removed colors', async () => {

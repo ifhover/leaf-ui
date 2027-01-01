@@ -184,8 +184,8 @@
   outline-offset: $offset;
 }
 
-// Card and Table share one quiet resting surface; component and global overrides still win.
-@mixin resting-surface-shadow($component, $fallback: var(--leaf-shadow-xs)) {
+// Explicit theme shadows take precedence over the surface's default elevation.
+@mixin resting-surface-shadow($component, $fallback: var(--leaf-shadow-rest)) {
   box-shadow: var(--leaf-component-#{$component}-shadow, var(--leaf-surface-shadow, #{$fallback}));
 }
 
@@ -439,6 +439,25 @@
   }
 }
 
+// Keep the border space for validation and focus without drawing a resting stroke.
+@mixin field-surface($component) {
+  --leaf-field-rest-border: var(
+    --leaf-component-#{$component}-border-color,
+    var(--leaf-frame-border-color, transparent)
+  );
+  --leaf-field-background: var(
+    --leaf-component-#{$component}-background,
+    var(--leaf-color-surface-raised)
+  );
+  --leaf-field-shadow: var(
+    --leaf-component-#{$component}-shadow,
+    var(--leaf-control-shadow, var(--leaf-shadow-rest))
+  );
+  @media (forced-colors: active) {
+    --leaf-field-rest-border: ButtonText;
+  }
+}
+
 // 浅灰字段与验证码使用相同的轻量交互底色，悬停仅走到聚焦底色的一半。
 @function muted-field-focus-background() {
   @return subtle-action-background(var(--leaf-color-option-hover));
@@ -555,28 +574,14 @@
   }
 
   @include field-ring-variables;
+  @include field-surface($component);
 
   --leaf-field-border-width: var(
     --leaf-component-#{$component}-border-width,
     var(--leaf-border-width, 1px)
   );
   --leaf-field-text: var(--leaf-component-#{$component}-color, var(--leaf-color-text));
-  --leaf-field-rest-border: var(
-    --leaf-component-#{$component}-border-color,
-    var(--leaf-frame-border-color, var(--leaf-color-border))
-  );
-  --leaf-field-hover-border: var(
-    --leaf-component-#{$component}-border-color,
-    var(--leaf-frame-border-color, var(--leaf-field-hover-color))
-  );
-  --leaf-field-background: var(
-    --leaf-component-#{$component}-background,
-    var(--leaf-color-surface)
-  );
-  --leaf-field-shadow: var(
-    --leaf-component-#{$component}-shadow,
-    var(--leaf-control-shadow, 0 0 0 0 transparent)
-  );
+  --leaf-field-hover-border: var(--leaf-field-rest-border);
   box-sizing: border-box;
   @include field-width;
   border: var(--leaf-field-border-width) solid var(--leaf-field-rest-border);
@@ -589,16 +594,43 @@
   line-height: var(--leaf-line-height);
   transition: var(--leaf-field-transition);
 
+  &:where(:hover:not([data-disabled], :disabled, :focus-within, [data-open])) {
+    --leaf-field-background: var(
+      --leaf-component-#{$component}-background,
+      #{outline-hover(var(--leaf-color-surface-raised))}
+    );
+  }
+
+  &[data-variant='outline'],
+  &[data-variant='muted'],
+  &[data-disabled],
+  &:disabled {
+    --leaf-field-shadow: var(
+      --leaf-component-#{$component}-shadow,
+      var(--leaf-control-shadow, none)
+    );
+  }
+
+  &[data-variant='outline'] {
+    --leaf-field-background: var(
+      --leaf-component-#{$component}-background,
+      var(--leaf-color-surface)
+    );
+    --leaf-field-rest-border: var(
+      --leaf-component-#{$component}-border-color,
+      var(--leaf-frame-border-color, var(--leaf-color-border))
+    );
+    --leaf-field-hover-border: var(
+      --leaf-component-#{$component}-border-color,
+      var(--leaf-frame-border-color, var(--leaf-field-hover-color))
+    );
+  }
+
   &[data-variant='muted'] {
     --leaf-field-background: var(
       --leaf-component-#{$component}-background,
       var(--leaf-color-surface-muted)
     );
-    --leaf-field-rest-border: var(
-      --leaf-component-#{$component}-border-color,
-      var(--leaf-frame-border-color, transparent)
-    );
-    --leaf-field-hover-border: var(--leaf-field-rest-border);
     --leaf-field-color: var(--leaf-field-rest-border);
 
     // 清除按钮的渐隐层和数字步进按钮也读取当前底色。
@@ -619,10 +651,6 @@
 
     &:where(:not([data-pointer-focus])):where(:focus-visible, :has(:focus-visible)) {
       --leaf-field-color: var(--leaf-color-focus, var(--leaf-color-text-muted));
-    }
-
-    @media (forced-colors: active) {
-      --leaf-field-rest-border: ButtonText;
     }
   }
 

@@ -91,7 +91,7 @@ export const leafDoc = { component: 'AutoComplete', primaryApi: 'AutoCompletePro
 | `onSelect` | `(value: string, option: `[`AutoCompleteOption`](#autocompleteoption)`) => void` | — | 仅选择建议时触发，返回写入的 value 与完整选项。 |
 | `onSearch` | `(query: string) => void` | — | 用户输入时返回查询文字；清除时返回空字符串，选择建议不触发。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 输入框尺寸 |
-| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
+| `variant` | `'shadow' \| 'outline' \| 'muted'` | `'shadow'` | 字段外观。`shadow` 使用轻阴影，`outline` 使用描边，`muted` 使用浅灰底。 |
 | `status` | `'error' \| 'warning'` | — | 校验状态 |
 | `disabled` | `boolean` | `false` | 禁用交互。 |
 | `readOnly` | `boolean` | `false` | 锁定业务值，禁止输入、选择、清除和删除。 |

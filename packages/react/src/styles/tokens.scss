@@ -7,6 +7,7 @@
   [data-leaf-theme='light'] {
     @include palette.light;
     color-scheme: light;
+    --leaf-shadow-rest: 0 0 0 1px rgb(0 0 0 / 0.03), 0 1px 5px rgb(0 0 0 / 0.04);
   }
   :root,
   :host {
@@ -53,6 +54,7 @@
   [data-leaf-theme='dark'] {
     @include palette.dark;
     color-scheme: dark;
+    --leaf-shadow-rest: 0 0 0 1px rgb(255 255 255 / 0.14), 0 1px 2px rgb(0 0 0 / 0.4);
   }
 
   [data-leaf-scope] {

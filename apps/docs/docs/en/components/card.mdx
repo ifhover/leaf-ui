@@ -18,7 +18,7 @@ Group related content and actions in a container.
 
 ## Basic usage
 
-The default card works well on a muted background.
+A subtle shadow separates the card from the page background by default.
 
 <ComponentExample exampleId="basic" preview={<CardBasic />} previewSurface="muted" fileName="basic.tsx">
 
@@ -34,7 +34,7 @@ The default card works well on a muted background.
 
 ### Appearance
 
-On a white page, use a border or muted background to distinguish cards.
+The default card works on white and light gray backgrounds. On a white page, use `variant="muted"` for a flat, light gray card.
 
 <ComponentExample exampleId="variants" preview={<CardVariants />} fileName="variants.tsx">
 
@@ -131,9 +131,7 @@ Configuration for card headings, content regions, embedded tabs and loading stat
 | `cover` | `ReactNode` | — | Top cover. |
 | `footer` | `ReactNode` | — | Footer content or actions. |
 | `loading` | `boolean` | `false` | Replace body and tab-page content with skeletons; headings, tabs and actions remain enabled. |
-| `variant` | `'outline' \| 'plain' \| 'muted'` | `'plain'` | Card appearance. `outline` adds a border. `plain` and `muted` use borderless white and light gray backgrounds in the light theme. Both adapt to dark mode. |
-| `bordered` | `boolean` | `true` for `outline`, otherwise `false` | Override the border set by `variant`. |
-| `shadow` | `boolean` | Off unless provided by the theme | Show the card's resting shadow. |
+| `variant` | `'plain' \| 'muted'` | `'plain'` | Card appearance. `plain` uses the default surface with a subtle shadow. `muted` uses a flat gray surface. Both adapt to dark mode. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Card size; embedded tabs follow it by default, while other children use their own sizes. |
 | `padding` | `number \| string \| 'none' \| { header?: number \| string \| 'none'; body?: number \| string \| 'none'; footer?: number \| string \| 'none' }` | — | Override card or section (`header`, `body`, `footer`) padding; numbers use pixels and `'none'` sets 0. |
 

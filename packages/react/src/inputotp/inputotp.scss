@@ -49,6 +49,7 @@
   .leaf-input-otp__slot {
     --leaf-otp-focus-color: var(--leaf-color-primary);
     @include mixins.field-ring-variables(var(--leaf-otp-focus-color));
+    @include mixins.field-surface(input-otp);
     position: relative;
     box-sizing: border-box;
     width: var(--leaf-otp-size);
@@ -57,38 +58,34 @@
     display: grid;
     place-items: center;
     border: var(--leaf-component-input-otp-border-width, var(--leaf-border-width, 1px)) solid
-      var(
-        --leaf-component-input-otp-border-color,
-        var(--leaf-frame-border-color, var(--leaf-color-border))
-      );
+      var(--leaf-field-rest-border);
     border-radius: var(
       --leaf-component-input-otp-radius,
       var(--leaf-otp-radius, var(--leaf-radius))
     );
-    background: var(--leaf-component-input-otp-background, var(--leaf-color-surface));
-    box-shadow: var(
-      --leaf-component-input-otp-shadow,
-      var(--leaf-control-shadow, 0 0 0 0 transparent)
-    );
+    background: var(--leaf-field-background);
+    box-shadow: var(--leaf-field-shadow);
     font-variant-numeric: tabular-nums;
     font-weight: 500;
     transition: var(--leaf-field-transition);
-    :where(.leaf-input-otp[data-variant='muted']) & {
-      --leaf-otp-rest-border: var(
+    :where(.leaf-input-otp[data-variant='outline'], .leaf-input-otp[data-variant='muted']) & {
+      --leaf-field-shadow: var(--leaf-component-input-otp-shadow, var(--leaf-control-shadow, none));
+    }
+    :where(.leaf-input-otp[data-variant='outline']) & {
+      background: var(--leaf-component-input-otp-background, var(--leaf-color-surface));
+      border-color: var(
         --leaf-component-input-otp-border-color,
-        var(--leaf-frame-border-color, transparent)
+        var(--leaf-frame-border-color, var(--leaf-color-border))
       );
+    }
+    :where(.leaf-input-otp[data-variant='muted']) & {
       --leaf-otp-focus-color: var(--leaf-color-focus, var(--leaf-color-text-muted));
       background: var(--leaf-component-input-otp-background, var(--leaf-color-surface-muted));
-      border-color: var(--leaf-otp-rest-border);
-      @media (forced-colors: active) {
-        --leaf-otp-rest-border: ButtonText;
-      }
     }
     :where(.leaf-input-otp[data-variant='muted'][data-pointer-focus]) & {
-      --leaf-otp-focus-color: var(--leaf-otp-rest-border);
+      --leaf-otp-focus-color: var(--leaf-field-rest-border);
     }
-    :where(.leaf-input-otp:not([data-variant='muted'])) &[data-filled] {
+    :where(.leaf-input-otp[data-variant='outline']) &[data-filled] {
       border-color: var(
         --leaf-component-input-otp-border-color,
         var(--leaf-frame-border-color, var(--leaf-color-border-hover))

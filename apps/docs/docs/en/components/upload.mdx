@@ -107,7 +107,7 @@ Configure file selection, upload requests and file-list feedback.
 | `fileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | — | Controlled file list; the internal uncontrolled list is used when omitted. |
 | `defaultFileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | `[]` | Initial file list for uncontrolled usage; native form reset is supported. |
 | `onChange` | `(files: `[`UploadFile`](#uploadfile-api)`[], info: `[`UploadChangeInfo`](#uploadchangeinfo-api)`) => void` | — | File list and status changes |
-| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
+| `variant` | `'shadow' \| 'outline' \| 'muted'` | `'shadow'` | Field appearance. `shadow` adds a subtle shadow, `outline` adds a border and `muted` uses a light gray background. |
 | `accept` | `string` | — | Accepted MIME types or extensions, e.g. image/*,.pdf |
 | `multiple` | `boolean` | `false` | Allow multiple files per selection; use maxCount to limit total entries. |
 | `maxCount` | `number` | — | Maximum total file count |
@@ -161,7 +161,7 @@ Requests, validation and form fields follow [UploadProps](#uploadprops-api). A c
 | `fileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | — | Controlled file list; the internal uncontrolled list is used when omitted. |
 | `defaultFileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | `[]` | Initial file list for uncontrolled usage; native form reset is supported. |
 | `onChange` | `(files: `[`UploadFile`](#uploadfile-api)`[], info: `[`UploadChangeInfo`](#uploadchangeinfo-api)`) => void` | — | File list and status changes |
-| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` shows a border. `muted` uses a light gray background with no visible border at rest. |
+| `variant` | `'shadow' \| 'outline' \| 'muted'` | `'shadow'` | Field appearance. `shadow` adds a subtle shadow, `outline` adds a border and `muted` uses a light gray background. |
 | `accept` | `string` | `'image/*'` | Accepted MIME types or extensions, e.g. image/*,.pdf |
 | `maxSize` | `number` | — | Maximum bytes per file |
 | `beforeUpload` | `(file: File) => boolean \| File \| Promise<boolean \| File>` | — | Validate or transform before acceptance; false or rejection refuses the file. Replacement files are not rechecked for type and size. |

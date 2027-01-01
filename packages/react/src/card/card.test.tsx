@@ -194,11 +194,10 @@ describe('Card tabs', () => {
     expect(screen.getByRole('tablist')).not.toHaveAttribute('aria-labelledby');
   });
 
-  it('keeps the line tab bar header intact when bordered is false', () => {
+  it('renders the line tab header above shared content', () => {
     render(
       <Card
-        data-testid="borderless-tabbed-card"
-        bordered={false}
+        data-testid="tabbed-card"
         tabs={{
           'aria-label': 'Views',
           items: [
@@ -210,8 +209,7 @@ describe('Card tabs', () => {
         Body
       </Card>,
     );
-    const card = screen.getByTestId('borderless-tabbed-card');
-    expect(card).not.toHaveClass('leaf-card--bordered');
+    const card = screen.getByTestId('tabbed-card');
     expect(
       card.querySelector('.leaf-card__tabs.leaf-tabs--line > .leaf-tabs__header'),
     ).not.toBeNull();
@@ -219,50 +217,44 @@ describe('Card tabs', () => {
 });
 
 describe('Card variants', () => {
-  it('uses plain by default and only adds a border for outline or an explicit override', () => {
+  it('uses plain by default and switches between plain and muted backgrounds', () => {
     const { rerender } = render(<Card data-testid="card" />);
     const card = screen.getByTestId('card');
-    expect(card).not.toHaveClass('leaf-card--bordered');
     expect(card).toHaveAttribute('data-leaf-surface', 'plain');
-
-    rerender(<Card data-testid="card" variant="outline" />);
-    expect(card).toHaveClass('leaf-card--bordered');
-    rerender(<Card data-testid="card" variant="outline" bordered={false} />);
-    expect(card).not.toHaveClass('leaf-card--bordered');
 
     rerender(<Card data-testid="card" variant="muted" />);
     expect(card).toHaveAttribute('data-leaf-surface', 'muted');
     expect(card).toHaveClass('leaf-card--muted');
-    expect(card).not.toHaveClass('leaf-card--bordered');
     expect(card).not.toHaveAttribute('variant');
 
     rerender(<Card data-testid="card" variant="plain" />);
     expect(card).toHaveAttribute('data-leaf-surface', 'plain');
     expect(card).not.toHaveClass('leaf-card--muted');
-    expect(card).not.toHaveClass('leaf-card--bordered');
   });
 
-  it('lets instances override a scoped variant or just its border', () => {
+  it('lets an instance override a scoped background', () => {
     render(
       <ConfigProvider components={{ Card: { variant: 'muted' } }}>
-        <Card data-testid="framed" bordered />
-        <Card data-testid="outline" variant="outline" />
+        <Card data-testid="scoped" />
+        <Card data-testid="local" variant="plain" />
       </ConfigProvider>,
     );
-    expect(screen.getByTestId('framed')).toHaveClass('leaf-card--muted', 'leaf-card--bordered');
-    expect(screen.getByTestId('outline')).toHaveClass('leaf-card--bordered');
-    expect(screen.getByTestId('outline')).not.toHaveClass('leaf-card--muted');
+    expect(screen.getByTestId('scoped')).toHaveAttribute('data-leaf-surface', 'muted');
+    expect(screen.getByTestId('local')).toHaveAttribute('data-leaf-surface', 'plain');
   });
 
-  it('allows instances to remove the frame and resting shadow', () => {
-    render(
-      <Card data-testid="unstyled-card" bordered={false} shadow={false}>
-        Content
-      </Card>,
-    );
-    const card = screen.getByTestId('unstyled-card');
-    expect(card).not.toHaveClass('leaf-card--bordered');
-    expect(card).toHaveClass('leaf-card--shadowless');
+  it('ignores legacy appearance settings without forwarding them to the DOM', () => {
+    const legacyProps: Record<string, unknown> = {
+      variant: 'outline',
+      bordered: true,
+      shadow: false,
+    };
+    render(<Card {...legacyProps} data-testid="card" />);
+    const card = screen.getByTestId('card');
+    expect(card).toHaveAttribute('data-leaf-surface', 'plain');
+    expect(card).toHaveClass('leaf-card leaf-card--md', { exact: true });
+    expect(card).not.toHaveAttribute('bordered');
+    expect(card).not.toHaveAttribute('shadow');
   });
 
   it('does not reserve an empty body after a cover-only content region', () => {

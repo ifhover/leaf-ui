@@ -161,7 +161,7 @@ export const leafDoc = { component: 'DateRangePicker', primaryApi: 'DateRangePic
 | `onCalendarChange` | `(range: readonly [Date \| null, Date \| null], info: { position: 'start' \| 'end' }) => void` | — | 日期面板草稿、时间或端点清除变化时调用，不代表提交；文本输入和快捷项不保证触发。 |
 | `allowEmpty` | `false \| true \| readonly [boolean, boolean]` | `false` | 明确允许空的起止端点。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 控件尺寸 |
-| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
+| `variant` | `'shadow' \| 'outline' \| 'muted'` | `'shadow'` | 字段外观。`shadow` 使用轻阴影，`outline` 使用描边，`muted` 使用浅灰底。 |
 | `status` | `'error' \| 'warning'` | — | 校验状态 |
 | `disabled` | `boolean` | `false` | 禁用交互。 |
 | `inputReadOnly` | `boolean` | — | 只禁止手动输入，仍可在面板中选择。 |
@@ -221,7 +221,7 @@ export const leafDoc = { component: 'DateRangePicker', primaryApi: 'DateRangePic
 | `defaultValue` | `readonly [string, string] \| null` | `null` | 初始值；非受控模式支持表单重置。 |
 | `onChange` | `(value: readonly [string, string] \| null) => void` | — | 提交时返回 24 小时制字符串元组；清空返回 null。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 展示尺寸。 |
-| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底，静止时隐藏描边。 |
+| `variant` | `'shadow' \| 'outline' \| 'muted'` | `'shadow'` | 字段外观。`shadow` 使用轻阴影，`outline` 使用描边，`muted` 使用浅灰底。 |
 | `status` | `'error' \| 'warning'` | — | 显示错误或警告的校验外观，不执行校验。 |
 | `allowClear` | `boolean` | `true` | 展示清除操作。 |
 | `inputReadOnly` | `boolean` | — | 只禁止手动输入，仍可在面板中选择。 |

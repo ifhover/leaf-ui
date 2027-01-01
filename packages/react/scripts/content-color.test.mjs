@@ -132,6 +132,11 @@ test('headers use semibold typography and sm/md size-dependent padding', async (
 test('card tables share a surface with the header and inset both ends of the pagination bar', async () => {
   const table = await compiledStyles('table/table.scss');
   const card = '.leaf-table-wrapper--card';
+  assert.equal(table('.leaf-table-wrapper')['box-shadow'], undefined);
+  assert.equal(
+    table(card)['box-shadow'],
+    'var(--leaf-component-table-shadow,var(--leaf-surface-shadow,var(--leaf-shadow-rest)))',
+  );
   const bar = `${card} > .leaf-table__pagination-bar`;
   assert.equal(table(card).background, table('.leaf-table')['--leaf-table-surface']);
   assert.equal(
@@ -411,6 +416,12 @@ test('compiled content components retain semantic roles independent of SCSS layo
     [
       'datacard/datacard.scss',
       '.leaf-data-card',
+      'box-shadow',
+      'var(--leaf-component-data-card-shadow,var(--leaf-surface-shadow,var(--leaf-shadow-rest)))',
+    ],
+    [
+      'datacard/datacard.scss',
+      '.leaf-data-card',
       'background',
       'var(--leaf-component-data-card-background,var(--leaf-color-surface))',
     ],
@@ -561,13 +572,27 @@ test('FileList alternates borderless items with their nearest plain or muted sur
   assert.equal(item.background, 'var(--leaf-file-surface)');
 });
 
-test('Card surfaces honor the component background before the regular or muted theme surface', async () => {
+test('only plain Cards use the resting shadow by default and both surfaces honor theme overrides', async () => {
   const card = await compiledStyles('card/card.scss');
   const base = card('.leaf-card');
+  assert.equal(
+    base['box-shadow'],
+    'var(--leaf-component-card-shadow,var(--leaf-surface-shadow,var(--leaf-shadow-rest)))',
+  );
+  assert.equal(base.border, undefined);
+  assert.throws(() => card('.leaf-card--bordered'), /missing compiled rule/u);
+  assert.throws(() => card('.leaf-card--shadowless'), /missing compiled rule/u);
+  assert.throws(() => card('.leaf-card--shadowed'), /missing compiled rule/u);
   const surface = base.background.match(/^var\((--[\w-]+)\)$/u)[1];
   assert.equal(base[surface], 'var(--leaf-component-card-background,var(--leaf-color-surface))');
+  const muted = card('.leaf-card--muted');
+  assert.equal(muted.border, undefined);
   assert.equal(
-    card('.leaf-card--muted')[surface],
+    muted['box-shadow'],
+    'var(--leaf-component-card-shadow,var(--leaf-surface-shadow,none))',
+  );
+  assert.equal(
+    muted[surface],
     'var(--leaf-component-card-background,var(--leaf-color-surface-muted))',
   );
 });
@@ -791,7 +816,7 @@ test('Collapse uses BoardUI accordion default divided and separated card tokens 
   );
   assert.equal(
     collapse('.leaf-collapse--default.leaf-collapse--bordered')['box-shadow'],
-    'var(--leaf-component-collapse-shadow,var(--leaf-surface-shadow,var(--leaf-shadow-xs)))',
+    'var(--leaf-component-collapse-shadow,var(--leaf-surface-shadow,var(--leaf-shadow-rest)))',
   );
 
   const separated = collapse('.leaf-collapse--separated');
@@ -810,7 +835,7 @@ test('Collapse uses BoardUI accordion default divided and separated card tokens 
     collapse('.leaf-collapse--separated.leaf-collapse--bordered .leaf-collapse__item')[
       'box-shadow'
     ],
-    'var(--leaf-component-collapse-shadow,var(--leaf-surface-shadow,var(--leaf-shadow-xs)))',
+    'var(--leaf-component-collapse-shadow,var(--leaf-surface-shadow,var(--leaf-shadow-rest)))',
   );
 
   const sm = collapse('.leaf-collapse--sm');

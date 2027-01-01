@@ -7,6 +7,18 @@ footer: false
 
 Features, improvements and fixes included in each npm release.
 
+## 0.31.0 - 2027-01-01
+
+### Appearance
+
+- White inputs and cards use a subtle shadow on both white and light gray backgrounds. DataCard, card-style tables and bordered Collapse panels share the same shadow.
+- Muted cards and form controls use a flat gray fill. Fields that turn gray when disabled also lose their resting shadow. Keyboard focus and validation indicators remain visible.
+
+### Migration
+
+- The default appearance for inputs, selectors, date and time pickers, one-time code fields and upload controls changes from `outline` to `shadow`. To keep the previous border, set `variant="outline"` on each instance or in the corresponding ConfigProvider defaults. For InputNumber, set `fieldVariant="outline"`.
+- Card removes `variant="outline"`, `bordered` and `shadow`. Remove these settings from Card instances and from `components.Card` in ConfigProvider. The default `plain` surface has a subtle shadow. Use `variant="muted"` for a flat gray surface.
+
 ## 0.30.0 - 2027-01-01
 
 ### Features and improvements

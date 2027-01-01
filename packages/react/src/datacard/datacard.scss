@@ -11,7 +11,7 @@
     font: var(--leaf-component-data-card-font-size, var(--leaf-font-size)) / var(--leaf-line-height)
       var(--leaf-font-family);
     overflow-wrap: anywhere;
-    @include mixins.resting-surface-shadow(data-card, none);
+    @include mixins.resting-surface-shadow(data-card);
 
     &__metric {
       display: grid;

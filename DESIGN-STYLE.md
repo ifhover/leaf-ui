@@ -28,8 +28,8 @@ Leaf UI 是面向桌面工具、管理后台和数据密集界面的组件库。
 **表面与阴影**
 
 - 默认内容面使用 `--leaf-color-surface`（浅色模式纯白 `#ffffff`，深色模式 `#0d0d0d`）：`Modal` / `Confirm` / `Drawer` 分区页脚、`Upload` 头像与图标底座、`Table` 表体与默认 `DatePicker` 均直接使用干净表面；`Table` 表头使用混合 `surface-muted` 的浅灰底，`Segmented Tabs` 外轨与显式 `panelVariant="card"` 的日期浮层保留 `surface-muted` 底板配内层 `surface` 内容面。
-- 外框使用与纯白背景对比清晰而不生硬的 `--leaf-color-border`（浅色 `#e5e5e5`，悬停 `#cecece`；深色 `#262626`，悬停 `#404040`），内部划分使用更轻的 `--leaf-color-divider`（浅色 `#eaeaea`，深色 `#212121`），确保白色卡片在纯白画布上轮廓分明。
-- 阴影克制且朝下：`Button`（`outline`、`solid` 与 `danger`）及默认外框 `ButtonGroup` 采用极轻的 `--leaf-shadow-control`（`0 2px 0 rgb(0 0 0 / 0.02)`）；选择类控件（Checkbox / Radio / Switch）、显式开启阴影的 `Card`、`Collapse` 带框/分离卡片与 `Upload` 徽标使用 `shadow-xs`；`Segmented Tabs` 选中滑块使用 `shadow-sm`；浮层与对话框用 `shadow-md`。悬停不提升阴影等级；`Pagination` 当前页使用中性选中面与加粗文字，默认卡片通过边框分组。
+- 外框使用与纯白背景对比清晰而不生硬的 `--leaf-color-border`（浅色 `#e5e5e5`，悬停 `#cecece`；深色 `#262626`，悬停 `#404040`），内部划分使用更轻的 `--leaf-color-divider`（浅色 `#eaeaea`，深色 `#212121`）。白底卡片和输入框在白色、浅灰色画布上都使用轻阴影。浅灰款在白色画布上通过底色区分层次。
+- 阴影克制且朝下：`Button`（`outline`、`solid` 与 `danger`）及默认外框 `ButtonGroup` 采用极轻的 `--leaf-shadow-control`（`0 2px 0 rgb(0 0 0 / 0.02)`）；选择类控件（Checkbox / Radio / Switch）与 `Upload` 徽标使用 `shadow-xs`；默认字段、上传入口、白底 Card、DataCard、卡片式 Table 和带框的 Collapse 共用贴边轻阴影和柔和底影；`Segmented Tabs` 选中滑块使用 `shadow-sm`；浮层与对话框用 `shadow-md`。悬停不提升阴影等级；`Pagination` 当前页使用中性选中面与加粗文字。
 
 **几何**
 
@@ -45,7 +45,7 @@ Leaf UI 是面向桌面工具、管理后台和数据密集界面的组件库。
 
 - 默认描边按钮使用正文色、内容表面、`--leaf-color-border` 边框和极轻底阴影 `--leaf-shadow-control`。悬停时阴影淡出，底色微变，边框沿用静止色。按下时底色和边框略微加深。
 - 清除、关闭、步进、展开等内部小图标操作统一复用 `text-action` 中性文字动作反馈（公开 `Button` 仅暴露 `solid`、`outline`、`ghost` 与 `danger`，行内链接由独立 `LinkButton` 承担），保证至少 24px 点击区域。
-- 按钮与常用控件使用中性键盘焦点轮廓。描边字段悬停时强调边框，聚焦或展开时使用主题色边框和淡外环。浅灰字段通过底色深浅区分悬停、聚焦和展开，键盘聚焦时补充中性轮廓。校验时边框和外环跟随语义色。遵守减少动态效果和强制颜色设置。
+- 按钮与常用控件使用中性键盘焦点轮廓。默认字段悬停时微调底色，描边字段悬停时强调边框。两者聚焦或展开时使用主题色边框和淡外环。浅灰字段通过底色深浅区分悬停、聚焦和展开，键盘聚焦时补充中性轮廓。校验时边框和外环跟随语义色。遵守减少动态效果和强制颜色设置。
 
 ## 避免
 

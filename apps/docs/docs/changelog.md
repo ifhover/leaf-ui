@@ -7,6 +7,18 @@ footer: false
 
 记录每个 npm 版本的新增功能、体验改进与问题修复。
 
+## 0.31.0 - 2027-01-01
+
+### 外观改进
+
+- 白底输入框和卡片在白色、浅灰色背景上都使用轻阴影。DataCard、卡片式 Table 和带框的 Collapse 也使用这套阴影。
+- 浅灰底卡片和表单控件通过底色区分层次，默认无阴影。禁用后切换到浅灰底的字段也会收起阴影。键盘聚焦和校验提示仍清晰可见。
+
+### 迁移说明
+
+- 输入、选择、日期时间、验证码和上传控件的默认外观从 `outline` 改为 `shadow`。要沿用原来的描边，在组件实例或 ConfigProvider 的对应组件配置中指定 `variant="outline"`，InputNumber 使用 `fieldVariant="outline"`。
+- Card 移除了 `variant="outline"`、`bordered` 和 `shadow`。请从组件实例和 ConfigProvider 的 `components.Card` 默认配置中删除这些设置。默认 `plain` 使用带轻阴影的内容面，`variant="muted"` 使用无阴影的浅灰底。
+
 ## 0.30.0 - 2027-01-01
 
 ### 新增与改进
