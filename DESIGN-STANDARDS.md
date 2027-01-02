@@ -41,7 +41,7 @@
 - 默认 `Card` 通过轻阴影区分内容面与页面背景。`Collapse`（bordered）、`Modal` 与 `Drawer` 外框统一使用 `--leaf-color-border`（浅色 `#e5e5e5`，深色 `#262626`）；`Card` 内嵌标签栏分割线复用基于 `--leaf-color-divider` 柔化 70% 的 `softened-frame-color`；`Table` 默认平面无外框，网格与分隔线同样使用 70% `softened-frame-color`。
 - `Button`（`outline`、`solid` 与 `danger`）及默认外框形态的 `ButtonGroup` 使用极轻的 `--leaf-shadow-control`（`0 2px 0 rgb(0 0 0 / 0.02)`）；`Upload` 符号徽标使用朝下的 `shadow-xs` 静止阴影，悬停不抬起；`Pagination` 当前页使用中性选中面且无阴影。
 - 普通内部分割线、`Modal` / `Drawer` 内嵌线形标签栏底线使用更轻的 `--leaf-color-divider`（浅色 `#eaeaea`，深色 `#212121`），形成“外框清、内线轻”的层级。
-- 默认字段、上传入口、`Card variant="plain"`、DataCard、卡片式 Table 和带框的 Collapse 共用 `--leaf-shadow-rest`，包含 1px 贴边阴影与向下偏移 1px 的底影。底影在浅色模式下模糊 5px，深色模式下模糊 2px。分段 `Tabs` 轨道保持扁平无阴影、选中滑块使用 `shadow-sm`；浮层、`Modal` 与 `Confirm` 使用 `shadow-md`；`Drawer` `shadow-lg`；滑块手柄使用各自抬起阴影。
+- `Card variant="plain"`、DataCard、卡片式 Table 和带框的 Collapse 共用 `--leaf-shadow-rest`，包含 1px 贴边阴影与向下偏移 1px 的底影。底影在浅色模式下模糊 5px，深色模式下模糊 2px。分段 `Tabs` 轨道保持扁平无阴影、选中滑块使用 `shadow-sm`；浮层、`Modal` 与 `Confirm` 使用 `shadow-md`；`Drawer` `shadow-lg`；滑块手柄使用各自抬起阴影。
 
 ### 像素网格
 
@@ -57,7 +57,7 @@
 | 默认        | 文字清晰、图标对齐一致、几何稳定                                                                                                                                                                                                                                         |
 | 悬停        | 普通操作与悬浮按钮通过颜色、边框或阴影淡出反馈，位置与尺寸保持稳定                                                                                                                                                                                                           |
 | 按下        | 立即的颜色反馈；`Button` 与其余控件、条目按下均使用克制的变色、透明度或阴影收敛（零按压位移、零按压缩放、零外缘波纹、不改变外围几何）                                                                                                                                    |
-| 键盘焦点    | 焦点可见且无布局位移。默认和描边字段聚焦或展开时使用清晰边框与 2px 10% 外环。浅灰字段通过底色和中性轮廓提示焦点。校验态跟随语义色。按钮使用中性键盘轮廓。强制颜色模式使用系统轮廓。 |
+| 键盘焦点    | 焦点可见且无布局位移。描边字段聚焦或展开时使用清晰边框与 2px 10% 外环。浅灰字段通过底色和中性轮廓提示焦点。校验态跟随语义色。按钮使用中性键盘轮廓。强制颜色模式使用系统轮廓。 |
 | 选中        | 语义化的选中背景 / 指示加 ARIA 状态；不能只靠颜色，且已选状态的样式不受悬停或高亮覆盖                                                                                                                                                                                    |
 | 禁用        | 不可操作，原生 / ARIA 状态正确；与 loading 区分                                                                                                                                                                                                                          |
 | 加载        | 尽量保持标签与宽度；暴露 busy 状态；防止重复提交                                                                                                                                                                                                                         |
@@ -66,11 +66,11 @@
 
 ### 颜色
 
-- 输入与选择字段默认使用 `variant="shadow"`，静止时以轻投影区分边界，悬停仅微调底色。`variant="outline"` 使用描边。`variant="muted"` 共用浅灰卡片底色，默认无静止阴影，悬停时微调底色，按下、聚焦和展开时进一步增强对比。鼠标或触摸点入时保持透明边框，键盘聚焦时补充中性边框和淡外环。InputNumber 的步进布局由 `variant` 控制，字段外观由 `fieldVariant` 控制。
+- 输入与选择字段默认使用 `variant="outline"`，以中性细边框区分边界，静止时无阴影。`variant="muted"` 共用浅灰卡片底色，默认无静止阴影，悬停时微调底色，按下、聚焦和展开时进一步增强对比。鼠标或触摸点入时保持透明边框，键盘聚焦时补充中性边框和淡外环。InputNumber 的步进布局由 `variant` 控制，字段外观由 `fieldVariant` 控制。
 - 主题色用于可操作的强调；success / info / warning / danger 表达含义。弱化文字保持可读；自定义色板须对实际前景 / 背景组合满足 WCAG 对比度。透明派生色使用预乘 sRGB alpha。
 - 默认语义基色在 `colors.ts` 声明一次，浅深外观共享，经由 JS `generateColorShades` 与 `resolveColorRoles` 映射为 `--leaf-color-*` 用途角色输出；组件不得重新声明。基色：primary `#007aff`（支持 `'neutral'` 自适应黑白灰单色主色）、success `#4bb418`、danger `#ff4d4f`、warning `#e69f12`、info `#1677ff`。用户提供的具体 primary 保持原值，不改写、不强制为 500 档。
 - 浅深模式都保留显式主色实底；外观切换只换用途映射与 `'neutral'` 单色主色（浅 `#0d0d0d` / 深 `#f5f5f5`，对应 `on-primary` `#ffffff` / `#0d0d0d`），不重新着色具体基色。语义 `ink` 与实底前景（`on-*`）的默认值见 [颜色系统：角色映射与选阶](COLOR-SYSTEM.md#角色映射与选阶)；主色实底与指示使用 `--leaf-color-primary`。不要为了让主色文字可读而提亮所有主色实底；显式组件 / 状态、前景和焦点覆盖优先。
-- 键盘焦点反馈以清晰中性轮廓与主题色字段边框为主：按钮与常见控件复用 `--leaf-color-text-muted` 轮廓（可通过 `--leaf-color-focus` 显式覆盖），描边款输入与选择字段悬停切换边框至 `--leaf-color-primary-hover`。默认款和描边款聚焦或展开时采用 `--leaf-color-primary` 边框配 2px（10%）半透明主题色外环（校验态与显式中性字段分别跟随语义色或 `--leaf-color-border-hover` / `--leaf-color-text-muted`），`Slider` 滑块在 `:focus-visible` 时叠加 `accent-halo-focus-color`。
+- 键盘焦点反馈以清晰中性轮廓与主题色字段边框为主：按钮与常见控件复用 `--leaf-color-text-muted` 轮廓（可通过 `--leaf-color-focus` 显式覆盖），描边款输入与选择字段悬停切换边框至 `--leaf-color-primary-hover`。描边款聚焦或展开时采用 `--leaf-color-primary` 边框配 2px（10%）半透明主题色外环（校验态与显式中性字段分别跟随语义色或 `--leaf-color-border-hover` / `--leaf-color-text-muted`），`Slider` 滑块在 `:focus-visible` 时叠加 `accent-halo-focus-color`。
 - 实底 Button 默认透明边框，即使基色与周围表面相同也不自动补对比边框（常规 `tokens.borderColor` 不改变其透明边框；显式 `tokens.frameBorderColor`、组件和状态边框覆盖及系统强制颜色模式仍有效）。保留独立的 on-primary / on-success / on-danger / on-warning / on-info 角色，即使取值相同。浅深模式可以共享取值；只有确有视觉或对比需要时才区分，不复制完整矩阵。
 - Checkbox、Radio、Switch 的选中实底与边界统一使用原 primary 与 on-primary 内容。Checkbox 和 Radio 未选中时使用 `border-hover` 边框，悬停切换到主题色；不得把派生色阶用作实底却沿用另一颜色的前景。显式组件绘制覆盖优先。
 - Checkbox 与 Radio 按下不缩放控件；选中边框与填充使用主题基色，显式组件边框与状态覆盖优先。Checkbox 对号与半选横线使用 SVG `stroke-dashoffset` 绘制过渡；Radio 圆点使用常规时长的中心裁剪和透明度过渡，圆框复用字段颜色过渡；时长随区域 motionDuration 缩放，遵守减少动态效果设置。
@@ -141,7 +141,7 @@
 
 ### 多选标签
 
-- Select、TreeSelect、Cascader 共用多选标签：按控件高度与边框派生高度（高度随密度和尺寸派生，圆角减去内边距和边框，直角主题归零），使用无内描边标签与 `4px` 统一间距。标签在默认和描边字段上用 `surface-muted`，在浅灰字段上用 `surface`，可移除标签尾端收窄为 `4px` 内边距以对称包裹 `16px` 关闭按钮（悬停背景为 `option-hover`），溢出 `+N` 计数使用弱化文字与 `tabular-nums`。Select 与 TreeSelect 多选空态行内起点保留 `var(--leaf-density-field-padding)`（`10px` / 紧凑 `8px`）以对齐单选字段，存在标签时切换为与上下内边距一致的对称行内起点；Cascader 在存在选区时共用该对称内边距。行内终点预留清除与箭头的实际空间；显式组件内边距优先。
+- Select、TreeSelect、Cascader 共用多选标签：按控件高度与边框派生高度（高度随密度和尺寸派生，圆角减去内边距和边框，直角主题归零），使用无内描边标签与 `4px` 统一间距。标签在描边字段上用 `surface-muted`，在浅灰字段上用 `surface`，可移除标签尾端收窄为 `4px` 内边距以对称包裹 `16px` 关闭按钮（悬停背景为 `option-hover`），溢出 `+N` 计数使用弱化文字与 `tabular-nums`。Select 与 TreeSelect 多选空态行内起点保留 `var(--leaf-density-field-padding)`（`10px` / 紧凑 `8px`）以对齐单选字段，存在标签时切换为与上下内边距一致的对称行内起点；Cascader 在存在选区时共用该对称内边距。行内终点预留清除与箭头的实际空间；显式组件内边距优先。
 - `Select` 默认不换行（`tagWrap={false}`，放不下的标签折叠为 `+N`，传入 `tagWrap` 允许换行）；`TreeSelect`、`Cascader` 默认换行（`tagWrap={true}`，传入 `tagWrap={false}` 或 `maxTagCount="responsive"` 保持单行、截断长标签并把多余值折叠为 `+N`）。放不下标签时只显示计数。
 - 折叠只影响展示，不改变选择或 FormData；按宽度折叠不重放选择入场动画。
 - TreeSelect 在浮层卸载后保留展开分支；搜索展开是临时的，方向键只展开；checkbox 行的标签与空白区域都可激活。
@@ -314,10 +314,10 @@
 ### Upload、ColorPicker、InputOTP 与 Slider
 
 - ColorPicker 显示颜色文字时，HEX / RGB / HSL / 渐变模式默认宽度分别为 144 / 272 / 296 / 160px，透明度变化不改变宽度；显式 style.width 优先，最大宽度不超过容器。不显示文字时保持当前尺寸的方形色块控件，清除操作额外预留空间。格式切换复用内部 segmented Tabs。
-- Upload 的文件选择按钮、拖拽区和 AvatarUpload 头像入口默认使用轻阴影，`variant="outline"` 显示原有边框。`variant="muted"` 静止时使用浅灰字段的底色和透明边框，悬停、按下和拖入时共用字段的两档底色。键盘聚焦显示中性轮廓。浅灰拖拽区内的图标底座使用 `surface`。
+- Upload 的文件选择按钮、拖拽区和 AvatarUpload 头像入口默认使用描边，文件选择按钮用实线，拖拽区和空头像入口用虚线。`variant="muted"` 静止时使用浅灰字段的底色和透明边框，悬停、按下和拖入时共用字段的两档底色。键盘聚焦显示中性轮廓。浅灰拖拽区内的图标底座使用 `surface`。
 - Upload 增删文件时，上传区高度随列表展开或收起，包含首项加入和末项移除。描边款的拖拽图标徽标（`.leaf-upload__symbol`）使用 `--leaf-color-surface` 白色圆形底座配细边框与 `--leaf-shadow-xs`（悬停 / 拖拽时切至 `--leaf-color-surface-muted` 与 `--leaf-color-text`，拖拽区外框切为 `--leaf-color-text-muted` 配 `--leaf-color-surface-muted` 浅灰底）；ColorPicker 色块 / 预设保持几何稳定。
 - AvatarUpload 使用 128px 的圆角方形上传入口。描边款使用虚线边框，初始底色为 `--leaf-color-surface`，显示加号和上传文字，悬停切换 `--leaf-color-border-hover` 边框、按下切换为 `--leaf-color-text-muted` 边框与 `--leaf-color-surface-muted` 浅灰底（不做按压缩放），校验期间以转圈图标替换加号。上传时，头像随进度从底部向上逐渐显现，图片粒子从上方不同位置沿弧线向下飘落到波面，媒体遮罩显示状态和同步缓动的百分比。减少动态效果时按上报进度静态显示。成功后图片铺满并淡出进度遮罩；悬停或键盘聚焦时显示深色媒体遮罩与白色“重新上传”文字。禁用时不可操作，失败后显示错误并允许重新选择。
-- InputOTP 悬停保持各格原有边框，默认款和描边款的激活格使用 `--leaf-color-primary` 边框和共享 2px 10% 半透明外环，浅灰款激活格与选区沿用浅灰字段的聚焦底色和键盘轮廓，校验状态沿用 `danger` / `warning`；Slider 滑块仅在 `:focus-visible` 键盘聚焦时显示 3px `accent-halo-focus-color` 聚焦环，悬停不放大、拖拽仅加深描边至 `--leaf-color-primary-active` 而不缩滑块也不扩张大光晕；Progress 默认 `active={false}`（需循环扫光时显式传入 `active`）。
+- InputOTP 悬停保持各格原有边框，描边款的激活格使用 `--leaf-color-primary` 边框和共享 2px 10% 半透明外环，浅灰款激活格与选区沿用浅灰字段的聚焦底色和键盘轮廓，校验状态沿用 `danger` / `warning`；Slider 滑块仅在 `:focus-visible` 键盘聚焦时显示 3px `accent-halo-focus-color` 聚焦环，悬停不放大、拖拽仅加深描边至 `--leaf-color-primary-active` 而不缩滑块也不扩张大光晕；Progress 默认 `active={false}`（需循环扫光时显式传入 `active`）。
 
 ## 配置
 

@@ -107,7 +107,7 @@ export const leafDoc = { component: 'Upload', primaryApi: 'UploadProps' };
 | `fileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | — | 受控文件列表；省略时使用内部非受控列表。 |
 | `defaultFileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | `[]` | 非受控模式的初始文件列表；支持表单重置。 |
 | `onChange` | `(files: `[`UploadFile`](#uploadfile-api)`[], info: `[`UploadChangeInfo`](#uploadchangeinfo-api)`) => void` | — | 列表及上传状态变化 |
-| `variant` | `'shadow' \| 'outline' \| 'muted'` | `'shadow'` | 字段外观。`shadow` 使用轻阴影，`outline` 使用描边，`muted` 使用浅灰底。 |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底。 |
 | `accept` | `string` | — | 允许的 MIME 或后缀，如 image/*,.pdf |
 | `multiple` | `boolean` | `false` | 允许一次选择多个文件；限制列表总数使用 maxCount。 |
 | `maxCount` | `number` | — | 允许的文件总数 |
@@ -161,7 +161,7 @@ export const leafDoc = { component: 'Upload', primaryApi: 'UploadProps' };
 | `fileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | — | 受控文件列表；省略时使用内部非受控列表。 |
 | `defaultFileList` | `readonly `[`UploadFile`](#uploadfile-api)`[]` | `[]` | 非受控模式的初始文件列表；支持表单重置。 |
 | `onChange` | `(files: `[`UploadFile`](#uploadfile-api)`[], info: `[`UploadChangeInfo`](#uploadchangeinfo-api)`) => void` | — | 列表及上传状态变化 |
-| `variant` | `'shadow' \| 'outline' \| 'muted'` | `'shadow'` | 字段外观。`shadow` 使用轻阴影，`outline` 使用描边，`muted` 使用浅灰底。 |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | 字段外观。`outline` 使用描边，`muted` 使用浅灰底。 |
 | `accept` | `string` | `'image/*'` | 允许的 MIME 或后缀，如 image/*,.pdf |
 | `maxSize` | `number` | — | 单个文件最大字节数 |
 | `beforeUpload` | `(file: File) => boolean \| File \| Promise<boolean \| File>` | — | 接收前校验或转换文件；false 或异常表示拒绝。返回的替换文件不会重新执行类型和大小检查。 |

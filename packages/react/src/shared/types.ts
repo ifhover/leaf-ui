@@ -2,7 +2,7 @@
 export type ControlSize = 'sm' | 'md' | 'lg';
 export type ControlStatus = 'error' | 'warning';
 /** Appearance of an input or selection field, independent of its validation state. */
-export type FieldVariant = 'shadow' | 'outline' | 'muted';
+export type FieldVariant = 'outline' | 'muted';
 /** 单个区域的内边距值：数字（按 px）、CSS 长度值或 `'none'`。 */
 export type PaddingValue = number | string | 'none';
 /** 按 header / body / footer 分区配置容器内边距。 */

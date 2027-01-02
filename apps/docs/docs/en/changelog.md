@@ -7,6 +7,18 @@ footer: false
 
 Features, improvements and fixes included in each npm release.
 
+## 0.32.0 - 2027-01-02
+
+### Appearance
+
+- Inputs, selectors, date and time pickers, one-time code fields and upload controls return to a thin border by default. The resting shadow is gone. The border has slightly more contrast in both light and dark themes.
+- The `muted` variant keeps its flat gray fill. Inputs and selectors show focus feedback when focused or expanded. Errors and warnings use their respective status colors.
+
+### Migration
+
+- The `shadow` field variant has been removed. Remove `variant="shadow"` from component instances and ConfigProvider defaults, or switch to `variant="outline"`. For InputNumber, use the `fieldVariant` prop.
+- To customize a field’s shadow, set `shadow` for the corresponding component in `theme.components`.
+
 ## 0.31.0 - 2027-01-01
 
 ### Appearance

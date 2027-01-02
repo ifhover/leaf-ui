@@ -17,7 +17,7 @@ Source-level review updated for the `0.18.0` monochrome redesign.
 
 ## Shared family contract
 
-- `field` / `field-states` / `field-status` / `field-ring-variables`: shared field shell with outlined and borderless muted surfaces, primary hover (`primary-hover` by default; `border-hover` for `$focus: neutral`), primary focus by default (`$focus: primary` using `primary` + 2px 10% ring; explicit `$focus: neutral` supported), and validation precedence (border + 2px 10% ring) for `autocomplete`, `cascader`, `colorpicker`, `datepicker`, `input`, `inputnumber`, `select`, `textarea`, and `treeselect`.
+- `field` / `field-states` / `field-status` / `field-ring-variables`: shared `field-surface` with a neutral outline by default (80% `border`, 20% `border-hover`) and a flat muted alternative, primary hover (`primary-hover` by default; `border-hover` for `$focus: neutral`), primary focus by default (`$focus: primary` using `primary` + 2px 10% ring; explicit `$focus: neutral` supported), and validation precedence (border + 2px 10% ring) for `autocomplete`, `cascader`, `colorpicker`, `datepicker`, `input`, `inputnumber`, `select`, `textarea`, and `treeselect`.
 - `choice` / `choice-states` / `choice-surfaces`: shared choice geometry and state order for `checkbox`, `radio`, and `switch` (`border-hover` resting border, `primary` unchecked hover for Checkbox and Radio, `primary`/`on-primary` checked).
 - `floating-paint` and shared floating/backdrop helpers: popup surfaces and portal paint for fields, menus, popovers, tooltips, pickers, and overlays.
 - `danger-soft-feedback-family`: `--leaf-danger-soft-background` maps to `danger-soft`; `--leaf-danger-soft-active-background` maps to `danger-soft-hover`. This is soft danger feedback, not a synonym for danger ink or danger indicators.
@@ -62,7 +62,7 @@ Single-consumer paint stays on direct semantic tokens or remains a documented lo
 | 25 | `image` | `image` | Shared `surface` for the overlay and card, `surface-muted` image stage, `text-action` controls and `text` selection outline | Reviewed |
 | 26 | `input` | `input` | `field('input')` (shared primary focus default); controlled native reset | Inherited |
 | 27 | `input-number` | `inputnumber` | Primary `field` focus; `option-hover` for stepper backgrounds | Reviewed |
-| 28 | `input-otp` | `inputotp` | `primary-soft` selected slots, active slot `primary` / validation borders, and shared 2px 10% `field-ring-variables` halo; field/base roles | Reviewed |
+| 28 | `input-otp` | `inputotp` | `field-surface` slots, `primary-soft` selected slots, active slot `primary` / validation borders, and shared 2px 10% `field-ring-variables` halo; field/base roles | Reviewed |
 | 29 | `link-button` | `linkbutton` | Standalone link roles (`primary` / `primary-hover` / `primary-active`, secondary `text-muted` / `text`) | Reviewed |
 | 30 | `loading` | `loading` | Primary/border roles for all 12 animation variants and local translucent surface scrim | Exception |
 | 31 | `menu` | `menu` | Shared neutral selection and hover in inline and collapsed menus, danger-soft-feedback-family | Reviewed |
@@ -88,7 +88,7 @@ Single-consumer paint stays on direct semantic tokens or remains a documented lo
 | 51 | `tooltip` | `tooltip` | Local inverse-content contrast | Exception |
 | 52 | `tree` | `tree` | `choice-option` row feedback; `surface-muted` drop-inside and `text` insertion bar; `shadow-md` drag preview | Reviewed |
 | 53 | `tree-select` | `treeselect` | Primary `field` focus; `floating-paint`; `choice-option` (`primary-soft` selection without trailing checks, immune to hover; checkboxes retained for `treeCheckable`) | Inherited |
-| 54 | `upload` | `upload` | Neutral `border-hover` / `surface-muted` hover and dragover feedback; `focus-ring` | Reviewed |
+| 54 | `upload` | `upload` | `field-surface` triggers, neutral `border-hover` / `surface-muted` hover and dragover feedback; `focus-ring` | Reviewed |
 | 55 | `virtual-list` | `virtuallist` | `focus-ring`; direct surface/text roles | Reviewed |
 
 ## Numeric scale and role boundary

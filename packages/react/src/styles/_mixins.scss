@@ -439,20 +439,20 @@
   }
 }
 
-// Keep the border space for validation and focus without drawing a resting stroke.
-@mixin field-surface($component) {
+// 字段、验证码格和上传入口共用中性描边，向悬停边框色靠近一小步。
+@mixin field-surface($component, $muted: false) {
+  $border: color-mix(in srgb, var(--leaf-color-border) 80%, var(--leaf-color-border-hover));
+  $background: var(--leaf-color-surface);
+  @if $muted {
+    $border: transparent;
+    $background: var(--leaf-color-surface-muted);
+  }
   --leaf-field-rest-border: var(
     --leaf-component-#{$component}-border-color,
-    var(--leaf-frame-border-color, transparent)
+    var(--leaf-frame-border-color, #{$border})
   );
-  --leaf-field-background: var(
-    --leaf-component-#{$component}-background,
-    var(--leaf-color-surface-raised)
-  );
-  --leaf-field-shadow: var(
-    --leaf-component-#{$component}-shadow,
-    var(--leaf-control-shadow, var(--leaf-shadow-rest))
-  );
+  --leaf-field-background: var(--leaf-component-#{$component}-background, #{$background});
+  --leaf-field-shadow: var(--leaf-component-#{$component}-shadow, var(--leaf-control-shadow, none));
   @media (forced-colors: active) {
     --leaf-field-rest-border: ButtonText;
   }
@@ -581,7 +581,10 @@
     var(--leaf-border-width, 1px)
   );
   --leaf-field-text: var(--leaf-component-#{$component}-color, var(--leaf-color-text));
-  --leaf-field-hover-border: var(--leaf-field-rest-border);
+  --leaf-field-hover-border: var(
+    --leaf-component-#{$component}-border-color,
+    var(--leaf-frame-border-color, var(--leaf-field-hover-color))
+  );
   box-sizing: border-box;
   @include field-width;
   border: var(--leaf-field-border-width) solid var(--leaf-field-rest-border);
@@ -594,43 +597,9 @@
   line-height: var(--leaf-line-height);
   transition: var(--leaf-field-transition);
 
-  &:where(:hover:not([data-disabled], :disabled, :focus-within, [data-open])) {
-    --leaf-field-background: var(
-      --leaf-component-#{$component}-background,
-      #{outline-hover(var(--leaf-color-surface-raised))}
-    );
-  }
-
-  &[data-variant='outline'],
-  &[data-variant='muted'],
-  &[data-disabled],
-  &:disabled {
-    --leaf-field-shadow: var(
-      --leaf-component-#{$component}-shadow,
-      var(--leaf-control-shadow, none)
-    );
-  }
-
-  &[data-variant='outline'] {
-    --leaf-field-background: var(
-      --leaf-component-#{$component}-background,
-      var(--leaf-color-surface)
-    );
-    --leaf-field-rest-border: var(
-      --leaf-component-#{$component}-border-color,
-      var(--leaf-frame-border-color, var(--leaf-color-border))
-    );
-    --leaf-field-hover-border: var(
-      --leaf-component-#{$component}-border-color,
-      var(--leaf-frame-border-color, var(--leaf-field-hover-color))
-    );
-  }
-
   &[data-variant='muted'] {
-    --leaf-field-background: var(
-      --leaf-component-#{$component}-background,
-      var(--leaf-color-surface-muted)
-    );
+    @include field-surface($component, $muted: true);
+    --leaf-field-hover-border: var(--leaf-field-rest-border);
     --leaf-field-color: var(--leaf-field-rest-border);
 
     // 清除按钮的渐隐层和数字步进按钮也读取当前底色。

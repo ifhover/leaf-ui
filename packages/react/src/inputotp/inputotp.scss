@@ -68,24 +68,14 @@
     font-variant-numeric: tabular-nums;
     font-weight: 500;
     transition: var(--leaf-field-transition);
-    :where(.leaf-input-otp[data-variant='outline'], .leaf-input-otp[data-variant='muted']) & {
-      --leaf-field-shadow: var(--leaf-component-input-otp-shadow, var(--leaf-control-shadow, none));
-    }
-    :where(.leaf-input-otp[data-variant='outline']) & {
-      background: var(--leaf-component-input-otp-background, var(--leaf-color-surface));
-      border-color: var(
-        --leaf-component-input-otp-border-color,
-        var(--leaf-frame-border-color, var(--leaf-color-border))
-      );
-    }
     :where(.leaf-input-otp[data-variant='muted']) & {
+      @include mixins.field-surface(input-otp, $muted: true);
       --leaf-otp-focus-color: var(--leaf-color-focus, var(--leaf-color-text-muted));
-      background: var(--leaf-component-input-otp-background, var(--leaf-color-surface-muted));
     }
     :where(.leaf-input-otp[data-variant='muted'][data-pointer-focus]) & {
       --leaf-otp-focus-color: var(--leaf-field-rest-border);
     }
-    :where(.leaf-input-otp[data-variant='outline']) &[data-filled] {
+    :where(.leaf-input-otp:not([data-variant='muted'])) &[data-filled] {
       border-color: var(
         --leaf-component-input-otp-border-color,
         var(--leaf-frame-border-color, var(--leaf-color-border-hover))

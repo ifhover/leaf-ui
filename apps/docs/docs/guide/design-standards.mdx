@@ -70,7 +70,7 @@ Flex 的 `gap="sm|md|lg"` 直接读取对应变量；使用自定义布局时传
 
 圆角使用 `--leaf-radius-sm`、`--leaf-control-radius-sm`、`--leaf-radius`、`--leaf-control-radius-lg`、`--leaf-radius-popup`、`--leaf-radius-md`、`--leaf-radius-lg`、`--leaf-radius-xl`，默认为 `4 / 6 / 8 / 10 / 12 / 12 / 14 / 16px`，随基础圆角派生（控件和分段标签按 `sm / md / lg` 对应 `6 / 8 / 10px`，选择浮层默认 `12px` 配 `8px` 选项，卡片对应 `10 / 12 / 14px`，气泡浮层 `14px`，弹窗与抽屉 `16px`，直角主题时全数归零）。通常由组件处理内外嵌套，不手工覆盖内部 `.leaf-*` 圆角。
 
-输入框、Card、DataCard、卡片式 Table 与带框的 Collapse 默认使用相同的轻阴影。白底输入框和卡片在白色与浅灰色背景上都保留轻阴影，浅灰款靠底色区分层次。分段式 Tabs 的选中项使用 `--leaf-shadow-sm`，浮层使用更高层级。可通过 `controlShadow` 和 `surfaceShadow` 分别设置控件与内容区域的阴影。
+Card、DataCard、卡片式 Table 与带框的 Collapse 默认使用相同的轻阴影。浅灰款靠底色区分层次。分段式 Tabs 的选中项使用 `--leaf-shadow-sm`，浮层使用更高层级。可通过 `controlShadow` 和 `surfaceShadow` 分别设置控件与内容区域的阴影。
 
 Input、InputNumber、InputSearch、Select、AutoComplete、Cascader、TreeSelect 和单值选择器默认宽 240px，选值后不改变宽度。日期区间为 300px，日期时间区间为 380px；较长格式适当加宽。窄容器中自动收缩，FormField 内默认铺满；`style.width` 可显式覆盖，Textarea 保持默认铺满。页面布局不能依赖字段永远等于这些默认宽度。
 
@@ -113,7 +113,7 @@ Input、InputNumber、InputSearch、Select、AutoComplete、Cascader、TreeSelec
 
 - 一般操作使用默认描边按钮，主要操作使用 `variant="solid"`，辅助操作使用浅灰底、深色文字的 `variant="ghost"`；行内链接式操作使用独立 [LinkButton](/components/link-button)，危险操作使用实底红 `variant="danger"`，相关操作分组与切换使用独立 [ButtonGroup](/components/button-group)。
 - 不在页面 CSS 中额外叠加悬停抬起、缩放、彩色光晕或装饰渐变。保留组件自身的交互反馈，不在页面中重新设计每种状态。
-- 输入、选择和上传控件默认用轻微阴影区分边界。需要描边时使用 `variant="outline"`，InputNumber 使用 `fieldVariant="outline"`。输入和选择字段聚焦或展开时显示主题色边框和淡外环，错误与警告使用对应的语义色。
+- 输入、选择和上传控件默认使用细边框。浅灰底使用 `variant="muted"`，InputNumber 使用 `fieldVariant="muted"`。描边字段聚焦或展开时显示主题色边框和淡外环，错误与警告使用对应的语义色。
 - 白色容器内可给 Input、InputSearch、Textarea、InputOTP、AutoComplete、Select、TreeSelect、Cascader、DatePicker、DateRangePicker、ColorPicker、Upload 和 AvatarUpload 设置 `variant="muted"`。InputNumber 使用 `fieldVariant="muted"`。浅灰款通过底色深浅区分悬停、聚焦与展开，键盘焦点使用中性轮廓。
 - Select、Cascader 和 TreeSelect 的已选项使用 `--leaf-color-surface-muted` 浅灰底。InputOTP 聚焦时突出当前输入格，鼠标悬停时各格保持原有边框。
 

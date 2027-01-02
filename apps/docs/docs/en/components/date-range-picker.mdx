@@ -161,7 +161,7 @@ The main table covers calendar and time-only branches, but not every prop applie
 | `onCalendarChange` | `(range: readonly [Date \| null, Date \| null], info: { position: 'start' \| 'end' }) => void` | — | Called for date-panel draft, time and endpoint-clear changes, not a commit; text input and presets do not necessarily call it. |
 | `allowEmpty` | `false \| true \| readonly [boolean, boolean]` | `false` | Explicitly allow open range endpoints. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
-| `variant` | `'shadow' \| 'outline' \| 'muted'` | `'shadow'` | Field appearance. `shadow` adds a subtle shadow, `outline` adds a border and `muted` uses a light gray background. |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` uses a border. `muted` uses a light gray background. |
 | `status` | `'error' \| 'warning'` | — | Validation appearance |
 | `disabled` | `boolean` | `false` | Disable interaction. |
 | `inputReadOnly` | `boolean` | — | Disable typing while retaining panel selection. |
@@ -221,7 +221,7 @@ Props for `picker="time"`; `TimeRange` is `readonly [string, string]`.
 | `defaultValue` | `readonly [string, string] \| null` | `null` | Initial value; uncontrolled fields support native form reset. |
 | `onChange` | `(value: readonly [string, string] \| null) => void` | — | Return a tuple of 24-hour strings on commit, or null on clear. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Presentation size. |
-| `variant` | `'shadow' \| 'outline' \| 'muted'` | `'shadow'` | Field appearance. `shadow` adds a subtle shadow, `outline` adds a border and `muted` uses a light gray background. |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` uses a border. `muted` uses a light gray background. |
 | `status` | `'error' \| 'warning'` | — | Show an error or warning appearance without performing validation. |
 | `allowClear` | `boolean` | `true` | Show a clear action. |
 | `inputReadOnly` | `boolean` | — | Disable typing while retaining panel selection. |

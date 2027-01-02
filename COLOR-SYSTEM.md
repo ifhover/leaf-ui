@@ -60,13 +60,13 @@ Input、Select、AutoComplete、Textarea、InputNumber、TreeSelect、Cascader�
 
 | 状态        | 默认契约                                                                                                                                                                   |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 普通        | 默认款使用 `surface-raised`、透明边框和 `--leaf-shadow-rest` 双层阴影。浅色模式下贴边和底影分别为 3% 和 4% 黑色，深色模式下分别为 14% 白色和 40% 黑色。描边款使用 `surface` 与 `border`。 |
-| 悬停 / 按下 | 默认款保留透明边框和静止阴影，悬停在底色中混入 2% 正文色。描边款使用 `primary-hover` 边框（显式 `$focus: neutral` 使用 `border-hover`）。浅灰款保留静止边框，悬停在 `surface-muted` 中混入 25% `option-hover`，按下提高到 50%。 |
-| 聚焦 / 展开 | 默认款和描边款使用 `primary` 边框和 2px 10% 外环（显式 `$focus: neutral` 使用 `text-muted`）。浅灰款沿用按下底色。指针聚焦时沿用静止边框，键盘聚焦时使用 `text-muted` 边框与淡外环，显式 `focus` 优先。 |
+| 普通        | 默认描边款使用 `surface`，静止边框由 80% `border` 与 20% `border-hover` 在 sRGB 中混合。 |
+| 悬停 / 按下 | 描边款使用 `primary-hover` 边框（显式 `$focus: neutral` 使用 `border-hover`）。浅灰款保留静止边框，悬停在 `surface-muted` 中混入 25% `option-hover`，按下提高到 50%。 |
+| 聚焦 / 展开 | 描边款使用 `primary` 边框和 2px 10% 外环（显式 `$focus: neutral` 使用 `text-muted`）。浅灰款沿用按下底色。指针聚焦时沿用静止边框，键盘聚焦时使用 `text-muted` 边框与淡外环，显式 `focus` 优先。 |
 | 校验        | error 使用 danger，warning 使用 warning；校验语义不被普通聚焦覆盖                                                                                                          |
 | 禁用        | 灰底禁用字段默认无阴影，保留静止边框、禁用透明度与不可交互规则                                                                                                                   |
 
-字段、验证码格和上传入口默认使用 `shadow`，由 `field-surface` 提供静止外观。`outline` 保留描边。`muted` 使用 `surface-muted` 底与透明静止边框，默认无阴影，显式组件底色、描边和状态覆盖优先。多选标签在浅灰字段内使用 `surface`。InputOTP 的浅灰输入格在激活和选区使用相同的聚焦底色与指针、键盘规则，校验边框和外环跟随状态。
+字段、验证码格和上传入口默认使用 `outline`，由 `field-surface` 统一提供静止边框、底色与主题阴影覆盖，默认无阴影。`muted` 使用 `surface-muted` 底与透明静止边框，默认无阴影，显式组件底色、描边和状态覆盖优先。多选标签在浅灰字段内使用 `surface`。InputOTP 的浅灰输入格在激活和选区使用相同的聚焦底色与指针、键盘规则，校验边框和外环跟随状态。
 
 字段的主题色聚焦由共享 `field($component, $focus: primary)` 配方默认提供，各字段只传入组件名称，除非确需中性弱化才显式选择 `neutral`，且不能各自重写颜色公式。InputSearch 与日期 / 时间组合字段通过内部 Input 或 DateInput 继承。日期 / 时间分段的原生选区复用 info 蓝色与 on-info 前景，不新增全局变量。其他家族差异也必须先进入公共配方，再由组件选择。
 
@@ -84,7 +84,7 @@ Select、Cascader 与时间列的选项行用 `choice-option` 指定选中背景
 
 `data-leaf-surface="plain"` 和 `data-leaf-surface="muted"` 标记容器的表面层级。`--leaf-container-surface` 取当前层的 `surface` 或 `surface-muted`，`--leaf-container-item-surface` 取另一层。Card 根据变体设置标记，FileList 与 Upload 中的文件条目继承最近一层容器的配色。两层共用 `surfaceColor` 和 `mutedSurfaceColor` 的主题配置。
 
-内容表面区分 surface、surface-muted、surface-raised；边框与 divider 不强行合并。Modal、Drawer 等内容容器外框直接消费实体 `--leaf-color-border`，内部分区线消费 `--leaf-color-divider`。`Card variant="plain"`、DataCard、卡片式 Table 与带框的 Collapse 通过 `resting-surface-shadow` 复用字段的 `--leaf-shadow-rest`。`Card variant="muted"` 的默认阴影为 `none`。组件阴影设置优先，其次为 `surfaceShadow`。Button 复用动作状态，不把 hover 色直接用于普通选项或字段外框。
+内容表面区分 surface、surface-muted、surface-raised；边框与 divider 不强行合并。Modal、Drawer 等内容容器外框直接消费实体 `--leaf-color-border`，内部分区线消费 `--leaf-color-divider`。`Card variant="plain"`、DataCard、卡片式 Table 与带框的 Collapse 通过 `resting-surface-shadow` 共用 `--leaf-shadow-rest`。`Card variant="muted"` 的默认阴影为 `none`。组件阴影设置优先，其次为 `surfaceShadow`。Button 复用动作状态，不把 hover 色直接用于普通选项或字段外框。
 
 Table 的表面、表头浅灰、排序、条纹、悬停、选中、柔化框线、固定列悬空内阴影和加载遮罩集中在 `softened-frame-color` 与 `table-family` 配方。表头使用基于当前表格表面混入 `--leaf-color-surface-muted` 的浅灰底，搭配常规前景色 `--leaf-table-text`（保留 `--leaf-component-table-color` 覆盖）与控件字重（默认 500）；表头短竖分隔线默认使用 `--leaf-color-border`，表格外框、单元格网格与行间分隔线共用经 `--leaf-color-divider` 70% 柔化混合的 `--leaf-table-frame-color`。两者均优先采用显式组件边框色和全局外框色。普通行悬停与斑马条纹均混入 `2% --leaf-table-text`、选中行直接复用悬停浅灰底且选中后悬停不变色、排序/悬停表头使用 `--leaf-color-surface-muted`、排序列复用表头浅灰底、激活排序三角与列宽拖拽线使用 `--leaf-color-primary`、加载遮罩基于当前表格表面计算、固定列悬空边缘使用 `table-family` 管理的 `--leaf-table-pin-shadow`（浅色 `6%` / 深色 `55%` 黑）；内部展开操作复用文字按钮的中性反馈，不新增全局颜色 token。
 

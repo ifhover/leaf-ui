@@ -632,7 +632,7 @@ const fieldVariantProperties = [
 const specificDefaults = {
   'AvatarGroupProps.variant': "`'default'`",
   'CardProps.variant': "`'plain'`",
-  ...Object.fromEntries(fieldVariantProperties.map((key) => [key, "`'shadow'`"])),
+  ...Object.fromEntries(fieldVariantProperties.map((key) => [key, "`'outline'`"])),
   'FormFieldProps.controlAlign': ['继承 Form', 'Inherited from Form'],
   'FormFieldProps.settingsControlWidth': ['继承 Form', 'Inherited from Form'],
   'FormProps.settingsControlWidth': ['—', '—'],
@@ -1811,8 +1811,8 @@ const specific = {
     fieldVariantProperties.map((key) => [
       key,
       [
-        '字段外观。`shadow` 使用轻阴影，`outline` 使用描边，`muted` 使用浅灰底。',
-        'Field appearance. `shadow` adds a subtle shadow, `outline` adds a border and `muted` uses a light gray background.',
+        '字段外观。`outline` 使用描边，`muted` 使用浅灰底。',
+        'Field appearance. `outline` uses a border. `muted` uses a light gray background.',
       ],
     ]),
   ),

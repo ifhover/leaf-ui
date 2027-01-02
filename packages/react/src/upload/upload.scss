@@ -2,6 +2,7 @@
 
 @layer leaf-ui {
   .leaf-upload {
+    @include mixins.field-surface(upload);
     width: 100%;
     min-width: 0;
     color: var(--leaf-component-upload-color, var(--leaf-color-text));
@@ -23,6 +24,18 @@
       align-items: center;
       gap: 8px 12px;
     }
+    &__trigger > .leaf-button {
+      --leaf-button-rest-background: var(--leaf-field-background);
+      --leaf-button-rest-shadow: var(--leaf-field-shadow);
+      --leaf-button-frame-border: var(--leaf-field-rest-border);
+    }
+    &__dropzone,
+    &__avatar {
+      border: var(--leaf-component-upload-border-width, var(--leaf-border-width, 1px)) dashed
+        var(--leaf-field-rest-border);
+      background: var(--leaf-field-background);
+      box-shadow: var(--leaf-field-shadow);
+    }
     &__dropzone {
       display: flex;
       flex-direction: column;
@@ -33,14 +46,7 @@
       min-height: 160px;
       padding: 24px 16px;
       box-sizing: border-box;
-      border: var(--leaf-component-upload-border-width, var(--leaf-border-width, 1px)) dashed
-        var(
-          --leaf-component-upload-border-color,
-          var(--leaf-frame-border-color, var(--leaf-color-border))
-        );
-      box-shadow: var(--leaf-component-upload-shadow, var(--leaf-surface-shadow, none));
       border-radius: var(--leaf-radius-md);
-      background: var(--leaf-color-surface);
       color: inherit;
       font: inherit;
       cursor: pointer;
@@ -115,9 +121,7 @@
       padding: 0;
       overflow: hidden;
       box-sizing: border-box;
-      border: var(--leaf-border-width, 1px) dashed var(--leaf-color-border);
       border-radius: var(--leaf-radius-md);
-      background: var(--leaf-color-surface);
       color: inherit;
       font: inherit;
       cursor: pointer;
@@ -152,20 +156,8 @@
         border-radius: inherit;
       }
     }
-    &:not([data-variant='outline']) {
-      @include mixins.field-surface(upload);
-      --leaf-upload-fill: var(--leaf-field-background);
-      --leaf-upload-hover-fill: var(
-        --leaf-component-upload-background,
-        #{mixins.outline-hover(var(--leaf-color-surface-raised))}
-      );
-      --leaf-upload-active-fill: var(
-        --leaf-component-upload-background,
-        var(--leaf-color-surface-muted)
-      );
-    }
     &[data-variant='muted'] {
-      --leaf-upload-fill: var(--leaf-component-upload-background, var(--leaf-color-surface-muted));
+      @include mixins.field-surface(upload, $muted: true);
       --leaf-upload-hover-fill: var(
         --leaf-component-upload-background,
         #{mixins.muted-field-hover-background()}
@@ -174,24 +166,16 @@
         --leaf-component-upload-background,
         #{mixins.muted-field-focus-background()}
       );
-      --leaf-field-shadow: var(--leaf-component-upload-shadow, none);
     }
-    &:not([data-variant='outline']) &__trigger > .leaf-button {
-      --leaf-button-rest-background: var(--leaf-upload-fill);
+    &[data-variant='muted'] &__trigger > .leaf-button {
       --leaf-button-hover-background: var(--leaf-upload-hover-fill);
       --leaf-button-active-background: var(--leaf-upload-active-fill);
-      --leaf-button-rest-shadow: var(--leaf-field-shadow);
-      --leaf-button-frame-border: var(--leaf-field-rest-border);
       --leaf-button-hover-border: var(--leaf-button-base-border);
       --leaf-button-active-border: var(--leaf-button-base-border);
     }
-    &:not([data-variant='outline']) &__dropzone,
-    &:not([data-variant='outline']) &__avatar {
+    &[data-variant='muted'] &__dropzone,
+    &[data-variant='muted'] &__avatar {
       border-color: var(--leaf-field-rest-border);
-      box-shadow: var(--leaf-field-shadow);
-      &:not([data-uploading]) {
-        background: var(--leaf-upload-fill);
-      }
       &:hover:not(:disabled) {
         background: var(--leaf-upload-hover-fill);
       }
@@ -199,7 +183,7 @@
         background: var(--leaf-upload-active-fill);
       }
     }
-    &:not([data-variant='outline'])[data-dragging] &__dropzone:not(:disabled) {
+    &[data-variant='muted'][data-dragging] &__dropzone:not(:disabled) {
       background: var(--leaf-upload-active-fill);
     }
     &[data-variant='muted'] &__dropzone &__symbol {

@@ -159,7 +159,7 @@ The main table includes props for different `picker` modes: `format`, `parse`, `
 | `defaultValue` | `Date \| null \| string` | `null` | Initial uncontrolled value, matching picker, restored on form reset. |
 | `onChange` | `((value: Date \| null, dateString: string) => void) \| ((value: string \| null) => void)` | — | Called on commit: Date and formatted string for date modes, only HH:mm[:ss] or null for time. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control size |
-| `variant` | `'shadow' \| 'outline' \| 'muted'` | `'shadow'` | Field appearance. `shadow` adds a subtle shadow, `outline` adds a border and `muted` uses a light gray background. |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` uses a border. `muted` uses a light gray background. |
 | `status` | `'error' \| 'warning'` | — | Validation appearance |
 | `disabled` | `boolean` | `false` | Disable interaction. |
 | `inputReadOnly` | `boolean` | — | Disable typing while retaining panel selection. |
@@ -231,7 +231,7 @@ Props and callbacks for `picker="time"`; values always use 24-hour strings.
 | `defaultValue` | `string \| null` | `null` | Initial value; uncontrolled fields support native form reset. |
 | `onChange` | `(value: string \| null) => void` | — | Return only a 24-hour string on commit, or null on clear. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Presentation size. |
-| `variant` | `'shadow' \| 'outline' \| 'muted'` | `'shadow'` | Field appearance. `shadow` adds a subtle shadow, `outline` adds a border and `muted` uses a light gray background. |
+| `variant` | `'outline' \| 'muted'` | `'outline'` | Field appearance. `outline` uses a border. `muted` uses a light gray background. |
 | `status` | `'error' \| 'warning'` | — | Show an error or warning appearance without performing validation. |
 | `allowClear` | `boolean` | `true` | Show a clear action. |
 | `inputReadOnly` | `boolean` | — | Disable typing while retaining panel selection. |
